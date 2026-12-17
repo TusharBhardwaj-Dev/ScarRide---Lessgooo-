@@ -1,6 +1,6 @@
 # Integration matrix
 
-Last reviewed: 2026-12-17 (Phase 0). Owner: tech lead.
+Last reviewed: 2026-12-17 (Phase 2: map rows updated). Owner: tech lead.
 
 **Read this first.** Nothing in this file is verified yet. Every row below is a *candidate* written from general knowledge of the provider. Before an adapter may run in `live` mode for any region, its row must reach status `verified` with a dated link to the terms we checked and the person who checked them. Until then the adapter runs in `demo` or `off`, and the UI says so.
 
@@ -39,15 +39,15 @@ Last reviewed: 2026-12-17 (Phase 0). Owner: tech lead.
 | Toll data in India | Routes API returns toll info for supported countries. **Verify India coverage and accuracy** against NHAI fee tables on a test set. |
 | Transit in India | Coverage varies by city. **Verify per region**; never assume. |
 | Fallback | Profile O (MapLibre + OSM) with "Using alternate map" notice |
-| Status | `candidate` |
+| Status | `candidate`. Adapter built (Phase 2) and tested only against a simulated script; no key exists and the budget cap is 0, so nothing can be billed. |
 
 ### 1.2 Open stack (Profile O)
 
 | Component | Choice | Licence | Notes | Status |
 |---|---|---|---|---|
-| Renderer | MapLibre GL JS | BSD-3 | WebGL; raster fallback needed for weak GPUs | `candidate` |
-| Base data | OpenStreetMap | ODbL 1.0 | Attribution "© OpenStreetMap contributors" required; share-alike applies to derived *databases* we publish | `candidate` |
-| Tiles | Protomaps basemap as PMTiles, self-hosted on object storage + CDN | ODbL data, BSD tools | One PMTiles file per region pack; same file powers offline | `candidate` |
+| Renderer | MapLibre GL JS 6.22 | BSD-3 | WebGL; raster fallback still to build | `verified-sandbox` (licence file checked 2026-12-17) |
+| Base data | OpenStreetMap | ODbL 1.0 | Attribution "© OpenStreetMap contributors" shown on the map and on the Attributions page; share-alike applies to derived *databases* we publish | `verified-sandbox` (in use in dev/test; legal review pending) |
+| Tiles | Protomaps basemap as PMTiles, self-hosted (served by our API locally; object storage + CDN later) | ODbL data, BSD tools; fonts Noto Sans (OFL) | One PMTiles file per region pack; same file powers offline. Delhi NCR pack 2026.12.0 from build 20261216, sources in `packs/in-dl-ncr/2026.12.0/manifest.yaml` | `verified-sandbox` (legal review pending) |
 | Road routing | Valhalla (primary), OSRM (fallback) | MIT / BSD-2 | Valhalla supports costing per mode (auto, motorcycle, bicycle, pedestrian) and avoid-tolls; no live traffic of its own | `candidate` |
 | Geocoding | Photon (search-as-you-type) + Nominatim (reverse), both self-hosted | Apache-2.0 / GPL-2.0 (software) | Public Nominatim instance forbids heavy use: self-host only | `candidate` |
 | Live traffic | None in open data | n/a | Show "Live traffic not available on this map" honestly; later: consented probe data (brief §3.4) | n/a |
