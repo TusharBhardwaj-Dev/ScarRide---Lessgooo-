@@ -69,3 +69,7 @@ docs/                  brief, plans, ADRs, integrations, partners, brand
 
 - **FastAPI backend:** strong for data work, but duplicates every contract in Pydantic and TypeScript. Rejected for now.
 - **Next.js API routes only (no separate API):** simplest start, but long-lived SSE, background jobs, partner keys and rate limits fit poorly. Rejected.
+
+## Amendments
+
+- 2026-12-17 (Phase 1): service worker is hand-written instead of Serwist (Turbopack build); shared UI stays in `apps/web` until a second consumer exists; TypeScript pinned to 6.0.x for typescript-eslint support. See `docs/phase1-report.md`.
