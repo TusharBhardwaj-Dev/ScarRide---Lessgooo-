@@ -24,6 +24,10 @@ const ModeMap = z.partialRecord(z.enum(CAPABILITIES), CapabilityModeSchema);
 export const FlagsSchema = z.object({
   defaults: ModeMap,
   regions: z.record(z.string(), ModeMap).default({}),
+  /** Kill switches per map profile. Admins can also switch a profile off at runtime. */
+  mapProfiles: z
+    .object({ G: z.boolean(), O: z.boolean(), I: z.boolean() })
+    .default({ G: true, O: true, I: false }),
 });
 export type Flags = z.infer<typeof FlagsSchema>;
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { Handshake, House, Info, LifeBuoy, LogIn, LogOut, Settings } from 'lucide-react';
+import { Gauge, Handshake, House, Info, LifeBuoy, LogIn, LogOut, Settings } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -9,11 +9,12 @@ import { logOut } from '@/lib/actions';
 
 interface Item {
   href: string;
-  key: 'home' | 'settings' | 'help' | 'partners' | 'limits';
+  key: 'home' | 'settings' | 'help' | 'partners' | 'limits' | 'adminMaps';
   icon: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
 }
 
 const MAIN: Item[] = [{ href: '/', key: 'home', icon: House }];
+const ADMIN: Item[] = [{ href: '/admin/maps', key: 'adminMaps', icon: Gauge }];
 
 /**
  * Bottom of the menu, in this exact order (brief §4.4):
@@ -29,7 +30,15 @@ const BOTTOM: Item[] = [
 const rowClass =
   'flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-[15px] text-ink hover:bg-surface-2 aria-[current=page]:bg-surface-2 aria-[current=page]:font-semibold';
 
-export function NavMenu({ signedIn, onNavigate }: { signedIn: boolean; onNavigate?: () => void }) {
+export function NavMenu({
+  signedIn,
+  admin = false,
+  onNavigate,
+}: {
+  signedIn: boolean;
+  admin?: boolean;
+  onNavigate?: () => void;
+}) {
   const t = useTranslations('common');
   const pathname = usePathname();
   const link = ({ href, key, icon: Icon }: Item) => (
@@ -48,7 +57,7 @@ export function NavMenu({ signedIn, onNavigate }: { signedIn: boolean; onNavigat
   );
   return (
     <nav aria-label={t('menu')} className="flex h-full flex-col" data-testid="nav-menu">
-      <ul className="space-y-0.5">{MAIN.map(link)}</ul>
+      <ul className="space-y-0.5">{(admin ? [...MAIN, ...ADMIN] : MAIN).map(link)}</ul>
       <ul className="mt-auto space-y-0.5 border-t border-line pt-2" data-testid="menu-bottom">
         {BOTTOM.map(link)}
         <li>

@@ -10,7 +10,9 @@ import {
 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { MapPanel } from '@/components/map/MapPanel';
 import { SourceChip } from '@/components/SourceChip';
+import { publicApiUrl } from '@/lib/server';
 
 const MODES = [
   { key: 'metro', icon: TrainFrontTunnel },
@@ -23,11 +25,17 @@ const MODES = [
   { key: 'walk', icon: Footprints },
 ] as const;
 
+export const dynamic = 'force-dynamic';
+
 export default async function HomePage() {
   const t = await getTranslations('home');
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 lg:px-8 lg:py-10">
       <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{t('title')}</h1>
+
+      <div className="mt-4">
+        <MapPanel apiUrl={publicApiUrl()} />
+      </div>
 
       <form
         className="mt-4 rounded-lg border border-line bg-surface p-4 shadow-1"

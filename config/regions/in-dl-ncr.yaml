@@ -1,0 +1,12 @@
+id: in-dl-ncr
+name: { en: 'Delhi NCR', hi: 'दिल्ली एनसीआर' }
+center: [77.209, 28.6139]
+zoom: 11
+minZoom: 9
+bbox: [76.80, 28.20, 77.75, 28.95]
+maps:
+  # Try Google first when it is configured and within budget, else the open map.
+  order: [G, O]
+pack:
+  version: 2026.12.0
+  basemap: in-dl-ncr/2026.12.0/basemap.pmtiles

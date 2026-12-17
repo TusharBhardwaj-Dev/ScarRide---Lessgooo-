@@ -1,8 +1,11 @@
-/* ScarRide service worker (Phase 1): app shell + offline page.
+/* ScarRide service worker: app shell, offline page and map assets.
  * Navigations: network first, fall back to cache, then /offline.
- * Brand assets and Next static files: cache first.
- * Map tiles and region packs are added in Phase 2. */
-const VERSION = 'v1';
+ * Brand assets, Next static files and the MapLibre worker (/vendor/): cache first.
+ * Map fonts and icons (/packs/_assets/, served by the API) are cached as they are
+ * used, so a map saved for offline use still has its labels. The base map itself
+ * is saved on request by the page (Cache Storage 'sr-packs-v1'). */
+const VERSION = 'v2';
+const ASSETS = `sr-map-assets-${VERSION}`;
 const SHELL = `sr-shell-${VERSION}`;
 const PRECACHE = [
   '/offline',
@@ -24,7 +27,13 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL).map((k) => caches.delete(k))))
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => k !== SHELL && k !== ASSETS && !k.startsWith('sr-packs-'))
+            .map((k) => caches.delete(k)),
+        ),
+      )
       .then(() => self.clients.claim()),
   );
 });
@@ -33,6 +42,24 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Map fonts and sprites from the API origin: cache first.
+  if (url.pathname.startsWith('/packs/_assets/')) {
+    event.respondWith(
+      caches.open(ASSETS).then((cache) =>
+        cache.match(req).then(
+          (hit) =>
+            hit ||
+            fetch(req).then((res) => {
+              if (res.ok) cache.put(req, res.clone());
+              return res;
+            }),
+        ),
+      ),
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   if (req.mode === 'navigate') {
@@ -48,7 +75,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/brand/')) {
+  if (
+    url.pathname.startsWith('/_next/static/') ||
+    url.pathname.startsWith('/brand/') ||
+    url.pathname.startsWith('/vendor/')
+  ) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>

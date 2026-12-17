@@ -1,5 +1,7 @@
 import { Controller, Get, Inject, Module, type DynamicModule } from '@nestjs/common';
 import { CAPABILITIES, resolveCapability, type Flags, type Runtime } from '@scarride/config';
+import { API_ENV, MAP_PLATFORM, MapsController } from './maps/maps.controller.js';
+import type { MapPlatformService } from './maps/map-platform.service.js';
 
 export const RUNTIME = Symbol('RUNTIME');
 export const FLAGS = Symbol('FLAGS');
@@ -28,13 +30,20 @@ export class MetaController {
 
 @Module({})
 export class AppModule {
-  static register(runtime: Runtime, flags: Flags): DynamicModule {
+  static register(
+    runtime: Runtime,
+    flags: Flags,
+    maps: MapPlatformService,
+    env: Record<string, string | undefined>,
+  ): DynamicModule {
     return {
       module: AppModule,
-      controllers: [MetaController],
+      controllers: [MetaController, MapsController],
       providers: [
         { provide: RUNTIME, useValue: runtime },
         { provide: FLAGS, useValue: flags },
+        { provide: MAP_PLATFORM, useValue: maps },
+        { provide: API_ENV, useValue: env },
       ],
     };
   }

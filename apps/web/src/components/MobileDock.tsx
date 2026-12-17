@@ -18,11 +18,13 @@ export function MobileDock({
   contact,
   links,
   signedIn,
+  admin = false,
   accountLabel,
 }: {
   contact: Contact;
   links: FooterLink[];
   signedIn: boolean;
+  admin?: boolean;
   accountLabel: string;
 }) {
   const t = useTranslations('common');
@@ -97,7 +99,7 @@ export function MobileDock({
       >
         <p className="mb-3 text-sm text-ink-muted">{accountLabel}</p>
         <div className="min-h-[340px]">
-          <NavMenu signedIn={signedIn} onNavigate={() => setAccountOpen(false)} />
+          <NavMenu signedIn={signedIn} admin={admin} onNavigate={() => setAccountOpen(false)} />
         </div>
       </Sheet>
     </div>

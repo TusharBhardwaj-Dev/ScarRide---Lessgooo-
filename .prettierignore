@@ -6,3 +6,4 @@ pnpm-lock.yaml
 assets/brand
 docs/evidence
 docs/**/*.md
+apps/web/next-env.d.ts

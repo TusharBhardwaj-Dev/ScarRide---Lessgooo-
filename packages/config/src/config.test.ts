@@ -31,6 +31,7 @@ describe('resolveCapability', () => {
   const flags: Flags = {
     defaults: { cabQuotes: 'demo', maps: 'live' },
     regions: { 'in-xx-test': { maps: 'off' } },
+    mapProfiles: { G: true, O: true, I: false },
   };
   it('never runs a demo capability in live mode', () => {
     expect(resolveCapability(flags, 'cabQuotes', 'live')).toEqual({
@@ -74,5 +75,25 @@ describe('repository config files', () => {
       'demo',
       'independence',
     ]);
+  });
+});
+
+describe('regions and budgets', () => {
+  const root = findRepoRoot(fileURLToPath(new URL('.', import.meta.url)));
+  it('loads regions and the default region exists', async () => {
+    const { loadRegions } = await import('./load.js');
+    const { defaultId, regions } = loadRegions(root);
+    expect(regions.map((r) => r.id)).toContain(defaultId);
+    for (const r of regions) {
+      const [w, s, e, n] = r.bbox;
+      expect(r.center[0]).toBeGreaterThan(w);
+      expect(r.center[0]).toBeLessThan(e);
+      expect(r.center[1]).toBeGreaterThan(s);
+      expect(r.center[1]).toBeLessThan(n);
+    }
+  });
+  it('Google is not allowed until the owner sets a cap', async () => {
+    const { loadBudgets } = await import('./load.js');
+    expect(loadBudgets(root).caps.google?.dynamicMapLoads).toBe(0);
   });
 });

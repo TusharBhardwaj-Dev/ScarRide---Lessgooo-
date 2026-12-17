@@ -14,3 +14,8 @@ apps/web/public/brand/
 apps/web/test-results/
 apps/web/playwright-report/
 *.tsbuildinfo
+.tools/
+packs/**/*.pmtiles
+packs/_assets/
+packs/_downloads/
+apps/web/public/vendor/

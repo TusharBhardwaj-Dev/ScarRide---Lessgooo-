@@ -1,0 +1,8 @@
+# Test-only budget used with the simulated Google profile.
+thresholds: [50, 80, 100]
+caps:
+  google:
+    dynamicMapLoads: 100000
+rateLimits:
+  mapSessionsPerMinutePerIp: 100000
+  mapHealthReportsPerMinutePerIp: 100000

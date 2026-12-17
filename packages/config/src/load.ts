@@ -4,6 +4,14 @@ import { parse } from 'yaml';
 import type { z } from 'zod';
 import { ContactSchema, LimitsContentSchema, type Contact, type LimitsContent } from './schemas.js';
 import { FlagsSchema, type Flags } from './flags.js';
+import {
+  BudgetsSchema,
+  listRegionFiles,
+  RegionIndexSchema,
+  RegionSchema,
+  type Budgets,
+  type Region,
+} from './regions.js';
 
 /** Finds the repository root (the folder holding config/contact.yaml). */
 export function findRepoRoot(start: string = process.cwd()): string {
@@ -45,4 +53,29 @@ export function loadLimits(lang: ContentLang, root = findRepoRoot()): LimitsCont
     join(/* turbopackIgnore: true */ root, 'content', `limits.${lang}.yaml`),
     LimitsContentSchema,
   );
+}
+
+export function loadRegions(root = findRepoRoot()): { defaultId: string; regions: Region[] } {
+  const regions = listRegionFiles(root).map((f) =>
+    readYaml(join(/* turbopackIgnore: true */ root, 'config', 'regions', f), RegionSchema),
+  );
+  const index = readYaml(
+    join(/* turbopackIgnore: true */ root, 'config', 'regions', '_index.yaml'),
+    RegionIndexSchema,
+  );
+  if (!regions.some((r) => r.id === index.default)) {
+    throw new Error(
+      `config/regions/_index.yaml: default region "${index.default}" has no config file`,
+    );
+  }
+  return { defaultId: index.default, regions };
+}
+
+/** Budgets file; SCARRIDE_BUDGETS_FILE overrides it (used by tests with small caps). */
+export function loadBudgets(
+  root = findRepoRoot(),
+  override = process.env.SCARRIDE_BUDGETS_FILE,
+): Budgets {
+  const file = override ?? join(/* turbopackIgnore: true */ root, 'config', 'budgets.yaml');
+  return readYaml(file, BudgetsSchema);
 }

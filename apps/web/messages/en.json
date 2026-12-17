@@ -19,7 +19,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "attributions": "Attributions",
-    "draftNotice": "Draft. Legal review pending."
+    "draftNotice": "Draft. Legal review pending.",
+    "adminMaps": "Map status"
   },
   "theme": {
     "toDark": "Switch to dark theme",
@@ -138,9 +139,9 @@
   "attributions": {
     "title": "Attributions",
     "dataTitle": "Map and data providers",
-    "data": "None in use yet. When maps, routes and timetables are added, every provider is listed here with its licence.",
+    "data": "Map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL). Map tiles are built with Protomaps from OpenStreetMap and Natural Earth (public domain). Map fonts: Noto Sans, under the SIL Open Font License. When the Google map is used, Google's own attribution is shown on the map.",
     "softwareTitle": "Open-source software",
-    "software": "ScarRide is built with Next.js, React, Tailwind CSS, Radix UI, Lucide icons, next-intl and next-themes, among others, under their open-source licences."
+    "software": "ScarRide is built with Next.js, React, MapLibre GL JS, PMTiles, Tailwind CSS, Radix UI, Lucide icons, next-intl and next-themes, among others, under their open-source licences."
   },
   "signIn": {
     "title": "Sign in",
@@ -165,5 +166,51 @@
   "offline": {
     "title": "You're offline",
     "body": "Check your connection. Pages you opened before may still work."
+  },
+  "map": {
+    "label": "Map",
+    "mapOf": "Map of {region}",
+    "loading": "Loading map…",
+    "showMap": "Show map",
+    "alternate": "Using alternate map. The usual map isn't available right now.",
+    "unavailable": "The map can't be shown right now. Everything else keeps working, and trip options will appear as a list.",
+    "offlineNoPack": "You're offline and no map is saved on this device. Save a map while online to use it without a connection.",
+    "offlineInUse": "Offline map",
+    "savedOn": "Saved for offline use on {date}",
+    "savePack": "Save map for offline use",
+    "savePackSize": "Save map for offline use ({mb} MB)",
+    "saving": "Saving map…",
+    "removePack": "Remove offline map",
+    "saveFailed": "The map couldn't be saved. Try again on a stable connection."
+  },
+  "admin": {
+    "title": "Map status",
+    "note": "Admin view. Switching a profile off moves new map sessions to the next profile, and is recorded in the audit log.",
+    "apiDown": "The API can't be reached, so map status is unavailable.",
+    "profiles": "Map profiles",
+    "profile": "Profile",
+    "configured": "Configured",
+    "state": "State",
+    "breaker": "Health",
+    "action": "Action",
+    "nameG": "Google (G)",
+    "nameO": "Open map (O)",
+    "nameI": "India-native (I)",
+    "yes": "Yes",
+    "no": "No",
+    "on": "On",
+    "off": "Off",
+    "switchOff": "Switch off",
+    "switchOn": "Switch on",
+    "breaker_closed": "Healthy",
+    "breaker_open": "Failing",
+    "breaker_half_open": "Testing",
+    "budgets": "Monthly usage caps",
+    "budgetNote": "Counted in billable events, not rupees. A cap of 0 means the provider is not allowed.",
+    "noCap": "no cap set, not allowed",
+    "alerts": "Budget alerts",
+    "audit": "Audit log",
+    "none": "None.",
+    "reset": "Reset map status (test only)"
   }
 }

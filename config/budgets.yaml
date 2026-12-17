@@ -1,0 +1,11 @@
+# Monthly caps for paid providers, counted in billable events (not rupees).
+# Prices are not verified yet (docs/integrations/MATRIX.md §1.1), so no rupee
+# figures are used anywhere. A cap of 0 means the provider is not allowed.
+# The owner sets real caps before Google is switched on.
+thresholds: [50, 80, 100]
+caps:
+  google:
+    dynamicMapLoads: 0
+rateLimits:
+  mapSessionsPerMinutePerIp: 30
+  mapHealthReportsPerMinutePerIp: 20

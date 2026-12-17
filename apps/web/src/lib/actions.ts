@@ -3,7 +3,8 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { isLocale, LOCALE_COOKIE } from '@/i18n/locales';
-import { getRuntime, SESSION_COOKIE } from './server';
+import { revalidatePath } from 'next/cache';
+import { adminFetch, getRuntime, isAdmin, SESSION_COOKIE } from './server';
 
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -26,4 +27,22 @@ export async function signInDevStub(): Promise<void> {
 export async function logOut(): Promise<void> {
   (await cookies()).delete(SESSION_COOKIE);
   redirect('/');
+}
+
+export async function setMapProfile(formData: FormData): Promise<void> {
+  if (!(await isAdmin())) return;
+  const profile = String(formData.get('profile'));
+  const enabled = formData.get('enabled') === 'true';
+  if (!['G', 'O', 'I'].includes(profile)) return;
+  await adminFetch(`/v1/admin/maps/profiles/${profile}`, {
+    method: 'POST',
+    body: JSON.stringify({ enabled }),
+  });
+  revalidatePath('/admin/maps');
+}
+
+export async function resetMapPlatform(): Promise<void> {
+  if (!(await isAdmin())) return;
+  await adminFetch('/v1/admin/maps/reset', { method: 'POST' });
+  revalidatePath('/admin/maps');
 }

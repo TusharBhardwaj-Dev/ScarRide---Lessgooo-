@@ -1,10 +1,10 @@
-// Starts the production server in a given mode: node scripts/start.mjs <live|demo> <port>
+// Starts the production server: node scripts/start.mjs <live|demo> <port> [apiPort]
 // Used by Playwright and local previews so both modes can run side by side.
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const [mode = 'live', port = '3000'] = process.argv.slice(2);
+const [mode = 'live', port = '3000', apiPort = '4000'] = process.argv.slice(2);
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve('next/dist/bin/next');
 const env = {
@@ -13,6 +13,9 @@ const env = {
   DEPLOY_ENV: process.env.DEPLOY_ENV ?? (mode === 'demo' ? 'demo' : 'test'),
   AUTH_DEV_STUB: process.env.AUTH_DEV_STUB ?? '1',
   NEXT_TELEMETRY_DISABLED: '1',
+  PUBLIC_API_URL: process.env.PUBLIC_API_URL ?? `http://localhost:${apiPort}`,
+  ADMIN_API_URL: process.env.ADMIN_API_URL ?? `http://localhost:${apiPort}`,
+  ADMIN_TOKEN: process.env.ADMIN_TOKEN ?? 'local-admin-token',
 };
 const child = spawn(process.execPath, [nextBin, 'start', '--port', port], {
   env,

@@ -2,7 +2,7 @@
 # "demo" is ignored (treated as off) unless APP_MODE=demo.
 # Nothing is "live" yet: no integration has been verified (docs/integrations/MATRIX.md).
 defaults:
-  maps: off
+  maps: live
   geocoding: off
   roadRouting: off
   transitRouting: off
@@ -14,3 +14,7 @@ defaults:
   liveDelays: demo
   crowding: demo
 regions: {}
+mapProfiles:
+  G: true
+  O: true
+  I: false

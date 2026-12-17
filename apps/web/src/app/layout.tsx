@@ -10,7 +10,7 @@ import { NavMenu } from '@/components/NavMenu';
 import { Providers } from '@/components/Providers';
 import { RegisterServiceWorker } from '@/components/RegisterServiceWorker';
 import { footerLinks, SiteFooter } from '@/components/SiteFooter';
-import { getContact, getRuntime, getSession } from '@/lib/server';
+import { getContact, getRuntime, getSession, isAdmin } from '@/lib/server';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,6 +54,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const runtime = getRuntime();
   const contact = getContact();
   const session = await getSession();
+  const admin = await isAdmin();
   const locale = await getLocale();
   const messages = await getMessages();
   const t = await getTranslations('common');
@@ -85,7 +86,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 >
                   <p className="px-3 pb-2 text-sm text-ink-muted">{accountLabel}</p>
                   <div className="flex-1">
-                    <NavMenu signedIn={!!session} />
+                    <NavMenu signedIn={!!session} admin={admin} />
                   </div>
                 </aside>
                 <div
