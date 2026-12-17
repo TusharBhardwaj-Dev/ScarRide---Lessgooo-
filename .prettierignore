@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+**/.next
+**/dist
+**/test-results
+**/playwright-report
+assets/brand
+docs/evidence
+docs/**/*.md

@@ -10,3 +10,7 @@ coverage/
 .DS_Store
 packs/**/routing/
 packs/**/*.pmtiles
+apps/web/public/brand/
+apps/web/test-results/
+apps/web/playwright-report/
+*.tsbuildinfo
