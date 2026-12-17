@@ -1,0 +1,12 @@
+# Contact details shown in the footer on every page (brief §4.5).
+# Edit here only; components read this file.
+phone:
+  display: '+91 73055 93931'
+  e164: '+917305593931'
+email: 'bhardwajtusharbworks@gmail.com'
+links:
+  privacy: /privacy
+  terms: /terms
+  help: /help
+  limits: /limits
+  attributions: /attributions

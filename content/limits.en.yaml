@@ -1,0 +1,64 @@
+lang: en
+needsReview: false
+title: Limits & Disclaimers
+intro: >-
+  ScarRide brings together information from many sources. Here is what that information can and
+  cannot tell you, in plain words. Legal review of this page is pending.
+items:
+  - id: cabs
+    heading: Cab availability and prices
+    body: >-
+      Uber, Ola and similar services do not share live prices or driver counts with ScarRide. Where
+      we show fares, they are estimates from published rates unless marked Live. Availability is an
+      estimate of how easy it is to find a ride. Open the provider app for the final price.
+  - id: tickets
+    heading: Tickets
+    body: >-
+      Railway and many metro tickets are sold by their official apps and counters. ScarRide shows
+      you where and how to buy, and links to the official service. Where booking is available
+      through an official partner, it is marked clearly.
+  - id: coverage
+    heading: Data coverage
+    body: >-
+      Timetable and station data differs between cities. Each region shows a data-quality badge.
+      Some areas have limited or scheduled-only information.
+  - id: live-status
+    heading: Live status
+    body: >-
+      Live delays are shown only where an official feed exists. Otherwise you see the scheduled
+      time.
+  - id: maps
+    heading: Maps and boundaries
+    body: >-
+      Maps and routing come from the providers listed in Attributions. Traffic, tolls and road
+      conditions change; always follow signs and local rules.
+  - id: estimates
+    heading: Estimates, not guarantees
+    body: >-
+      Times, fares, crowd levels and tolls are best-effort and can change. Plan extra time for
+      important trips.
+  - id: safety
+    heading: Safety
+    body: >-
+      Use judgment, especially at night or in unfamiliar areas. In an emergency, dial 112.
+  - id: privacy
+    heading: Privacy
+    body: >-
+      Location is used only with your permission to guide your trip. See Privacy for how to delete
+      your data.
+  - id: demo
+    heading: Demo mode
+    body: >-
+      When Demo mode is on, all prices, availability, tickets and delays are simulated for
+      demonstration and are not real.
+  - id: independence
+    heading: Independence
+    body: >-
+      ScarRide is an independent service and is not affiliated with or endorsed by any transport
+      operator or ride provider unless stated.
+legend:
+  title: What the labels mean
+  live: From the operator or provider, as published or in real time. Scheduled times say "Scheduled".
+  estimated: Worked out by ScarRide from published rates or past data. The method is explained.
+  demo: Simulated for demonstration. Not real.
+  unavailable: We have no reliable information, so we show nothing rather than a guess.

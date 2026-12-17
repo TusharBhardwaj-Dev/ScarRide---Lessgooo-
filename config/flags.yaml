@@ -1,0 +1,16 @@
+# Capability modes: live | demo | off  (ADR-004).
+# "demo" is ignored (treated as off) unless APP_MODE=demo.
+# Nothing is "live" yet: no integration has been verified (docs/integrations/MATRIX.md).
+defaults:
+  maps: off
+  geocoding: off
+  roadRouting: off
+  transitRouting: off
+  traffic: off
+  tolls: off
+  cabQuotes: demo
+  cabAvailability: demo
+  ticketing: demo
+  liveDelays: demo
+  crowding: demo
+regions: {}
