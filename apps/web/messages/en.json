@@ -1,0 +1,169 @@
+{
+  "meta": {
+    "title": "ScarRide - Lessgooo!",
+    "description": "Plan journeys across India by metro, bus, local train, rail, auto and cab, with every price and time clearly labelled."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "brandAlt": "ScarRide logo",
+    "home": "Home",
+    "settings": "Settings",
+    "help": "Help",
+    "partners": "For Partners",
+    "limits": "Limits & Disclaimers",
+    "logOut": "Log out",
+    "signIn": "Sign in",
+    "account": "Account",
+    "menu": "Menu",
+    "close": "Close",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "attributions": "Attributions",
+    "draftNotice": "Draft. Legal review pending."
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme",
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Match system"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "हिन्दी",
+    "switchToLang": "hi",
+    "switchAria": "हिन्दी में देखें (View in Hindi)",
+    "en": "English",
+    "hi": "हिन्दी",
+    "needsReview": "Hindi text is a draft and is being reviewed."
+  },
+  "contact": {
+    "title": "Contact us",
+    "phone": "Phone",
+    "email": "Email",
+    "bar": "Contact us",
+    "rights": "© {year} ScarRide. Independent service, not affiliated with any operator."
+  },
+  "demo": {
+    "banner": "Demo mode: prices, availability, tickets and delays are simulated.",
+    "learnMore": "What this means"
+  },
+  "chips": {
+    "live": "Live",
+    "official": "Official",
+    "scheduled": "Scheduled",
+    "estimated": "Estimated",
+    "demo": "Demo",
+    "unavailable": "Not available",
+    "updated": "Updated {time}",
+    "source": "Source: {source}",
+    "aboutLabel": "About this label"
+  },
+  "account": {
+    "signedInAs": "Signed in as {name}",
+    "visitor": "Not signed in"
+  },
+  "home": {
+    "title": "Where to?",
+    "from": "From",
+    "to": "To",
+    "fromPlaceholder": "Your location or a place",
+    "toPlaceholder": "Station, landmark or address",
+    "notOpen": "Trip planning isn't open yet. Maps and routes are being built now, starting with cities that publish open timetable data.",
+    "modesTitle": "What ScarRide will compare",
+    "modesBody": "One list for every way to get there, ranked by what matters to you: fastest, cheapest, fewest changes or toll-free.",
+    "modes": {
+      "metro": "Metro",
+      "bus": "City bus",
+      "local": "Local train",
+      "rail": "Long-distance train",
+      "auto": "Auto",
+      "cab": "Cab",
+      "bike": "Bike taxi",
+      "walk": "Walk"
+    },
+    "labelsTitle": "Every number says where it came from",
+    "labelsBody": "Prices, times and crowd levels carry a label, so you always know what is real and what is an estimate.",
+    "labelsLink": "Read Limits & Disclaimers"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "dataMode": "Data mode",
+    "modeLive": "Live. Only real information from operators and providers, or clearly labelled estimates.",
+    "modeDemo": "Demo. Prices, availability, tickets and delays are simulated for demonstration.",
+    "yourData": "Your data",
+    "yourDataBody": "ScarRide stores your theme and language choice in this browser. No account data or location is stored yet."
+  },
+  "help": {
+    "title": "Help",
+    "intro": "Questions, problems or ideas? Reach us directly.",
+    "faqTitle": "Common questions",
+    "q1": "Can I plan a trip yet?",
+    "a1": "Not yet. ScarRide is being built in stages. Maps and route planning are next. This site already shows how information will be labelled and how to reach us.",
+    "q2": "Why do some prices say Estimated?",
+    "a2": "Many operators and ride apps do not share live prices. When we work a price out from published rates, we say so and explain how.",
+    "q3": "How do I add ScarRide to my home screen?",
+    "a3": "On Android, open the browser menu and choose Install app or Add to Home screen. On iPhone, tap Share, then Add to Home Screen."
+  },
+  "partners": {
+    "title": "For Partners",
+    "intro": "ScarRide is built so that operators, mobility networks and map providers can plug in through standard formats. If you run a service people use to travel in India, we would like to hear from you.",
+    "whoTitle": "Who we work with",
+    "transit": "Transit operators: static GTFS and GTFS-Realtime feeds, fare tables, station and entrance data.",
+    "mobility": "Cab, auto and bike-taxi networks: official partner APIs or open networks using Beckn/ONDC.",
+    "rail": "Rail ticketing: official booking partners and deep links.",
+    "maps": "Map and traffic providers: tiles, places, routing and traffic.",
+    "cities": "City authorities: closures, events, parking and accessibility information.",
+    "promiseTitle": "What we promise",
+    "promise": "Your data is shown with your name as the source, never mixed with estimates, and used only as your terms allow. Integration guides and a sandbox will be published here as the first integrations open.",
+    "contactTitle": "Talk to us"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "nowTitle": "What we collect today",
+    "now": "Nothing that identifies you. Your theme and language choice are saved in your browser. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking.",
+    "laterTitle": "When trip planning opens",
+    "later": "Location will be used only after you allow it, only to guide your trip, and kept for the shortest time needed. You will be able to see and delete your data at any time, as the Digital Personal Data Protection Act, 2023 requires.",
+    "grievanceTitle": "Questions and grievances",
+    "grievance": "Write to us using the contact details below."
+  },
+  "terms": {
+    "title": "Terms of use",
+    "p1": "ScarRide gives travel information for planning. It does not sell tickets or rides unless a page clearly says a booking is made through an official partner.",
+    "p2": "Times, prices, crowd levels and tolls can change. Check with the operator before you travel, and follow signs and local rules.",
+    "p3": "Use of ScarRide is free. These terms will be completed after legal review and before trip planning opens."
+  },
+  "attributions": {
+    "title": "Attributions",
+    "dataTitle": "Map and data providers",
+    "data": "None in use yet. When maps, routes and timetables are added, every provider is listed here with its licence.",
+    "softwareTitle": "Open-source software",
+    "software": "ScarRide is built with Next.js, React, Tailwind CSS, Radix UI, Lucide icons, next-intl and next-themes, among others, under their open-source licences."
+  },
+  "signIn": {
+    "title": "Sign in",
+    "notAvailable": "Sign-in isn't available yet. Google sign-in and phone login are coming with trip planning.",
+    "stubIntro": "Test sign-in for development builds. No account is created; a session cookie is set until you log out.",
+    "stubButton": "Continue as test rider",
+    "testName": "Test rider"
+  },
+  "limits": {
+    "reviewNote": "This page is reviewed in English first."
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "body": "The link may be old or mistyped.",
+    "home": "Go to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "Please try again. If it keeps happening, contact us.",
+    "retry": "Try again"
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "Check your connection. Pages you opened before may still work."
+  }
+}
