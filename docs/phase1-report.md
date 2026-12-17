@@ -33,6 +33,8 @@ Date: 2026-12-17 · Status: **done, awaiting owner review before Phase 2**
 - **axe-core finds zero WCAG 2.2 A/AA violations**;
 - no console or page errors.
 
+One run out of seven had about 43 tests not pass, and I could not see the cause because the output was cut off. Four later runs, including one from a fresh build, all passed 172/172. Watch for flakiness once CI runs; retries are on in CI.
+
 Plus: menu order for visitors and signed-in users, sign in → Log out flow, theme default/toggle/persistence/Match system, Hindi switch, all ten Limits items + legend, manifest/icons/favicon/service worker/share image served.
 
 **Lighthouse 13.9** (headless Chrome, local production server, Lighthouse's simulated mobile throttling for "mobile"):
