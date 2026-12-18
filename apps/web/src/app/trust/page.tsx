@@ -19,7 +19,12 @@ const SECTIONS = [
 ] as const;
 
 /** Dated changes to methods and sources (newest first). */
-const CHANGES = ['2026-12-18-transit', '2026-12-18-hyderabad', '2026-12-17-roads'] as const;
+const CHANGES = [
+  '2026-12-18-guides',
+  '2026-12-18-transit',
+  '2026-12-18-hyderabad',
+  '2026-12-17-roads',
+] as const;
 
 /**
  * Trust center (R19): how prices and times are computed, where each source comes

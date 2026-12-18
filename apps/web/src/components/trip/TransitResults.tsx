@@ -445,6 +445,19 @@ function Steps({ it }: { it: TransitItinerary }) {
               })}{' '}
               <SourceChip provenance={l.departAt.provenance} withLimitsLink={false} />
             </p>
+            {l.from.platform && (
+              <p data-testid="step-platform">
+                {t('stepPlatform', { platform: l.from.platform })}
+                {l.from.station && (
+                  <>
+                    {' · '}
+                    <Link href={`/metro#${l.from.station}`} className="text-link underline">
+                      {t('stationGuide', { stop: l.from.name })}
+                    </Link>
+                  </>
+                )}
+              </p>
+            )}
             <p className="text-ink-muted">
               {t('stepRide', { count: l.intermediateStops.length + 1 })}
               {l.fareIncluded && ` · ${t('fareIncluded')}`}

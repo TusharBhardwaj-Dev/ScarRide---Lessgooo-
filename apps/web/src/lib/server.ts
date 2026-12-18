@@ -8,6 +8,7 @@ import {
   resolveRuntime,
   type ContentLang,
 } from '@scarride/config';
+import type { GuideRegion } from './metro';
 
 export const SESSION_COOKIE = 'sr_session';
 
@@ -89,17 +90,25 @@ export interface CoverageRegion {
   feeds: CoverageFeed[];
 }
 
-/** Public transport coverage per city, from the API (R19). Null when the API can't be reached. */
-export async function getTransitCoverage(): Promise<CoverageRegion[] | null> {
+async function apiGet<T>(path: string): Promise<T | null> {
   const base = process.env.ADMIN_API_URL ?? publicApiUrl();
   try {
-    const res = await fetch(`${base}/v1/transit/coverage`, {
+    const res = await fetch(`${base}${path}`, {
       cache: 'no-store',
       signal: AbortSignal.timeout(4000),
     });
-    if (!res.ok) return null;
-    return ((await res.json()) as { regions: CoverageRegion[] }).regions;
+    return res.ok ? ((await res.json()) as T) : null;
   } catch {
     return null;
   }
+}
+
+/** Public transport coverage per city, from the API (R19). Null when the API can't be reached. */
+export async function getTransitCoverage(): Promise<CoverageRegion[] | null> {
+  return (await apiGet<{ regions: CoverageRegion[] }>('/v1/transit/coverage'))?.regions ?? null;
+}
+
+/** Station guides for the cities that have them (Phase 5). Null when the API can't be reached. */
+export async function getStationGuides(): Promise<GuideRegion[] | null> {
+  return (await apiGet<{ regions: GuideRegion[] }>('/v1/transit/stations'))?.regions ?? null;
 }

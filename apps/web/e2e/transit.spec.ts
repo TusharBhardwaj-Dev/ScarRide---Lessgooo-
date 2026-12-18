@@ -1,4 +1,4 @@
-import { expect, expectNoA11yViolations, openMenu, test } from './fixtures';
+import { departTomorrowMorning, expect, expectNoA11yViolations, openMenu, test } from './fixtures';
 
 /**
  * Public transport (Phase 4). Demo shows the labelled demo network; Live shows only
@@ -23,6 +23,7 @@ test.describe('public transport', () => {
     await pick(page, 'from-input', 'Karol Bagh');
     // The Demo search stand-in places its nth suggestion ~1.5 km per step from the centre.
     await pick(page, 'to-input', 'Connaught Place', appMode === 'demo' ? 2 : 0);
+    await departTomorrowMorning(page);
     await page.getByTestId('find-routes').click();
 
     if (appMode === 'live') {
@@ -81,6 +82,7 @@ test.describe('public transport', () => {
     await page.getByTestId('mode-transit').click();
     await pick(page, 'from-input', 'Karol Bagh');
     await pick(page, 'to-input', 'Connaught Place');
+    await departTomorrowMorning(page);
     await page.getByTestId('find-routes').click();
     await expect(page.getByTestId('transit-card').first()).toBeVisible({ timeout: 15_000 });
   });
@@ -95,6 +97,7 @@ test.describe('public transport', () => {
     await page.getByTestId('mode-transit').click();
     await pick(page, 'from-input', 'Miyapur metro');
     await pick(page, 'to-input', 'Ameerpet metro');
+    await departTomorrowMorning(page);
     await page.getByTestId('find-routes').click();
     const card = page.getByTestId('transit-card').first();
     await expect(card).toBeVisible({ timeout: 30_000 });

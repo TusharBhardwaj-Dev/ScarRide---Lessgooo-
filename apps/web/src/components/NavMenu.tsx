@@ -11,6 +11,7 @@ import {
   Map as MapIcon,
   Settings,
   ShieldCheck,
+  TramFront,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -20,12 +21,22 @@ import { logOut } from '@/lib/actions';
 
 interface Item {
   href: string;
-  key: 'home' | 'coverage' | 'trust' | 'settings' | 'help' | 'partners' | 'limits' | 'adminMaps';
+  key:
+    | 'home'
+    | 'metro'
+    | 'coverage'
+    | 'trust'
+    | 'settings'
+    | 'help'
+    | 'partners'
+    | 'limits'
+    | 'adminMaps';
   icon: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
 }
 
 const MAIN: Item[] = [
   { href: '/', key: 'home', icon: House },
+  { href: '/metro', key: 'metro', icon: TramFront },
   { href: '/coverage', key: 'coverage', icon: MapIcon },
   { href: '/trust', key: 'trust', icon: ShieldCheck },
 ];

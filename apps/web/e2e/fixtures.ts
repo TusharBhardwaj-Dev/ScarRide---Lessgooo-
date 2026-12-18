@@ -66,3 +66,14 @@ export async function menuOrder(page: Page, device: ScarRideOptions['device']) {
     .locator('[data-menu-item]')
     .evaluateAll((els) => els.map((e) => e.getAttribute('data-menu-item')));
 }
+
+/**
+ * Plans for 10:00 tomorrow (India time), so tests on real timetables give the same answer
+ * at night, when no metro or bus runs.
+ */
+export async function departTomorrowMorning(page: Page) {
+  const tomorrow = new Date(Date.now() + 86_400_000);
+  const day = tomorrow.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  await page.getByTestId('time-type').selectOption('depart');
+  await page.getByTestId('time-value').fill(`${day}T10:00`);
+}
