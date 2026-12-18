@@ -15,6 +15,15 @@ const env = {
   WEB_ORIGINS:
     process.env.WEB_ORIGINS ?? 'http://localhost:3000,http://localhost:3100,http://localhost:3101',
   ADMIN_TOKEN: process.env.ADMIN_TOKEN ?? 'local-admin-token',
+  // Local public transport engines (docs/maps/region-packs.md), like Valhalla and Photon
+  // for roads. Live only: the Demo server shows the labelled demo network instead. A region
+  // uses its engine only if its timetable pack is built.
+  ...(mode === 'live'
+    ? {
+        OTP_URLS: process.env.OTP_URLS ?? 'in-tg-hyderabad=http://localhost:8081',
+        MOTIS_URLS: process.env.MOTIS_URLS ?? 'in-dl-ncr=http://localhost:8083',
+      }
+    : {}),
   // Local/test budget: high rate limit so parallel browser tests are not throttled.
   SCARRIDE_BUDGETS_FILE:
     process.env.SCARRIDE_BUDGETS_FILE ??

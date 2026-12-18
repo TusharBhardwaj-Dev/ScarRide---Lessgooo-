@@ -2,9 +2,15 @@
 /**
  * Builds the timetable part of a region pack (ADR-007):
  *   1. picks the owner-downloaded GTFS zips listed in infra/transit/feeds.yaml
- *   2. validates each with MobilityData's GTFS validator (Docker)
- *   3. writes packs/<region>/<version>/transit.yaml: sources, licence, dates, quality
- *   4. builds the OpenTripPlanner graph in data/otp/<region>/ (GTFS + the region's OSM extract)
+ *   2. tidies each one (files at the top level, no OS junk) and applies the fixes listed
+ *      in feeds.yaml, recording every change; the result stays in data/transit/feeds/
+ *      (never in packs/, never served: the raw data is not ours to pass on)
+ *   3. validates it with MobilityData's GTFS validator (Docker)
+ *   4. writes packs/<region>/<version>/transit.yaml: sources, licence, dates, quality, changes
+ *   5. builds the region's engine data from the feeds in use and the region's OSM extract:
+ *      an OpenTripPlanner graph in data/otp/<region>/, or with `engine: motis` in feeds.yaml
+ *      a MOTIS dataset in the Docker volume scarride-motis-<region>.
+ *      Feeds whose service dates have ended are left out.
  *
  *   node infra/transit/build-transit.mjs in-tg-hyderabad
  *   node infra/transit/build-transit.mjs --fixture     # engine test graph, not a real service
@@ -30,6 +36,7 @@ const require = createRequire(join(root, 'packages/config/package.json'));
 const { parse, stringify } = require('yaml');
 
 export const OTP_IMAGE = 'opentripplanner/opentripplanner:2.10.0';
+export const MOTIS_IMAGE = 'ghcr.io/motis-project/motis:2.11.4';
 const VALIDATOR_IMAGE = 'ghcr.io/mobilitydata/gtfs-validator:latest';
 const today = new Date().toISOString().slice(0, 10);
 const docker = (args) =>
@@ -63,6 +70,105 @@ export function csv(text) {
   const [head, ...body] = rows.filter((r) => r.some((x) => x.trim() !== ''));
   const keys = (head ?? []).map((k) => k.trim().replace(/^﻿/, ''));
   return body.map((r) => Object.fromEntries(keys.map((k, i) => [k, (r[i] ?? '').trim()])));
+}
+
+/** GTFS CSV writer: quotes a field only when it needs it. */
+export function toCsv(rows, keys) {
+  const cell = (v) => {
+    const t = String(v ?? '');
+    return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  };
+  return (
+    [keys.join(','), ...rows.map((r) => keys.map((k) => cell(r[k])).join(','))].join('\n') + '\n'
+  );
+}
+
+/** Line colours named in a feed's route names (Delhi Metro: "PINK_Shiv Vihar to Majlis Park"). */
+const LINE_WORDS = {
+  RED: ['Red Line', 'Red', 'E31E24', 'FFFFFF'],
+  YELLOW: ['Yellow Line', 'Yellow', 'F2C200', '000000'],
+  BLUE: ['Blue Line', 'Blue', '1E5AA8', 'FFFFFF'],
+  GREEN: ['Green Line', 'Green', '2E8B47', 'FFFFFF'],
+  VIOLET: ['Violet Line', 'Violet', '7E3F98', 'FFFFFF'],
+  MAGENTA: ['Magenta Line', 'Magenta', 'B0247B', 'FFFFFF'],
+  PINK: ['Pink Line', 'Pink', 'E5649A', '000000'],
+  GRAY: ['Grey Line', 'Grey', '8A8A8A', '000000'],
+  'ORANGE/AIRPORT': ['Airport Express Line', 'Airport', 'F28C28', '000000'],
+  AQUA: ['Aqua Line', 'Aqua', '00A3B4', '000000'],
+  RAPID: ['Rapid Metro', 'Rapid', '1C9AD6', '000000'],
+};
+
+/**
+ * Tidies a downloaded GTFS zip and applies the fixes from feeds.yaml.
+ * Returns the new zip and a plain-language list of every change, for the manifest.
+ */
+export function normaliseFeed(zipBuf, fixes = {}) {
+  const files = unzipSync(new Uint8Array(zipBuf));
+  const changes = [];
+  const out = {};
+  const dropped = [];
+  const nested = new Set();
+  for (const [path, data] of Object.entries(files)) {
+    const name = path.split('/').pop();
+    if (!name || path.startsWith('__MACOSX/') || name.startsWith('.')) {
+      if (name) dropped.push(path);
+      continue;
+    }
+    if (!name.endsWith('.txt')) {
+      dropped.push(path);
+      continue;
+    }
+    if (path.includes('/')) nested.add(path.split('/').slice(0, -1).join('/'));
+    out[name] = data;
+  }
+  if (dropped.length)
+    changes.push(`Removed ${dropped.length} files that are not GTFS (macOS system files).`);
+  if (nested.size)
+    changes.push(`Moved the GTFS files out of the folder ${[...nested].join(', ')}.`);
+
+  for (const name of fixes.padShortRows ?? []) {
+    const data = out[name];
+    if (!data) continue;
+    const rows = csv(strFromU8(data));
+    const keys = Object.keys(rows[0] ?? {});
+    // csv() already fills missing trailing cells with ''; rewriting gives full-length rows.
+    out[name] = new TextEncoder().encode(toCsv(rows, keys));
+    changes.push(`Filled in the missing empty columns in ${name} so every row matches its header.`);
+  }
+
+  const routesTxt = out['routes.txt'];
+  if (routesTxt && (fixes.routeType !== undefined || fixes.lineNames)) {
+    const routes = csv(strFromU8(routesTxt));
+    const keys = Object.keys(routes[0] ?? {});
+    for (const k of ['route_color', 'route_text_color'])
+      if (fixes.lineNames && !keys.includes(k)) keys.push(k);
+    if (fixes.routeType !== undefined) {
+      const was = [...new Set(routes.map((r) => r.route_type))].join(', ');
+      for (const r of routes) r.route_type = String(fixes.routeType);
+      changes.push(
+        `Route type changed from ${was} (bus) to ${fixes.routeType} (rail) for ${routes.length} routes: the service is a train.`,
+      );
+    }
+    if (fixes.lineNames === 'colour-prefix') {
+      let n = 0;
+      for (const r of routes) {
+        const m = /^([A-Z/]+)_(.*)$/.exec(r.route_long_name);
+        const w = m && LINE_WORDS[m[1]];
+        if (!m || !w) continue;
+        const [line, short, colour, text] = w;
+        r.route_long_name = `${line}: ${m[2].replace(/\s+/g, ' ').trim()}`;
+        r.route_short_name = short;
+        r.route_color ||= colour;
+        r.route_text_color ||= text;
+        n++;
+      }
+      changes.push(
+        `Line names tidied ("PINK_Shiv Vihar to Majlis Park" → "Pink Line: Shiv Vihar to Majlis Park") and line colours added from the colour named in each line (${n} of ${routes.length} routes).`,
+      );
+    }
+    out['routes.txt'] = new TextEncoder().encode(toCsv(routes, keys));
+  }
+  return { zip: zipSync(out, { level: 6 }), changes };
 }
 
 /** What the feed says about itself: service dates, operators, stops, fares. */
@@ -167,7 +273,7 @@ function buildOtp(region, feeds, osm) {
     'run',
     '--rm',
     '-e',
-    'JAVA_TOOL_OPTIONS=-Xmx3g',
+    `JAVA_TOOL_OPTIONS=-Xmx${process.env.OTP_BUILD_MEMORY ?? '3g'}`,
     '-v',
     `${mount(dir)}:/var/opentripplanner`,
     OTP_IMAGE,
@@ -175,6 +281,52 @@ function buildOtp(region, feeds, osm) {
     '--save',
   ]);
   return dir;
+}
+
+export function motisConfig(feeds) {
+  return {
+    osm: 'region.osm.pbf',
+    timetable: {
+      first_day: 'TODAY',
+      num_days: 365,
+      railviz: false,
+      with_shapes: true,
+      datasets: Object.fromEntries(feeds.map((f) => [f.id, { path: `${f.id}-gtfs.zip` }])),
+    },
+    street_routing: true,
+    geocoding: false,
+    reverse_geocoding: false,
+  };
+}
+
+/**
+ * MOTIS writes memory-mapped files, which fail on a Windows folder mounted into Docker, so
+ * its data lives in a Docker volume. The inputs are kept in data/motis/<region>/.
+ */
+function buildMotis(region, feeds, osm) {
+  const dir = join(root, 'data/motis', region);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(osm, join(dir, 'region.osm.pbf'));
+  for (const f of feeds) copyFileSync(f.path, join(dir, `${f.id}-gtfs.zip`));
+  writeFileSync(join(dir, 'config.yml'), stringify(motisConfig(feeds)));
+  const volume = `scarride-motis-${region}`;
+  docker([
+    'run',
+    '--rm',
+    '-v',
+    `${volume}:/data`,
+    '-v',
+    `${mount(dir)}:/src:ro`,
+    '-w',
+    '/data',
+    '--entrypoint',
+    'sh',
+    MOTIS_IMAGE,
+    '-c',
+    'rm -rf /data/* && cp /src/* /data/ && /motis import',
+  ]);
+  return volume;
 }
 
 function main() {
@@ -223,18 +375,17 @@ function main() {
     }
     const src = join(downloads, name);
     const buf = readFileSync(src);
-    const dest = join(packDir, 'gtfs', `${feed.id}.zip`);
+    const { zip, changes } = normaliseFeed(buf, feed.fixes);
+    // Kept on this machine only: data/ is not in git and not served.
+    const dest = join(root, 'data/transit/feeds', arg, `${feed.id}.zip`);
     mkdirSync(dirname(dest), { recursive: true });
-    copyFileSync(src, dest);
-    const d = describeFeed(buf);
+    writeFileSync(dest, zip);
+    const d = describeFeed(zip);
     const v = validate(arg, feed.id, dest);
-    const feedDate = d.feedVersion && /^\d{8}$/.test(d.feedVersion) ? d.feedVersion : null;
-    const described = {
-      ...d,
-      feedDate: feedDate
-        ? `${feedDate.slice(0, 4)}-${feedDate.slice(4, 6)}-${feedDate.slice(6, 8)}`
-        : null,
-    };
+    const ymd = (x) => (x instanceof Date ? x.toISOString().slice(0, 10) : x ? String(x) : null);
+    const described = { ...d, feedDate: ymd(feed.feedDate) };
+    const expired = !!d.serviceTo && d.serviceTo < today;
+    const status = expired && !feed.useExpired ? 'expired' : 'in use';
     feeds.push({
       ...feed,
       path: dest,
@@ -244,17 +395,20 @@ function main() {
       described,
       validation: v,
       quality: qualityBadge(described, v),
+      status,
+      changes,
     });
     console.log(
-      `OK ${feed.id}: ${d.routes} routes, ${d.stops} stops, ${v.errors} errors, ${v.warnings} warnings`,
+      `${status === 'in use' ? 'OK' : 'EXPIRED'} ${feed.id}: ${d.routes} routes, ${d.stops} stops, service to ${d.serviceTo}, ${v.errors} errors, ${v.warnings} warnings`,
     );
+    for (const c of changes) console.log(`   changed: ${c}`);
   }
 
   const manifest = {
     region: arg,
     version: regionCfg.pack.version,
     builtOn: today,
-    engine: OTP_IMAGE,
+    engine: region.engine === 'motis' ? MOTIS_IMAGE : OTP_IMAGE,
     feeds: feeds.map((f) => ({
       id: f.id,
       mode: f.mode,
@@ -273,23 +427,37 @@ function main() {
       serviceFrom: f.described.serviceFrom,
       serviceTo: f.described.serviceTo,
       feedDate: f.described.feedDate,
-      fares: f.described.fares.v1 || f.described.fares.v2 ? 'in feed' : 'not in feed',
+      fares: f.faresDisagree
+        ? 'out of date'
+        : f.described.fares.v1 || f.described.fares.v2
+          ? 'in feed'
+          : 'not in feed',
       validator: {
         errors: f.validation.errors,
         warnings: f.validation.warnings,
         codes: f.validation.errorCodes,
       },
       quality: f.quality,
+      status: f.status,
+      changes: f.changes,
+      notes: [...(f.faresDisagree ? [f.faresDisagree] : []), ...(f.notes ?? [])],
     })),
   };
   writeFileSync(join(packDir, 'transit.yaml'), stringify(manifest));
   console.log(`wrote ${join(packDir, 'transit.yaml')}`);
-  if (feeds.length === 0) {
-    console.log('No usable feeds: no OTP graph built.');
+  const inUse = feeds.filter((f) => f.status === 'in use');
+  if (inUse.length === 0) {
+    console.log('No usable feeds: no engine data built.');
     return;
   }
-  buildOtp(arg, feeds, join(root, 'data/osm/cities', `${arg}.osm.pbf`));
-  console.log(`graph built in data/otp/${arg}`);
+  if (process.argv.includes('--no-graph')) return;
+  const osm = join(root, 'data/osm/cities', `${arg}.osm.pbf`);
+  if (region.engine === 'motis')
+    console.log(`MOTIS data built in the Docker volume ${buildMotis(arg, inUse, osm)}`);
+  else {
+    buildOtp(arg, inUse, osm);
+    console.log(`graph built in data/otp/${arg}`);
+  }
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

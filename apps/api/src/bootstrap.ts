@@ -23,11 +23,15 @@ import { RoutingService } from './routing/routing.service.js';
 import { TollService } from './routing/tolls.js';
 import { ValhallaRoutingProvider } from './routing/valhalla.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
+import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
 import { sourcesFrom, TransitService } from './transit/transit.service.js';
 
-/** OTP_URLS="in-tg-hyderabad=http://localhost:8081,in-dl-ncr=http://localhost:8080" */
-export function parseOtpUrls(raw: string | undefined): Map<string, string> {
+/** File types the map needs from a pack. Everything else under packs/ is never served. */
+export const PACK_FILE = /\.(pmtiles|pbf|json|png)$/i;
+
+/** Engine addresses per region, e.g. OTP_URLS="in-tg-hyderabad=http://localhost:8081". */
+export function parseEngineUrls(raw: string | undefined): Map<string, string> {
   const out = new Map<string, string>();
   for (const part of (raw ?? '').split(',')) {
     const [id, url] = part.split('=').map((x) => x.trim());
@@ -78,15 +82,29 @@ export async function createApp(
   // Public transport: a live engine only where the pack has official timetables and a URL.
   const manifests = loadTransitManifests(regions, packsDir);
   const live = new Map<string, TransitProvider>();
-  for (const [id, url] of parseOtpUrls(env.OTP_URLS)) {
+  const engines = [
+    ...[...parseEngineUrls(env.OTP_URLS)].map(
+      ([id, url]) => ({ id, url, Engine: OtpTransitProvider }) as const,
+    ),
+    ...[...parseEngineUrls(env.MOTIS_URLS)].map(
+      ([id, url]) => ({ id, url, Engine: MotisTransitProvider }) as const,
+    ),
+  ];
+  for (const { id, url, Engine } of engines) {
+    if (live.has(id)) throw new Error(`${id} is in both OTP_URLS and MOTIS_URLS: keep one engine`);
     const m = manifests.get(id);
-    if (!m) continue;
+    if (!m?.feeds.some((f) => f.status === 'in use')) continue;
     live.set(
       id,
-      new OtpTransitProvider({
+      new Engine({
         url,
         sources: sourcesFrom(m),
         faresInFeed: Object.fromEntries(m.feeds.map((f) => [f.id, f.fares === 'in feed'])),
+        fareGaps: Object.fromEntries(
+          m.feeds
+            .filter((f) => f.fares === 'out of date')
+            .map((f) => [f.id, "The operator file's fares are out of date"]),
+        ),
       }),
     );
   }
@@ -116,11 +134,14 @@ export async function createApp(
   });
 
   // Region packs (PMTiles base maps, fonts, sprites). Range requests are supported.
+  // Only map files are served: timetable manifests and any operator data stay private
+  // (the Delhi Transport Stack licence forbids passing on the raw data by itself).
   await app.register(fastifyStatic, {
     root: packsDir,
     prefix: '/packs/',
     acceptRanges: true,
     decorateReply: false,
+    allowedPath: (path) => PACK_FILE.test(path),
     setHeaders: (res, path) => {
       // Pack files sit under a version folder, so they never change once published.
       res.header(

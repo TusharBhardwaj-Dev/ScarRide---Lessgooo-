@@ -102,6 +102,9 @@ export class TransitController {
             fares: f.fares,
             quality: f.quality,
             validator: { errors: f.validator.errors, warnings: f.validator.warnings },
+            status: f.status,
+            changes: f.changes,
+            notes: f.notes,
           })),
         };
       }),

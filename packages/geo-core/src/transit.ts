@@ -64,6 +64,8 @@ export type TransitLeg =
       geometry: { polyline: string; precision: 5 | 6 };
       /** Fare for this ride alone, when the fare is per ride. */
       fare?: Sourced<number>;
+      /** This ride is covered by the ticket bought for an earlier ride (one fare across lines). */
+      fareIncluded?: true;
     };
 
 /** R2: where the minutes go, door to door. Each part keeps its own label. */

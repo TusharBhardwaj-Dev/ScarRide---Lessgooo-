@@ -1,44 +1,97 @@
 # Official timetable feeds per region (docs/plan-phase4.md §2, ADR-007).
 # The owner downloads each file (registration or a form is needed) into `downloads`;
 # nothing here logs in or fetches from operator websites.
-# `licenceReviewed: false` blocks the build until the licence has been read and recorded.
+#
+# licenceReviewed: false blocks the build until the licence has been read and recorded.
+# feedDate: when the publisher last updated the data (from the portal page named in
+#   feedDateSource), shown to riders as the timetable date. Never the download date.
+# fixes: corrections ScarRide makes to the feed. Each one is recorded in the pack
+#   manifest and shown on /coverage (Delhi licence, Schedule 1 §8 "Integrity").
+# useExpired: a feed whose own service dates have ended is listed but not used,
+#   unless the owner sets this to true.
+# faresDisagree: the file has fares, but they differ from the operator's own published
+#   fares; they are then shown as "not available", never as Official.
+# notes: known gaps in the operator's data, shown on /coverage.
+#
+# Delhi Transport Stack licence (LicenceAgreement1.0.pdf, read 2026-12-18):
+#   - non-exclusive, non-transferable; free (Charging model: Free on each dataset page);
+#   - derivatives allowed; redistribution of the data on its own is not, so the raw
+#     feeds never leave the server (data/transit/feeds/, not served, not in git);
+#   - attribution to Transport Stack required for any app using the data;
+#   - modified versions must say what changed;
+#   - defects found must be reported to the publisher (owner sends; see Phase 4 report);
+#   - names, logos and other official symbols are not covered: no operator logos.
+x-delhi-licence: &delhi-licence 'Delhi Transport Stack licence 1.0 (free; derivatives allowed; data not redistributed on its own)'
+x-delhi-checked: &delhi-checked 2026-12-18
+
 regions:
   in-dl-ncr:
     downloads: data/_downloads/delhi
+    # OpenTripPlanner missed the 800 ms speed gate on this bus network (ADR-007).
+    engine: motis
     feeds:
       - id: dmrc
-        match: 'metro'
+        match: 'dmrc.*gtfs|metro.*gtfs'
         mode: metro
-        publisher: 'Delhi Metro Rail Corporation, via Delhi Transport Stack'
+        publisher: 'Delhi Metro Rail Corporation (DMRC), via Delhi Transport Stack'
         url: https://delhi.transportstack.in/data-services/datadetails/2
-        licence: 'Delhi Transport Stack dataset licence (LicenceAgreement1.0.pdf)'
-        attribution: 'Pending licence review'
-        licenceReviewed: false
+        licence: *delhi-licence
+        attribution: 'Delhi Metro data: Delhi Transport Stack (delhi.transportstack.in), from DMRC. Changed by ScarRide: see Coverage.'
+        licenceReviewed: true
+        licenceCheckedOn: *delhi-checked
+        feedDate: 2024-12-02
+        feedDateSource: 'Last updated on, dataset page'
+        notes:
+          - 'The file has no fares.'
+        fixes:
+          lineNames: colour-prefix
       - id: dtc
         match: 'bus'
         mode: bus
-        publisher: 'Transport Department, Delhi (DTC and cluster buses), via Delhi Transport Stack'
-        url: https://delhi.transportstack.in/data-services
-        licence: 'Delhi Transport Stack dataset licence (LicenceAgreement1.0.pdf)'
-        attribution: 'Pending licence review'
-        licenceReviewed: false
+        publisher: 'Delhi Transport Corporation and DIMTS (cluster buses), via Delhi Transport Stack'
+        url: https://delhi.transportstack.in/data-services/datadetails/1
+        licence: *delhi-licence
+        attribution: 'Delhi bus data: Delhi Transport Stack (delhi.transportstack.in), from DTC / Transport Department, Delhi.'
+        licenceReviewed: true
+        licenceCheckedOn: *delhi-checked
+        feedDate: 2026-11-13
+        feedDateSource: 'Last updated on, dataset page'
+        notes:
+          - 'The dataset page says it includes fares, but the downloaded file has no fare files, so bus fares are shown as not available.'
       - id: ncrtc
-        match: 'rapid|ncrtc|namo'
+        match: 'ncrtc|rapid|namo'
         mode: rail
-        publisher: 'National Capital Region Transport Corporation, via Delhi Transport Stack'
-        url: https://delhi.transportstack.in/data-services
-        licence: 'Delhi Transport Stack dataset licence (LicenceAgreement1.0.pdf)'
-        attribution: 'Pending licence review'
-        licenceReviewed: false
+        publisher: 'National Capital Region Transport Corporation (NCRTC), via Delhi Transport Stack'
+        url: https://delhi.transportstack.in/data-services/datadetails/5
+        licence: *delhi-licence
+        attribution: 'Namo Bharat data: Delhi Transport Stack (delhi.transportstack.in), from NCRTC; line shapes © OpenStreetMap contributors. Changed by ScarRide: see Coverage.'
+        licenceReviewed: true
+        licenceCheckedOn: *delhi-checked
+        feedDate: 2024-12-02
+        feedDateSource: 'Last updated on, dataset page'
+        fixes:
+          # The feed codes Namo Bharat as a bus (route_type 3); it is a rail service.
+          routeType: 2
+          # attributions.txt has 3 cells in a 5-column row (validator error invalid_row_length).
+          padShortRows: [attributions.txt]
+        notes:
+          - 'The file has trains for only 7 of its 16 stations (Sahibabad to Modinagar North). The operator lists 23 stations, Sarai Kale Khan to Modipuram (namobharat.ncrtc.in, checked 2026-12-18), so other Namo Bharat stations are not offered.'
+          - 'The file has no fares.'
   in-tg-hyderabad:
     downloads: data/_downloads/hyderabad
     feeds:
       - id: hmrl
-        match: '.'
+        match: 'hmrl'
         mode: metro
-        publisher: 'Hyderabad Metro Rail Ltd.'
+        publisher: 'Hyderabad Metro Rail Ltd., via Open Data Telangana'
         url: https://hmrl.co.in/open-data/
         licence: 'HMRL open data terms (free, commercial use allowed, attribution required)'
         attribution: 'Contains data provided by Hyderabad Metro Rail Ltd.'
         licenceReviewed: true
         licenceCheckedOn: 2026-12-18
+        feedDate: 2026-12-01
+        feedDateSource: 'Date in the published file name'
+        faresDisagree: "The file's fares are ₹1 to ₹6 higher than the operator's own fare calculator on 19 of 20 station pairs checked on 2026-12-18, and missing for the other, so fares are shown as not available."
+        notes:
+          - 'The file has no fares for the Green Line platforms at MG Bus Station.'
+          - 'Weekday last Green Line trains in the file (23:42, 23:48) are later than the 23:35 the operator publishes.'

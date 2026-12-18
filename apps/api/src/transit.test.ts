@@ -14,9 +14,10 @@ import {
 import { decodePolyline, haversine, type TransitProvider } from '@scarride/geo-core';
 import { MapPlatformService } from './maps/map-platform.service.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
+import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
-import { sourcesFrom, TransitService } from './transit/transit.service.js';
-import { parseOtpUrls } from './bootstrap.js';
+import { missingFrom, sourcesFrom, TransitService } from './transit/transit.service.js';
+import { parseEngineUrls } from './bootstrap.js';
 
 /** Fails the test with a clear message instead of a non-null assertion. */
 function must<T>(v: T | null | undefined, what = 'value'): T {
@@ -68,6 +69,9 @@ const manifest: TransitManifest = {
       fares: 'in feed',
       validator: { errors: 0, warnings: 0, codes: [] },
       quality: 'good',
+      status: 'in use',
+      changes: [],
+      notes: [],
     },
   ],
 };
@@ -245,6 +249,15 @@ describe('transit service', () => {
     expect(calls[0]).toMatchObject({ time: { type: 'depart', at: '2026-12-18T04:30:00.000Z' } });
   });
 
+  it('names operators whose published timetable has ended', () => {
+    const feed = must(manifest.feeds[0]);
+    const ended = { ...feed, status: 'expired' as const, serviceTo: '2025-12-31' };
+    expect(missingFrom(manifest)).toEqual([]);
+    expect(
+      missingFrom({ ...manifest, feeds: [{ ...ended, publisher: 'Some Metro, via Some Portal' }] }),
+    ).toEqual([{ operator: 'Some Metro', endedOn: '2025-12-31' }]);
+  });
+
   it('refuses points outside the region', async () => {
     const { service, session } = setup('demo');
     await expect(
@@ -257,9 +270,9 @@ describe('transit service', () => {
     ).rejects.toMatchObject({ code: 'outside-region' });
   });
 
-  it('reads OTP_URLS', () => {
+  it('reads OTP_URLS and MOTIS_URLS', () => {
     expect([
-      ...parseOtpUrls(' in-dl-ncr=http://a:8080/ , in-tg-hyderabad=http://b:8081,bad'),
+      ...parseEngineUrls(' in-dl-ncr=http://a:8080/ , in-tg-hyderabad=http://b:8081,bad'),
     ]).toEqual([
       ['in-dl-ncr', 'http://a:8080'],
       ['in-tg-hyderabad', 'http://b:8081'],
@@ -320,6 +333,33 @@ describe('OpenTripPlanner adapter', () => {
     expect(plan.sources.map((x) => x.id)).toEqual(['FIX']);
   });
 
+  it('counts one ticket once when it covers rides on two lines', async () => {
+    const recorded = JSON.parse(
+      readFileSync(join(root, 'apps/api/fixtures/otp-plan-fixture.json'), 'utf8'),
+    ) as { data: { planConnection: { edges: { node: { legs: Record<string, unknown>[] } }[] } } };
+    const node = must(recorded.data.planConnection.edges[0]).node;
+    const [walkIn, ride, walkOut] = node.legs;
+    const ticket = (r: Record<string, unknown>) => ({
+      ...r,
+      fareProducts: (r.fareProducts as { product: unknown }[]).map((f) => ({
+        ...f,
+        id: 'ticket-1',
+      })),
+    });
+    node.legs = [must(walkIn), ticket(must(ride)), ticket(must(ride)), must(walkOut)];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(recorded), { status: 200 })),
+    );
+    const [it0] = (await otpFixture().plan(FIXTURE_REQ)).itineraries;
+    const rides = must(it0).legs.filter((l) => l.kind === 'ride');
+    expect(rides.map((r) => r.kind === 'ride' && (r.fareIncluded ?? r.fare?.value))).toEqual([
+      20,
+      true,
+    ]);
+    expect(must(it0).fare).toMatchObject({ value: 20, provenance: 'official' });
+  });
+
   it('shows "fare not available" when the feed has no fares', async () => {
     const recorded = readFileSync(join(root, 'apps/api/fixtures/otp-plan-fixture.json'), 'utf8');
     vi.stubGlobal(
@@ -360,5 +400,69 @@ describe('OpenTripPlanner adapter', () => {
         limit: 3,
       }),
     ).rejects.toMatchObject({ code: 'provider-down' });
+  });
+});
+
+describe('MOTIS adapter', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const motis = () =>
+    new MotisTransitProvider({
+      url: 'http://motis.test',
+      sources: [FIXTURE_SOURCE],
+      faresInFeed: {},
+    });
+  interface Recorded {
+    itineraries: { startTime: string; endTime: string }[];
+  }
+  const recorded = () =>
+    JSON.parse(
+      readFileSync(join(root, 'apps/api/fixtures/motis-plan-fixture.json'), 'utf8'),
+    ) as Recorded;
+  const answer = (body: unknown, status = 200) => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify(body), { status }));
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  };
+
+  it('maps a recorded answer with the same labels as OpenTripPlanner', async () => {
+    const fetchMock = answer(recorded());
+    const plan = await motis().plan(FIXTURE_REQ);
+    const sent = new URL((fetchMock.mock.calls[0] as unknown as [string])[0]).searchParams;
+    expect(sent.get('fromPlace')).toBe('17.444,78.379');
+    expect(sent.get('time')).toBe('2026-12-18T04:30:00.000Z');
+    expect(sent.get('transitModes')).toBe('SUBWAY,TRAM');
+    expect(sent.get('maxPreTransitTime')).toBe('2700');
+
+    const it0 = must(plan.itineraries[0]);
+    expect(it0.departAt).toBe('2026-12-18T10:01:00+05:30');
+    expect(it0.legs.map((l) => l.kind)).toEqual(['walk', 'ride', 'walk']);
+    const ride = must(it0.legs[1]);
+    expect(ride).toMatchObject({
+      mode: 'metro',
+      line: { name: 'Fixture Line', color: '#7C3AED' },
+      from: { id: 'FIX:S1' },
+      departAt: { value: '2026-12-18T10:10:00+05:30', provenance: 'scheduled' },
+      geometry: { precision: 6 },
+    });
+    expect(it0.fare).toMatchObject({ value: null, provenance: 'unavailable' });
+    expect(it0.doorToDoor.walkSec.value).toBe(780);
+    expect(it0.doorToDoor.rideSec.value).toBe(840);
+    expect(it0.doorToDoor.waitSec.value).toBe(0);
+    expect(plan.sources.map((x) => x.id)).toEqual(['FIX']);
+  });
+
+  it('never offers the next morning as an answer to "leave this evening"', async () => {
+    const body = recorded();
+    const last = must(body.itineraries.at(-1));
+    last.startTime = '2026-12-19T00:35:00Z';
+    last.endTime = '2026-12-19T01:02:00Z';
+    answer(body);
+    expect((await motis().plan(FIXTURE_REQ)).itineraries).toHaveLength(body.itineraries.length - 1);
+  });
+
+  it('turns an engine failure into provider-down', async () => {
+    answer({ error: 'no timetable' }, 400);
+    await expect(motis().plan(FIXTURE_REQ)).rejects.toMatchObject({ code: 'provider-down' });
   });
 });

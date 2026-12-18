@@ -20,7 +20,7 @@ import type { MapPlatformService } from '../maps/map-platform.service.js';
 
 /**
  * Public transport answers for a map session's region (ADR-007).
- * - live: the region's OpenTripPlanner graph built from official feeds
+ * - live: the region's engine (OpenTripPlanner or MOTIS) on official feeds
  * - demo: the labelled demo network (APP_MODE=demo only; flags downgrade it otherwise)
  * - off or no timetables: an honest "not available"
  */
@@ -41,6 +41,8 @@ export interface TransitResult {
   sources: TransitSource[];
   /** Oldest feed date among the sources, so the page can show "timetable dated …". */
   timetableDate?: string;
+  /** Operators left out because their published timetable has ended, so riders are told. */
+  missing?: { operator: string; endedOn: string }[];
 }
 
 export interface TransitDeps {
@@ -58,14 +60,24 @@ export interface TransitDeps {
 const BBOX_MARGIN = 0.02;
 
 export function sourcesFrom(m: TransitManifest): TransitSource[] {
-  return m.feeds.map((f) => ({
-    id: f.id,
-    publisher: f.publisher,
-    attribution: f.attribution,
-    licence: f.licence,
-    url: f.url,
-    feedDate: f.feedDate ?? f.fetchedOn,
-  }));
+  return m.feeds
+    .filter((f) => f.status === 'in use')
+    .map((f) => ({
+      id: f.id,
+      publisher: f.publisher,
+      attribution: f.attribution,
+      licence: f.licence,
+      url: f.url,
+      feedDate: f.feedDate ?? f.fetchedOn,
+    }));
+}
+
+export function missingFrom(m: TransitManifest | undefined) {
+  return (m?.feeds ?? []).flatMap((f) =>
+    f.status === 'expired' && f.serviceTo
+      ? [{ operator: f.publisher.split(', via ')[0] ?? f.publisher, endedOn: f.serviceTo }]
+      : [],
+  );
 }
 
 export class TransitService {
@@ -119,7 +131,7 @@ export class TransitService {
     if (!inBBox(req.from, box) || !inBBox(req.to, box))
       throw new RoutingError('outside-region', `From and To must be inside ${s.region.name.en}`);
 
-    const { mode, coverage } = this.status(s.region.id);
+    const { mode, coverage, manifest } = this.status(s.region.id);
     const empty = (c: TransitCoverage): TransitResult => ({
       regionId: s.region.id,
       mode,
@@ -146,6 +158,7 @@ export class TransitService {
       modes: req.modes,
       limit: 5,
     });
+    const missing = mode === 'live' ? missingFrom(manifest) : [];
     const dates = plan.sources.map((x) => x.feedDate).sort();
     return {
       regionId: s.region.id,
@@ -154,6 +167,7 @@ export class TransitService {
       itineraries: plan.itineraries,
       sources: plan.sources,
       ...(mode === 'live' && dates[0] ? { timetableDate: dates[0] } : {}),
+      ...(missing.length ? { missing } : {}),
     };
   }
 

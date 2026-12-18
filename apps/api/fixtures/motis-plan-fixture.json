@@ -1,0 +1,1519 @@
+{
+  "itineraries": [
+    {
+      "duration": 1620,
+      "startTime": "2026-12-18T04:31:00Z",
+      "endTime": "2026-12-18T04:58:00Z",
+      "transfers": 0,
+      "id": "CkAhi2zn+6lxMUApx0s3iUGYU0AyBkZJWF9TMTmnxks3iXExQEFHA3gLJJhTQEiE7pLZBlCg8pLZBloEV0FMS2ABCmcKAUYSGDIwMjYxMjE4XzEwOjEwX0ZJWF9UMDAyNRoGRklYX1MxIafGSzeJcTFAKUcDeAskmFNAMgZGSVhfUzM5HVpkO99vMUBBHVpkO9+fU0BIoPKS2QZQ6PiS2QZaBlNVQldBWWABCkAaBkZJWF9TMyEdWmQ7328xQCkdWmQ7359TQDmrz9VW7G8xQEE5tMh2vp9TQEjo+JLZBlDY+pLZBloEV0FMS2AB",
+      "legs": [
+        {
+          "mode": "WALK",
+          "from": {
+            "name": "START",
+            "lat": 17.444,
+            "lon": 78.379,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T04:31:00Z",
+            "scheduledDeparture": "2026-12-18T04:31:00Z",
+            "vertexType": "NORMAL"
+          },
+          "to": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T04:40:00Z",
+            "scheduledArrival": "2026-12-18T04:40:00Z",
+            "vertexType": "TRANSIT"
+          },
+          "duration": 540,
+          "startTime": "2026-12-18T04:31:00Z",
+          "endTime": "2026-12-18T04:40:00Z",
+          "scheduledStartTime": "2026-12-18T04:31:00Z",
+          "scheduledEndTime": "2026-12-18T04:40:00Z",
+          "realTime": false,
+          "scheduled": false,
+          "distance": 494.0,
+          "legGeometry": {
+            "points": "uqwg`@}szntCeOmB??_@dB??MxS??m@|Fq@`Fk@t@oAd@mBFsEHkBMgAKmAM??]~Cu@zOe@pQU~B??|Q~@??tOd@??nn@lGxOx@ji@G???nE??fGENA",
+            "precision": 6,
+            "length": 34
+          },
+          "steps": [
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 29.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "toOsmNode": 12927893331,
+              "polyline": {
+                "points": "uqwg`@}szntCeOmB",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 6.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 68883430,
+              "fromOsmNode": 12927893331,
+              "toOsmNode": 827334335,
+              "polyline": {
+                "points": "{axg`@kwzntC_@dB",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 35.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1189078968,
+              "fromOsmNode": 827334335,
+              "toOsmNode": 4198555683,
+              "polyline": {
+                "points": "{bxg`@etzntCMxS",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 67.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 656511297,
+              "fromOsmNode": 4198555683,
+              "toOsmNode": 6149806107,
+              "polyline": {
+                "points": "icxg`@k_zntCm@|Fq@`Fk@t@oAd@mBFsEHkBMgAKmAM",
+                "precision": 6,
+                "length": 10
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 76.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 656511297,
+              "fromOsmNode": 6149806107,
+              "toOsmNode": 13308148615,
+              "polyline": {
+                "points": "i|xg`@enyntC]~Cu@zOe@pQU~B",
+                "precision": 6,
+                "length": 5
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 34.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148615,
+              "toOsmNode": 13308148616,
+              "polyline": {
+                "points": "y`yg`@waxntC|Q~@",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 30.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148616,
+              "toOsmNode": 13308148617,
+              "polyline": {
+                "points": "{mxg`@w_xntCtOd@",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 191.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148617,
+              "toOsmNode": 13308148620,
+              "polyline": {
+                "points": "e}wg`@q~wntCnn@lGxOx@ji@G",
+                "precision": 6,
+                "length": 4
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 11.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1161589712,
+              "fromOsmNode": 13308148620,
+              "toOsmNode": 1042222173,
+              "polyline": {
+                "points": "ortg`@qtwntC?nE",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 15.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "fromOsmNode": 1042222173,
+              "polyline": {
+                "points": "ortg`@anwntCfGENA",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            }
+          ]
+        },
+        {
+          "mode": "SUBWAY",
+          "from": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T04:40:00Z",
+            "scheduledDeparture": "2026-12-18T04:40:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "departureTimestampReason": "NO_RT_DATA"
+          },
+          "to": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T04:54:00Z",
+            "scheduledArrival": "2026-12-18T04:54:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "duration": 840,
+          "startTime": "2026-12-18T04:40:00Z",
+          "endTime": "2026-12-18T04:54:00Z",
+          "scheduledStartTime": "2026-12-18T04:40:00Z",
+          "scheduledEndTime": "2026-12-18T04:54:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "interlineWithPreviousLeg": false,
+          "headsign": "Fixture Stop 3",
+          "tripFrom": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T04:40:00Z",
+            "scheduledDeparture": "2026-12-18T04:40:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "departureTimestampReason": "NO_RT_DATA"
+          },
+          "tripTo": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T04:54:00Z",
+            "scheduledArrival": "2026-12-18T04:54:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "routeId": "FIX_R1",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "7c3aed",
+          "routeTextColor": "ffffff",
+          "routeType": 1,
+          "agencyName": "Engine test fixture (not a real service)",
+          "agencyUrl": "https://example.invalid",
+          "agencyFareUrl": "",
+          "agencyId": "FIX",
+          "tripId": "20261218_10:10_FIX_T0025",
+          "routeShortName": "F",
+          "routeLongName": "Fixture Line",
+          "tripShortName": "",
+          "displayName": "F",
+          "cancelled": false,
+          "source": "FIX-gtfs.zip/stop_times.txt:77:79",
+          "intermediateStops": [
+            {
+              "name": "Fixture Stop 2",
+              "stopId": "FIX_S2",
+              "lat": 17.439999999999998,
+              "lon": 78.43,
+              "level": 0.0,
+              "tz": "Asia/Kolkata",
+              "arrival": "2026-12-18T04:47:00Z",
+              "departure": "2026-12-18T04:47:00Z",
+              "scheduledArrival": "2026-12-18T04:47:00Z",
+              "scheduledDeparture": "2026-12-18T04:47:00Z",
+              "vertexType": "TRANSIT",
+              "pickupType": "NORMAL",
+              "dropoffType": "NORMAL",
+              "cancelled": false,
+              "arrivalTimestampReason": "NO_RT_DATA",
+              "departureTimestampReason": "NO_RT_DATA"
+            }
+          ],
+          "legGeometry": {
+            "points": "witg`@_nwntCvyE_cfBnzD_ycC",
+            "precision": 6,
+            "length": 3
+          },
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "alternatives": []
+        },
+        {
+          "mode": "WALK",
+          "from": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T04:54:00Z",
+            "departure": "2026-12-18T04:54:00Z",
+            "scheduledArrival": "2026-12-18T04:54:00Z",
+            "scheduledDeparture": "2026-12-18T04:54:00Z",
+            "vertexType": "TRANSIT",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "to": {
+            "name": "END",
+            "lat": 17.4372,
+            "lon": 78.496,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T04:58:00Z",
+            "scheduledArrival": "2026-12-18T04:58:00Z",
+            "vertexType": "NORMAL"
+          },
+          "duration": 240,
+          "startTime": "2026-12-18T04:54:00Z",
+          "endTime": "2026-12-18T04:58:00Z",
+          "scheduledStartTime": "2026-12-18T04:54:00Z",
+          "scheduledEndTime": "2026-12-18T04:58:00Z",
+          "realTime": false,
+          "scheduled": false,
+          "distance": 219.0,
+          "legGeometry": {
+            "points": "m_hg`@mjcvtCt@zL`ClT??LdA??lBrQHxE??FlDcGbS??yA]??qB|U_@nK",
+            "precision": 6,
+            "length": 16
+          },
+          "steps": [
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 60.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "toOsmNode": 6829287716,
+              "polyline": {
+                "points": "m_hg`@mjcvtCt@zL`ClT",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 4.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 6829287716,
+              "toOsmNode": 3598258557,
+              "polyline": {
+                "points": "uygg`@cgbvtCLdA",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 44.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 3598258557,
+              "toOsmNode": 6829287688,
+              "polyline": {
+                "points": "gygg`@}dbvtClBrQHxE",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 46.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 6829287688,
+              "toOsmNode": 308952118,
+              "polyline": {
+                "points": "ougg`@okavtCFlDcGbS",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 5.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 147998578,
+              "fromOsmNode": 308952118,
+              "toOsmNode": 2859484293,
+              "polyline": {
+                "points": "k}gg`@}q`vtCyA]",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "Market road",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 60.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "fromOsmNode": 2859484293,
+              "polyline": {
+                "points": "e`hg`@{r`vtCqB|U_@nK",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "duration": 1620,
+      "startTime": "2026-12-18T04:41:00Z",
+      "endTime": "2026-12-18T05:08:00Z",
+      "transfers": 0,
+      "id": "CkAhi2zn+6lxMUApx0s3iUGYU0AyBkZJWF9TMTmnxks3iXExQEFHA3gLJJhTQEjc8pLZBlD49pLZBloEV0FMS2ABCmcKAUYSGDIwMjYxMjE4XzEwOjIwX0ZJWF9UMDAyNhoGRklYX1MxIafGSzeJcTFAKUcDeAskmFNAMgZGSVhfUzM5HVpkO99vMUBBHVpkO9+fU0BI+PaS2QZQwP2S2QZaBlNVQldBWWABCkAaBkZJWF9TMyEdWmQ7328xQCkdWmQ7359TQDmrz9VW7G8xQEE5tMh2vp9TQEjA/ZLZBlCw/5LZBloEV0FMS2AB",
+      "legs": [
+        {
+          "mode": "WALK",
+          "from": {
+            "name": "START",
+            "lat": 17.444,
+            "lon": 78.379,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T04:41:00Z",
+            "scheduledDeparture": "2026-12-18T04:41:00Z",
+            "vertexType": "NORMAL"
+          },
+          "to": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T04:50:00Z",
+            "scheduledArrival": "2026-12-18T04:50:00Z",
+            "vertexType": "TRANSIT"
+          },
+          "duration": 540,
+          "startTime": "2026-12-18T04:41:00Z",
+          "endTime": "2026-12-18T04:50:00Z",
+          "scheduledStartTime": "2026-12-18T04:41:00Z",
+          "scheduledEndTime": "2026-12-18T04:50:00Z",
+          "realTime": false,
+          "scheduled": false,
+          "distance": 494.0,
+          "legGeometry": {
+            "points": "uqwg`@}szntCeOmB??_@dB??MxS??m@|Fq@`Fk@t@oAd@mBFsEHkBMgAKmAM??]~Cu@zOe@pQU~B??|Q~@??tOd@??nn@lGxOx@ji@G???nE??fGENA",
+            "precision": 6,
+            "length": 34
+          },
+          "steps": [
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 29.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "toOsmNode": 12927893331,
+              "polyline": {
+                "points": "uqwg`@}szntCeOmB",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 6.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 68883430,
+              "fromOsmNode": 12927893331,
+              "toOsmNode": 827334335,
+              "polyline": {
+                "points": "{axg`@kwzntC_@dB",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 35.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1189078968,
+              "fromOsmNode": 827334335,
+              "toOsmNode": 4198555683,
+              "polyline": {
+                "points": "{bxg`@etzntCMxS",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 67.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 656511297,
+              "fromOsmNode": 4198555683,
+              "toOsmNode": 6149806107,
+              "polyline": {
+                "points": "icxg`@k_zntCm@|Fq@`Fk@t@oAd@mBFsEHkBMgAKmAM",
+                "precision": 6,
+                "length": 10
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 76.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 656511297,
+              "fromOsmNode": 6149806107,
+              "toOsmNode": 13308148615,
+              "polyline": {
+                "points": "i|xg`@enyntC]~Cu@zOe@pQU~B",
+                "precision": 6,
+                "length": 5
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 34.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148615,
+              "toOsmNode": 13308148616,
+              "polyline": {
+                "points": "y`yg`@waxntC|Q~@",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 30.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148616,
+              "toOsmNode": 13308148617,
+              "polyline": {
+                "points": "{mxg`@w_xntCtOd@",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 191.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148617,
+              "toOsmNode": 13308148620,
+              "polyline": {
+                "points": "e}wg`@q~wntCnn@lGxOx@ji@G",
+                "precision": 6,
+                "length": 4
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 11.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1161589712,
+              "fromOsmNode": 13308148620,
+              "toOsmNode": 1042222173,
+              "polyline": {
+                "points": "ortg`@qtwntC?nE",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 15.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "fromOsmNode": 1042222173,
+              "polyline": {
+                "points": "ortg`@anwntCfGENA",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            }
+          ]
+        },
+        {
+          "mode": "SUBWAY",
+          "from": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T04:50:00Z",
+            "scheduledDeparture": "2026-12-18T04:50:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "departureTimestampReason": "NO_RT_DATA"
+          },
+          "to": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:04:00Z",
+            "scheduledArrival": "2026-12-18T05:04:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "duration": 840,
+          "startTime": "2026-12-18T04:50:00Z",
+          "endTime": "2026-12-18T05:04:00Z",
+          "scheduledStartTime": "2026-12-18T04:50:00Z",
+          "scheduledEndTime": "2026-12-18T05:04:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "interlineWithPreviousLeg": false,
+          "headsign": "Fixture Stop 3",
+          "tripFrom": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T04:50:00Z",
+            "scheduledDeparture": "2026-12-18T04:50:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "departureTimestampReason": "NO_RT_DATA"
+          },
+          "tripTo": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:04:00Z",
+            "scheduledArrival": "2026-12-18T05:04:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "routeId": "FIX_R1",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "7c3aed",
+          "routeTextColor": "ffffff",
+          "routeType": 1,
+          "agencyName": "Engine test fixture (not a real service)",
+          "agencyUrl": "https://example.invalid",
+          "agencyFareUrl": "",
+          "agencyId": "FIX",
+          "tripId": "20261218_10:20_FIX_T0026",
+          "routeShortName": "F",
+          "routeLongName": "Fixture Line",
+          "tripShortName": "",
+          "displayName": "F",
+          "cancelled": false,
+          "source": "FIX-gtfs.zip/stop_times.txt:80:82",
+          "intermediateStops": [
+            {
+              "name": "Fixture Stop 2",
+              "stopId": "FIX_S2",
+              "lat": 17.439999999999998,
+              "lon": 78.43,
+              "level": 0.0,
+              "tz": "Asia/Kolkata",
+              "arrival": "2026-12-18T04:57:00Z",
+              "departure": "2026-12-18T04:57:00Z",
+              "scheduledArrival": "2026-12-18T04:57:00Z",
+              "scheduledDeparture": "2026-12-18T04:57:00Z",
+              "vertexType": "TRANSIT",
+              "pickupType": "NORMAL",
+              "dropoffType": "NORMAL",
+              "cancelled": false,
+              "arrivalTimestampReason": "NO_RT_DATA",
+              "departureTimestampReason": "NO_RT_DATA"
+            }
+          ],
+          "legGeometry": {
+            "points": "witg`@_nwntCvyE_cfBnzD_ycC",
+            "precision": 6,
+            "length": 3
+          },
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "alternatives": []
+        },
+        {
+          "mode": "WALK",
+          "from": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:04:00Z",
+            "departure": "2026-12-18T05:04:00Z",
+            "scheduledArrival": "2026-12-18T05:04:00Z",
+            "scheduledDeparture": "2026-12-18T05:04:00Z",
+            "vertexType": "TRANSIT",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "to": {
+            "name": "END",
+            "lat": 17.4372,
+            "lon": 78.496,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:08:00Z",
+            "scheduledArrival": "2026-12-18T05:08:00Z",
+            "vertexType": "NORMAL"
+          },
+          "duration": 240,
+          "startTime": "2026-12-18T05:04:00Z",
+          "endTime": "2026-12-18T05:08:00Z",
+          "scheduledStartTime": "2026-12-18T05:04:00Z",
+          "scheduledEndTime": "2026-12-18T05:08:00Z",
+          "realTime": false,
+          "scheduled": false,
+          "distance": 219.0,
+          "legGeometry": {
+            "points": "m_hg`@mjcvtCt@zL`ClT??LdA??lBrQHxE??FlDcGbS??yA]??qB|U_@nK",
+            "precision": 6,
+            "length": 16
+          },
+          "steps": [
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 60.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "toOsmNode": 6829287716,
+              "polyline": {
+                "points": "m_hg`@mjcvtCt@zL`ClT",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 4.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 6829287716,
+              "toOsmNode": 3598258557,
+              "polyline": {
+                "points": "uygg`@cgbvtCLdA",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 44.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 3598258557,
+              "toOsmNode": 6829287688,
+              "polyline": {
+                "points": "gygg`@}dbvtClBrQHxE",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 46.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 6829287688,
+              "toOsmNode": 308952118,
+              "polyline": {
+                "points": "ougg`@okavtCFlDcGbS",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 5.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 147998578,
+              "fromOsmNode": 308952118,
+              "toOsmNode": 2859484293,
+              "polyline": {
+                "points": "k}gg`@}q`vtCyA]",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "Market road",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 60.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "fromOsmNode": 2859484293,
+              "polyline": {
+                "points": "e`hg`@{r`vtCqB|U_@nK",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "duration": 1620,
+      "startTime": "2026-12-18T04:51:00Z",
+      "endTime": "2026-12-18T05:18:00Z",
+      "transfers": 0,
+      "id": "CkAhi2zn+6lxMUApx0s3iUGYU0AyBkZJWF9TMTmnxks3iXExQEFHA3gLJJhTQEi095LZBlDQ+5LZBloEV0FMS2ABCmcKAUYSGDIwMjYxMjE4XzEwOjMwX0ZJWF9UMDAyNxoGRklYX1MxIafGSzeJcTFAKUcDeAskmFNAMgZGSVhfUzM5HVpkO99vMUBBHVpkO9+fU0BI0PuS2QZQmIKT2QZaBlNVQldBWWABCkAaBkZJWF9TMyEdWmQ7328xQCkdWmQ7359TQDmrz9VW7G8xQEE5tMh2vp9TQEiYgpPZBlCIhJPZBloEV0FMS2AB",
+      "legs": [
+        {
+          "mode": "WALK",
+          "from": {
+            "name": "START",
+            "lat": 17.444,
+            "lon": 78.379,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T04:51:00Z",
+            "scheduledDeparture": "2026-12-18T04:51:00Z",
+            "vertexType": "NORMAL"
+          },
+          "to": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:00:00Z",
+            "scheduledArrival": "2026-12-18T05:00:00Z",
+            "vertexType": "TRANSIT"
+          },
+          "duration": 540,
+          "startTime": "2026-12-18T04:51:00Z",
+          "endTime": "2026-12-18T05:00:00Z",
+          "scheduledStartTime": "2026-12-18T04:51:00Z",
+          "scheduledEndTime": "2026-12-18T05:00:00Z",
+          "realTime": false,
+          "scheduled": false,
+          "distance": 494.0,
+          "legGeometry": {
+            "points": "uqwg`@}szntCeOmB??_@dB??MxS??m@|Fq@`Fk@t@oAd@mBFsEHkBMgAKmAM??]~Cu@zOe@pQU~B??|Q~@??tOd@??nn@lGxOx@ji@G???nE??fGENA",
+            "precision": 6,
+            "length": 34
+          },
+          "steps": [
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 29.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "toOsmNode": 12927893331,
+              "polyline": {
+                "points": "uqwg`@}szntCeOmB",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 6.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 68883430,
+              "fromOsmNode": 12927893331,
+              "toOsmNode": 827334335,
+              "polyline": {
+                "points": "{axg`@kwzntC_@dB",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 35.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1189078968,
+              "fromOsmNode": 827334335,
+              "toOsmNode": 4198555683,
+              "polyline": {
+                "points": "{bxg`@etzntCMxS",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 67.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 656511297,
+              "fromOsmNode": 4198555683,
+              "toOsmNode": 6149806107,
+              "polyline": {
+                "points": "icxg`@k_zntCm@|Fq@`Fk@t@oAd@mBFsEHkBMgAKmAM",
+                "precision": 6,
+                "length": 10
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 76.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 656511297,
+              "fromOsmNode": 6149806107,
+              "toOsmNode": 13308148615,
+              "polyline": {
+                "points": "i|xg`@enyntC]~Cu@zOe@pQU~B",
+                "precision": 6,
+                "length": 5
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 34.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148615,
+              "toOsmNode": 13308148616,
+              "polyline": {
+                "points": "y`yg`@waxntC|Q~@",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 30.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148616,
+              "toOsmNode": 13308148617,
+              "polyline": {
+                "points": "{mxg`@w_xntCtOd@",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 191.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1152313441,
+              "fromOsmNode": 13308148617,
+              "toOsmNode": 13308148620,
+              "polyline": {
+                "points": "e}wg`@q~wntCnn@lGxOx@ji@G",
+                "precision": 6,
+                "length": 4
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 11.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 1161589712,
+              "fromOsmNode": 13308148620,
+              "toOsmNode": 1042222173,
+              "polyline": {
+                "points": "ortg`@qtwntC?nE",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 15.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "fromOsmNode": 1042222173,
+              "polyline": {
+                "points": "ortg`@anwntCfGENA",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            }
+          ]
+        },
+        {
+          "mode": "SUBWAY",
+          "from": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T05:00:00Z",
+            "scheduledDeparture": "2026-12-18T05:00:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "departureTimestampReason": "NO_RT_DATA"
+          },
+          "to": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:14:00Z",
+            "scheduledArrival": "2026-12-18T05:14:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "duration": 840,
+          "startTime": "2026-12-18T05:00:00Z",
+          "endTime": "2026-12-18T05:14:00Z",
+          "scheduledStartTime": "2026-12-18T05:00:00Z",
+          "scheduledEndTime": "2026-12-18T05:14:00Z",
+          "realTime": false,
+          "scheduled": true,
+          "interlineWithPreviousLeg": false,
+          "headsign": "Fixture Stop 3",
+          "tripFrom": {
+            "name": "Fixture Stop 1",
+            "stopId": "FIX_S1",
+            "lat": 17.443499999999997,
+            "lon": 78.3772,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "departure": "2026-12-18T05:00:00Z",
+            "scheduledDeparture": "2026-12-18T05:00:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "departureTimestampReason": "NO_RT_DATA"
+          },
+          "tripTo": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:14:00Z",
+            "scheduledArrival": "2026-12-18T05:14:00Z",
+            "vertexType": "TRANSIT",
+            "pickupType": "NORMAL",
+            "dropoffType": "NORMAL",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "routeId": "FIX_R1",
+          "routeUrl": "",
+          "directionId": "0",
+          "routeColor": "7c3aed",
+          "routeTextColor": "ffffff",
+          "routeType": 1,
+          "agencyName": "Engine test fixture (not a real service)",
+          "agencyUrl": "https://example.invalid",
+          "agencyFareUrl": "",
+          "agencyId": "FIX",
+          "tripId": "20261218_10:30_FIX_T0027",
+          "routeShortName": "F",
+          "routeLongName": "Fixture Line",
+          "tripShortName": "",
+          "displayName": "F",
+          "cancelled": false,
+          "source": "FIX-gtfs.zip/stop_times.txt:83:85",
+          "intermediateStops": [
+            {
+              "name": "Fixture Stop 2",
+              "stopId": "FIX_S2",
+              "lat": 17.439999999999998,
+              "lon": 78.43,
+              "level": 0.0,
+              "tz": "Asia/Kolkata",
+              "arrival": "2026-12-18T05:07:00Z",
+              "departure": "2026-12-18T05:07:00Z",
+              "scheduledArrival": "2026-12-18T05:07:00Z",
+              "scheduledDeparture": "2026-12-18T05:07:00Z",
+              "vertexType": "TRANSIT",
+              "pickupType": "NORMAL",
+              "dropoffType": "NORMAL",
+              "cancelled": false,
+              "arrivalTimestampReason": "NO_RT_DATA",
+              "departureTimestampReason": "NO_RT_DATA"
+            }
+          ],
+          "legGeometry": {
+            "points": "witg`@_nwntCvyE_cfBnzD_ycC",
+            "precision": 6,
+            "length": 3
+          },
+          "bikesAllowed": false,
+          "wheelchairAccessible": "NOT_ACCESSIBLE",
+          "reservation": "NONE",
+          "alternatives": []
+        },
+        {
+          "mode": "WALK",
+          "from": {
+            "name": "Fixture Stop 3",
+            "stopId": "FIX_S3",
+            "lat": 17.437,
+            "lon": 78.498,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:14:00Z",
+            "departure": "2026-12-18T05:14:00Z",
+            "scheduledArrival": "2026-12-18T05:14:00Z",
+            "scheduledDeparture": "2026-12-18T05:14:00Z",
+            "vertexType": "TRANSIT",
+            "cancelled": false,
+            "arrivalTimestampReason": "NO_RT_DATA"
+          },
+          "to": {
+            "name": "END",
+            "lat": 17.4372,
+            "lon": 78.496,
+            "level": 0.0,
+            "tz": "Asia/Kolkata",
+            "arrival": "2026-12-18T05:18:00Z",
+            "scheduledArrival": "2026-12-18T05:18:00Z",
+            "vertexType": "NORMAL"
+          },
+          "duration": 240,
+          "startTime": "2026-12-18T05:14:00Z",
+          "endTime": "2026-12-18T05:18:00Z",
+          "scheduledStartTime": "2026-12-18T05:14:00Z",
+          "scheduledEndTime": "2026-12-18T05:18:00Z",
+          "realTime": false,
+          "scheduled": false,
+          "distance": 219.0,
+          "legGeometry": {
+            "points": "m_hg`@mjcvtCt@zL`ClT??LdA??lBrQHxE??FlDcGbS??yA]??qB|U_@nK",
+            "precision": 6,
+            "length": 16
+          },
+          "steps": [
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 60.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "toOsmNode": 6829287716,
+              "polyline": {
+                "points": "m_hg`@mjcvtCt@zL`ClT",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 4.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 6829287716,
+              "toOsmNode": 3598258557,
+              "polyline": {
+                "points": "uygg`@cgbvtCLdA",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 44.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 3598258557,
+              "toOsmNode": 6829287688,
+              "polyline": {
+                "points": "gygg`@}dbvtClBrQHxE",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 46.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 418891318,
+              "fromOsmNode": 6829287688,
+              "toOsmNode": 308952118,
+              "polyline": {
+                "points": "ougg`@okavtCFlDcGbS",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 5.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "osmWay": 147998578,
+              "fromOsmNode": 308952118,
+              "toOsmNode": 2859484293,
+              "polyline": {
+                "points": "k}gg`@}q`vtCyA]",
+                "precision": 6,
+                "length": 2
+              },
+              "streetName": "Market road",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            },
+            {
+              "relativeDirection": "CONTINUE",
+              "distance": 60.0,
+              "fromLevel": 0.0,
+              "toLevel": 0.0,
+              "fromOsmNode": 2859484293,
+              "polyline": {
+                "points": "e`hg`@{r`vtCqB|U_@nK",
+                "precision": 6,
+                "length": 3
+              },
+              "streetName": "",
+              "exit": "",
+              "stayOn": false,
+              "area": false,
+              "toll": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

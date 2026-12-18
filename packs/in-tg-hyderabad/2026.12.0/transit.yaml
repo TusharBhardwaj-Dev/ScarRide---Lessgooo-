@@ -1,0 +1,38 @@
+region: in-tg-hyderabad
+version: 2026.12.0
+builtOn: 2026-12-18
+engine: opentripplanner/opentripplanner:2.10.0
+feeds:
+  - id: hmrl
+    mode: metro
+    publisher: Hyderabad Metro Rail Ltd., via Open Data Telangana
+    url: https://hmrl.co.in/open-data/
+    licence: HMRL open data terms (free, commercial use allowed, attribution required)
+    licenceCheckedOn: 2026-12-18
+    attribution: Contains data provided by Hyderabad Metro Rail Ltd.
+    file: Telangana_opendata_gtfs_hmrl_01_December_2026.zip
+    fetchedOn: 2026-12-18
+    sha256: 79a46ce6a2fcc6062260a5c13069bca27a51d69ffebb8fe1ef250ea32aa73436
+    bytes: 2942732
+    agencies:
+      - Hyderabad Metro Rail
+    routes: 3
+    stops: 705
+    serviceFrom: 2026-12-01
+    serviceTo: 2030-01-01
+    feedDate: 2026-12-01
+    fares: out of date
+    validator:
+      errors: 0
+      warnings: 63
+      codes: []
+    quality: fair
+    status: in use
+    changes: []
+    notes:
+      - The file's fares are ₹1 to ₹6 higher than the operator's own fare
+        calculator on 19 of 20 station pairs checked on 2026-12-18, and missing
+        for the other, so fares are shown as not available.
+      - The file has no fares for the Green Line platforms at MG Bus Station.
+      - Weekday last Green Line trains in the file (23:42, 23:48) are later than
+        the 23:35 the operator publishes.

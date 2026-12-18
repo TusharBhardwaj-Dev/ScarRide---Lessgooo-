@@ -12,6 +12,10 @@ function tempPacks(): string {
   const fake = Buffer.alloc(4096, 0);
   fake.write('PMTiles', 0, 'ascii');
   writeFileSync(join(dir, 'in-dl-ncr', '2026.12.0', 'basemap.pmtiles'), fake);
+  // Files that must never leave the server (operator data, manifests).
+  mkdirSync(join(dir, 'in-dl-ncr', '2026.12.0', 'gtfs'), { recursive: true });
+  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.0', 'gtfs', 'dmrc.zip'), 'zip');
+  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.0', 'manifest.yaml'), 'id: x');
   return dir;
 }
 
@@ -81,6 +85,15 @@ describe('map sessions', () => {
     expect(res.statusCode).toBe(206);
     expect(res.body).toBe('PMTiles');
     expect(res.headers['content-range']).toBe('bytes 0-6/4096');
+  });
+
+  it('serves only map files from packs, never operator data or manifests', async () => {
+    const a = await start();
+    for (const url of [
+      '/packs/in-dl-ncr/2026.12.0/gtfs/dmrc.zip',
+      '/packs/in-dl-ncr/2026.12.0/manifest.yaml',
+    ])
+      expect((await a.inject({ method: 'GET', url })).statusCode, url).toBe(404);
   });
 
   it('does not let Google run when no cap is set, even with a key', async () => {

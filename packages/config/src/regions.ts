@@ -92,13 +92,20 @@ export const TransitFeedSchema = z.object({
   serviceFrom: z.string().nullable(),
   serviceTo: z.string().nullable(),
   feedDate: z.string().nullable(),
-  fares: z.enum(['in feed', 'not in feed']),
+  /** 'out of date': the file has fares, but they disagree with the operator's own figures. */
+  fares: z.enum(['in feed', 'not in feed', 'out of date']),
   validator: z.object({
     errors: z.number().int().min(0),
     warnings: z.number().int().min(0),
     codes: z.array(z.string()),
   }),
   quality: z.enum(['good', 'fair', 'poor']),
+  /** 'expired': the feed's own service dates have ended, so it is listed but not used. */
+  status: z.enum(['in use', 'expired']).default('in use'),
+  /** What ScarRide changed in the feed (licence integrity clause), shown on /coverage. */
+  changes: z.array(z.string()).default([]),
+  /** Known gaps in the operator's data, in plain words, shown on /coverage. */
+  notes: z.array(z.string()).default([]),
 });
 export type TransitFeed = z.infer<typeof TransitFeedSchema>;
 export const TransitManifestSchema = z.object({
