@@ -11,7 +11,7 @@ DATA="$ROOT/data"
 # Docker on Windows needs a Windows-style path for bind mounts.
 MOUNT="$(cygpath -m "$DATA" 2>/dev/null || echo "$DATA")"
 INFRA="$(cygpath -m "$ROOT/infra/routing" 2>/dev/null || echo "$ROOT/infra/routing")"
-CITIES="in-dl-ncr in-mh-mumbai in-ka-bengaluru in-tn-chennai"
+CITIES="in-dl-ncr in-mh-mumbai in-ka-bengaluru in-tn-chennai in-tg-hyderabad"
 
 echo "== 1-2. osmium: city extracts and toll booths"
 mkdir -p "$DATA/osm/cities" "$DATA/tolls"
@@ -23,7 +23,7 @@ MSYS_NO_PATHCONV=1 docker run --rm -v "$MOUNT:/data" -v scarride-osm:/work -v "$
   osmium --version | head -1
   cmp -s /data/osm/india-latest.osm.pbf /work/india-latest.osm.pbf || cp /data/osm/india-latest.osm.pbf /work/
   mkdir -p /work/cities
-  # One city per pass: all four at once needs more than the 8 GB Docker has.
+  # One city per pass: all of them at once needs more than the 8 GB Docker has.
   for c in '"$CITIES"'; do
     bbox=$(grep "\"$c.osm.pbf\"" /infra/extracts.json | sed "s/.*\[\(.*\)\].*/\1/" | tr -d " ")
     echo "   $c bbox $bbox"

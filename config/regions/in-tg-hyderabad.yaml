@@ -1,0 +1,11 @@
+id: in-tg-hyderabad
+name: { en: 'Hyderabad', hi: 'हैदराबाद' }
+center: [78.4867, 17.385]
+zoom: 11
+minZoom: 9
+bbox: [78.20, 17.20, 78.75, 17.65]
+maps:
+  order: [G, O]
+pack:
+  version: 2026.12.0
+  basemap: in-tg-hyderabad/2026.12.0/basemap.pmtiles

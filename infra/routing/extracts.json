@@ -4,6 +4,7 @@
     { "output": "in-dl-ncr.osm.pbf", "bbox": [76.78, 28.18, 77.77, 28.97] },
     { "output": "in-mh-mumbai.osm.pbf", "bbox": [72.73, 18.83, 73.27, 19.37] },
     { "output": "in-ka-bengaluru.osm.pbf", "bbox": [77.33, 12.73, 77.87, 13.27] },
-    { "output": "in-tn-chennai.osm.pbf", "bbox": [79.93, 12.73, 80.37, 13.27] }
+    { "output": "in-tn-chennai.osm.pbf", "bbox": [79.93, 12.73, 80.37, 13.27] },
+    { "output": "in-tg-hyderabad.osm.pbf", "bbox": [78.18, 17.18, 78.77, 17.67] }
   ]
 }
