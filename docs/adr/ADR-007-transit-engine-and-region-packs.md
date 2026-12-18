@@ -34,7 +34,7 @@ Phase 4 adds metro, bus and rapid-rail options (brief R2, R19). ADR-003 picked O
    - Totals: the weakest label of their parts.
    - Every result shows its source, attribution and timetable date.
 4. **Door-to-door time (R2):** walk + in-station + ticket + wait + ride.
-   - In-station: 4 min per metro or rail ride.
+   - In-station: 4 min per metro or rail ride. Since 2026-12-18 it comes before the first train together with the ticket time, so "leave at" is early enough; at a change it uses up part of the gap between the trains ([ADR-008](ADR-008-guidance-and-on-phone-tracking.md) §10).
    - Ticket: 2 min once per trip that uses metro or rail.
    - Both are ScarRide allowances, documented at `/trust#door-to-door` and linked from each figure. They come from no survey data; they are kept simple until footfall or gate data can calibrate them.
 5. **One profile end to end (ADR-002):** a Live request from a Google map session gets `coverage: open-map-only`. Its points come from Google places, which are Google content, and must not be fed to our own engine. The rider is asked to switch to the open map.

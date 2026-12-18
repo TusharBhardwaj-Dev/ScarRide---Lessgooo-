@@ -25,6 +25,12 @@ Phase 5 guides a first-time rider through a Hyderabad Metro trip, using GPS and 
 7. **The recorder is kept out of the public app.** `/test-ride` exists only with `RIDE_RECORDER=1`. The app refuses to start with it on a production or staging deployment.
 8. **Files are trimmed before they leave the phone:** nothing before the entrance tap or after the exit tap, or 200 m at an end without a tap (`trimRide`, with tests).
 9. **The phone gets the test app by USB** port forwarding (option A). The page saves itself on the phone, so it opens without the computer.
+10. **Trips leave early enough.** The engine lets a rider reach the station as the train departs. ScarRide now puts the ticket and in-station allowances before the first train, and asks the engine for extra options because some can then no longer be caught. The door-to-door total equals the time between leaving and arriving. Walking times are labelled Estimated; they were wrongly labelled Scheduled.
+11. **Walks end at a real entrance.** Valhalla picks the entrance with the shortest walk, leaving out doubtful positions (decision 2). If it does not answer, or the rider starts at the station itself, the guide names no entrance.
+12. **Steps come from one function** (`guideSteps` in geo-core), so that the preview, the offline copy and live guidance will all show the same trip. It gives no guide unless every ride is a metro ride with a known platform.
+13. **Turn-back help is looked up, not written.** After a missed stop or a train the wrong way, the guide names the next station and the platform back, from the line order and platform list in `stations.yaml`. If either is missing, it says nothing.
+14. **Ticket and station rules are typed in from the operator's page** (`packs/<region>/tickets/<feed>.yaml`), with its link and the date checked. Hyderabad's come from L&T's FAQ and need checking again once HMRL publishes its own.
+15. **Drawings show only facts from the files:** the arm letter, stairs, escalator or lift, the platform number and the stops in order. They never show which way to walk.
 
 ## Decided after the first outing
 
@@ -32,6 +38,7 @@ How position, speed and timetable are combined to tell walking, waiting, riding 
 
 ## Consequences
 
+- The operator prohibits photos and videos in stations and trains, so station photos are not an option without its permission.
 - Full guidance covers Hyderabad Metro only. Delhi's licence does not allow passing the data on by itself, and Delhi Metro's timetable has expired.
 - Prompts with the phone locked in a pocket are impossible in a website. They would need a native app.
 - Opening offline was tested with a desktop browser set to phone size. A real phone is tested in part 1 of the outing guide.

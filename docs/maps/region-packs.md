@@ -54,7 +54,7 @@ A region gets public transport only from its operators' own GTFS files, listed i
 3. **Build:** `node infra/transit/build-transit.mjs <region>`. It:
    - checks each feed with MobilityData's GTFS validator (report in `data/transit/validation/<region>/<feed>/`);
    - writes `packs/<region>/<version>/transit.yaml`, with source, dates, counts, fares and quality;
-   - writes `stations.yaml` (platforms and entrances, shown at `/metro`) when the feed has `stationGuides: true`. Set this only if the licence allows passing the data on;
+   - writes `stations.yaml` (platforms, entrances and the order of stations on each line, shown at `/metro` and in the trip guide) when the feed has `stationGuides: true`. Set this only if the licence allows passing the data on;
    - applies the feed's `fixes`, such as leaving out trains after the operator's published last train, and stops if a last-train rule no longer matches anything;
    - builds `fares.yaml` next to it from the hand-typed `packs/<region>/fares/<feed>.yaml`, and stops if a zone fare does not fit the track distance;
    - builds the engine data (Docker): an OpenTripPlanner graph in `data/otp/<region>/` (about 3 GB of memory while building), or, for a region with `engine: motis`, a MOTIS dataset in the Docker volume `scarride-motis-<region>`.
@@ -68,7 +68,8 @@ A region gets public transport only from its operators' own GTFS files, listed i
    MOTIS_URLS="in-dl-ncr=http://localhost:8083"
    ```
 
-5. **Check:** `/coverage` lists the feed with its date and quality badge, and a trip in that city shows Scheduled times and the feed's attribution.
+5. **Ticket rules** (optional): type the operator's own rules into `packs/<region>/tickets/<feed>.yaml`, with the page and the date checked. The trip guide shows them.
+6. **Check:** `/coverage` lists the feed with its date and quality badge, and a trip in that city shows Scheduled times and the feed's attribution.
 
 The engine test uses a small made-up feed (`infra/transit/fixture-gtfs/`, built with `--fixture`). Its agency says it is not a real service, and it is never put in a pack.
 

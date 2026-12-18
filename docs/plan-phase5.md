@@ -58,6 +58,8 @@ Prompts with the phone locked in a pocket would need an Android or iPhone app, w
 
 Small slices, each tested and shown on phone and desktop, in both themes, in Live and Demo.
 
+> **Progress, 2026-12-18:** slices 2, 3 and 4 are built. Slice 1 has its recorder; the first outing has not happened yet.
+
 1. **Phone check, then the first outing.** Confirm on a real phone that the app opens offline, keeps the screen on and receives GPS. A simple recorder then saves a few rides, so the tracking is built on real signals. *If GPS inside trains proves too weak, I stop and come back to you before building on it.*
 2. **Station guides.** Build one guide per station from the operator's file, with automatic checks for the weak spots above. Anything learned on a visit is stored with its date and shown as "Checked on a visit".
 3. **Last-train fix.** The file has Green Line trains, Monday to Saturday, up to 13 minutes after the operator's published last train of 23:35. Guidance must not send anyone to a train that may not run, so these are no longer offered until the operator confirms them.
