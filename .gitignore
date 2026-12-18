@@ -19,3 +19,6 @@ packs/**/*.pmtiles
 packs/_assets/
 packs/_downloads/
 apps/web/public/vendor/
+
+# Phase 3: OSM extracts, routing graphs, search index (rebuilt locally, not in git)
+data/

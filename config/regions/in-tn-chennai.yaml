@@ -1,0 +1,11 @@
+id: in-tn-chennai
+name: { en: 'Chennai', hi: 'चेन्नई' }
+center: [80.2707, 13.0827]
+zoom: 11
+minZoom: 9
+bbox: [79.95, 12.75, 80.35, 13.25]
+maps:
+  order: [G, O]
+pack:
+  version: 2026.12.0
+  basemap: in-tn-chennai/2026.12.0/basemap.pmtiles

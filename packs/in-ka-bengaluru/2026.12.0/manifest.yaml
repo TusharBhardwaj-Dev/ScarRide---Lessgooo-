@@ -1,0 +1,21 @@
+id: in-ka-bengaluru
+name: { en: 'Bengaluru', hi: 'बेंगलुरु' }
+version: 2026.12.0
+kind: real
+bbox: [77.35, 12.75, 77.85, 13.25]
+timezone: Asia/Kolkata
+sources:
+  - id: protomaps-basemap
+    publisher: 'Protomaps basemap build of OpenStreetMap and Natural Earth'
+    url: https://build.protomaps.com/20261216.pmtiles
+    licence: 'ODbL 1.0 (OpenStreetMap data); Natural Earth is public domain'
+    licenceCheckedOn: 2026-12-17
+    checkedBy: tech lead (pending legal review)
+    fetchedOn: 2026-12-17
+    osmReplicationTime: 2026-12-16T04:00:00Z
+    basemapVersion: 4.15.2
+    attribution: '© OpenStreetMap contributors'
+    covers: [basemap]
+files:
+  basemap.pmtiles:
+    { bytes: 40425346, extractedWith: 'pmtiles 1.31.2 extract --bbox=77.35,12.75,77.85,13.25' }

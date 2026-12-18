@@ -9,10 +9,17 @@ import {
   loadBudgets,
   loadFlags,
   loadRegions,
+  loadTolls,
   resolveRuntime,
 } from '@scarride/config';
 import { AppModule } from './app.module.js';
 import { MapPlatformService } from './maps/map-platform.service.js';
+import { googleConfig } from './routing/google.js';
+import { GoogleRoutesProvider } from './routing/google-routes.js';
+import { GooglePlacesProvider, PhotonPlacesProvider } from './routing/places.js';
+import { RoutingService } from './routing/routing.service.js';
+import { TollService } from './routing/tolls.js';
+import { ValhallaRoutingProvider } from './routing/valhalla.js';
 
 const FIXTURES = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
@@ -28,17 +35,33 @@ export async function createApp(
   const flags = loadFlags(root);
   const { regions, defaultId } = loadRegions(root);
   const packsDir = env.SCARRIDE_PACKS_DIR ?? join(root, 'packs');
+  const budgets = loadBudgets(root, env.SCARRIDE_BUDGETS_FILE);
   const maps = new MapPlatformService({
     regions,
     defaultRegionId: defaultId,
     flags,
-    budgets: loadBudgets(root, env.SCARRIDE_BUDGETS_FILE),
+    budgets,
     packsDir,
     env,
   });
+  // Profile O engines run on our own servers (docs/maps/routing-services.md).
+  const google = googleConfig(env, runtime.deployEnv);
+  const routing = new RoutingService({
+    maps,
+    budgets,
+    tolls: new TollService(loadTolls(root)),
+    routers: {
+      O: new ValhallaRoutingProvider(env.VALHALLA_URL ?? 'http://localhost:8002'),
+      ...(google ? { G: new GoogleRoutesProvider(google) } : {}),
+    },
+    places: {
+      O: new PhotonPlacesProvider(env.PHOTON_URL ?? 'http://localhost:2322'),
+      ...(google ? { G: new GooglePlacesProvider(google) } : {}),
+    },
+  });
 
   const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule.register(runtime, flags, maps, env),
+    AppModule.register(runtime, flags, maps, routing, env),
     new FastifyAdapter({ trustProxy: env.TRUST_PROXY === '1' }),
     { logger: env.NODE_ENV === 'test' ? false : ['log', 'warn', 'error'] },
   );

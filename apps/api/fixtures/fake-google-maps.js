@@ -30,10 +30,23 @@
     return { remove: function () {} };
   };
   FakeMap.prototype.setOptions = function () {};
+  FakeMap.prototype.fitBounds = function () {};
+  function FakePolyline(opts) {
+    this.map = null;
+    this.setMap(opts.map || null);
+  }
+  FakePolyline.prototype.setMap = function (map) {
+    if (this.map) this.map.el.setAttribute('data-fake-lines', String(--this.map.lines));
+    this.map = map;
+    if (map) {
+      map.lines = (map.lines || 0) + 1;
+      map.el.setAttribute('data-fake-lines', String(map.lines));
+    }
+  };
   window.google = window.google || {};
   window.google.maps = {
     importLibrary: function (name) {
-      if (name === 'maps') return Promise.resolve({ Map: FakeMap });
+      if (name === 'maps') return Promise.resolve({ Map: FakeMap, Polyline: FakePolyline });
       return Promise.resolve({});
     },
     ColorScheme: { LIGHT: 'LIGHT', DARK: 'DARK' },

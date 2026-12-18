@@ -3,6 +3,12 @@ thresholds: [50, 80, 100]
 caps:
   google:
     dynamicMapLoads: 100000
+    placesAutocomplete: 100000
+    placeDetails: 100000
+    geocoding: 100000
+    routes: 100000
 rateLimits:
   mapSessionsPerMinutePerIp: 100000
   mapHealthReportsPerMinutePerIp: 100000
+  placeSearchesPerMinutePerIp: 100000
+  routesPerMinutePerIp: 100000

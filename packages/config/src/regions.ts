@@ -31,9 +31,38 @@ export const BudgetsSchema = z.object({
     mapSessionsPerMinutePerIp: z.number().int().min(1),
     /** Browser map-health reports; extra reports are dropped, never counted. */
     mapHealthReportsPerMinutePerIp: z.number().int().min(1).default(20),
+    /** Place search is called while typing (debounced), so this is higher. */
+    placeSearchesPerMinutePerIp: z.number().int().min(1).default(120),
+    routesPerMinutePerIp: z.number().int().min(1).default(30),
   }),
 });
 export type Budgets = z.infer<typeof BudgetsSchema>;
+
+/** Official toll fees, entered by hand from a cited source (brief §2: "official NHAI/state tables"). */
+const FeeSchema = z.number().min(0).nullable();
+export const TollPlazaSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.object({ en: z.string().min(1), hi: z.string().optional() }),
+  /** [lng, lat] of the plaza on the carriageway. */
+  location: z.tuple([z.number(), z.number()]),
+  operator: z.string().min(1),
+  /** Rupees for one single journey; null = we have no official figure; 0 = exempt (still cited). */
+  fees: z.object({ car: FeeSchema, twoWheeler: FeeSchema }),
+  /** Fee year the figures apply to, e.g. "2026-27" or a date range. */
+  validity: z.string().min(1),
+  source: z.object({
+    title: z.string().min(1),
+    url: z.url(),
+    checkedOn: z.iso.date(),
+    note: z.string().optional(),
+  }),
+});
+export type TollPlaza = z.infer<typeof TollPlazaSchema>;
+export const TollTableSchema = z.object({
+  region: z.string(),
+  plazas: z.array(TollPlazaSchema),
+});
+export type TollTable = z.infer<typeof TollTableSchema>;
 
 export function listRegionFiles(root: string): string[] {
   const dir = join(/* turbopackIgnore: true */ root, 'config', 'regions');

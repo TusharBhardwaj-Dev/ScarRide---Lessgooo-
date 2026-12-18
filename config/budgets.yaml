@@ -6,6 +6,12 @@ thresholds: [50, 80, 100]
 caps:
   google:
     dynamicMapLoads: 0
+    placesAutocomplete: 0
+    placeDetails: 0
+    geocoding: 0
+    routes: 0
 rateLimits:
   mapSessionsPerMinutePerIp: 30
   mapHealthReportsPerMinutePerIp: 20
+  placeSearchesPerMinutePerIp: 120
+  routesPerMinutePerIp: 30

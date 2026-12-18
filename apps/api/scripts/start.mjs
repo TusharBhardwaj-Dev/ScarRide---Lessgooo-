@@ -23,6 +23,12 @@ const env = {
 if (google === 'google') {
   env.GOOGLE_MAPS_BROWSER_KEY = 'simulated-key-not-real';
   env.GOOGLE_MAPS_SCRIPT_URL = `http://localhost:${port}/test-fixtures/fake-google-maps.js`;
+  // Simulated Google web services (routes, places): our own stand-in, labelled Demo.
+  env.GOOGLE_MAPS_SERVER_KEY = 'simulated-key-not-real';
+  env.GOOGLE_SIMULATED = '1';
+  env.GOOGLE_ROUTES_URL = `http://localhost:${port}/test-fixtures/google`;
+  env.GOOGLE_PLACES_URL = `http://localhost:${port}/test-fixtures/google`;
+  env.GOOGLE_GEOCODE_URL = `http://localhost:${port}/test-fixtures/google/geocode/json`;
 }
 const child = spawn(process.execPath, ['dist/main.js'], { env, stdio: 'inherit', cwd: apiDir });
 child.on('exit', (code) => process.exit(code ?? 0));

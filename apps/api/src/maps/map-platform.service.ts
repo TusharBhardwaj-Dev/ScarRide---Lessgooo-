@@ -25,8 +25,11 @@ export interface MapPlatformDeps {
 
 interface IssuedSession {
   profile: MapProfile;
+  regionId: string;
   ip: string;
   expires: number;
+  /** One health report per session: a second one is ignored. */
+  reported?: boolean;
 }
 
 export interface AuditEntry {
@@ -36,6 +39,14 @@ export interface AuditEntry {
 }
 
 const GOOGLE_METRIC = 'dynamicMapLoads';
+/** Every metered Google metric shown on the admin page (config/budgets.yaml). */
+export const GOOGLE_METRICS = [
+  GOOGLE_METRIC,
+  'placesAutocomplete',
+  'placeDetails',
+  'geocoding',
+  'routes',
+] as const;
 const SESSION_TTL_MS = 6 * 60 * 60 * 1000;
 
 /** Decides which map profile serves each map session (ADR-002 §4–6). */
@@ -144,12 +155,32 @@ export class MapPlatformService {
     if (sessionId && selection.profile) {
       this.sessions.set(sessionId, {
         profile: selection.profile,
+        regionId: region.id,
         ip,
         expires: this.now() + SESSION_TTL_MS,
       });
       this.pruneSessions();
     }
     return { sessionId, region, ...selection };
+  }
+
+  /** A live (non-preview) map session: its profile and region, or null if unknown/expired. */
+  lookupSession(id: string): { profile: MapProfile; region: Region } | null {
+    const s = this.sessions.get(id);
+    if (!s || s.expires < this.now()) return null;
+    const region = this.region(s.regionId);
+    return region ? { profile: s.profile, region } : null;
+  }
+
+  /**
+   * Checks and records one billable Google call (places, routes). False when the
+   * monthly cap is reached or Google is switched off: the caller must not call Google.
+   */
+  spendGoogle(metric: string): boolean {
+    const now = this.now();
+    if (!this.enabled('G') || this.budget.exhausted('google', metric, now)) return false;
+    this.recordBudget(this.budget.record('google', metric, 1, now));
+    return true;
   }
 
   private recordBudget(alerts: BudgetAlert[]) {
@@ -174,14 +205,15 @@ export class MapPlatformService {
   ): 'accepted' | 'unknown-session' | 'rate-limited' {
     if (!this.healthLimiter.allow(ip, this.now())) return 'rate-limited';
     const s = this.sessions.get(sessionId);
-    if (!s || s.expires < this.now()) return 'unknown-session';
+    if (!s || s.expires < this.now() || s.reported) return 'unknown-session';
     const breaker = this.breaker(s.profile);
     if (ok) breaker.recordSuccess(this.now());
     else {
       breaker.recordFailure(this.now());
       this.log(`[maps] profile ${s.profile} failed in a browser: ${reason ?? 'unknown'}`);
     }
-    this.sessions.delete(sessionId);
+    // The session stays valid for place search and routes on this map.
+    s.reported = true;
     return 'accepted';
   }
 
@@ -207,7 +239,7 @@ export class MapPlatformService {
         enabled: this.enabled(p),
         breaker: this.breaker(p).snapshot(now),
       })),
-      budgets: [this.budget.status('google', GOOGLE_METRIC, now)],
+      budgets: GOOGLE_METRICS.map((m) => this.budget.status('google', m, now)),
       alerts: this.budget.allAlerts(),
       audit: this.audit.slice(-50),
     };

@@ -1,5 +1,3 @@
-import type { Sourced } from './provenance.js';
-
 /**
  * Map profiles (ADR-002). One profile serves a map session end to end.
  *  G = Google Maps Platform, O = open stack (MapLibre + OSM), I = India-native (evaluation only).
@@ -46,74 +44,8 @@ export function assertProfile<P extends MapProfile, T>(
   return value as ProfileScoped<P, T>;
 }
 
-// ---------------------------------------------------------------------------
-// Provider interfaces (brief §3.1). UI and journey logic depend only on these.
-// Implementations arrive by phase: geocoding/places/routing/traffic/tolls in
-// Phase 3, transit in Phase 4.
-// ---------------------------------------------------------------------------
-
-export interface Place {
-  id: string;
-  name: string;
-  address?: string;
-  location: LngLat;
-}
-
-export interface GeocodingProvider<P extends MapProfile = MapProfile> {
-  readonly profile: P;
-  geocode(
-    query: string,
-    opts: { lang: string; near?: LngLat },
-  ): Promise<ProfileScoped<P, Sourced<Place[]>>>;
-  reverse(at: LngLat, opts: { lang: string }): Promise<ProfileScoped<P, Sourced<Place | null>>>;
-}
-
-export interface PlacesProvider<P extends MapProfile = MapProfile> {
-  readonly profile: P;
-  autocomplete(
-    input: string,
-    opts: { lang: string; near?: LngLat; sessionToken: string },
-  ): Promise<ProfileScoped<P, Sourced<Place[]>>>;
-}
-
-export type RoadMode = 'walk' | 'cycle' | 'car' | 'motorcycle' | 'auto' | 'cab' | 'bike-taxi';
-
-export interface RoadRoute {
-  durationSec: Sourced<number>;
-  distanceM: number;
-  /** Encoded polyline (precision 5). */
-  geometry: string;
-  tollPlazas: string[];
-}
-
-export interface RoutingProvider<P extends MapProfile = MapProfile> {
-  readonly profile: P;
-  route(
-    from: LngLat,
-    to: LngLat,
-    opts: { mode: RoadMode; departAt?: string; avoidTolls?: boolean },
-  ): Promise<ProfileScoped<P, RoadRoute[]>>;
-}
-
-export interface TransitProvider<P extends MapProfile = MapProfile> {
-  readonly profile: P;
-  plan(
-    from: LngLat,
-    to: LngLat,
-    opts: { departAt?: string; arriveBy?: string },
-  ): Promise<ProfileScoped<P, unknown[]>>;
-}
-
-export interface TrafficProvider<P extends MapProfile = MapProfile> {
-  readonly profile: P;
-  /** null when this profile has no live traffic (Profile O). */
-  readonly hasLiveTraffic: boolean;
-}
-
-export interface TollProvider<P extends MapProfile = MapProfile> {
-  readonly profile: P;
-  tollsFor(route: RoadRoute): Promise<ProfileScoped<P, Sourced<number>>>;
-}
+// Provider interfaces (brief §3.1) live in routing.ts (places, roads, tolls) and
+// arrive by phase: transit in Phase 4.
 
 /** Why a map failed; reported to the API so its circuit breaker can act. */
 export type MapFailureReason =

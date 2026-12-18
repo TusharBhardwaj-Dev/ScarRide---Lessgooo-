@@ -1,0 +1,11 @@
+id: in-mh-mumbai
+name: { en: 'Mumbai', hi: 'मुंबई' }
+center: [72.8777, 19.076]
+zoom: 11
+minZoom: 9
+bbox: [72.75, 18.85, 73.25, 19.35]
+maps:
+  order: [G, O]
+pack:
+  version: 2026.12.0
+  basemap: in-mh-mumbai/2026.12.0/basemap.pmtiles

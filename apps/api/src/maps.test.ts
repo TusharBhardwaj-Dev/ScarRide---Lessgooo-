@@ -188,6 +188,36 @@ describe('map sessions', () => {
     });
   });
 
+  it('counts one health report per session and keeps the session for planning', async () => {
+    const a = await start();
+    const { sessionId } = (await session(a)).body as { sessionId: string };
+    const report = () =>
+      a.inject({ method: 'POST', url: '/v1/map/health', payload: { sessionId, ok: true } });
+    expect((await report()).json()).toEqual({ result: 'accepted' });
+    expect((await report()).json()).toEqual({ result: 'unknown-session' });
+  });
+
+  it('serves the Google stand-in at Google paths (test deployments only)', async () => {
+    const a = await start();
+    const places = await a.inject({
+      method: 'POST',
+      url: '/test-fixtures/google/v1/places:autocomplete',
+      payload: { input: 'x' },
+    });
+    expect(places.statusCode).toBe(200);
+    expect(places.json()).toHaveProperty('suggestions');
+    const at = (latitude: number, longitude: number) => ({
+      location: { latLng: { latitude, longitude } },
+    });
+    const routes = await a.inject({
+      method: 'POST',
+      url: '/test-fixtures/google/directions/v2:computeRoutes',
+      payload: { origin: at(28.6, 77.2), destination: at(28.63, 77.22), travelMode: 'DRIVE' },
+    });
+    expect(routes.statusCode).toBe(200);
+    expect(routes.json()).toHaveProperty('routes');
+  });
+
   it('ignores health reports for sessions it never issued', async () => {
     const a = await start();
     const r = await a.inject({

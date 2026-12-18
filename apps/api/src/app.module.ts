@@ -2,6 +2,9 @@ import { Controller, Get, Inject, Module, type DynamicModule } from '@nestjs/com
 import { CAPABILITIES, resolveCapability, type Flags, type Runtime } from '@scarride/config';
 import { API_ENV, MAP_PLATFORM, MapsController } from './maps/maps.controller.js';
 import type { MapPlatformService } from './maps/map-platform.service.js';
+import { GoogleStandInController } from './routing/google-standin.controller.js';
+import { ROUTING, RoutingController } from './routing/routing.controller.js';
+import type { RoutingService } from './routing/routing.service.js';
 
 export const RUNTIME = Symbol('RUNTIME');
 export const FLAGS = Symbol('FLAGS');
@@ -34,15 +37,22 @@ export class AppModule {
     runtime: Runtime,
     flags: Flags,
     maps: MapPlatformService,
+    routing: RoutingService,
     env: Record<string, string | undefined>,
   ): DynamicModule {
     return {
       module: AppModule,
-      controllers: [MetaController, MapsController],
+      controllers: [
+        MetaController,
+        MapsController,
+        RoutingController,
+        ...(runtime.deployEnv === 'test' ? [GoogleStandInController] : []),
+      ],
       providers: [
         { provide: RUNTIME, useValue: runtime },
         { provide: FLAGS, useValue: flags },
         { provide: MAP_PLATFORM, useValue: maps },
+        { provide: ROUTING, useValue: routing },
         { provide: API_ENV, useValue: env },
       ],
     };

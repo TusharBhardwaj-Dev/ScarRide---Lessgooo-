@@ -1,0 +1,27 @@
+# Toll plazas with fees typed in by hand from the operator's own published rates (ADR-006).
+# Positions from OpenStreetMap toll booths (data/tolls/in-tn-chennai-booths.geojson).
+# A plaza with fee null shows "Toll road: fee not available".
+region: in-tn-chennai
+plazas:
+  - id: ecr-uthandi
+    name: { en: 'ECR Toll Plaza, Uthandi', hi: 'ईसीआर टोल प्लाज़ा, उतंडी' }
+    location: [80.24196, 12.86164]
+    operator: Tamil Nadu Road Development Company (TNRDC)
+    fees: { car: 50, twoWheeler: 0 }
+    validity: 'As published by TNRDC; no end date printed'
+    source:
+      title: 'TNRDC toll rates, ECR: Akkarai to Mahabalipuram (Km 22/300 to 52/900)'
+      url: http://tnrdc.com/toll-rates/
+      checkedOn: 2026-12-17
+      note: 'Car/Jeep/Three Wheeler single journey ₹50. Two-wheelers are on the exempt list.'
+  - id: ecr-kovalam
+    name: { en: 'ECR Toll Plaza, Kovalam', hi: 'ईसीआर टोल प्लाज़ा, कोवलम' }
+    location: [80.24472, 12.78415]
+    operator: Tamil Nadu Road Development Company (TNRDC)
+    fees: { car: null, twoWheeler: 0 }
+    validity: 'Not published per plaza'
+    source:
+      title: 'TNRDC toll rates, ECR: Akkarai to Mahabalipuram (Km 22/300 to 52/900)'
+      url: http://tnrdc.com/toll-rates/
+      checkedOn: 2026-12-17
+      note: 'TNRDC gives one rate for the stretch and mentions passes for "crossing only one plaza"; whether a trip through both plazas pays once or twice is not stated, so no fee is shown here.'

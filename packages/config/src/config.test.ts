@@ -2,7 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { ConfigError, resolveRuntime } from './runtime.js';
 import { resolveCapability, type Flags } from './flags.js';
-import { CONTENT_LANGS, findRepoRoot, loadContact, loadFlags, loadLimits } from './load.js';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  CONTENT_LANGS,
+  findRepoRoot,
+  loadContact,
+  loadFlags,
+  loadLimits,
+  loadTolls,
+} from './load.js';
 
 describe('resolveRuntime', () => {
   it('defaults to live mode in dev', () => {
@@ -95,5 +105,62 @@ describe('regions and budgets', () => {
   it('Google is not allowed until the owner sets a cap', async () => {
     const { loadBudgets } = await import('./load.js');
     expect(loadBudgets(root).caps.google?.dynamicMapLoads).toBe(0);
+  });
+});
+
+describe('toll tables', () => {
+  const plaza = (id: string) => `
+  - id: ${id}
+    name: { en: Test plaza }
+    location: [80.25, 12.86]
+    operator: Test operator
+    fees: { car: 50, twoWheeler: 0 }
+    validity: as published
+    source:
+      title: Operator toll page
+      url: https://example.org/tolls
+      checkedOn: 2026-12-17`;
+  function root(files: Record<string, string>) {
+    const dir = mkdtempSync(join(tmpdir(), 'sr-tolls-'));
+    mkdirSync(join(dir, 'config', 'tolls'), { recursive: true });
+    for (const [name, body] of Object.entries(files))
+      writeFileSync(join(dir, 'config', 'tolls', name), body);
+    return dir;
+  }
+
+  it('loads plazas with their cited source', () => {
+    const t = loadTolls(
+      root({ 'in-tn-chennai.yaml': `region: in-tn-chennai\nplazas:${plaza('a')}` }),
+    );
+    expect(t.get('in-tn-chennai')?.plazas[0]).toMatchObject({
+      fees: { car: 50 },
+      source: { checkedOn: '2026-12-17' },
+    });
+  });
+
+  it('rejects a region name that does not match the file', () => {
+    expect(() =>
+      loadTolls(root({ 'in-tn-chennai.yaml': `region: in-dl-ncr\nplazas:${plaza('a')}` })),
+    ).toThrow(/region must be/);
+  });
+
+  it('rejects duplicate plaza ids', () => {
+    expect(() =>
+      loadTolls(
+        root({ 'in-tn-chennai.yaml': `region: in-tn-chennai\nplazas:${plaza('a')}${plaza('a')}` }),
+      ),
+    ).toThrow(/duplicate plaza id/);
+  });
+
+  it('rejects a fee without a source link', () => {
+    const body = `region: in-tn-chennai\nplazas:${plaza('a')}`.replace(
+      '      url: https://example.org/tolls\n',
+      '',
+    );
+    expect(() => loadTolls(root({ 'in-tn-chennai.yaml': body }))).toThrow();
+  });
+
+  it('the repository toll tables are valid', () => {
+    expect(() => loadTolls()).not.toThrow();
   });
 });

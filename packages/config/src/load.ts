@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import type { z } from 'zod';
@@ -11,6 +11,8 @@ import {
   RegionSchema,
   type Budgets,
   type Region,
+  TollTableSchema,
+  type TollTable,
 } from './regions.js';
 
 /** Finds the repository root (the folder holding config/contact.yaml). */
@@ -69,6 +71,25 @@ export function loadRegions(root = findRepoRoot()): { defaultId: string; regions
     );
   }
   return { defaultId: index.default, regions };
+}
+
+/** Toll fee tables per region (config/tolls/<region>.yaml). Regions without a file have none. */
+export function loadTolls(root = findRepoRoot()): Map<string, TollTable> {
+  const dir = join(/* turbopackIgnore: true */ root, 'config', 'tolls');
+  const out = new Map<string, TollTable>();
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.yaml'))) {
+    const table = readYaml(join(/* turbopackIgnore: true */ dir, f), TollTableSchema);
+    if (`${table.region}.yaml` !== f)
+      throw new Error(`config/tolls/${f}: region must be "${f.slice(0, -5)}"`);
+    const ids = new Set<string>();
+    for (const p of table.plazas) {
+      if (ids.has(p.id)) throw new Error(`config/tolls/${f}: duplicate plaza id "${p.id}"`);
+      ids.add(p.id);
+    }
+    out.set(table.region, table);
+  }
+  return out;
 }
 
 /** Budgets file; SCARRIDE_BUDGETS_FILE overrides it (used by tests with small caps). */

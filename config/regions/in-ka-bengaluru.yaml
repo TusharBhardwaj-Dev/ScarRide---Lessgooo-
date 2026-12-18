@@ -1,0 +1,11 @@
+id: in-ka-bengaluru
+name: { en: 'Bengaluru', hi: 'बेंगलुरु' }
+center: [77.5946, 12.9716]
+zoom: 11
+minZoom: 9
+bbox: [77.35, 12.75, 77.85, 13.25]
+maps:
+  order: [G, O]
+pack:
+  version: 2026.12.0
+  basemap: in-ka-bengaluru/2026.12.0/basemap.pmtiles
