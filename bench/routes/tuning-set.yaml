@@ -1,0 +1,194 @@
+# Route-choice tuning set (docs/benchmarks/route-choice-tuning.md). Not used by the acceptance test.
+routes:
+  - id: tune-in-dl-ncr-01
+    region: in-dl-ncr
+    from: { name: 'Lodhi Garden', at: [77.2197, 28.5931] }
+    to: { name: 'Lajpat Nagar Central Market', at: [77.2427, 28.57] }
+  - id: tune-in-dl-ncr-02
+    region: in-dl-ncr
+    from: { name: 'Karol Bagh', at: [77.1907, 28.6519] }
+    to: { name: 'Patel Nagar', at: [77.169, 28.65] }
+  - id: tune-in-dl-ncr-03
+    region: in-dl-ncr
+    from: { name: 'Vasant Vihar', at: [77.16, 28.56] }
+    to: { name: 'Dwarka Sector 10', at: [77.059, 28.581] }
+  - id: tune-in-dl-ncr-04
+    region: in-dl-ncr
+    from: { name: 'Preet Vihar', at: [77.295, 28.641] }
+    to: { name: 'Shahdara', at: [77.289, 28.673] }
+  - id: tune-in-dl-ncr-05
+    region: in-dl-ncr
+    from: { name: 'Model Town', at: [77.191, 28.716] }
+    to: { name: 'Civil Lines', at: [77.224, 28.681] }
+  - id: tune-in-dl-ncr-06
+    region: in-dl-ncr
+    from: { name: 'Greater Kailash', at: [77.237, 28.548] }
+    to: { name: 'Kalkaji', at: [77.259, 28.539] }
+  - id: tune-in-dl-ncr-07
+    region: in-dl-ncr
+    from: { name: 'Gurugram Sector 29', at: [77.065, 28.469] }
+    to: { name: 'DLF Phase 3', at: [77.095, 28.493] }
+  - id: tune-in-dl-ncr-08
+    region: in-dl-ncr
+    from: { name: 'Noida Sector 50', at: [77.364, 28.572] }
+    to: { name: 'Noida Sector 137', at: [77.408, 28.51] }
+  - id: tune-in-dl-ncr-09
+    region: in-dl-ncr
+    from: { name: 'Rohini Sector 7', at: [77.112, 28.708] }
+    to: { name: 'Shalimar Bagh', at: [77.164, 28.717] }
+  - id: tune-in-dl-ncr-10
+    region: in-dl-ncr
+    from: { name: 'Moti Bagh', at: [77.176, 28.581] }
+    to: { name: 'Paharganj', at: [77.211, 28.645] }
+  - id: tune-in-dl-ncr-11
+    region: in-dl-ncr
+    from: { name: 'Mukherjee Nagar', at: [77.211, 28.706] }
+    to: { name: 'Saket', at: [77.2167, 28.5245] }
+  - id: tune-in-dl-ncr-12
+    region: in-dl-ncr
+    from: { name: 'Uttam Nagar', at: [77.059, 28.621] }
+    to: { name: 'Mayur Vihar Phase 3', at: [77.337, 28.611] }
+  - id: tune-in-mh-mumbai-01
+    region: in-mh-mumbai
+    from: { name: 'Colaba', at: [72.826, 18.9067] }
+    to: { name: 'Marine Lines', at: [72.823, 18.945] }
+  - id: tune-in-mh-mumbai-02
+    region: in-mh-mumbai
+    from: { name: 'Dadar TT', at: [72.847, 19.019] }
+    to: { name: 'Matunga', at: [72.846, 19.027] }
+  - id: tune-in-mh-mumbai-03
+    region: in-mh-mumbai
+    from: { name: 'Andheri West', at: [72.836, 19.136] }
+    to: { name: 'Versova', at: [72.813, 19.131] }
+  - id: tune-in-mh-mumbai-04
+    region: in-mh-mumbai
+    from: { name: 'Goregaon East', at: [72.865, 19.165] }
+    to: { name: 'Aarey Colony', at: [72.878, 19.155] }
+  - id: tune-in-mh-mumbai-05
+    region: in-mh-mumbai
+    from: { name: 'Vile Parle', at: [72.844, 19.099] }
+    to: { name: 'Santacruz', at: [72.838, 19.081] }
+  - id: tune-in-mh-mumbai-06
+    region: in-mh-mumbai
+    from: { name: 'Kanjurmarg', at: [72.93, 19.129] }
+    to: { name: 'Vikhroli', at: [72.926, 19.108] }
+  - id: tune-in-mh-mumbai-07
+    region: in-mh-mumbai
+    from: { name: 'Thane West', at: [72.97, 19.2] }
+    to: { name: 'Kalwa', at: [73.0, 19.196] }
+  - id: tune-in-mh-mumbai-08
+    region: in-mh-mumbai
+    from: { name: 'Nerul', at: [73.018, 19.033] }
+    to: { name: 'Sanpada', at: [73.008, 19.062] }
+  - id: tune-in-mh-mumbai-09
+    region: in-mh-mumbai
+    from: { name: 'Chembur', at: [72.897, 19.062] }
+    to: { name: 'Mankhurd', at: [72.931, 19.048] }
+  - id: tune-in-mh-mumbai-10
+    region: in-mh-mumbai
+    from: { name: 'Byculla', at: [72.833, 18.979] }
+    to: { name: 'Parel', at: [72.839, 19.0] }
+  - id: tune-in-mh-mumbai-11
+    region: in-mh-mumbai
+    from: { name: 'Kandivali', at: [72.851, 19.204] }
+    to: { name: 'Worli', at: [72.817, 19.017] }
+  - id: tune-in-mh-mumbai-12
+    region: in-mh-mumbai
+    from: { name: 'Vikhroli', at: [72.926, 19.108] }
+    to: { name: 'Vashi', at: [73.0, 19.077] }
+  - id: tune-in-ka-bengaluru-01
+    region: in-ka-bengaluru
+    from: { name: 'Basavanagudi', at: [77.573, 12.942] }
+    to: { name: 'Lalbagh', at: [77.585, 12.95] }
+  - id: tune-in-ka-bengaluru-02
+    region: in-ka-bengaluru
+    from: { name: 'Indiranagar', at: [77.6408, 12.9784] }
+    to: { name: 'Domlur', at: [77.638, 12.961] }
+  - id: tune-in-ka-bengaluru-03
+    region: in-ka-bengaluru
+    from: { name: 'Koramangala', at: [77.6245, 12.9352] }
+    to: { name: 'HSR Layout', at: [77.645, 12.912] }
+  - id: tune-in-ka-bengaluru-04
+    region: in-ka-bengaluru
+    from: { name: 'Rajajinagar', at: [77.555, 12.99] }
+    to: { name: 'Vijayanagar', at: [77.537, 12.971] }
+  - id: tune-in-ka-bengaluru-05
+    region: in-ka-bengaluru
+    from: { name: 'Hebbal', at: [77.597, 13.0358] }
+    to: { name: 'RT Nagar', at: [77.596, 13.021] }
+  - id: tune-in-ka-bengaluru-06
+    region: in-ka-bengaluru
+    from: { name: 'Whitefield', at: [77.75, 12.9698] }
+    to: { name: 'Brookefield', at: [77.718, 12.966] }
+  - id: tune-in-ka-bengaluru-07
+    region: in-ka-bengaluru
+    from: { name: 'JP Nagar', at: [77.585, 12.906] }
+    to: { name: 'Bannerghatta Road', at: [77.6, 12.89] }
+  - id: tune-in-ka-bengaluru-08
+    region: in-ka-bengaluru
+    from: { name: 'Yeshwanthpur', at: [77.54, 13.028] }
+    to: { name: 'Malleshwaram', at: [77.57, 13.003] }
+  - id: tune-in-ka-bengaluru-09
+    region: in-ka-bengaluru
+    from: { name: 'Electronic City', at: [77.67, 12.845] }
+    to: { name: 'Bommanahalli', at: [77.63, 12.9] }
+  - id: tune-in-ka-bengaluru-10
+    region: in-ka-bengaluru
+    from: { name: 'Frazer Town', at: [77.615, 12.998] }
+    to: { name: 'Shivajinagar', at: [77.605, 12.986] }
+  - id: tune-in-ka-bengaluru-11
+    region: in-ka-bengaluru
+    from: { name: 'Yelahanka', at: [77.596, 13.1] }
+    to: { name: 'Jayanagar', at: [77.5838, 12.925] }
+  - id: tune-in-ka-bengaluru-12
+    region: in-ka-bengaluru
+    from: { name: 'Kengeri', at: [77.482, 12.91] }
+    to: { name: 'Marathahalli', at: [77.699, 12.956] }
+  - id: tune-in-tn-chennai-01
+    region: in-tn-chennai
+    from: { name: 'Kilpauk', at: [80.241, 13.082] }
+    to: { name: 'Aminjikarai', at: [80.224, 13.07] }
+  - id: tune-in-tn-chennai-02
+    region: in-tn-chennai
+    from: { name: 'Besant Nagar', at: [80.266, 13.0] }
+    to: { name: 'Adyar', at: [80.257, 13.006] }
+  - id: tune-in-tn-chennai-03
+    region: in-tn-chennai
+    from: { name: 'Saidapet', at: [80.223, 13.021] }
+    to: { name: 'KK Nagar', at: [80.199, 13.041] }
+  - id: tune-in-tn-chennai-04
+    region: in-tn-chennai
+    from: { name: 'Kodambakkam', at: [80.225, 13.05] }
+    to: { name: 'Vadapalani', at: [80.212, 13.05] }
+  - id: tune-in-tn-chennai-05
+    region: in-tn-chennai
+    from: { name: 'Perungudi', at: [80.244, 12.965] }
+    to: { name: 'Thoraipakkam', at: [80.229, 12.94] }
+  - id: tune-in-tn-chennai-06
+    region: in-tn-chennai
+    from: { name: 'Tondiarpet', at: [80.288, 13.126] }
+    to: { name: 'Royapuram', at: [80.295, 13.113] }
+  - id: tune-in-tn-chennai-07
+    region: in-tn-chennai
+    from: { name: 'Villivakkam', at: [80.208, 13.108] }
+    to: { name: 'Kolathur', at: [80.214, 13.124] }
+  - id: tune-in-tn-chennai-08
+    region: in-tn-chennai
+    from: { name: 'Medavakkam', at: [80.192, 12.918] }
+    to: { name: 'Pallikaranai', at: [80.213, 12.935] }
+  - id: tune-in-tn-chennai-09
+    region: in-tn-chennai
+    from: { name: 'Ashok Nagar', at: [80.211, 13.037] }
+    to: { name: 'Guindy', at: [80.22, 13.01] }
+  - id: tune-in-tn-chennai-10
+    region: in-tn-chennai
+    from: { name: 'Mogappair', at: [80.175, 13.083] }
+    to: { name: 'Ambattur', at: [80.154, 13.114] }
+  - id: tune-in-tn-chennai-11
+    region: in-tn-chennai
+    from: { name: 'Ambattur', at: [80.154, 13.114] }
+    to: { name: 'Adyar', at: [80.257, 13.006] }
+  - id: tune-in-tn-chennai-12
+    region: in-tn-chennai
+    from: { name: 'Tambaram', at: [80.117, 12.925] }
+    to: { name: 'Anna Nagar', at: [80.21, 13.085] }
