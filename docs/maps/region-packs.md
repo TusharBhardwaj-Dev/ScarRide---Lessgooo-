@@ -54,16 +54,19 @@ A region gets public transport only from its operators' own GTFS files, listed i
 3. **Build:** `node infra/transit/build-transit.mjs <region>`. It:
    - checks each feed with MobilityData's GTFS validator (report in `data/transit/validation/<region>/<feed>/`);
    - writes `packs/<region>/<version>/transit.yaml`, with source, dates, counts, fares and quality;
-   - builds the OpenTripPlanner graph in `data/otp/<region>/` (Docker, about 3 GB of memory while building).
-4. **Run:** start OTP on the graph and name it in the API's `OTP_URLS`, for example:
+   - builds the engine data (Docker): an OpenTripPlanner graph in `data/otp/<region>/` (about 3 GB of memory while building), or, for a region with `engine: motis`, a MOTIS dataset in the Docker volume `scarride-motis-<region>`.
+4. **Run:** start the region's engine and name it in the API's `OTP_URLS` or `MOTIS_URLS` (never both), for example:
 
    ```
    docker run -d --name scarride-otp-hyd -p 8081:8080 -v "<repo>/data/otp/in-tg-hyderabad:/var/opentripplanner" opentripplanner/opentripplanner:2.10.0 --load --serve
    OTP_URLS="in-tg-hyderabad=http://localhost:8081"
+
+   docker run -d --name scarride-motis-delhi -p 8083:8080 -v scarride-motis-in-dl-ncr:/data -w /data --entrypoint /motis ghcr.io/motis-project/motis:2.11.4 server /data/data
+   MOTIS_URLS="in-dl-ncr=http://localhost:8083"
    ```
 
 5. **Check:** `/coverage` lists the feed with its date and quality badge, and a trip in that city shows Scheduled times and the feed's attribution.
 
 The engine test uses a small made-up feed (`infra/transit/fixture-gtfs/`, built with `--fixture`). Its agency says it is not a real service, and it is never put in a pack.
 
-Refresh: download the new feed, re-run the build (bump the pack version if the region's other files change), restart that region's OTP, and add a line to the Trust center's change log.
+Refresh: download the new feed, re-run the build (bump the pack version if the region's other files change), restart that region's engine, re-run `bench/transit/run-transit.mjs <region>`, and add a line to the Trust center's change log.

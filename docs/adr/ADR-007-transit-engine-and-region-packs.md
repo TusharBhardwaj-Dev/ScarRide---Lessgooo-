@@ -9,16 +9,26 @@ Phase 4 adds metro, bus and rapid-rail options (brief R2, R19). ADR-003 picked O
 
 ## Decision
 
-1. **Engine:** OpenTripPlanner 2.10.0, one container per region, reached through its GTFS GraphQL API (`planConnection`). The API names each region's engine in `OTP_URLS` (`region=url,…`). A region uses the engine only when its timetable pack exists (`packs/<region>/<version>/transit.yaml`) **and** a URL is set. Otherwise it gets `coverage: no-timetables`. If OTP is too slow (p95 over 800 ms on the 50-trip test), MOTIS is the planned alternative.
+1. **Engine, chosen per region.** One container per region, behind one `TransitProvider` interface:
+   - **OpenTripPlanner 2.10.0** is the default, reached through its GTFS GraphQL API (`planConnection`) and named in `OTP_URLS` (`region=url,…`). Hyderabad uses it (p95 199 ms).
+   - **MOTIS 2.11.4** (MIT licence) is used where OpenTripPlanner misses the speed gate, reached through its REST API (`/api/v5/plan`) and named in `MOTIS_URLS`. Delhi NCR uses it (`engine: motis` in `feeds.yaml`).
+   - Both adapters feed the same composer (`apps/api/src/transit/compose.ts`), so labels, fares and door-to-door parts are identical.
+   - A region in both lists stops the API at start-up. A region gets live options only when its pack has a feed in use **and** a URL is set; otherwise it gets `coverage: no-timetables`.
+
+   **Why MOTIS for Delhi:** the gate is p95 ≤ 800 ms on 50 trips. OpenTripPlanner took 2,267 ms on Delhi's 2,574 bus routes. Tighter search limits brought it to 708–743 ms, but then it returned nothing for a real trip (Anand Vihar to Ghaziabad). MOTIS takes 138 ms with a 45-minute walk limit, uses a quarter of the memory, and reaches the destination at the same time (median difference 0 min). All runs: [phase4-transit.md](../benchmarks/phase4-transit.md).
+
+   **MOTIS limits we accept:** its fare support is experimental, so the adapter never reads fares, and a region that needs fares from its file must stay on OpenTripPlanner for now. It also keeps searching into the next day, so the adapter drops options that leave more than 3 hours after the requested time (or arrive more than 3 hours before it).
 2. **Timetable packs** are built by `infra/transit/build-transit.mjs` from operator downloads listed in `infra/transit/feeds.yaml`:
    - Every feed is checked with MobilityData's GTFS validator. The report is kept under `data/transit/validation/`.
    - The feed gets a quality badge (good / fair / poor; rules on `/coverage`).
    - `transit.yaml` records publisher, licence, attribution, feed date, service dates, counts and whether fares are in the feed.
-   - A feed whose licence has not been read (`licenceReviewed: false`) is never built into a pack. Delhi's `LicenceAgreement1.0.pdf` must be read first.
-   - The raw GTFS and the OTP graph stay out of git.
+   - A feed whose licence has not been read (`licenceReviewed: false`) is never built into a pack.
+   - A feed whose own service dates have ended is listed as expired and not used, unless the owner sets `useExpired`. Delhi Metro's file ended on 2025-12-31, so it is off.
+   - Repairs to a feed (`fixes`) are recorded in `transit.yaml` and shown on `/coverage`, as the Delhi licence requires.
+   - The raw GTFS and the engine data stay out of git and out of `packs/`. The Delhi licence does not allow passing the data on by itself, so the API serves only map file types from `packs/`.
 3. **Labels:**
    - Timetable times: **Scheduled** (no live delays yet).
-   - Fares from the feed's GTFS fare files: **Official**. If a feed has no fares, the fare is **Not available** ("Fare not in the operator feed"), and that option is never ranked on money.
+   - Fares from the feed's GTFS fare files: **Official**. If a feed has no fares, or its fares disagree with the operator's own published fares (`faresDisagree`), the fare is **Not available**, and that option is never ranked on money. Today that is every feed. One ticket that covers several rides is counted once.
    - The door-to-door allowances (below): **Estimated**.
    - Totals: the weakest label of their parts.
    - Every result shows its source, attribution and timetable date.
@@ -36,6 +46,7 @@ Phase 4 adds metro, bus and rapid-rail options (brief R2, R19). ADR-003 picked O
 ## Consequences
 
 - Live public transport appears only after the owner downloads the operator files and the licence is reviewed. Until then Live says plainly that the city has no timetables.
-- Each region's OTP graph needs about 1–3 GB of memory. Only one or two regions can run on the dev machine at a time.
+- There are two engines to keep up to date. MOTIS needs about 0.6 GB for Delhi and OpenTripPlanner about 0.9 GB for Hyderabad, so both cities run on the dev machine together.
+- MOTIS data lives in a Docker volume, because its memory-mapped files fail on a Windows folder mounted into Docker.
 - The allowance figures are a simplification. The Trust center says so, and they can change without changing the API.
 - Acceptance is the pre-registered test in `docs/plan-phase4.md`: fares, first and last trains, headways and ride times against official sources, entered by hand in `bench/transit/<region>.yaml`.

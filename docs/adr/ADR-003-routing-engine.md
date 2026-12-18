@@ -19,7 +19,7 @@ Three layers, each behind a `geo-core` interface.
 
 ### 2. Transit routing
 
-- **OpenTripPlanner 2** as the first in-house transit engine, one instance or router per region pack, fed by GTFS + OSM, with GTFS-Realtime where a feed exists. OTP2 already implements multi-criteria Range RAPTOR, transfers, walking and GTFS fares.
+- **OpenTripPlanner 2** as the first in-house transit engine, one instance or router per region pack, fed by GTFS + OSM, with GTFS-Realtime where a feed exists. OTP2 already implements multi-criteria Range RAPTOR, transfers, walking and GTFS fares. *Update 2026-12-18: Delhi NCR uses MOTIS instead, because OpenTripPlanner missed the speed gate there (ADR-007).*
 - Profile G transit is used as a **comparison baseline** in tests, and as a source only when Profile G is active for that session.
 - **Benchmark gate (Phase 4):** if OTP2 misses p95 < 800 ms on the region test set, or cannot model Indian fare rules we need, we evaluate **MOTIS** (fast, intermodal, open source) or an in-house RAPTOR. Decision recorded in a follow-up ADR with numbers.
 

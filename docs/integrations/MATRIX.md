@@ -71,13 +71,14 @@ No city is assumed. Each region pack lists its own sources (see `docs/data-pack-
 
 | Source | Data | Format | Licence to verify | Status |
 |---|---|---|---|---|
-| Delhi Transport Stack (delhi.transportstack.in) | DMRC metro, DTC and cluster buses (with fares), NCRTC rapid rail, metro gate locations | GTFS | Listed as Open and free; per-dataset `LicenceAgreement1.0.pdf` **not yet read**; registration required (owner) | `chosen, licence pending` (Phase 4, ADR-007) |
-| Hyderabad Metro Rail (HMRL) | Metro schedules | GTFS | Free, commercial use allowed; attribution "Contains data provided by Hyderabad Metro Rail Ltd."; download via the operator's form (owner) | `chosen` (Phase 4, ADR-007) |
+| Delhi Transport Stack (delhi.transportstack.in) | **In use:** DTC and cluster buses (dated 2026-11-13), NCRTC Namo Bharat (dated 2024-12-02, 7 of 16 stations served). **Not in use:** DMRC metro, whose service dates ended 2025-12-31. Metro gate locations kept for Phase 5. No file has fares | GTFS | Licence 1.0, read 2026-12-18: free, app use and derivatives allowed, attribution required, changes must be stated, data not passed on by itself, defects to be reported, no logos | `in use` (Phase 4, ADR-007) |
+| Hyderabad Metro Rail (HMRL) | Metro schedules (dated 2026-12-01). Fares in the file disagree with the operator's calculator, so they are not shown | GTFS | Free, commercial use allowed; attribution "Contains data provided by Hyderabad Metro Rail Ltd."; download via the operator's form (owner) | `in use` (Phase 4, ADR-007) |
 | DMRC hourly footfall | Station entries/exits by hour | CSV | Approval-based (owner may apply) | `candidate` (crowd levels) |
 | Kochi Metro (KMRL) | Metro schedules | GTFS | Attribution "Contains data provided by Kochi Metro Rail Limited"; check the feed is current | `candidate` (optional Phase 4 region) |
 | BMTC / BMRCL (Bengaluru) | Bus and metro schedules | GTFS (verify availability) | No official open GTFS found (Dec 2026) | `not available` |
 | Other operators (Mumbai, Chennai, Kolkata, Pune, Ahmedabad, Lucknow, …) | Varies | GTFS where published; otherwise OSM relations | Per operator. Mumbai and Chennai: no official open GTFS found (Dec 2026); Chennai community feeds are partly taken from operator apps, so they are ruled out | `candidate` |
-| OpenTripPlanner 2.10 | Public transport routing engine (self-hosted) | Software | LGPL-3.0 | `chosen` (ADR-007) |
+| OpenTripPlanner 2.10 | Public transport routing engine (self-hosted), Hyderabad | Software | LGPL-3.0 | `chosen` (ADR-007) |
+| MOTIS 2.11.4 | Public transport routing engine (self-hosted), Delhi NCR | Software | MIT | `chosen` (ADR-007) |
 | MobilityData GTFS validator | Feed checks for the quality badge | Software | Apache-2.0 | `chosen` (ADR-007) |
 | data.gov.in | Some transport datasets | CSV/JSON | Government Open Data Licence – India (verify per dataset) | `candidate` |
 | OpenStreetMap | Metro lines, stations, entrances (`railway=subway_entrance`), indoor where mapped | OSM | ODbL | `candidate` |
