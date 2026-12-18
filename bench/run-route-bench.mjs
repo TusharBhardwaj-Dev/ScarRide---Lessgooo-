@@ -24,6 +24,31 @@ const { parse } = require('yaml');
 
 const args = new Set(process.argv.slice(2));
 const google = args.has('--google');
+
+/**
+ * How the last run ended, in bench/last-run.txt (git-ignored), so it can be checked
+ * without looking at the terminal where the key was typed. Never contains the key.
+ */
+async function note(status) {
+  const key = process.env.GOOGLE_MAPS_SERVER_KEY ?? '';
+  const safe = (t) => (key ? String(t).split(key).join('[key]') : String(t));
+  writeFileSync(
+    join(root, 'bench/last-run.txt'),
+    [
+      `time: ${new Date().toISOString()}`,
+      `reference: ${google ? 'google' : 'osrm'}`,
+      `google key set: ${key ? 'yes' : 'no'}`,
+      `google calls made: ${googleCalls}`,
+      `status: ${safe(status)}`,
+      '',
+    ].join('\n'),
+  );
+}
+process.on('uncaughtException', async (e) => {
+  await note(`crashed: ${e.message}`);
+  console.error(e);
+  process.exit(1);
+});
 const VALHALLA = process.env.VALHALLA_URL ?? 'http://localhost:8002';
 const OSRM = process.env.OSRM_URL ?? 'http://localhost:5000';
 const MAX_GOOGLE = Number(process.env.BENCH_GOOGLE_MAX_CALLS ?? 80);
@@ -130,11 +155,13 @@ if (google) {
     console.error(
       `Valhalla is not answering at ${VALHALLA}; start it first (docs/maps/routing-services.md).`,
     );
+    await note(`stopped: Valhalla not answering at ${VALHALLA}`);
     process.exit(1);
   }
 }
 
 const rows = [];
+await note('started');
 for (const r of routes) {
   const [ours, ref] = await Promise.all([
     valhalla(r).catch((e) => ({ ok: false, error: e.message })),
@@ -148,6 +175,7 @@ for (const r of routes) {
     console.error(
       'Nothing was written. Check the key, that the Routes API is enabled, and quotas.',
     );
+    await note(`stopped: Google refused the first 3 requests: ${rows[0]?.ref.error}`);
     process.exit(1);
   }
 }
@@ -263,4 +291,5 @@ console.log(
   checks.map((c) => `${c[3] ? 'PASS' : 'FAIL'}  ${c[0]}: ${c[1]} (need ${c[2]})`).join('\n'),
 );
 console.log(`Report: ${out}`);
+await note(`finished: ${checks.every((c) => c[3]) ? 'PASS' : 'FAIL'}, report ${out}`);
 process.exitCode = checks.every((c) => c[3]) ? 0 : 1;
