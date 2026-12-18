@@ -1,6 +1,6 @@
 # ScarRide - Lessgooo! — Phase 5 plan: metro guidance and live tracking
 
-Date: 2026-12-18 · Status: **awaiting owner approval** · Brief: [BRIEF.md](BRIEF.md) §12
+Date: 2026-12-18 · Status: **approved by the owner on 2026-12-18** (a rider is available; phone by USB cable, option A; test recordings handled as in section 5) · Brief: [BRIEF.md](BRIEF.md) §12
 
 > **Phase 5, Metro guidance and live tracking.** First-timer mode (R1), animated preview, GPS tracking, interchange prompts, offline cache (R9), accessibility routing (R14), voice (R15). *Accept:* field-tested on real metro trips with an interchange.
 

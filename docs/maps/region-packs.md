@@ -54,6 +54,8 @@ A region gets public transport only from its operators' own GTFS files, listed i
 3. **Build:** `node infra/transit/build-transit.mjs <region>`. It:
    - checks each feed with MobilityData's GTFS validator (report in `data/transit/validation/<region>/<feed>/`);
    - writes `packs/<region>/<version>/transit.yaml`, with source, dates, counts, fares and quality;
+   - writes `stations.yaml` (platforms and entrances, shown at `/metro`) when the feed has `stationGuides: true`. Set this only if the licence allows passing the data on;
+   - applies the feed's `fixes`, such as leaving out trains after the operator's published last train, and stops if a last-train rule no longer matches anything;
    - builds `fares.yaml` next to it from the hand-typed `packs/<region>/fares/<feed>.yaml`, and stops if a zone fare does not fit the track distance;
    - builds the engine data (Docker): an OpenTripPlanner graph in `data/otp/<region>/` (about 3 GB of memory while building), or, for a region with `engine: motis`, a MOTIS dataset in the Docker volume `scarride-motis-<region>`.
 4. **Run:** start the region's engine and name it in the API's `OTP_URLS` or `MOTIS_URLS` (never both), for example:

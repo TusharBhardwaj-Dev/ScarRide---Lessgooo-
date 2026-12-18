@@ -1,0 +1,37 @@
+# ADR-008: Metro guidance and on-phone tracking
+
+- Status: Accepted for the station guides, last-train rule and test recorder. **Open** for live tracking, which waits for the first outing
+- Date: 2026-12-18
+
+## Context
+
+Phase 5 guides a first-time rider through a Hyderabad Metro trip, using GPS and without needing mobile data. The plan is in [plan-phase5.md](../plan-phase5.md). Three facts limit the design:
+
+- Browsers give a page no position while the screen is off or another app is open.
+- The operator's file lists entrances and platforms, but not whether a lift reaches the platform, which level to change on, or what the signs say.
+- A rider's movements are personal data.
+
+## Decision
+
+1. **Station guides come only from the operator's file.** `infra/transit/stations.mjs` builds `stations.yaml` in the region pack for feeds with `stationGuides: true`. The schema requires the source, attribution and feed date. An entrance name that cannot be read stops the build.
+2. **Doubtful positions are marked, not repaired.**
+   - *Shared position:* two different station arms have exactly the same coordinates. 18 positions are shared this way, which affects 98 of the 531 entrances, at 13 stations.
+   - *Far from station:* more than 200 m from the station centre (17 entrances). Some may be real walkways.
+   - `/metro` shows "position not certain" for both.
+3. **Platforms are matched by exact stop id.** A trip shows a platform number only when the guide has that stop. It is never guessed. A terminal platform where trains only arrive is not listed as a boarding platform.
+4. **Lifts are described as "lift at this entrance", never "step-free"**, until someone has checked the station. The page states this limit.
+5. **Last trains follow the operator's published time.** The file has five Green Line trains that start after the published last train of 23:35 (with 1 minute of tolerance). They are left out of the trip planner. The rule is recorded in `transit.yaml` and shown on `/coverage`. If it stops matching any train, the build fails, so a corrected file is noticed.
+6. **Tracking runs on the phone.** No position is sent to our server. The test recorder stores rides in the browser's own database, and only the tester can download a file.
+7. **The recorder is kept out of the public app.** `/test-ride` exists only with `RIDE_RECORDER=1`. The app refuses to start with it on a production or staging deployment.
+8. **Files are trimmed before they leave the phone:** nothing before the entrance tap or after the exit tap, or 200 m at an end without a tap (`trimRide`, with tests).
+9. **The phone gets the test app by USB** port forwarding (option A). The page saves itself on the phone, so it opens without the computer.
+
+## Decided after the first outing
+
+How position, speed and timetable are combined to tell walking, waiting, riding and changing apart, and when a position becomes **Estimated**. The marks for going ahead were fixed first, in [outing-1.md](../field-test/outing-1.md).
+
+## Consequences
+
+- Full guidance covers Hyderabad Metro only. Delhi's licence does not allow passing the data on by itself, and Delhi Metro's timetable has expired.
+- Prompts with the phone locked in a pocket are impossible in a website. They would need a native app.
+- Opening offline was tested with a desktop browser set to phone size. A real phone is tested in part 1 of the outing guide.
