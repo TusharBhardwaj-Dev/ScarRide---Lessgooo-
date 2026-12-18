@@ -16,7 +16,12 @@ import {
 
 describe('resolveRuntime', () => {
   it('defaults to live mode in dev', () => {
-    expect(resolveRuntime({})).toEqual({ appMode: 'live', deployEnv: 'dev', devAuthStub: true });
+    expect(resolveRuntime({})).toEqual({
+      appMode: 'live',
+      deployEnv: 'dev',
+      devAuthStub: true,
+      rideRecorder: false,
+    });
   });
   it('allows demo on a demo deployment', () => {
     expect(resolveRuntime({ APP_MODE: 'demo', DEPLOY_ENV: 'demo' }).appMode).toBe('demo');
@@ -28,6 +33,10 @@ describe('resolveRuntime', () => {
     expect(() => resolveRuntime({ AUTH_DEV_STUB: '1', DEPLOY_ENV: 'production' })).toThrow(
       /AUTH_DEV_STUB/,
     );
+  });
+  it('refuses the test ride recorder in production and staging', () => {
+    for (const DEPLOY_ENV of ['production', 'staging'])
+      expect(() => resolveRuntime({ RIDE_RECORDER: '1', DEPLOY_ENV })).toThrow(/RIDE_RECORDER/);
   });
   it('production has no sign-in stub by default', () => {
     expect(resolveRuntime({ DEPLOY_ENV: 'production' }).devAuthStub).toBe(false);

@@ -22,7 +22,8 @@
     "draftNotice": "Draft. Legal review pending.",
     "adminMaps": "Map status",
     "coverage": "Coverage",
-    "trust": "Trust center"
+    "trust": "Trust center",
+    "metro": "Metro guide"
   },
   "theme": {
     "toDark": "Switch to dark theme",
@@ -351,7 +352,9 @@
     "allowanceNote": "Time inside stations and buying a ticket are ScarRide allowances, not timetable figures.",
     "howComputed": "How these times are worked out",
     "fareIncluded": "same ticket",
-    "missingOperator": "Not included: {operator}. Its published timetable ended on {date}, so a faster trip may exist."
+    "missingOperator": "Not included: {operator}. Its published timetable ended on {date}, so a faster trip may exist.",
+    "stepPlatform": "Platform {platform}",
+    "stationGuide": "{stop} station guide"
   },
   "coverage": {
     "title": "Coverage",
@@ -430,9 +433,89 @@
     },
     "changes": {
       "title": "Change log",
+      "2026-12-18-guides": "Station guides added for Hyderabad Metro: platforms by direction, and entrances with stairs, escalator or lift. Green Line trains after the operator's published last train are no longer offered.",
       "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, Delhi NCR buses and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
       "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
       "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi NCR, Mumbai, Bengaluru and Chennai."
     }
+  },
+  "metro": {
+    "title": "Metro guide",
+    "intro": "Platforms and entrances for each station, from the operator's own file.",
+    "unavailable": "Station guides can't be loaded right now. Try again in a moment.",
+    "none": "No station guides are available yet.",
+    "dated": "File dated {date}.",
+    "limitLift": "Lifts are listed at the entrance only. The operator's file doesn't say whether a lift reaches the platform or is working today.",
+    "limitPosition": "Some entrance positions in the file look wrong. They are marked below: follow the signs at the station.",
+    "filter": "Find a station",
+    "count": "{count, plural, =0 {No stations match} one {# station} other {# stations}}",
+    "platforms": "Platforms",
+    "platform": "Platform {platform}: {line} towards {towards}",
+    "platformEither": "Platforms {platform}: {line} towards {towards}. It depends on the train.",
+    "entrances": "Entrances and exits",
+    "arm": "Arm {arm}",
+    "kind": {
+      "lift": "lift",
+      "escalator": "escalator",
+      "stairs": "stairs"
+    },
+    "doubt": "position not certain",
+    "otherCities": "Other cities have no station guide yet.",
+    "coverageLink": "See what each city has"
+  },
+  "testRide": {
+    "title": "Test ride recorder",
+    "intro": "For ScarRide test rides. Your position is stored on this phone only. Nothing is sent.",
+    "checkTitle": "1. Check this phone",
+    "checkBody": "Do this at home, while the phone is connected to the computer.",
+    "checkButton": "Check this phone",
+    "check": {
+      "gps": "Location",
+      "offline": "Saved to open without a connection",
+      "screen": "Screen can stay on",
+      "voiceEn": "English voice on the phone",
+      "voiceHi": "Hindi voice on the phone",
+      "vibration": "Vibration"
+    },
+    "state": {
+      "unknown": "not checked",
+      "checking": "checking…",
+      "yes": "yes",
+      "no": "no"
+    },
+    "recordTitle": "2. Record a ride",
+    "recordBody": "Start at the station entrance and stop at the exit.",
+    "rideLabel": "Which ride?",
+    "ride": {
+      "1": "Ride 1: Begumpet to Nampally, change at Ameerpet",
+      "2": "Ride 2: Nampally to RTC Cross Roads, change at Mahatma Gandhi Bus Station",
+      "3": "Ride 3: RTC Cross Roads to Begumpet, change at Parade Ground",
+      "other": "Another ride"
+    },
+    "start": "Start recording",
+    "gpsWaiting": "Waiting for GPS…",
+    "gpsWeak": "GPS is weak. Last position {seconds} s ago.",
+    "gpsGood": "GPS is working, to within {m} m",
+    "points": "{count, plural, one {# position} other {# positions}} recorded",
+    "keepOpen": "Keep this page open and the screen on. With the screen off, nothing is recorded.",
+    "marksLabel": "Tap as it happens",
+    "mark": {
+      "entrance": "At the entrance",
+      "platform": "On the platform",
+      "train-left": "Train has left",
+      "station-stop": "Train stopped at a station",
+      "got-off": "Got off the train",
+      "exit": "At the exit"
+    },
+    "marked": "Noted: {mark}",
+    "stop": "Stop recording",
+    "savedTitle": "3. Saved rides",
+    "savedBody": "The downloaded file leaves out your way to and from the station.",
+    "none": "No rides saved yet.",
+    "resume": "Continue recording",
+    "download": "Download file",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this ride from the phone? This cannot be undone.",
+    "storageFailed": "This browser can't save rides. Leave private browsing, or free some space, then reload."
   }
 }

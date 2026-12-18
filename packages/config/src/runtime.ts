@@ -14,6 +14,8 @@ export interface Runtime {
   deployEnv: DeployEnv;
   /** Dev-only sign-in stub; never allowed in production or staging. */
   devAuthStub: boolean;
+  /** The GPS ride recorder for field tests (Phase 5). Never in production or staging. */
+  rideRecorder: boolean;
 }
 
 export class ConfigError extends Error {
@@ -47,9 +49,16 @@ export function resolveRuntime(env: Record<string, string | undefined> = process
       `Refusing to start: AUTH_DEV_STUB=1 is not allowed when DEPLOY_ENV=${deployEnv.data}.`,
     );
   }
+  const rideRecorder = env.RIDE_RECORDER === '1';
+  if (rideRecorder && (deployEnv.data === 'production' || deployEnv.data === 'staging')) {
+    throw new ConfigError(
+      `Refusing to start: RIDE_RECORDER=1 is not allowed when DEPLOY_ENV=${deployEnv.data}.`,
+    );
+  }
   return {
     appMode: appMode.data,
     deployEnv: deployEnv.data,
     devAuthStub: stubRequested || deployEnv.data === 'dev',
+    rideRecorder,
   };
 }

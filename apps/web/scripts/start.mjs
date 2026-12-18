@@ -12,6 +12,8 @@ const env = {
   APP_MODE: mode,
   DEPLOY_ENV: process.env.DEPLOY_ENV ?? (mode === 'demo' ? 'demo' : 'test'),
   AUTH_DEV_STUB: process.env.AUTH_DEV_STUB ?? '1',
+  // Phase 5 test rides: the GPS recorder at /test-ride, on the Live test server only.
+  RIDE_RECORDER: process.env.RIDE_RECORDER ?? (mode === 'live' ? '1' : '0'),
   NEXT_TELEMETRY_DISABLED: '1',
   PUBLIC_API_URL: process.env.PUBLIC_API_URL ?? `http://localhost:${apiPort}`,
   ADMIN_API_URL: process.env.ADMIN_API_URL ?? `http://localhost:${apiPort}`,
