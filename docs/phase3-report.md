@@ -76,6 +76,24 @@ What it shows:
 
 **How Google data is kept:** per route, only our own figures and "within tolerance: yes/no". Differences appear only as medians over 20 routes, so no Google figure can be worked out from the report. The first version of this report listed each route's exact difference, which would have allowed that. It was corrected the same day, before any commit.
 
+### Calibration attempt from open data, 2026-12-18: no change
+
+You chose to calibrate from open city data rather than Google. Google's terms (§3.2.3(c)) forbid creating content from Google results, so the Google comparison can only measure, never tune.
+
+1. **City speed corrections: not applied.** The official figures found are peak-hour surveys of congested corridors:
+   - Mumbai: about 20 km/h peak, 27 km/h off-peak ([MCGM Comprehensive Mobility Plan](https://portal.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Roads%20and%20Traffic/Docs/CMP%20for%20Greater%20Mumbai/Executive%20Summary/Executive%20Summary.pdf)).
+   - Bengaluru: 11 km/h for private vehicles on major corridors ([CMP 2020](https://data.opencity.in/dataset/f905b8fa-1ee5-4b7d-929b-c9a41f18c2f0/resource/6c25f042-62e3-400a-bab6-f3daa9728991/download/58f2bd6c-2b93-4300-8a14-2929430dcc34.pdf)).
+   - Chennai: 17 km/h at peak (CUMTA CMP; only an unofficial copy was found).
+   - Delhi: no official figure found.
+
+   They come from different years and methods. Applied to whole trips, they would make every time far slower, including expressways, and move us further from a traffic-free reference.
+2. **Route choice: rule applied, no candidate qualified.** The rule was fixed and committed before measuring ([route-choice-tuning.md](benchmarks/route-choice-tuning.md)): 48 separate tuning routes, our own engine's figures only. Result ([route-choice-tuning-result.md](benchmarks/route-choice-tuning-result.md)):
+   - `use_distance` up to 0.4 barely changes routes.
+   - 0.5 cuts the typical detour from 7.2 % to 4.8 % at no time cost, but the worst 10 % stay 19.3 % longer than the shortest route (the rule needed 15 %).
+   - The setting stays at 0. The bar was not moved after seeing the result.
+
+Because nothing changed, a second Google run would repeat the first, so it was not requested.
+
 ## Tolls: what could be confirmed
 
 | Plaza | Fee | Source |
@@ -122,8 +140,8 @@ Zero axe WCAG 2.2 A/AA violations with results on screen. Live tests run against
 
 ## What you need to decide or provide
 
-1. **How to settle the acceptance test** (Google comparison done):
-   - **(a) Calibrate, then re-test (recommended).** Add a separate tuning set of about 40 routes. One Google run compares several Valhalla settings against the same Google answers, so extra settings cost no extra calls; the settings are less preference for big roads, and a city speed adjustment once we know which way we're off. Then re-run the unchanged 80-route test once with the chosen settings. That's two demo-key runs on different days, within the 100-a-day limit. The 80 test routes are never used for tuning.
-   - **(b) Accept as recorded**, with the shortfalls listed under risks.
+1. **How to settle the acceptance test** (Google comparison and open-data calibration done):
+   - **(a) Accept as recorded**, with the shortfalls listed under risks; routes stay labelled Estimated.
+   - **(b) Calibrate on real trips:** you (or people you choose) log a few dozen real drives (start, end, time taken), and I calibrate on those, then one final Google measurement. This stores location data, so it needs your explicit OK.
 2. **Tolls:** check whether tis.nhai.gov.in opens for you. If it does, I'll read the plaza pages there and enter the fees.
 3. **Open Phase 0 items still pending:** maskable icon (Q2), GitHub repo (Q4), Hindi reviewer (Q5).
