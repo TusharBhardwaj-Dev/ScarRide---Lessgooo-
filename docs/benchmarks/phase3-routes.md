@@ -1,6 +1,6 @@
 # Route benchmark: Valhalla vs OSRM
 
-Run 2026-12-17T18:19:28.463Z · 80 car routes in 4 cities · reference: OSRM car profile, same OSM data.
+Run 2026-12-18T04:40:09.756Z · 80 car routes in 4 cities · reference: OSRM car profile, same OSM data.
 Tolerances were fixed before the first run: [route-tolerance.md](route-tolerance.md).
 
 **Result: FAIL**
@@ -12,16 +12,16 @@ Tolerances were fixed before the first run: [route-tolerance.md](route-tolerance
 | Median distance Δ | 2.5 % | ≤ 5.0 % | yes |
 | Duration Δ ≤ 25.0 % | 11.3 % | ≥ 80.0 % | **no** |
 | Toll-road answer agrees | 91.3 % | ≥ 85.0 % | yes |
-| Valhalla p95 latency | 51 ms | ≤ 500 ms | yes |
+| Valhalla p95 latency | 97 ms | ≤ 500 ms | yes |
 
 ## By city
 
-| City | Routes | Median distance Δ | Median duration Δ | Toll answer agrees |
-|---|---|---|---|---|
-| in-dl-ncr | 20 | 1.5 % | 63.7 % | 19 / 20 |
-| in-mh-mumbai | 20 | 3.7 % | 67.2 % | 17 / 20 |
-| in-ka-bengaluru | 20 | 3.8 % | 76.8 % | 19 / 20 |
-| in-tn-chennai | 20 | 2.5 % | 87.0 % | 18 / 20 |
+| City | Routes | Median distance Δ | Median duration Δ | Our times vs reference (median) | Toll answer agrees |
+|---|---|---|---|---|---|
+| in-dl-ncr | 20 | 1.5 % | 63.7 % | 63.7 % longer | 19 / 20 |
+| in-mh-mumbai | 20 | 3.7 % | 67.2 % | 67.2 % longer | 17 / 20 |
+| in-ka-bengaluru | 20 | 3.8 % | 76.8 % | 76.8 % longer | 19 / 20 |
+| in-tn-chennai | 20 | 2.5 % | 87.0 % | 87.0 % longer | 18 / 20 |
 
 ## Every route
 

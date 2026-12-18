@@ -235,10 +235,12 @@ const refName = google
   : 'OSRM car profile, same OSM data';
 const byCity = {};
 for (const x of both) {
-  const c = (byCity[x.r.region] ??= { n: 0, d: [], t: [], toll: 0 });
+  const c = (byCity[x.r.region] ??= { n: 0, d: [], t: [], s: [], toll: 0 });
   c.n++;
   c.d.push(rel(x.ours.distanceM, x.ref.distanceM));
   c.t.push(rel(x.ours.durationS, x.ref.durationS));
+  // Signed: above 0 means our time is longer than the reference's (median only).
+  c.s.push((x.ours.durationS - x.ref.durationS) / x.ref.durationS);
   if (x.ours.toll === x.ref.toll) c.toll++;
 }
 
@@ -258,17 +260,18 @@ const lines = [
   '',
   '## By city',
   '',
-  '| City | Routes | Median distance Δ | Median duration Δ | Toll answer agrees |',
-  '|---|---|---|---|---|',
-  ...Object.entries(byCity).map(
-    ([k, c]) =>
-      `| ${k} | ${c.n} | ${pct(quantile(c.d, 0.5))} | ${pct(quantile(c.t, 0.5))} | ${c.toll} / ${c.n} |`,
-  ),
+  '| City | Routes | Median distance Δ | Median duration Δ | Our times vs reference (median) | Toll answer agrees |',
+  '|---|---|---|---|---|---|',
+  ...Object.entries(byCity).map(([k, c]) => {
+    const m = quantile(c.s, 0.5);
+    const dir = `${pct(Math.abs(m))} ${m > 0 ? 'longer' : 'shorter'}`;
+    return `| ${k} | ${c.n} | ${pct(quantile(c.d, 0.5))} | ${pct(quantile(c.t, 0.5))} | ${dir} | ${c.toll} / ${c.n} |`;
+  }),
   '',
   '## Every route',
   '',
   google
-    ? '| Route | From → To | Ours km | Ours min | Ours toll | Distance Δ | Duration Δ | Toll agrees |'
+    ? `| Route | From → To | Ours km | Ours min | Ours toll | Distance within ${pct(TOL.dist)} | Duration within ${pct(TOL.dur)} | Toll agrees |`
     : '| Route | From → To | Ours km | Ref km | Ours min | Ref min | Ours toll | Ref toll | Distance Δ | Duration Δ |',
   google ? '|---|---|---|---|---|---|---|---|' : '|---|---|---|---|---|---|---|---|---|---|',
   ...rows.map(({ r, ours, ref }) => {
@@ -278,12 +281,17 @@ const lines = [
     const flag = (d, t) => (d > t ? ` **${pct(d)}**` : ` ${pct(d)}`);
     const dd = flag(rel(ours.distanceM, ref.distanceM), TOL.dist);
     const dt = flag(rel(ours.durationS, ref.durationS), TOL.dur);
+    // Google rows keep only yes/no: an exact difference next to our value would let
+    // anyone work out Google's figure, which we must not store.
+    const within = (d, t) => (d <= t ? 'yes' : '**no**');
     return google
-      ? `| ${r.id} | ${name} | ${km(ours.distanceM)} | ${min(ours.durationS)} | ${ours.toll ? 'yes' : 'no'} |${dd} |${dt} | ${ours.toll === ref.toll ? 'yes' : '**no**'} |`
+      ? `| ${r.id} | ${name} | ${km(ours.distanceM)} | ${min(ours.durationS)} | ${ours.toll ? 'yes' : 'no'} | ${within(rel(ours.distanceM, ref.distanceM), TOL.dist)} | ${within(rel(ours.durationS, ref.durationS), TOL.dur)} | ${ours.toll === ref.toll ? 'yes' : '**no**'} |`
       : `| ${r.id} | ${name} | ${km(ours.distanceM)} | ${km(ref.distanceM)} | ${min(ours.durationS)} | ${min(ref.durationS)} | ${ours.toll ? 'yes' : 'no'} | ${ref.toll ? 'yes' : 'no'} |${dd} |${dt} |`;
   }),
   '',
-  google ? '_Google values are not stored; only the differences are kept._' : '',
+  google
+    ? '_Google values are not stored. Per route only "within tolerance" is kept; differences appear only as medians over 20 routes._'
+    : '',
 ];
 const out = join(root, `docs/benchmarks/phase3-routes${google ? '-google' : ''}.md`);
 writeFileSync(out, lines.join('\n'));

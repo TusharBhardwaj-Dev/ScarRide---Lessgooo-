@@ -2,7 +2,7 @@
 
 Date: 2026-12-18. Brief: "Places, FROM/TO, traffic-aware routes, tolls and toll-free alternative, cost-vs-time slider (R7). *Accept:* routes match the provider within a documented tolerance on a multi-city test set."
 
-**Short version:** The planner works end to end in four cities: real place search, car, two-wheeler and walking routes, toll detection, the toll-free comparison, and the R7 slider. All of it carries Live, Official, Estimated or Demo labels. **The acceptance test does not pass yet.** Against OSRM (the open reference you chose for now), 4 of 6 pre-set checks pass, distance agreement is below the bar, and durations differ a lot. Google, the provider that would settle it, needs your key. Official toll fees could be confirmed for only one plaza.
+**Short version:** The planner works end to end in four cities: real place search, car, two-wheeler and walking routes, toll detection, the toll-free comparison, and the R7 slider. All of it carries Live, Official, Estimated or Demo labels. **The acceptance test does not pass yet.** Against Google (run 2026-12-18 with your demo key), 3 of 5 pre-set checks pass. Distance agreement (72.5 % within 10 %, need 90 %) and duration agreement (60 % within 20 %, need 80 %) are below the bar. Against OSRM, 4 of 6 pass. Official toll fees could be confirmed for only one plaza.
 
 ## What was built
 
@@ -41,7 +41,7 @@ Tolerances were written **before** the first run: [benchmarks/route-tolerance.md
 | Median distance difference | 2.5 % | ≤ 5 % | yes |
 | Duration within 25 % | 11.3 % of routes | ≥ 80 % | **no** |
 | Toll-road answer agrees | 91.3 % | ≥ 85 % | yes |
-| Valhalla p95 speed | 51 ms | ≤ 500 ms | yes |
+| Valhalla p95 speed | 51–97 ms (two runs) | ≤ 500 ms | yes |
 
 What the failures mean:
 
@@ -49,7 +49,32 @@ What the failures mean:
 2. **Distance:** most gaps over 10 % are Valhalla choosing faster, bigger roads where OSRM takes shorter streets. Examples: Outer Ring Road for BTM → Hennur (27 vs 17 km), the Sea Link for CSMT → Airport, the toll bypass for Tambaram → Poonamallee. These are reasonable fastest-route choices, but they count against the bar as written.
 3. **A real bug the benchmark caught, now fixed:** CSMT → Gateway of India came back as a 22 km car trip via the Elephanta ferry, because the stop snapped onto the ferry line at the jetty. Cars and two-wheelers now never use passenger ferries (unit test added). The route is now 2.3 km.
 
-**Google comparison:** `node bench/run-route-bench.mjs --google` is ready. It needs `GOOGLE_MAPS_SERVER_KEY` set by you, makes at most 80 calls (about 80 Routes "Essentials" requests), and stores only the differences, never Google's own figures. Not run.
+### Against Google (the provider), 2026-12-18: FAIL, 3 of 5 checks pass
+
+Run by the owner with a Google Maps Platform demo key (80 Compute Routes calls, no charge; the key was never seen by Claude or stored). Google's `staticDuration` (no live traffic) is the reference, so both sides are traffic-free. Full results: [benchmarks/phase3-routes-google.md](benchmarks/phase3-routes-google.md).
+
+| Check | Result | Required | Pass |
+|---|---|---|---|
+| Route found by both | 80 / 80 | 80 / 80 | yes |
+| Distance within 10 % | 72.5 % of routes | ≥ 90 % | **no** |
+| Duration within 20 % | 60.0 % of routes | ≥ 80 % | **no** |
+| Toll-road answer agrees | 90.0 % | ≥ 90 % | yes |
+| Valhalla p95 speed | 125 ms | ≤ 500 ms | yes |
+
+| City | Median distance difference | Median duration difference | Toll answer agrees |
+|---|---|---|---|
+| Delhi NCR | 3.2 % | 10.5 % | 17 / 20 |
+| Mumbai | 5.0 % | 27.4 % | 18 / 20 |
+| Bengaluru | 4.2 % | 19.6 % | 19 / 20 |
+| Chennai | 2.9 % | 12.5 % | 18 / 20 |
+
+What it shows:
+
+1. **Durations are much closer to Google than to OSRM** (60 % within 20 %, against 11 % within 25 % for OSRM). Delhi and Chennai are close, Mumbai is furthest off. The run did not record whether we are faster or slower than Google; the next run will (city medians only).
+2. **The distance misses follow one pattern:** our engine picks ring roads, expressways and toll bypasses even when they add a lot of distance (BTM → Hennur, Tambaram → Poonamallee, Noida Sector 62 → Pari Chowk, Ghatkopar → Chembur). Google's routes are shorter. Valhalla weighs big roads more heavily than Indian city traffic justifies.
+3. **Toll answers** agree on 72 of 80 routes, exactly at the bar.
+
+**How Google data is kept:** per route, only our own figures and "within tolerance: yes/no". Differences appear only as medians over 20 routes, so no Google figure can be worked out from the report. The first version of this report listed each route's exact difference, which would have allowed that. It was corrected the same day, before any commit.
 
 ## Tolls: what could be confirmed
 
@@ -86,8 +111,8 @@ Zero axe WCAG 2.2 A/AA violations with results on screen. Live tests run against
 
 ## Not done, deviations and risks
 
-- **Acceptance not met** (above). You decide how to close it; options are in the question below.
-- **Real Google not verified** (Places, Routes, toll prices): key and caps are yours to set.
+- **Acceptance not met** (above), against both OSRM and Google. You decide how to close it; options are below.
+- **Real Google only partly verified:** the benchmark called Compute Routes with your demo key. The app's own Google adapters (Places, Routes with traffic, toll prices) have not run against real Google. The demo key is for prototyping only (Google's terms forbid production use), so the app's Google caps stay at 0.
 - **Live traffic:** none on the open map, as designed. The brief's "traffic-aware routes" holds only on the Google profile.
 - **Toll fees are sparse:** one official fee. NHAI's site has to be reachable to go further.
 - **Two-wheeler** routes use Valhalla's motorcycle costing, which is not tuned for Indian two-wheelers. Not separately benchmarked.
@@ -97,9 +122,8 @@ Zero axe WCAG 2.2 A/AA violations with results on screen. Live tests run against
 
 ## What you need to decide or provide
 
-1. **How to settle the acceptance test:**
-   - **(a)** Add a Google key with a small Routes cap (for example 200 calls), then I run the Google comparison.
-   - **(b)** Calibrate Valhalla's speeds for Indian cities and re-run against OSRM.
-   - **(c)** Accept with the OSRM result as recorded.
+1. **How to settle the acceptance test** (Google comparison done):
+   - **(a) Calibrate, then re-test (recommended).** Add a separate tuning set of about 40 routes. One Google run compares several Valhalla settings against the same Google answers, so extra settings cost no extra calls; the settings are less preference for big roads, and a city speed adjustment once we know which way we're off. Then re-run the unchanged 80-route test once with the chosen settings. That's two demo-key runs on different days, within the 100-a-day limit. The 80 test routes are never used for tuning.
+   - **(b) Accept as recorded**, with the shortfalls listed under risks.
 2. **Tolls:** check whether tis.nhai.gov.in opens for you. If it does, I'll read the plaza pages there and enter the fees.
 3. **Open Phase 0 items still pending:** maskable icon (Q2), GitHub repo (Q4), Hindi reviewer (Q5).
