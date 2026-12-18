@@ -52,6 +52,7 @@ Then press **Stop recording**. Leave the station between rides, so that each rid
 
 - **Keep the page open and the screen on.** Nothing is recorded while the screen is off or another app is open. Hold the phone as you normally would.
 - Missed a tap? Carry on and don't tap late. A missing tap is better than a wrong one.
+- Leave the metro within 90 minutes of entering it, or within 30 minutes if you leave by the station where you entered. The same FAQ says a longer stay can mean a penalty.
 - If the page closes, open it again and press **Continue recording**.
 
 **Safety comes first.** Stay behind the platform line, don't look at the phone while walking or on stairs, and let a train go rather than rush. A skipped tap doesn't matter.
@@ -62,7 +63,7 @@ Then press **Stop recording**. Leave the station between rides, so that each rid
 - At each change: which level you go to, and what the signs say.
 - One lift at any station: does it reach the platform, or only the ticket level?
 
-Photos of signs help us check facts. They will not be shown in the app.
+**Do not take photos or videos.** The operator's [FAQ](https://ltmetro.com/faqs/) says both are strictly prohibited inside stations and trains. Write down what the signs say instead.
 
 ## Part 3. Afterwards
 
