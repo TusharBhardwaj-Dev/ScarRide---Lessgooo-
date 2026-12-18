@@ -4,12 +4,45 @@ region: in-dl-ncr
 feed: dtc
 checkedOn: 2026-12-18
 speedDay: '2026-12-21'
-fares: []
-faresReason: >-
-  No Delhi feed in use has fares: the bus and Namo Bharat files have no fare files, and the
-  Delhi Metro file (also without fares) is not used because its service dates ended on
-  2025-12-31. The app shows "Fare not available" for every Delhi trip, so it cannot match
-  any official fare.
+# Only Namo Bharat can be compared. DTC publishes no fare table on its website (checked
+# 2026-12-18: home page, services page), and the bus file does not say which buses have AC, so
+# bus fares stay "not available". Delhi Metro is not in use.
+railFeed: ncrtc
+sources:
+  fares:
+    url: https://namobharat.ncrtc.in/
+    what: 'Official "Fare Calculator", Standard class, one station pair at a time'
+    note: >-
+      The app's Namo Bharat fares were typed in from this same calculator, so this check shows
+      that they were entered and shown correctly; it is not an independent source.
+# Official name on the website -> station name in the feed, where they differ.
+names:
+  Modi Nagar South: Modinagar South
+  Modi Nagar North: Modinagar North
+fares:
+  - [Sahibabad, Ghaziabad, 30]
+  - [Sahibabad, Guldhar, 30]
+  - [Sahibabad, Duhai, 40]
+  - [Sahibabad, Murad Nagar, 60]
+  - [Sahibabad, Modi Nagar South, 80]
+  - [Sahibabad, Modi Nagar North, 90]
+  - [Ghaziabad, Guldhar, 20]
+  - [Ghaziabad, Duhai, 30]
+  - [Ghaziabad, Murad Nagar, 40]
+  - [Ghaziabad, Modi Nagar South, 60]
+  - [Ghaziabad, Modi Nagar North, 80]
+  - [Guldhar, Duhai, 20]
+  - [Guldhar, Murad Nagar, 30]
+  - [Guldhar, Modi Nagar South, 50]
+  - [Guldhar, Modi Nagar North, 60]
+  - [Duhai, Murad Nagar, 20]
+  - [Duhai, Modi Nagar South, 40]
+  - [Duhai, Modi Nagar North, 50]
+  - [Murad Nagar, Modi Nagar South, 20]
+  - [Murad Nagar, Modi Nagar North, 30]
+  - [Modi Nagar South, Modi Nagar North, 20]
+# The part of the region's network the fares check cannot cover.
+faresNotCovered: 'DTC and cluster buses: no official fare table found'
 firstLast: null
 firstLastReason: >-
   Delhi Metro is not in use (timetable expired). For DTC and cluster buses, no official
@@ -17,4 +50,26 @@ firstLastReason: >-
   the file covers only Sahibabad to Modinagar North, while the operator lists 23 stations;
   the operator's passenger site does not show line timings without its app.
 headways: null
-rideTimes: null
+# Minutes shown by the same calculator (the timetable file is a separate, independent source).
+rideTimes:
+  - [Sahibabad, Ghaziabad, 4]
+  - [Sahibabad, Guldhar, 7.5]
+  - [Sahibabad, Duhai, 11]
+  - [Sahibabad, Murad Nagar, 15.5]
+  - [Sahibabad, Modi Nagar South, 20]
+  - [Sahibabad, Modi Nagar North, 23.5]
+  - [Ghaziabad, Guldhar, 3.5]
+  - [Ghaziabad, Duhai, 7]
+  - [Ghaziabad, Murad Nagar, 11.5]
+  - [Ghaziabad, Modi Nagar South, 16]
+  - [Ghaziabad, Modi Nagar North, 19.5]
+  - [Guldhar, Duhai, 3.5]
+  - [Guldhar, Murad Nagar, 8]
+  - [Guldhar, Modi Nagar South, 12.5]
+  - [Guldhar, Modi Nagar North, 16]
+  - [Duhai, Murad Nagar, 4.5]
+  - [Duhai, Modi Nagar South, 9]
+  - [Duhai, Modi Nagar North, 12.5]
+  - [Murad Nagar, Modi Nagar South, 4.5]
+  - [Murad Nagar, Modi Nagar North, 8]
+  - [Modi Nagar South, Modi Nagar North, 3.5]

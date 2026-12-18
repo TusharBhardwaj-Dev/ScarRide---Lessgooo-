@@ -8,8 +8,9 @@
  *   - fares: what the Live API shows for each station pair (pass: 100 % equal);
  *   - first and last departures from each terminal, from the timetable the app uses
  *     (pass: within 1 min for >= 95 %);
+ *   - ride times, where the operator publishes them (pass: within max(2 min, 10 %) for >= 90 %);
  *   - planner speed: 50 station-to-station trips through the Live API (pass: p95 <= 800 ms).
- * Headway and ride-time checks run only if the references file has official values.
+ * The headway check runs only if the references file has official values.
  * Writes bench/transit/<region>-result.json; the report is written by hand from it.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -32,22 +33,30 @@ if (!region) {
 const ref = parse(readFileSync(join(root, 'bench/transit', `${region}.yaml`), 'utf8'));
 
 // --- the timetable the app uses -------------------------------------------------------
-const files = unzipSync(
-  new Uint8Array(readFileSync(join(root, 'data/transit/feeds', region, `${ref.feed}.zip`))),
-);
-const table = (n) => csv(strFromU8(files[n]));
+const readFeed = (feed) => {
+  const files = unzipSync(
+    new Uint8Array(readFileSync(join(root, 'data/transit/feeds', region, `${feed}.zip`))),
+  );
+  return (n) => csv(strFromU8(files[n]));
+};
+const table = readFeed(ref.feed);
 const stops = table('stops.txt');
 // Stations where the feed has them; otherwise every stop (bus feeds).
-const hasStations = stops.some((s) => s.location_type === '1');
-const stations = new Map(
-  stops
-    .filter((s) => (hasStations ? s.location_type === '1' : true))
-    .map((s) => [s.stop_name.toLowerCase(), s]),
-);
+const stationsIn = (rows) => {
+  const hasStations = rows.some((s) => s.location_type === '1');
+  return new Map(
+    rows
+      .filter((s) => (hasStations ? s.location_type === '1' : true))
+      .map((s) => [s.stop_name.toLowerCase(), s]),
+  );
+};
+const stations = stationsIn(stops);
+// Fares and ride times can be about another feed than the speed sample (Delhi NCR).
+const railStations = ref.railFeed ? stationsIn(readFeed(ref.railFeed)('stops.txt')) : stations;
 const parentOf = new Map(stops.map((s) => [s.stop_id, s.parent_station || s.stop_id]));
 const station = (officialName) => {
   const name = (ref.names?.[officialName] ?? officialName).toLowerCase();
-  const s = stations.get(name);
+  const s = railStations.get(name);
   if (!s) throw new Error(`No station "${officialName}" in the feed`);
   return s;
 };
@@ -68,7 +77,7 @@ async function session() {
   if (!r.ok) throw new Error(`map session: ${r.status}`);
   return (await r.json()).sessionId;
 }
-async function plan(sessionId, from, to, at) {
+async function plan(sessionId, from, to, at, modes = ['metro', 'bus', 'rail']) {
   const t0 = performance.now();
   const r = await fetch(`${api}/v1/transit/plan`, {
     method: 'POST',
@@ -78,7 +87,7 @@ async function plan(sessionId, from, to, at) {
       from: [Number(from.stop_lon), Number(from.stop_lat)],
       to: [Number(to.stop_lon), Number(to.stop_lat)],
       time: { type: 'depart', at },
-      modes: ['metro', 'bus', 'rail'],
+      modes,
     }),
   });
   const ms = performance.now() - t0;
@@ -88,44 +97,104 @@ async function plan(sessionId, from, to, at) {
   return { ms, body };
 }
 
-const result = { region, api, ranOn: new Date().toISOString(), checks: {} };
+const result = {
+  region,
+  api,
+  ranOn: new Date().toISOString(),
+  checks: {},
+};
 const sid = await session();
 
-// --- fares ----------------------------------------------------------------------------
-if (!ref.fares?.length) {
-  result.checks.fares = { pass: false, reason: ref.faresReason ?? 'No fares to compare.' };
-} else {
-  const rows = [];
-  for (const [a, b, official] of ref.fares) {
-    const from = station(a);
-    const to = station(b);
-    const { body } = await plan(sid, from, to, `${ref.speedDay}T10:00:00+05:30`);
-    // The option that rides from the first station to the last, without extra walking.
-    const its = body.itineraries ?? [];
-    const rides = (it) => it.legs.filter((l) => l.kind === 'ride');
-    const direct =
+// --- fares and ride times -------------------------------------------------------------
+const rides = (it) => it.legs.filter((l) => l.kind === 'ride');
+/** The option that rides from the first station to the last, without extra walking. */
+async function direct(a, b) {
+  const [from, to] = [station(a), station(b)];
+  const { body } = await plan(sid, from, to, `${ref.speedDay}T10:00:00+05:30`, ['metro', 'rail']);
+  const its = body.itineraries ?? [];
+  return {
+    it:
       its.find(
         (it) =>
           rides(it)[0]?.from.name === from.stop_name && rides(it).at(-1)?.to.name === to.stop_name,
-      ) ?? its[0];
-    const shown = direct?.fare?.value ?? null;
-    rows.push({
+      ) ?? null,
+    first: its[0] ?? null,
+  };
+}
+/** A few at a time: quick, without flooding the engine. */
+async function each(list, fn) {
+  const out = [];
+  for (let i = 0; i < list.length; i += 4)
+    out.push(...(await Promise.all(list.slice(i, i + 4).map(fn))));
+  return out;
+}
+for (const [check, list] of [
+  ['fares', ref.fares],
+  ['faresFresh', ref.faresFresh],
+  ['faresUnknown', ref.faresUnknown],
+]) {
+  if (!list?.length) {
+    if (check === 'fares')
+      result.checks.fares = { pass: false, reason: ref.faresReason ?? 'No fares to compare.' };
+    continue;
+  }
+  const rows = await each(list, async ([a, b, official]) => {
+    const { it, first } = await direct(a, b);
+    const shown = it?.fare?.value ?? null;
+    return {
       from: a,
       to: b,
       official,
       shown,
-      provenance: direct?.fare?.provenance ?? null,
-      rode: direct
-        ? rides(direct).map((l) => `${l.line.shortName}: ${l.from.name} -> ${l.to.name}`)
-        : [],
-      equal: shown === official,
-    });
-  }
+      provenance: it?.fare?.provenance ?? null,
+      rode: it ? rides(it).map((l) => `${l.line.shortName}: ${l.from.name} -> ${l.to.name}`) : [],
+      equal: it !== null && shown === official,
+      // The app may suggest a nearby station and a walk instead. That is another trip, so its
+      // fare is kept for the record but counted neither as equal nor as different.
+      ...(it || !first
+        ? {}
+        : {
+            notComparable: rides(first).map((l) => `${l.from.name} -> ${l.to.name}`),
+            fareOfSuggestedTrip: first.fare?.value ?? null,
+          }),
+    };
+  });
   const equal = rows.filter((r) => r.equal).length;
-  result.checks.fares = {
-    pass: equal === rows.length,
+  const notComparable = rows.filter((r) => r.notComparable).length;
+  result.checks[check] = {
+    // The acceptance sample itself must be equal on every pair, as set in the plan.
+    pass: equal === rows.length - (check === 'fares' ? 0 : notComparable),
+    notComparable,
     passMark: '100 % equal',
     equal,
+    total: rows.length,
+    ...(check === 'fares' && ref.faresNotCovered ? { notCovered: ref.faresNotCovered } : {}),
+    rows,
+  };
+}
+if (ref.rideTimes?.length) {
+  const rows = await each(ref.rideTimes, async ([a, b, official]) => {
+    const { it } = await direct(a, b);
+    const timetable = it
+      ? (Date.parse(rides(it).at(-1).arriveAt.value) - Date.parse(rides(it)[0].departAt.value)) /
+        60_000
+      : null;
+    const diffMin =
+      timetable === null ? null : Math.round(Math.abs(timetable - official) * 10) / 10;
+    return {
+      from: a,
+      to: b,
+      official,
+      timetable,
+      diffMin,
+      within: diffMin !== null && diffMin <= Math.max(2, official * 0.1),
+    };
+  });
+  const ok = rows.filter((r) => r.within).length;
+  result.checks.rideTimes = {
+    pass: ok / rows.length >= 0.9,
+    passMark: 'within max(2 min, 10 %) for >= 90 %',
+    within: ok,
     total: rows.length,
     rows,
   };
@@ -251,13 +320,15 @@ for (const [k, v] of Object.entries(result.checks))
     `${k.padEnd(10)} ${v.pass === null ? 'NOT RUN' : v.pass ? 'PASS' : 'FAIL'}  ${
       v.reason
         ? v.reason
-        : k === 'fares'
-          ? `${v.equal}/${v.total} equal`
+        : k.startsWith('fares')
+          ? `${v.equal}/${v.total} equal${v.notComparable ? `, ${v.notComparable} not comparable` : ''}${v.notCovered ? ` (not covered: ${v.notCovered})` : ''}`
           : k === 'firstLast'
             ? `${v.within}/${v.total} within 1 min`
-            : k === 'speed'
-              ? `p50 ${v.p50} ms, p95 ${v.p95} ms, max ${v.max} ms`
-              : v.reason
+            : k === 'rideTimes'
+              ? `${v.within}/${v.total} within max(2 min, 10 %)`
+              : k === 'speed'
+                ? `p50 ${v.p50} ms, p95 ${v.p95} ms, max ${v.max} ms`
+                : v.reason
     }`,
   );
 console.log(`wrote ${out}`);

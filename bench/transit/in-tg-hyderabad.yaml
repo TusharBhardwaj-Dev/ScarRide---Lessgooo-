@@ -27,6 +27,12 @@ names:
   Dilsukhnagar: Dilsukh Nagar
   Sultan Bazaar: Sultan Bazar
   Jubilee Hills Check Post: Jubilee Hills Checkpost
+  Irrum Manzil: Erra Manzil
+  Bharath Nagar: Bharat Nagar
+  RTC X Roads: RTC Cross Roads
+  Chikkadapally: Chikkadpally
+  S.R.Nagar: S. R. Nagar
+  Dr. B. R. Ambedkar Balanagar: Balanagar
 # [from, to, official fare in rupees]
 fares:
   - [Miyapur, Ameerpet, 47]
@@ -49,6 +55,39 @@ fares:
   - [Stadium, Paradise, 47]
   - [Malakpet, Chaitanyapuri, 28]
   - [L B Nagar, Raidurg, 69]
+# Second, independent sample, read after the fare table was built from the operator's notices.
+# The first 18 are a random draw (seed 20261218, weighted to the Green Line); the last 7 sit on
+# the edge of a distance zone. None of them was used to make the table.
+faresFresh:
+  - [Madhapur, Ameerpet, 37]
+  - [Uppal, Narayanaguda, 56]
+  - [JNTU College, Dr. B. R. Ambedkar Balanagar, 28]
+  - [Mettuguda, Peddamma Gudi, 51]
+  - [Miyapur, RTC X Roads, 65]
+  - [ESI Hospital, JBS Parade Ground, 37]
+  - [Madhapur, Musarambagh, 56]
+  - [Yusufguda, MG Bus Station, 47]
+  - [S.R.Nagar, Gandhi Bhavan, 37]
+  - [Sultan Bazaar, Nagole, 61]
+  - [Assembly, Durgam Cheruvu, 51]
+  - [Jubilee Hills Check Post, KPHB Colony, 51]
+  - [Erragadda, Yusufguda, 28]
+  - [JBS Parade Ground, Khairatabad, 47]
+  - [JBS Parade Ground, JNTU College, 56]
+  - [RTC X Roads, MG Bus Station, 17]
+  - [Chikkadapally, MG Bus Station, 17]
+  - [Musheerabad, MG Bus Station, 28]
+  - [Begumpet, MG Bus Station, 51]
+  - [Bharath Nagar, ESI Hospital, 17]
+  - [Chaitanyapuri, Raidurg, 65]
+  - [Chaitanyapuri, S.R.Nagar, 51]
+  - [Khairatabad, S.R.Nagar, 17]
+  - [Paradise, S.R.Nagar, 28]
+  - [L B Nagar, RTC X Roads, 51]
+# Pairs with no reliable official fare: the app must show "not available" (null), not a sum.
+faresUnknown:
+  - [Secunderabad West, Osmania Medical College, null]
+  - [Secunderabad West, Nampally, null]
 # Pairs the official calculator could not price (not counted, kept for the record).
 faresNotGiven:
   - [JBS Parade Ground, Secunderabad West, 'Secunderabad West has no value in the calculator list']
