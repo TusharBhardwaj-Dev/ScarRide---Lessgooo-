@@ -74,7 +74,7 @@ export interface CoverageFeed {
   serviceTo: string | null;
   routes: number;
   stops: number;
-  fares: 'in feed' | 'not in feed' | 'out of date';
+  fares: 'in feed' | 'not in feed' | 'out of date' | 'operator table';
   quality: 'good' | 'fair' | 'poor';
   validator: { errors: number; warnings: number };
   status: 'in use' | 'expired';

@@ -99,11 +99,14 @@ export default async function CoveragePage() {
                             </span>
                           </td>
                           <td className="py-2 pr-2">
-                            {feed.fares === 'in feed'
-                              ? t('faresOfficial')
-                              : feed.fares === 'out of date'
-                                ? t('faresOutOfDate')
-                                : t('faresMissing')}
+                            {t(
+                              {
+                                'in feed': 'faresOfficial',
+                                'operator table': 'faresTable',
+                                'out of date': 'faresOutOfDate',
+                                'not in feed': 'faresMissing',
+                              }[feed.fares],
+                            )}
                           </td>
                           <td className="py-2">
                             <span

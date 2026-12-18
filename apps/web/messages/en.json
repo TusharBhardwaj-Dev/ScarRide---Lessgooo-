@@ -374,6 +374,7 @@
     "dated": "Dated {date}",
     "validUntil": "Runs until {date}",
     "faresOfficial": "Official, in the timetable",
+    "faresTable": "Official, from the operator's published fares",
     "faresMissing": "Not in the timetable: shown as not available",
     "quality": {
       "good": "Good",
@@ -410,7 +411,7 @@
     },
     "fares": {
       "title": "Public transport fares",
-      "body": "A fare is labelled Official only when it comes from the operator's fare table and agrees with the operator's own published fares. No city passes that check today: the Delhi files have no fares, and the Hyderabad Metro file matched the operator's fare calculator on none of the 20 trips we checked. So public transport fares are shown as not available, and those options are never ranked as cheap. Check the fare with the operator."
+      "body": "A fare is labelled Official only when it comes from the operator's own published fares. Hyderabad Metro: the operator's current fares, checked against its fare calculator. Namo Bharat: Standard class fares from the operator's fare calculator. Both were last checked on 18 December 2026, so a later fare change may not show yet. Delhi buses: we found no official fare table, so the fare is shown as not available and those options are never ranked as cheap. A trip with one unknown fare has no total."
     },
     "door-to-door": {
       "title": "Door-to-door time",
@@ -429,7 +430,7 @@
     },
     "changes": {
       "title": "Change log",
-      "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, Delhi NCR buses and part of Namo Bharat. Fares are not shown yet. Coverage page added.",
+      "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, Delhi NCR buses and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
       "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
       "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi NCR, Mumbai, Bengaluru and Chennai."
     }

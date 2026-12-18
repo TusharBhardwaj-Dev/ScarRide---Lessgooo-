@@ -83,6 +83,18 @@ test('transit screenshots', async ({ page, appMode }, info) => {
   await result.scrollIntoViewIfNeeded();
   await shot('transit');
   await shot('transit-full', true);
+  if (appMode === 'live') {
+    // An official fare, on the part of the network the operator's file prices wrongly.
+    await page.goto('/');
+    await page.getByTestId('region-select').selectOption('in-tg-hyderabad');
+    await page.getByTestId('mode-transit').click();
+    await pick('from-input', 'RTC Cross Roads');
+    await pick('to-input', 'Osmania Medical College');
+    await page.getByTestId('find-routes').click();
+    await expect(result).toBeVisible({ timeout: 30_000 });
+    await result.scrollIntoViewIfNeeded();
+    await shot('hyderabad-fare');
+  }
   await page.goto('/coverage');
   await shot('coverage', true);
   await page.goto('/trust#door-to-door');

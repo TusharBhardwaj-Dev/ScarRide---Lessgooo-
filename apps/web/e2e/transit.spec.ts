@@ -26,8 +26,8 @@ test.describe('public transport', () => {
     await page.getByTestId('find-routes').click();
 
     if (appMode === 'live') {
-      // Live Delhi: official bus timetables. Times are Scheduled and, with no fares in the
-      // operator files, the fare is "not available", never a guess and never Demo.
+      // Live Delhi: official bus timetables. Times are Scheduled and, with no official bus
+      // fare table, the fare is "not available", never a guess and never Demo.
       const live = page.getByTestId('transit-card').first();
       await expect(live).toBeVisible({ timeout: 30_000 });
       const results = page.getByTestId('transit-results');
@@ -70,6 +70,38 @@ test.describe('public transport', () => {
     await first.locator('summary').click();
     await expect(first.getByTestId('transit-steps')).toContainText('Demo');
     await expectNoA11yViolations(page);
+  });
+
+  test('search and planning keep working when the map does not load', async ({ page, appMode }) => {
+    test.skip(appMode !== 'live', 'Demo tries the Google stand-in first');
+    test.setTimeout(60_000);
+    await page.route('**/*.pmtiles', (route) => route.abort());
+    await page.goto('/');
+    await expect(page.getByTestId('map-unavailable')).toBeVisible({ timeout: 40_000 });
+    await page.getByTestId('mode-transit').click();
+    await pick(page, 'from-input', 'Karol Bagh');
+    await pick(page, 'to-input', 'Connaught Place');
+    await page.getByTestId('find-routes').click();
+    await expect(page.getByTestId('transit-card').first()).toBeVisible({ timeout: 15_000 });
+  });
+
+  test("Hyderabad Metro shows the operator's own fare, labelled Official", async ({
+    page,
+    appMode,
+  }) => {
+    test.skip(appMode !== 'live', 'official fares exist only in Live');
+    await page.goto('/');
+    await page.getByTestId('region-select').selectOption('in-tg-hyderabad');
+    await page.getByTestId('mode-transit').click();
+    await pick(page, 'from-input', 'Miyapur metro');
+    await pick(page, 'to-input', 'Ameerpet metro');
+    await page.getByTestId('find-routes').click();
+    const card = page.getByTestId('transit-card').first();
+    await expect(card).toBeVisible({ timeout: 30_000 });
+    // Operator's fare calculator, 2026-12-18 (bench/transit/in-tg-hyderabad.yaml).
+    await expect(card).toContainText('₹47');
+    await expect(card.locator('[data-provenance="official"]').first()).toBeVisible();
+    await expect(card).not.toContainText('Fare not available');
   });
 });
 
