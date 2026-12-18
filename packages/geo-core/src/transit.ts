@@ -29,6 +29,33 @@ export interface TransitStopRef {
   platform?: string;
   /** Station code with a station guide, e.g. "AME". */
   station?: string;
+  /** Street entrance this walk uses, from the operator's file. */
+  entrance?: StationEntrance;
+}
+
+export interface StationEntrance {
+  /** The operator's name for one leg of the station, "A" to "F". */
+  arm: string;
+  kinds: ('lift' | 'escalator' | 'stairs')[];
+  location: LngLat;
+}
+
+export interface TurnBack {
+  /** Get off here. */
+  stop: string;
+  towards: string;
+  /** More than one when trains leave from either. */
+  platforms: string[];
+}
+
+/** For a missed stop or a train the wrong way. Parts the station guides can't answer are absent. */
+export interface RideHelp {
+  /** The first stop after boarding, so a rider can tell they are going the right way. */
+  firstStop: string;
+  /** The ride ends where the line ends, so the stop can't be missed. */
+  lastStation?: true;
+  missed?: TurnBack;
+  wrongWay?: TurnBack;
 }
 
 export interface TransitLine {
@@ -70,6 +97,7 @@ export type TransitLeg =
       fare?: Sourced<number>;
       /** This ride is covered by the ticket bought for an earlier ride (one fare across lines). */
       fareIncluded?: true;
+      help?: RideHelp;
     };
 
 /** R2: where the minutes go, door to door. Each part keeps its own label. */
@@ -85,9 +113,9 @@ export interface DoorToDoor {
 
 export interface TransitItinerary {
   id: string;
-  /** Leave the start point at. */
+  /** Leave the start point at: early enough to buy a ticket and reach the platform. */
   departAt: string;
-  /** Reach the destination at (timetable only, before in-station allowances). */
+  /** Reach the destination at. The time from departAt to here is doorToDoor.totalSec. */
   arriveAt: string;
   legs: TransitLeg[];
   transfers: number;

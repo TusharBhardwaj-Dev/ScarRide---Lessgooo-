@@ -1,0 +1,21 @@
+# Ticket and station rules shown in the trip guide, typed in from the operator's own page.
+# The Telangana government's HMRL took over from L&T in December 2026: check these again when
+# HMRL publishes its own rules.
+feed: hmrl
+publisher: L&T Metro Rail (Hyderabad) Ltd., the operator until December 2026
+url: https://ltmetro.com/faqs/
+checkedOn: 2026-12-18
+buy: [paper-qr, token, smart-card, phone]
+pay: [cash, card, upi]
+# "All tickets are valid only on the day of purchase."
+sameDayOnly: true
+# Minutes from entry to exit; longer can mean a penalty.
+exitWithinMin: 90
+sameStationExitWithinMin: 30
+# Going past the paid station: pay the difference at the exit station.
+overtravelPaysDifference: true
+# A lost token or paper ticket costs the highest fare plus this many rupees.
+lostTicketExtra: 50
+photography: false
+# "Elevators ... for easy access at all levels"
+liftsToAllLevels: true

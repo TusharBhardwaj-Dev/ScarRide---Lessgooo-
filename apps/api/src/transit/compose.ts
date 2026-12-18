@@ -1,5 +1,4 @@
 import {
-  doorToDoorTotal,
   totalFare,
   type Sourced,
   type TransitItinerary,
@@ -10,8 +9,10 @@ import {
   type TransitStopRef,
 } from '@scarride/geo-core';
 import type { FareTable } from '@scarride/config';
-import { ALLOWANCES, allowanceMethod } from './allowances.js';
+import { allowanceMethod } from './allowances.js';
 import { FareBook } from './fares.js';
+import type { StationBook } from './stations.js';
+import { timeTrip } from './times.js';
 
 /**
  * Turns an engine's answer into ScarRide itineraries. Shared by every engine adapter, so
@@ -69,8 +70,8 @@ export interface FeedOptions {
   fareGaps?: Record<string, string>;
   /** Operators' own fare tables. A feed with one never uses the engine's fares. */
   fareTables?: FareTable[];
-  /** Platform and station per feed-scoped stop id, from the pack's station guides. */
-  platforms?: Map<string, { platform: string; station: string }>;
+  /** The pack's station guides: platform numbers, and help after a missed stop. */
+  stations?: StationBook;
 }
 
 interface ComposerOptions extends FeedOptions {
@@ -96,7 +97,9 @@ export class ItineraryComposer {
     return {
       name: p.name,
       location: [p.lon, p.lat],
-      ...(p.stop?.gtfsId ? { id: p.stop.gtfsId, ...this.opts.platforms?.get(p.stop.gtfsId) } : {}),
+      ...(p.stop?.gtfsId
+        ? { id: p.stop.gtfsId, ...this.opts.stations?.platform(p.stop.gtfsId) }
+        : {}),
     };
   }
 
@@ -118,18 +121,13 @@ export class ItineraryComposer {
     const legs: TransitLeg[] = [];
     const ticketsSeen = new Set<string>();
     const rideFares: Sourced<number>[] = [];
-    let rideSec = 0;
-    let walkSec = 0;
-    let metroEntries = 0;
     const tickets = this.fareBook.tickets(
       it.legs.filter((l) => l.transitLeg),
       asOf,
     );
     for (const l of it.legs) {
       const geometry = { polyline: l.legGeometry?.points ?? '', precision: this.opts.precision };
-      const durSec = (Date.parse(l.end.scheduledTime) - Date.parse(l.start.scheduledTime)) / 1000;
       if (!l.transitLeg) {
-        walkSec += durSec;
         legs.push({
           kind: 'walk',
           from: this.place(l.from),
@@ -143,8 +141,6 @@ export class ItineraryComposer {
       }
       const mode = this.opts.mode(l.mode);
       if (!mode || !l.route) return null;
-      rideSec += durSec;
-      if (mode !== 'bus') metroEntries++;
       const feedId = l.route.gtfsId.split(':')[0] ?? '';
       const source = this.opts.sources.find((s) => s.id === feedId);
       const sched = (v: string): Sourced<string> => ({
@@ -164,25 +160,30 @@ export class ItineraryComposer {
           ? ticket
           : this.fare(l, feedId, source, asOf);
       if (fare) rideFares.push(fare);
+      const name = l.route.longName || l.route.shortName || 'Line';
+      const from = this.place(l.from);
+      const to = this.place(l.to);
+      const help = this.opts.stations?.help(name, from, to);
       legs.push({
         kind: 'ride',
         mode,
         line: {
-          name: l.route.longName || l.route.shortName || 'Line',
+          name,
           ...(l.route.shortName ? { shortName: l.route.shortName } : {}),
           ...(hex(l.route.color) ? { color: hex(l.route.color) } : {}),
           ...(hex(l.route.textColor) ? { textColor: hex(l.route.textColor) } : {}),
           operator: l.route.agency?.name ?? source?.publisher ?? feedId,
           ...(l.headsign ? { headsign: l.headsign } : {}),
         },
-        from: this.place(l.from),
-        to: this.place(l.to),
+        from,
+        to,
         departAt: sched(l.start.scheduledTime),
         arriveAt: sched(l.end.scheduledTime),
         intermediateStops: (l.intermediateStops ?? []).map((s) => s.name),
         distanceM: Math.round(l.distance),
         geometry,
         ...(fare ? { fare } : { fareIncluded: true as const }),
+        ...(help ? { help } : {}),
       });
     }
     if (!legs.some((l) => l.kind === 'ride')) return null;
@@ -203,19 +204,21 @@ export class ItineraryComposer {
     });
     return {
       id: `${this.opts.engine}-${index}-${Date.parse(it.start)}`,
-      departAt: it.start,
-      arriveAt: it.end,
-      legs,
+      ...timeTrip(legs, (part, v) =>
+        part === 'inStationSec'
+          ? allowance(v, 'inStation')
+          : part === 'ticketingSec'
+            ? allowance(v, 'ticketing')
+            : part === 'walkSec'
+              ? {
+                  ...timetable(v),
+                  provenance: 'estimated',
+                  source: 'Walking paths on OpenStreetMap',
+                }
+              : timetable(v),
+      ),
       transfers: it.numberOfTransfers,
-      walkDistanceM: Math.round(it.walkDistance),
       fare: totalFare(rideFares, asOf),
-      doorToDoor: doorToDoorTotal({
-        walkSec: timetable(walkSec),
-        inStationSec: allowance(metroEntries * ALLOWANCES.inStationSecPerStationRide, 'inStation'),
-        ticketingSec: allowance(metroEntries > 0 ? ALLOWANCES.ticketingSec : 0, 'ticketing'),
-        waitSec: timetable(it.waitingTime),
-        rideSec: timetable(rideSec),
-      }),
     };
   }
 

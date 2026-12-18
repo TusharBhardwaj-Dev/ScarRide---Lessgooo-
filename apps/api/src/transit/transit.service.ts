@@ -15,9 +15,13 @@ import {
   type Flags,
   type PackStations,
   type Region,
+  type TicketRules,
   type TransitManifest,
 } from '@scarride/config';
 import type { MapPlatformService } from '../maps/map-platform.service.js';
+import type { Walker } from '../routing/walker.js';
+import { useEntrances } from './entrances.js';
+import type { StationBook } from './stations.js';
 
 /**
  * Public transport answers for a map session's region (ADR-007).
@@ -44,6 +48,8 @@ export interface TransitResult {
   timetableDate?: string;
   /** Operators left out because their published timetable has ended, so riders are told. */
   missing?: { operator: string; endedOn: string }[];
+  /** The operators' ticket rules, for the trip guide. */
+  tickets?: TicketRules[];
 }
 
 export interface TransitDeps {
@@ -56,6 +62,10 @@ export interface TransitDeps {
   manifests: Map<string, TransitManifest>;
   /** Station guides per region, from packs that have a stations.yaml. */
   stations?: Map<string, PackStations>;
+  /** The same guides, ready for looking things up. */
+  books?: Map<string, StationBook>;
+  walker?: Walker;
+  tickets?: Map<string, TicketRules[]>;
   demo: (region: Region) => TransitProvider;
   now?: () => number;
 }
@@ -83,16 +93,12 @@ export function missingFrom(m: TransitManifest | undefined) {
   );
 }
 
-/** Stop id in the engine's answers -> platform number and station code. */
-export function platformsFrom(g: PackStations | undefined) {
-  return new Map(
-    (g?.stations ?? []).flatMap((s) =>
-      Object.entries(s.platforms).map(
-        ([stop, platform]) => [`${g?.feed}:${stop}`, { platform, station: s.id }] as const,
-      ),
-    ),
-  );
-}
+/** Most options shown for one trip. */
+const LIMIT = 5;
+/** Asked of a live engine, because options that can no longer be reached in time are dropped. */
+const ASK = LIMIT + 3;
+/** A minute either way is not worth losing an option for. */
+const SLACK_MS = 60_000;
 
 export class TransitService {
   private readonly limiter: RateLimiter;
@@ -174,18 +180,37 @@ export class TransitService {
       to: req.to,
       time,
       modes: req.modes,
-      limit: 5,
+      limit: mode === 'live' ? ASK : LIMIT,
     });
+    const book = this.deps.books?.get(s.region.id);
+    const timed =
+      mode === 'live' && book && this.deps.walker
+        ? await useEntrances(plan.itineraries, book, this.deps.walker)
+        : plan.itineraries;
+    const asked = Date.parse(time.at);
+    const itineraries = timed
+      .filter((it) =>
+        time.type === 'depart'
+          ? Date.parse(it.departAt) >= asked - SLACK_MS
+          : Date.parse(it.arriveAt) <= asked + SLACK_MS,
+      )
+      .slice(0, LIMIT);
+    const used = new Set(plan.sources.map((x) => x.id));
+    const tickets =
+      mode === 'live'
+        ? (this.deps.tickets?.get(s.region.id) ?? []).filter((r) => used.has(r.feed))
+        : [];
     const missing = mode === 'live' ? missingFrom(manifest) : [];
     const dates = plan.sources.map((x) => x.feedDate).sort();
     return {
       regionId: s.region.id,
       mode,
       coverage: 'timetables',
-      itineraries: plan.itineraries,
+      itineraries,
       sources: plan.sources,
       ...(mode === 'live' && dates[0] ? { timetableDate: dates[0] } : {}),
       ...(missing.length ? { missing } : {}),
+      ...(tickets.length ? { tickets } : {}),
     };
   }
 

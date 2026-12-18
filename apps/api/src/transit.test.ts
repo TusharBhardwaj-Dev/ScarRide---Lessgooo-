@@ -435,7 +435,9 @@ describe('MOTIS adapter', () => {
     expect(sent.get('maxPreTransitTime')).toBe('2700');
 
     const it0 = must(plan.itineraries[0]);
-    expect(it0.departAt).toBe('2026-12-18T10:01:00+05:30');
+    // The engine leaves at 10:01 and reaches the train as it departs. ScarRide leaves 6 min
+    // earlier: 2 for the ticket and 4 in the station.
+    expect(it0.departAt).toBe('2026-12-18T09:55:00+05:30');
     expect(it0.legs.map((l) => l.kind)).toEqual(['walk', 'ride', 'walk']);
     const ride = must(it0.legs[1]);
     expect(ride).toMatchObject({

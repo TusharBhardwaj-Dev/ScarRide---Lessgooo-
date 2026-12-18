@@ -12,6 +12,7 @@ import {
   loadTolls,
   loadFareTables,
   loadStationGuides,
+  loadTicketRules,
   loadTransitManifests,
   resolveRuntime,
 } from '@scarride/config';
@@ -24,10 +25,12 @@ import { GooglePlacesProvider, PhotonPlacesProvider } from './routing/places.js'
 import { RoutingService } from './routing/routing.service.js';
 import { TollService } from './routing/tolls.js';
 import { ValhallaRoutingProvider } from './routing/valhalla.js';
+import { ValhallaWalker } from './routing/walker.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
 import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
-import { platformsFrom, sourcesFrom, TransitService } from './transit/transit.service.js';
+import { StationBook } from './transit/stations.js';
+import { sourcesFrom, TransitService } from './transit/transit.service.js';
 
 /** File types the map needs from a pack. Everything else under packs/ is never served. */
 export const PACK_FILE = /\.(pmtiles|pbf|json|png)$/i;
@@ -67,12 +70,13 @@ export async function createApp(
   });
   // Profile O engines run on our own servers (docs/maps/routing-services.md).
   const google = googleConfig(env, runtime.deployEnv);
+  const valhallaUrl = env.VALHALLA_URL ?? 'http://localhost:8002';
   const routing = new RoutingService({
     maps,
     budgets,
     tolls: new TollService(loadTolls(root)),
     routers: {
-      O: new ValhallaRoutingProvider(env.VALHALLA_URL ?? 'http://localhost:8002'),
+      O: new ValhallaRoutingProvider(valhallaUrl),
       ...(google ? { G: new GoogleRoutesProvider(google) } : {}),
     },
     places: {
@@ -85,6 +89,7 @@ export async function createApp(
   const manifests = loadTransitManifests(regions, packsDir);
   const fareTables = loadFareTables(regions, packsDir);
   const stations = loadStationGuides(regions, packsDir);
+  const books = new Map([...stations].map(([id, g]) => [id, new StationBook(g)]));
   const live = new Map<string, TransitProvider>();
   const engines = [
     ...[...parseEngineUrls(env.OTP_URLS)].map(
@@ -110,7 +115,7 @@ export async function createApp(
             .map((f) => [f.id, "The operator file's fares are out of date"]),
         ),
         fareTables: fareTables.get(id) ?? [],
-        platforms: platformsFrom(stations.get(id)),
+        ...(books.has(id) ? { stations: books.get(id) } : {}),
       }),
     );
   }
@@ -122,6 +127,9 @@ export async function createApp(
     live,
     manifests,
     stations,
+    books,
+    walker: new ValhallaWalker(valhallaUrl),
+    tickets: loadTicketRules(regions, packsDir),
     demo: (region) => new DemoTransitProvider(region),
   });
 

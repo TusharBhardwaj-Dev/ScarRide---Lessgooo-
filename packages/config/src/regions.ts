@@ -191,6 +191,27 @@ export const PackStationsSchema = z.object({
   source: z.string().min(1),
   attribution: z.string().min(1),
   feedDate: z.iso.date(),
+  /** Station ids of every line in order, so the app knows the stop after yours. */
+  lines: z.array(z.object({ name: z.string().min(1), stations: z.array(z.string()).min(2) })),
   stations: z.array(StationGuideSchema).min(1),
 });
 export type PackStations = z.infer<typeof PackStationsSchema>;
+
+/** Ticket and station rules typed in from an operator's page (packs/<region>/tickets/<feed>.yaml). */
+export const TicketRulesSchema = z.strictObject({
+  feed: z.string(),
+  publisher: z.string().min(1),
+  url: z.url(),
+  checkedOn: z.iso.date(),
+  buy: z.array(z.enum(['paper-qr', 'token', 'smart-card', 'phone'])).min(1),
+  pay: z.array(z.enum(['cash', 'card', 'upi'])).min(1),
+  sameDayOnly: z.boolean(),
+  exitWithinMin: z.number().int().positive(),
+  sameStationExitWithinMin: z.number().int().positive(),
+  overtravelPaysDifference: z.boolean(),
+  lostTicketExtra: z.number().positive(),
+  photography: z.boolean(),
+  /** The operator's own statement. We have not checked it. */
+  liftsToAllLevels: z.boolean(),
+});
+export type TicketRules = z.infer<typeof TicketRulesSchema>;

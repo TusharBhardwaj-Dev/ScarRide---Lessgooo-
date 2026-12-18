@@ -3,13 +3,17 @@ import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { findRepoRoot, loadRegions, loadStationGuides, PackStationsSchema } from '@scarride/config';
 import { ItineraryComposer, type EngineItinerary, type EngineLeg } from './transit/compose.js';
-import { platformsFrom } from './transit/transit.service.js';
+import { StationBook } from './transit/stations.js';
 
 /** Station guides and the last-train rule (Phase 5), from the operator's file. */
 const root = findRepoRoot();
 const infra = (file: string) => import(pathToFileURL(join(root, 'infra/transit', file)).href);
 const guides = loadStationGuides(loadRegions(root).regions, join(root, 'packs'));
 const hyd = guides.get('in-tg-hyderabad');
+const book = () => {
+  if (!hyd) throw new Error('no Hyderabad guides');
+  return new StationBook(hyd);
+};
 const station = (id: string) => {
   const s = hyd?.stations.find((x) => x.id === id);
   if (!s) throw new Error(`no station ${id}`);
@@ -122,18 +126,18 @@ describe('platform numbers on a trip', () => {
     waitingTime: 0,
     legs: [ride],
   };
-  const leg = (platforms?: ReturnType<typeof platformsFrom>) =>
+  const leg = (stations?: StationBook) =>
     new ItineraryComposer({
       engine: 'test',
       precision: 5,
       mode: () => 'metro',
       sources: [],
       faresInFeed: {},
-      ...(platforms ? { platforms } : {}),
+      ...(stations ? { stations } : {}),
     }).plan([answer], '2026-12-18').itineraries[0]?.legs[0];
 
   it('come from the guide for that exact stop', () => {
-    expect(leg(platformsFrom(hyd))?.from).toMatchObject({ platform: '1', station: 'MYP' });
+    expect(leg(book())?.from).toMatchObject({ platform: '1', station: 'MYP' });
   });
 
   it('are left out, not guessed, where there is no guide', () => {

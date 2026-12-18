@@ -107,6 +107,40 @@ export function buildStationGuides({ stops, stopTimes, trips, routes }) {
     });
 }
 
+/** Every line's stations in order, from the longest run in the timetable. */
+export function buildLines({ stops, stopTimes, trips, routes }) {
+  const parent = new Map(stops.map((s) => [s.stop_id, s.parent_station || s.stop_id]));
+  const route = new Map(trips.map((t) => [t.trip_id, t.route_id]));
+  const runs = new Map();
+  for (const st of stopTimes) {
+    const run = runs.get(st.trip_id) ?? [];
+    run.push([Number(st.stop_sequence), parent.get(st.stop_id)]);
+    runs.set(st.trip_id, run);
+  }
+  const order = new Map();
+  for (const [trip, run] of runs) {
+    const id = route.get(trip);
+    if (run.length <= (order.get(id)?.length ?? 0)) continue;
+    order.set(
+      id,
+      run.sort((a, b) => a[0] - b[0]).map(([, s]) => s),
+    );
+  }
+  // A run that visits a station outside the longest one would make "the next stop" wrong.
+  for (const [trip, run] of runs) {
+    const known = order.get(route.get(trip));
+    if (run.some(([, s]) => !known.includes(s)))
+      throw new Error(`Trip ${trip} leaves the usual order of its line`);
+  }
+  return routes
+    .filter((r) => order.has(r.route_id))
+    .map((r) => ({
+      name: r.route_long_name || r.route_short_name,
+      stations: order.get(r.route_id),
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /** Counts for the build log and the Coverage notes. */
 export function guideFacts(guides) {
   const entrances = guides.flatMap((g) => g.entrances);

@@ -33,7 +33,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unzipSync, zipSync, strFromU8 } from 'fflate';
 import { buildFareTable } from './fares.mjs';
-import { buildStationGuides, guideFacts } from './stations.mjs';
+import { buildLines, buildStationGuides, guideFacts } from './stations.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(join(root, 'packages/config/package.json'));
@@ -530,12 +530,13 @@ function main() {
   if (guided) {
     const files = unzipSync(new Uint8Array(readFileSync(guided.path)));
     const read = (n) => csv(strFromU8(files[n]));
-    const stations = buildStationGuides({
+    const tables = {
       stops: read('stops.txt'),
       stopTimes: read('stop_times.txt'),
       trips: read('trips.txt'),
       routes: read('routes.txt'),
-    });
+    };
+    const stations = buildStationGuides(tables);
     const body = {
       region: arg,
       version: regionCfg.pack.version,
@@ -543,6 +544,7 @@ function main() {
       source: guided.publisher,
       attribution: guided.attribution,
       feedDate: guided.described.feedDate,
+      lines: buildLines(tables),
       stations,
     };
     writeFileSync(

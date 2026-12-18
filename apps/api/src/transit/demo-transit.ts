@@ -1,5 +1,4 @@
 import {
-  doorToDoorTotal,
   encodePolyline,
   haversine,
   totalFare,
@@ -14,6 +13,7 @@ import {
 } from '@scarride/geo-core';
 import type { Region } from '@scarride/config';
 import { ALLOWANCES } from './allowances.js';
+import { timeTrip } from './times.js';
 
 /**
  * Demo transit (ADR-004, ADR-007). For each trip it lays out made-up lines near
@@ -146,6 +146,23 @@ function nextDeparture(t: number, headwayMin: number): number | null {
   return at <= last ? at : null;
 }
 
+interface DemoPlace {
+  name: string;
+  at: LngLat;
+  /** A made-up street entrance is shown only at metro stations. */
+  metro?: boolean;
+}
+const entranceOf = (p: DemoPlace) =>
+  p.metro
+    ? {
+        entrance: {
+          arm: 'A',
+          kinds: ['lift', 'stairs'] as ('lift' | 'stairs')[],
+          location: p.at,
+        },
+      }
+    : {};
+
 interface Hop {
   line: DemoLine;
   from: number;
@@ -204,34 +221,34 @@ export class DemoTransitProvider implements TransitProvider {
   ): TransitItinerary | null {
     const legs: TransitLeg[] = [];
     let t = start;
-    let walkM = 0;
-    let waitMs = 0;
-    let rideMs = 0;
     const fares: Sourced<number>[] = [];
     const iso = (ms: number) => new Date(ms).toISOString();
-    const walk = (from: { name: string; at: LngLat }, to: { name: string; at: LngLat }) => {
+    const walk = (from: DemoPlace, to: DemoPlace) => {
       const m = haversine(from.at, to.at) * WALK_DETOUR;
-      const ms = (m / WALK_MPS) * 1000;
+      const ms = Math.round(m / WALK_MPS) * 1000;
       legs.push({
         kind: 'walk',
-        from: { name: from.name, location: from.at },
-        to: { name: to.name, location: to.at },
+        from: { name: from.name, location: from.at, ...entranceOf(from) },
+        to: { name: to.name, location: to.at, ...entranceOf(to) },
         departAt: iso(t),
         arriveAt: iso(t + ms),
         distanceM: Math.round(m),
         geometry: { polyline: encodePolyline([from.at, to.at], 6), precision: 6 },
       });
-      walkM += m;
       t += ms;
     };
 
     const first = hops[0];
     if (!first) return null;
-    walk({ name: 'Start', at: req.from }, station(first.line, first.from));
+    const metro = (h: Hop) => h.line.mode === 'metro';
+    walk(
+      { name: 'Start', at: req.from },
+      { ...station(first.line, first.from), metro: metro(first) },
+    );
+    if (metro(first)) t += (ALLOWANCES.inStationSecPerStationRide + ALLOWANCES.ticketingSec) * 1000;
     for (const h of hops) {
       const dep = nextDeparture(t, h.line.headwayMin);
       if (dep === null) return null;
-      waitMs += dep - t;
       const step = h.from < h.to ? 1 : -1;
       const path: { name: string; at: LngLat }[] = [];
       for (let i = h.from; i !== h.to + step; i += step) path.push(station(h.line, i));
@@ -239,8 +256,7 @@ export class DemoTransitProvider implements TransitProvider {
       path.reduce((prev, cur) => ((m += haversine(prev.at, cur.at)), cur));
       const board = station(h.line, h.from);
       const alight = station(h.line, h.to);
-      const ms = (m / h.line.speedMps) * 1000 + (path.length - 2) * 30_000;
-      rideMs += ms;
+      const ms = Math.round(m / h.line.speedMps) * 1000 + (path.length - 2) * 30_000;
       const fare = demo(demoFare(m), asOf);
       fares.push(fare);
       const terminus = station(h.line, step > 0 ? h.line.stations.length - 1 : 0);
@@ -255,8 +271,8 @@ export class DemoTransitProvider implements TransitProvider {
           operator: DEMO_SOURCE,
           headsign: terminus.name,
         },
-        from: { name: board.name, location: board.at },
-        to: { name: alight.name, location: alight.at },
+        from: { name: board.name, location: board.at, ...(metro(h) ? { platform: '1' } : {}) },
+        to: { name: alight.name, location: alight.at, ...(metro(h) ? { platform: '1' } : {}) },
         departAt: demo(iso(dep), asOf),
         arriveAt: demo(iso(dep + ms), asOf),
         intermediateStops: path.slice(1, -1).map((p) => p.name),
@@ -269,41 +285,24 @@ export class DemoTransitProvider implements TransitProvider {
           precision: 6,
         },
         fare,
+        // Demo rides run from one end of a line to the other.
+        ...(metro(h) && path[1]
+          ? { help: { firstStop: path[1].name, lastStation: true as const } }
+          : {}),
       });
       t = dep + ms;
     }
     const last = hops[hops.length - 1] ?? first;
-    walk(station(last.line, last.to), { name: 'Destination', at: req.to });
+    walk(
+      { ...station(last.line, last.to), metro: metro(last) },
+      { name: 'Destination', at: req.to },
+    );
 
-    // Departure is when you leave the start point; the first wait is absorbed by leaving later.
-    const firstRide = legs.find((l) => l.kind === 'ride');
-    const firstWalk = legs[0];
-    if (firstWalk?.kind !== 'walk' || firstRide?.kind !== 'ride') return null;
-    const leaveShift =
-      Date.parse(firstRide.departAt.value ?? firstWalk.arriveAt) - Date.parse(firstWalk.arriveAt);
-    waitMs -= leaveShift;
-    const departAt = Date.parse(firstWalk.departAt) + leaveShift;
-    legs[0] = {
-      ...firstWalk,
-      departAt: iso(departAt),
-      arriveAt: iso(Date.parse(firstWalk.arriveAt) + leaveShift),
-    };
-    const metroRides = hops.filter((h) => h.line.mode === 'metro').length;
     return {
       id,
-      departAt: iso(departAt),
-      arriveAt: iso(t),
-      legs,
+      ...timeTrip(legs, (_, seconds) => demo(seconds, asOf)),
       transfers: hops.length - 1,
-      walkDistanceM: Math.round(walkM),
       fare: totalFare(fares, asOf),
-      doorToDoor: doorToDoorTotal({
-        walkSec: demo(Math.round(walkM / WALK_MPS), asOf),
-        inStationSec: demo(metroRides * ALLOWANCES.inStationSecPerStationRide, asOf),
-        ticketingSec: demo(metroRides > 0 ? ALLOWANCES.ticketingSec : 0, asOf),
-        waitSec: demo(Math.round(waitMs / 1000), asOf),
-        rideSec: demo(Math.round(rideMs / 1000), asOf),
-      }),
     };
   }
 }

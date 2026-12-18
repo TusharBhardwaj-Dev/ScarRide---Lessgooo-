@@ -15,6 +15,8 @@ import {
   type TollTable,
   PackFaresSchema,
   PackStationsSchema,
+  TicketRulesSchema,
+  type TicketRules,
   type PackStations,
   TransitManifestSchema,
   type FareTable,
@@ -157,6 +159,29 @@ export function loadStationGuides(
     if (g.region !== r.id || g.version !== r.pack.version)
       throw new Error(`${file} is for ${g.region} ${g.version}, not ${r.id} ${r.pack.version}`);
     out.set(r.id, g);
+  }
+  return out;
+}
+
+/** Ticket rules per region and feed (packs/<id>/tickets/<feed>.yaml). */
+export function loadTicketRules(
+  regions: readonly Region[],
+  packsDir: string,
+): Map<string, TicketRules[]> {
+  const out = new Map<string, TicketRules[]>();
+  for (const r of regions) {
+    const dir = join(/* turbopackIgnore: true */ packsDir, r.id, 'tickets');
+    if (!existsSync(/* turbopackIgnore: true */ dir)) continue;
+    out.set(
+      r.id,
+      readdirSync(/* turbopackIgnore: true */ dir)
+        .filter((f) => f.endsWith('.yaml'))
+        .map((f) => {
+          const rules = readYaml(join(/* turbopackIgnore: true */ dir, f), TicketRulesSchema);
+          if (`${rules.feed}.yaml` !== f) throw new Error(`${f}: feed must match the file name`);
+          return rules;
+        }),
+    );
   }
   return out;
 }
