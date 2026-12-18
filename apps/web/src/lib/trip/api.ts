@@ -1,3 +1,4 @@
+import type { TicketRules } from '@scarride/config';
 import type {
   LngLat,
   MapProfile,
@@ -108,6 +109,8 @@ export interface TransitResult {
   timetableDate?: string;
   /** Operators left out because their published timetable has ended. */
   missing?: { operator: string; endedOn: string }[];
+  /** The operators' ticket rules, for the trip guide. */
+  tickets?: TicketRules[];
 }
 
 export const planTransit = (

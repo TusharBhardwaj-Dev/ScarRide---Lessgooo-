@@ -19,8 +19,9 @@ import {
 } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { TransitResult } from '@/lib/trip/api';
+import { GuideButton } from '../guide/GuideButton';
 import { SourceChip } from '../SourceChip';
 import { useDuration } from './RouteResults';
 
@@ -39,13 +40,23 @@ const totalSec = (it: TransitItinerary) =>
 const rides = (it: TransitItinerary) =>
   it.legs.filter((l): l is Extract<TransitLeg, { kind: 'ride' }> => l.kind === 'ride');
 
-function useMoney() {
+export function useMoney() {
   const f = useFormatter();
   return (v: number) =>
     f.number(v, { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 }
 
-function useClock() {
+/** "350 m" or "1.2 km". */
+export function useDistance() {
+  const t = useTranslations('transit');
+  const f = useFormatter();
+  return (m: number) =>
+    m < 1000
+      ? t('metres', { m: Math.round(m / 10) * 10 })
+      : t('kmShort', { km: f.number(m / 1000, { maximumFractionDigits: 1 }) });
+}
+
+export function useClock() {
   const f = useFormatter();
   return (iso: string) =>
     f.dateTime(new Date(iso), { timeStyle: 'short', timeZone: 'Asia/Kolkata' });
@@ -191,6 +202,7 @@ export function TransitResults({
               count={shown.length}
               selected={it.id === selectedId}
               onSelect={() => onSelect(it.id)}
+              guide={<GuideButton it={it} sources={result.sources} tickets={result.tickets} />}
             />
           ))}
         </ol>
@@ -221,12 +233,14 @@ function ItineraryCard({
   count,
   selected,
   onSelect,
+  guide,
 }: {
   it: TransitItinerary;
   rank: Ranked | undefined;
   count: number;
   selected: boolean;
   onSelect: () => void;
+  guide: ReactNode;
 }) {
   const t = useTranslations('transit');
   const f = useFormatter();
@@ -305,6 +319,7 @@ function ItineraryCard({
       )}
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
+        {guide}
         <button
           type="button"
           onClick={onSelect}
@@ -423,10 +438,7 @@ function Steps({ it }: { it: TransitItinerary }) {
   const t = useTranslations('transit');
   const f = useFormatter();
   const clock = useClock();
-  const dist = (m: number) =>
-    m < 1000
-      ? t('metres', { m: Math.round(m / 10) * 10 })
-      : t('kmShort', { km: f.number(m / 1000, { maximumFractionDigits: 1 }) });
+  const dist = useDistance();
   return (
     <ol className="mt-2 space-y-2 border-l-2 border-line pl-4 text-sm" data-testid="transit-steps">
       {it.legs.map((l, i) =>

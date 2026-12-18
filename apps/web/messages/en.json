@@ -419,9 +419,9 @@
     "door-to-door": {
       "title": "Door-to-door time",
       "body": "A public transport trip is more than the ride. The breakdown bar shows walking, time inside stations, buying a ticket, waiting and riding:",
-      "inStation": "Inside stations: 4 minutes for each metro or rail ride, for entry, security and reaching the platform, and leaving at the other end. Labelled Estimated.",
+      "inStation": "Inside stations: 4 minutes for each metro or rail ride, for entry, security and reaching the platform, and leaving at the other end. All of it is counted before the first train, so that you leave early enough. At a change, it is taken from the time between the two trains. Labelled Estimated.",
       "ticketing": "Ticket: 2 minutes once per trip that uses metro or rail, for a token machine or card top-up. Labelled Estimated.",
-      "timetable": "Walking, waiting and riding come from the timetable and walking paths on OpenStreetMap, and are labelled Scheduled. The total takes the weakest label of its parts."
+      "timetable": "Waiting and riding come from the timetable and are labelled Scheduled. Walking times are worked out on OpenStreetMap paths and are labelled Estimated. The total is exactly the time between leaving and arriving, with the weakest label of its parts."
     },
     "demo-mode": {
       "title": "Demo mode",
@@ -433,6 +433,7 @@
     },
     "changes": {
       "title": "Change log",
+      "2026-12-18-steps": "Step-by-step guide added for Hyderabad Metro trips, with a first-timer mode. Trips now end and start at a real station entrance where its position is certain. \"Leave at\" now allows time to buy a ticket and reach the platform, and walking times are labelled Estimated instead of Scheduled.",
       "2026-12-18-guides": "Station guides added for Hyderabad Metro: platforms by direction, and entrances with stairs, escalator or lift. Green Line trains after the operator's published last train are no longer offered.",
       "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, Delhi NCR buses and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
       "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
@@ -517,5 +518,74 @@
     "delete": "Delete",
     "deleteConfirm": "Delete this ride from the phone? This cannot be undone.",
     "storageFailed": "This browser can't save rides. Leave private browsing, or free some space, then reload."
+  },
+  "guide": {
+    "open": "Guide me",
+    "title": "Your trip, step by step",
+    "close": "Close the guide",
+    "leave": "Leave at {time}",
+    "summary": "{duration} door to door, arriving at {time}.",
+    "firstTimer": "First time on this metro",
+    "firstTimerHelp": "Larger steps with drawings, every stop, and help if something goes wrong.",
+    "walkTo": "Walk {distance} to {station} station",
+    "goInto": "Go into {station} station",
+    "about": "About {duration} on foot.",
+    "useEntrance": "Use the entrance at arm {arm}: {kinds}.",
+    "useExit": "Leave by arm {arm}: {kinds}.",
+    "anyEntrance": "Use the entrance nearest to you. The station guide lists them.",
+    "anyExit": "Use the exit that suits you. The station guide lists them.",
+    "kind": {
+      "lift": "lift",
+      "escalator": "escalator",
+      "stairs": "stairs"
+    },
+    "stationGuide": "{station} station guide",
+    "ticket": "Get a ticket to {station}",
+    "fare": "{amount} for one person.",
+    "fareUnknown": "Fare not available.",
+    "buy": "You can use a {kinds}.",
+    "buyKind": {
+      "paper-qr": "paper QR ticket",
+      "token": "token",
+      "smart-card": "smart card",
+      "phone": "digital ticket on your phone"
+    },
+    "pay": "Pay by {ways}.",
+    "payKind": {
+      "cash": "cash",
+      "card": "bank card",
+      "upi": "UPI"
+    },
+    "keepTicket": "Keep the ticket: you need it to get out.",
+    "platform": "Go to platform {platform}",
+    "take": "Take the {line} train at {time}.",
+    "takeTowards": "Take the {line} train towards {towards} at {time}.",
+    "ride": "{count, plural, one {Ride # stop and get off at {station}} other {Ride # stops and get off at {station}}}",
+    "arrives": "Arrives at {time}.",
+    "getReady": "Get ready after {station}.",
+    "getOffHere": "{station}: get off here",
+    "allStops": "Show every stop",
+    "firstStop": "The first stop should be {station}. If it is, you are on the right train.",
+    "lastStation": "{station} is the last stop, so you can't miss it.",
+    "goesWrong": "If something goes wrong",
+    "missed": "Missed your stop?",
+    "wrongWay": "First stop is {station}? You are going the wrong way.",
+    "turnBack": "Get off at {stop}, go to platform {platform} and take a train towards {towards}.",
+    "payDifference": "If you leave the metro at a station further on instead, you pay the difference there.",
+    "change": "Change at {station}: go to platform {platform}",
+    "changeWalk": "The next train leaves from {station}, {distance} away on foot. Follow the signs, or ask the staff.",
+    "changeMinutes": "{count, plural, =0 {Less than a minute to change.} one {# minute to change.} other {# minutes to change.}}",
+    "changeSigns": "Follow the signs for the {line}. If you miss this train, take the next one from the same platform.",
+    "exit": "Leave {station} station",
+    "walkOn": "Walk {distance} to your destination",
+    "goodToKnow": "Good to know",
+    "signsFirst": "If a sign at the station says something different, follow the sign.",
+    "scheduled": "Train times come from the timetable. Live delays are not available.",
+    "noPhotos": "The operator does not allow photos or videos in stations and trains.",
+    "timeLimit": "Leave the metro within {max} minutes of entering, or within {same} minutes if you leave by the station where you entered. Staying longer can mean a penalty.",
+    "liftsOperator": "The operator says its stations have lifts to all levels. ScarRide hasn't checked this and can't tell whether a lift is working.",
+    "liftsUnknown": "A lift listed at an entrance may not reach the platform, and ScarRide can't tell whether it is working.",
+    "rulesFrom": "Ticket rules: {publisher}. Checked on {date}.",
+    "rulesLink": "Read the rules"
   }
 }
