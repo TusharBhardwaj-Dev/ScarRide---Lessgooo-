@@ -16,9 +16,7 @@
           "official": 47,
           "shown": 47,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Miyapur -> Ameerpet"
-          ],
+          "rode": ["C1_RED: Miyapur -> Ameerpet"],
           "equal": true
         },
         {
@@ -27,9 +25,7 @@
           "official": 69,
           "shown": 69,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Miyapur -> L. B. Nagar"
-          ],
+          "rode": ["C1_RED: Miyapur -> L. B. Nagar"],
           "equal": true
         },
         {
@@ -38,9 +34,7 @@
           "official": 11,
           "shown": 11,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Miyapur -> JNTU College"
-          ],
+          "rode": ["C1_RED: Miyapur -> JNTU College"],
           "equal": true
         },
         {
@@ -49,9 +43,7 @@
           "official": 11,
           "shown": 11,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Ameerpet -> Panjagutta"
-          ],
+          "rode": ["C1_RED: Ameerpet -> Panjagutta"],
           "equal": true
         },
         {
@@ -60,9 +52,7 @@
           "official": 69,
           "shown": 69,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Nagole -> Raidurg"
-          ],
+          "rode": ["C3_BLUE: Nagole -> Raidurg"],
           "equal": true
         },
         {
@@ -71,9 +61,7 @@
           "official": 11,
           "shown": 11,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Nagole -> Uppal"
-          ],
+          "rode": ["C3_BLUE: Nagole -> Uppal"],
           "equal": true
         },
         {
@@ -82,9 +70,7 @@
           "official": 37,
           "shown": 37,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Ameerpet -> HITEC City"
-          ],
+          "rode": ["C3_BLUE: Ameerpet -> HITEC City"],
           "equal": true
         },
         {
@@ -93,9 +79,7 @@
           "official": 37,
           "shown": 37,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Secunderabad East -> Begumpet"
-          ],
+          "rode": ["C3_BLUE: Secunderabad East -> Begumpet"],
           "equal": true
         },
         {
@@ -104,9 +88,7 @@
           "official": 37,
           "shown": 37,
           "provenance": "official",
-          "rode": [
-            "C2_GREEN: JBS Parade Ground -> Mahatma Gandhi Bus Station"
-          ],
+          "rode": ["C2_GREEN: JBS Parade Ground -> Mahatma Gandhi Bus Station"],
           "equal": true
         },
         {
@@ -115,10 +97,7 @@
           "official": 56,
           "shown": 56,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Kukatpally -> Ameerpet",
-            "C3_BLUE: Ameerpet -> Raidurg"
-          ],
+          "rode": ["C1_RED: Kukatpally -> Ameerpet", "C3_BLUE: Ameerpet -> Raidurg"],
           "equal": true
         },
         {
@@ -127,10 +106,7 @@
           "official": 69,
           "shown": 69,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Uppal -> Ameerpet",
-            "C1_RED: Ameerpet -> Miyapur"
-          ],
+          "rode": ["C3_BLUE: Uppal -> Ameerpet", "C1_RED: Ameerpet -> Miyapur"],
           "equal": true
         },
         {
@@ -151,9 +127,7 @@
           "official": 28,
           "shown": 28,
           "provenance": "official",
-          "rode": [
-            "C2_GREEN: Musheerabad -> Sultan Bazar"
-          ],
+          "rode": ["C2_GREEN: Musheerabad -> Sultan Bazar"],
           "equal": true
         },
         {
@@ -162,10 +136,7 @@
           "official": 51,
           "shown": 51,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Tarnaka -> Ameerpet",
-            "C1_RED: Ameerpet -> Khairatabad"
-          ],
+          "rode": ["C3_BLUE: Tarnaka -> Ameerpet", "C1_RED: Ameerpet -> Khairatabad"],
           "equal": true
         },
         {
@@ -174,9 +145,7 @@
           "official": 11,
           "shown": 11,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Nampally -> Lakdi-ka-pul"
-          ],
+          "rode": ["C1_RED: Nampally -> Lakdi-ka-pul"],
           "equal": true
         },
         {
@@ -185,9 +154,7 @@
           "official": 11,
           "shown": 11,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Madhapur -> Jubilee Hills Checkpost"
-          ],
+          "rode": ["C3_BLUE: Madhapur -> Jubilee Hills Checkpost"],
           "equal": true
         },
         {
@@ -196,9 +163,7 @@
           "official": 37,
           "shown": 37,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Erragadda -> Assembly"
-          ],
+          "rode": ["C1_RED: Erragadda -> Assembly"],
           "equal": true
         },
         {
@@ -207,9 +172,7 @@
           "official": 47,
           "shown": 47,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Stadium -> Paradise"
-          ],
+          "rode": ["C3_BLUE: Stadium -> Paradise"],
           "equal": true
         },
         {
@@ -218,9 +181,7 @@
           "official": 28,
           "shown": 28,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Malakpet -> Chaitanyapuri"
-          ],
+          "rode": ["C1_RED: Malakpet -> Chaitanyapuri"],
           "equal": true
         },
         {
@@ -229,10 +190,7 @@
           "official": 69,
           "shown": 69,
           "provenance": "official",
-          "rode": [
-            "C1_RED: L. B. Nagar -> Ameerpet",
-            "C3_BLUE: Ameerpet -> Raidurg"
-          ],
+          "rode": ["C1_RED: L. B. Nagar -> Ameerpet", "C3_BLUE: Ameerpet -> Raidurg"],
           "equal": true
         }
       ]
@@ -250,9 +208,7 @@
           "official": 37,
           "shown": 37,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Madhapur -> Ameerpet"
-          ],
+          "rode": ["C3_BLUE: Madhapur -> Ameerpet"],
           "equal": true
         },
         {
@@ -273,9 +229,7 @@
           "official": 28,
           "shown": 28,
           "provenance": "official",
-          "rode": [
-            "C1_RED: JNTU College -> Balanagar"
-          ],
+          "rode": ["C1_RED: JNTU College -> Balanagar"],
           "equal": true
         },
         {
@@ -284,9 +238,7 @@
           "official": 51,
           "shown": 51,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Mettuguda -> Peddamma Gudi"
-          ],
+          "rode": ["C3_BLUE: Mettuguda -> Peddamma Gudi"],
           "equal": true
         },
         {
@@ -309,10 +261,7 @@
           "provenance": null,
           "rode": [],
           "equal": false,
-          "notComparable": [
-            "ESI Hospital -> Ameerpet",
-            "Ameerpet -> Parade Ground"
-          ],
+          "notComparable": ["ESI Hospital -> Ameerpet", "Ameerpet -> Parade Ground"],
           "fareOfSuggestedTrip": 37
         },
         {
@@ -321,10 +270,7 @@
           "official": 56,
           "shown": 56,
           "provenance": "official",
-          "rode": [
-            "C3_BLUE: Madhapur -> Ameerpet",
-            "C1_RED: Ameerpet -> Musarambagh"
-          ],
+          "rode": ["C3_BLUE: Madhapur -> Ameerpet", "C1_RED: Ameerpet -> Musarambagh"],
           "equal": true
         },
         {
@@ -345,9 +291,7 @@
           "official": 37,
           "shown": 37,
           "provenance": "official",
-          "rode": [
-            "C1_RED: S. R. Nagar -> Gandhi Bhavan"
-          ],
+          "rode": ["C1_RED: S. R. Nagar -> Gandhi Bhavan"],
           "equal": true
         },
         {
@@ -368,10 +312,7 @@
           "official": 51,
           "shown": 51,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Assembly -> Ameerpet",
-            "C3_BLUE: Ameerpet -> Durgam Cheruvu"
-          ],
+          "rode": ["C1_RED: Assembly -> Ameerpet", "C3_BLUE: Ameerpet -> Durgam Cheruvu"],
           "equal": true
         },
         {
@@ -392,10 +333,7 @@
           "official": 28,
           "shown": 28,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Erragadda -> Ameerpet",
-            "C3_BLUE: Ameerpet -> Yusufguda"
-          ],
+          "rode": ["C1_RED: Erragadda -> Ameerpet", "C3_BLUE: Ameerpet -> Yusufguda"],
           "equal": true
         },
         {
@@ -428,9 +366,7 @@
           "official": 17,
           "shown": 17,
           "provenance": "official",
-          "rode": [
-            "C2_GREEN: RTC Cross Roads -> Mahatma Gandhi Bus Station"
-          ],
+          "rode": ["C2_GREEN: RTC Cross Roads -> Mahatma Gandhi Bus Station"],
           "equal": true
         },
         {
@@ -439,9 +375,7 @@
           "official": 17,
           "shown": 17,
           "provenance": "official",
-          "rode": [
-            "C2_GREEN: Chikkadpally -> Mahatma Gandhi Bus Station"
-          ],
+          "rode": ["C2_GREEN: Chikkadpally -> Mahatma Gandhi Bus Station"],
           "equal": true
         },
         {
@@ -450,9 +384,7 @@
           "official": 28,
           "shown": 28,
           "provenance": "official",
-          "rode": [
-            "C2_GREEN: Musheerabad -> Mahatma Gandhi Bus Station"
-          ],
+          "rode": ["C2_GREEN: Musheerabad -> Mahatma Gandhi Bus Station"],
           "equal": true
         },
         {
@@ -473,9 +405,7 @@
           "official": 17,
           "shown": 17,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Bharat Nagar -> ESI Hospital"
-          ],
+          "rode": ["C1_RED: Bharat Nagar -> ESI Hospital"],
           "equal": true
         },
         {
@@ -484,10 +414,7 @@
           "official": 65,
           "shown": 65,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Chaitanyapuri -> Ameerpet",
-            "C3_BLUE: Ameerpet -> Raidurg"
-          ],
+          "rode": ["C1_RED: Chaitanyapuri -> Ameerpet", "C3_BLUE: Ameerpet -> Raidurg"],
           "equal": true
         },
         {
@@ -496,9 +423,7 @@
           "official": 51,
           "shown": 51,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Chaitanyapuri -> S. R. Nagar"
-          ],
+          "rode": ["C1_RED: Chaitanyapuri -> S. R. Nagar"],
           "equal": true
         },
         {
@@ -507,9 +432,7 @@
           "official": 17,
           "shown": 17,
           "provenance": "official",
-          "rode": [
-            "C1_RED: Khairatabad -> S. R. Nagar"
-          ],
+          "rode": ["C1_RED: Khairatabad -> S. R. Nagar"],
           "equal": true
         },
         {
@@ -520,9 +443,7 @@
           "provenance": null,
           "rode": [],
           "equal": false,
-          "notComparable": [
-            "Paradise -> Madhura Nagar"
-          ],
+          "notComparable": ["Paradise -> Madhura Nagar"],
           "fareOfSuggestedTrip": 28
         },
         {
@@ -838,651 +759,351 @@
       "max": 187,
       "sample": [
         {
-          "from": [
-            78.4117896,
-            17.4849033
-          ],
-          "to": [
-            78.5054623,
-            17.4357184
-          ],
+          "from": [78.4117896, 17.4849033],
+          "to": [78.5054623, 17.4357184],
           "at": "2026-12-21T14:12:00+05:30",
           "ms": 51,
           "options": 5
         },
         {
-          "from": [
-            78.4995051,
-            17.4178744
-          ],
-          "to": [
-            78.4649442,
-            17.4040433
-          ],
+          "from": [78.4995051, 17.4178744],
+          "to": [78.4649442, 17.4040433],
           "at": "2026-12-21T14:53:00+05:30",
           "ms": 30,
           "options": 5
         },
         {
-          "from": [
-            78.5542531,
-            17.4074002
-          ],
-          "to": [
-            78.3772038,
-            17.442
-          ],
+          "from": [78.5542531, 17.4074002],
+          "to": [78.3772038, 17.442],
           "at": "2026-12-21T06:44:00+05:30",
           "ms": 151,
           "options": 5
         },
         {
-          "from": [
-            78.4261182,
-            17.4718855
-          ],
-          "to": [
-            78.5195754,
-            17.4355207
-          ],
+          "from": [78.4261182, 17.4718855],
+          "to": [78.5195754, 17.4355207],
           "at": "2026-12-21T08:52:00+05:30",
           "ms": 41,
           "options": 5
         },
         {
-          "from": [
-            78.497584,
-            17.4444775
-          ],
-          "to": [
-            78.4221082,
-            17.4767464
-          ],
+          "from": [78.497584, 17.4444775],
+          "to": [78.4221082, 17.4767464],
           "at": "2026-12-21T17:31:00+05:30",
           "ms": 43,
           "options": 5
         },
         {
-          "from": [
-            78.4817011,
-            17.3820769
-          ],
-          "to": [
-            78.540548,
-            17.42018
-          ],
+          "from": [78.4817011, 17.3820769],
+          "to": [78.540548, 17.42018],
           "at": "2026-12-21T17:52:00+05:30",
           "ms": 34,
           "options": 5
         },
         {
-          "from": [
-            78.4221082,
-            17.4767464
-          ],
-          "to": [
-            78.540548,
-            17.42018
-          ],
+          "from": [78.4221082, 17.4767464],
+          "to": [78.540548, 17.42018],
           "at": "2026-12-21T17:37:00+05:30",
           "ms": 61,
           "options": 5
         },
         {
-          "from": [
-            78.4899578,
-            17.3943658
-          ],
-          "to": [
-            78.4658749,
-            17.4448889
-          ],
+          "from": [78.4899578, 17.3943658],
+          "to": [78.4658749, 17.4448889],
           "at": "2026-12-21T20:16:00+05:30",
           "ms": 42,
           "options": 5
         },
         {
-          "from": [
-            78.4261182,
-            17.4718855
-          ],
-          "to": [
-            78.5439622,
-            17.3618565
-          ],
+          "from": [78.4261182, 17.4718855],
+          "to": [78.5439622, 17.3618565],
           "at": "2026-12-21T17:42:00+05:30",
           "ms": 148,
           "options": 5
         },
         {
-          "from": [
-            78.4376283,
-            17.4486969
-          ],
-          "to": [
-            78.4407241,
-            17.4431205
-          ],
+          "from": [78.4376283, 17.4486969],
+          "to": [78.4407241, 17.4431205],
           "at": "2026-12-21T11:04:00+05:30",
           "ms": 21,
           "options": 4
         },
         {
-          "from": [
-            78.540548,
-            17.42018
-          ],
-          "to": [
-            78.4948964,
-            17.4003634
-          ],
+          "from": [78.540548, 17.42018],
+          "to": [78.4948964, 17.4003634],
           "at": "2026-12-21T09:18:00+05:30",
           "ms": 24,
           "options": 4
         },
         {
-          "from": [
-            78.4708797,
-            17.3979907
-          ],
-          "to": [
-            78.3888668,
-            17.4987037
-          ],
+          "from": [78.4708797, 17.3979907],
+          "to": [78.3888668, 17.4987037],
           "at": "2026-12-21T11:26:00+05:30",
           "ms": 166,
           "options": 5
         },
         {
-          "from": [
-            78.4861571,
-            17.3797886
-          ],
-          "to": [
-            78.4305364,
-            17.4629092
-          ],
+          "from": [78.4861571, 17.3797886],
+          "to": [78.4305364, 17.4629092],
           "at": "2026-12-21T09:38:00+05:30",
           "ms": 59,
           "options": 5
         },
         {
-          "from": [
-            78.4974687,
-            17.4431943
-          ],
-          "to": [
-            78.4862436,
-            17.4434668
-          ],
+          "from": [78.4974687, 17.4431943],
+          "to": [78.4862436, 17.4434668],
           "at": "2026-12-21T13:55:00+05:30",
           "ms": 20,
           "options": 4
         },
         {
-          "from": [
-            78.4862436,
-            17.4434668
-          ],
-          "to": [
-            78.4995051,
-            17.4178744
-          ],
+          "from": [78.4862436, 17.4434668],
+          "to": [78.4995051, 17.4178744],
           "at": "2026-12-21T14:53:00+05:30",
           "ms": 24,
           "options": 4
         },
         {
-          "from": [
-            78.4608678,
-            17.4116323
-          ],
-          "to": [
-            78.4939356,
-            17.3771888
-          ],
+          "from": [78.4608678, 17.4116323],
+          "to": [78.4939356, 17.3771888],
           "at": "2026-12-21T20:23:00+05:30",
           "ms": 26,
           "options": 5
         },
         {
-          "from": [
-            78.4221082,
-            17.4767464
-          ],
-          "to": [
-            78.4862436,
-            17.4434668
-          ],
+          "from": [78.4221082, 17.4767464],
+          "to": [78.4862436, 17.4434668],
           "at": "2026-12-21T20:15:00+05:30",
           "ms": 31,
           "options": 5
         },
         {
-          "from": [
-            78.4899578,
-            17.3943658
-          ],
-          "to": [
-            78.5439622,
-            17.3618565
-          ],
+          "from": [78.4899578, 17.3943658],
+          "to": [78.5439622, 17.3618565],
           "at": "2026-12-21T06:50:00+05:30",
           "ms": 34,
           "options": 5
         },
         {
-          "from": [
-            78.4899578,
-            17.3943658
-          ],
-          "to": [
-            78.4407241,
-            17.4431205
-          ],
+          "from": [78.4899578, 17.3943658],
+          "to": [78.4407241, 17.4431205],
           "at": "2026-12-21T09:45:00+05:30",
           "ms": 40,
           "options": 5
         },
         {
-          "from": [
-            78.4221082,
-            17.4767464
-          ],
-          "to": [
-            78.4968023,
-            17.4070321
-          ],
+          "from": [78.4221082, 17.4767464],
+          "to": [78.4968023, 17.4070321],
           "at": "2026-12-21T12:52:00+05:30",
           "ms": 52,
           "options": 4
         },
         {
-          "from": [
-            78.4995181,
-            17.4338034
-          ],
-          "to": [
-            78.4995051,
-            17.4178744
-          ],
+          "from": [78.4995181, 17.4338034],
+          "to": [78.4995051, 17.4178744],
           "at": "2026-12-21T17:50:00+05:30",
           "ms": 25,
           "options": 4
         },
         {
-          "from": [
-            78.4004257,
-            17.4372637
-          ],
-          "to": [
-            78.3772038,
-            17.442
-          ],
+          "from": [78.4004257, 17.4372637],
+          "to": [78.3772038, 17.442],
           "at": "2026-12-21T08:55:00+05:30",
           "ms": 19,
           "options": 5
         },
         {
-          "from": [
-            78.4817011,
-            17.3820769
-          ],
-          "to": [
-            78.497584,
-            17.4444775
-          ],
+          "from": [78.4817011, 17.3820769],
+          "to": [78.497584, 17.4444775],
           "at": "2026-12-21T16:51:00+05:30",
           "ms": 30,
           "options": 5
         },
         {
-          "from": [
-            78.497584,
-            17.4444775
-          ],
-          "to": [
-            78.4083721,
-            17.4306512
-          ],
+          "from": [78.497584, 17.4444775],
+          "to": [78.4083721, 17.4306512],
           "at": "2026-12-21T11:24:00+05:30",
           "ms": 42,
           "options": 5
         },
         {
-          "from": [
-            78.4995051,
-            17.4178744
-          ],
-          "to": [
-            78.4083721,
-            17.4306512
-          ],
+          "from": [78.4995051, 17.4178744],
+          "to": [78.4083721, 17.4306512],
           "at": "2026-12-21T09:31:00+05:30",
           "ms": 61,
           "options": 5
         },
         {
-          "from": [
-            78.4701612,
-            17.392222
-          ],
-          "to": [
-            78.540548,
-            17.42018
-          ],
+          "from": [78.4701612, 17.392222],
+          "to": [78.540548, 17.42018],
           "at": "2026-12-21T12:22:00+05:30",
           "ms": 34,
           "options": 5
         },
         {
-          "from": [
-            78.4447933,
-            17.4357214
-          ],
-          "to": [
-            78.5119545,
-            17.3710873
-          ],
+          "from": [78.4447933, 17.4357214],
+          "to": [78.5119545, 17.3710873],
           "at": "2026-12-21T19:49:00+05:30",
           "ms": 59,
           "options": 5
         },
         {
-          "from": [
-            78.3875721,
-            17.4429466
-          ],
-          "to": [
-            78.4004257,
-            17.4372637
-          ],
+          "from": [78.3875721, 17.4429466],
+          "to": [78.4004257, 17.4372637],
           "at": "2026-12-21T13:50:00+05:30",
           "ms": 19,
           "options": 4
         },
         {
-          "from": [
-            78.4649442,
-            17.4040433
-          ],
-          "to": [
-            78.3875721,
-            17.4429466
-          ],
+          "from": [78.4649442, 17.4040433],
+          "to": [78.3875721, 17.4429466],
           "at": "2026-12-21T18:13:00+05:30",
           "ms": 63,
           "options": 5
         },
         {
-          "from": [
-            78.4137145,
-            17.4281969
-          ],
-          "to": [
-            78.4948964,
-            17.4003634
-          ],
+          "from": [78.4137145, 17.4281969],
+          "to": [78.4948964, 17.4003634],
           "at": "2026-12-21T16:04:00+05:30",
           "ms": 98,
           "options": 5
         },
         {
-          "from": [
-            78.5439622,
-            17.3618565
-          ],
-          "to": [
-            78.5195754,
-            17.4355207
-          ],
+          "from": [78.5439622, 17.3618565],
+          "to": [78.5195754, 17.4355207],
           "at": "2026-12-21T13:01:00+05:30",
           "ms": 72,
           "options": 5
         },
         {
-          "from": [
-            78.4861571,
-            17.3797886
-          ],
-          "to": [
-            78.4974687,
-            17.4431943
-          ],
+          "from": [78.4861571, 17.3797886],
+          "to": [78.4974687, 17.4431943],
           "at": "2026-12-21T21:11:00+05:30",
           "ms": 29,
           "options": 4
         },
         {
-          "from": [
-            78.4261182,
-            17.4718855
-          ],
-          "to": [
-            78.4447933,
-            17.4357214
-          ],
+          "from": [78.4261182, 17.4718855],
+          "to": [78.4447933, 17.4357214],
           "at": "2026-12-21T08:14:00+05:30",
           "ms": 23,
           "options": 5
         },
         {
-          "from": [
-            78.4840241,
-            17.3844473
-          ],
-          "to": [
-            78.3831376,
-            17.4490055
-          ],
+          "from": [78.4840241, 17.3844473],
+          "to": [78.3831376, 17.4490055],
           "at": "2026-12-21T08:03:00+05:30",
           "ms": 53,
           "options": 5
         },
         {
-          "from": [
-            78.5588222,
-            17.3907683
-          ],
-          "to": [
-            78.5381335,
-            17.3681501
-          ],
+          "from": [78.5588222, 17.3907683],
+          "to": [78.5381335, 17.3681501],
           "at": "2026-12-21T15:39:00+05:30",
           "ms": 27,
           "options": 4
         },
         {
-          "from": [
-            78.4764053,
-            17.443612
-          ],
-          "to": [
-            78.497584,
-            17.4444775
-          ],
+          "from": [78.4764053, 17.443612],
+          "to": [78.497584, 17.4444775],
           "at": "2026-12-21T13:57:00+05:30",
           "ms": 24,
           "options": 5
         },
         {
-          "from": [
-            78.4995051,
-            17.4178744
-          ],
-          "to": [
-            78.3730262,
-            17.4965452
-          ],
+          "from": [78.4995051, 17.4178744],
+          "to": [78.3730262, 17.4965452],
           "at": "2026-12-21T18:12:00+05:30",
           "ms": 187,
           "options": 5
         },
         {
-          "from": [
-            78.5588222,
-            17.3907683
-          ],
-          "to": [
-            78.5119545,
-            17.3710873
-          ],
+          "from": [78.5588222, 17.3907683],
+          "to": [78.5119545, 17.3710873],
           "at": "2026-12-21T09:45:00+05:30",
           "ms": 30,
           "options": 5
         },
         {
-          "from": [
-            78.5479412,
-            17.349846
-          ],
-          "to": [
-            78.4407241,
-            17.4431205
-          ],
+          "from": [78.5479412, 17.349846],
+          "to": [78.4407241, 17.4431205],
           "at": "2026-12-21T10:27:00+05:30",
           "ms": 148,
           "options": 5
         },
         {
-          "from": [
-            78.5031791,
-            17.3734454
-          ],
-          "to": [
-            78.497584,
-            17.4444775
-          ],
+          "from": [78.5031791, 17.3734454],
+          "to": [78.497584, 17.4444775],
           "at": "2026-12-21T20:11:00+05:30",
           "ms": 56,
           "options": 4
         },
         {
-          "from": [
-            78.4862436,
-            17.4434668
-          ],
-          "to": [
-            78.4305364,
-            17.4629092
-          ],
+          "from": [78.4862436, 17.4434668],
+          "to": [78.4305364, 17.4629092],
           "at": "2026-12-21T15:41:00+05:30",
           "ms": 44,
           "options": 5
         },
         {
-          "from": [
-            78.540548,
-            17.42018
-          ],
-          "to": [
-            78.5588222,
-            17.3907683
-          ],
+          "from": [78.540548, 17.42018],
+          "to": [78.5588222, 17.3907683],
           "at": "2026-12-21T06:48:00+05:30",
           "ms": 32,
           "options": 5
         },
         {
-          "from": [
-            78.5054623,
-            17.4357184
-          ],
-          "to": [
-            78.4261182,
-            17.4718855
-          ],
+          "from": [78.5054623, 17.4357184],
+          "to": [78.4261182, 17.4718855],
           "at": "2026-12-21T13:38:00+05:30",
           "ms": 47,
           "options": 5
         },
         {
-          "from": [
-            78.5381335,
-            17.3681501
-          ],
-          "to": [
-            78.4376283,
-            17.4486969
-          ],
+          "from": [78.5381335, 17.3681501],
+          "to": [78.4376283, 17.4486969],
           "at": "2026-12-21T18:52:00+05:30",
           "ms": 166,
           "options": 5
         },
         {
-          "from": [
-            78.4899578,
-            17.3943658
-          ],
-          "to": [
-            78.3888668,
-            17.4987037
-          ],
+          "from": [78.4899578, 17.3943658],
+          "to": [78.3888668, 17.4987037],
           "at": "2026-12-21T12:27:00+05:30",
           "ms": 173,
           "options": 5
         },
         {
-          "from": [
-            78.4948964,
-            17.4003634
-          ],
-          "to": [
-            78.5463345,
-            17.4148264
-          ],
+          "from": [78.4948964, 17.4003634],
+          "to": [78.5463345, 17.4148264],
           "at": "2026-12-21T15:38:00+05:30",
           "ms": 30,
           "options": 5
         },
         {
-          "from": [
-            78.4708797,
-            17.3979907
-          ],
-          "to": [
-            78.497584,
-            17.4444775
-          ],
+          "from": [78.4708797, 17.3979907],
+          "to": [78.497584, 17.4444775],
           "at": "2026-12-21T16:26:00+05:30",
           "ms": 29,
           "options": 5
         },
         {
-          "from": [
-            78.4083721,
-            17.4306512
-          ],
-          "to": [
-            78.4335811,
-            17.4570487
-          ],
+          "from": [78.4083721, 17.4306512],
+          "to": [78.4335811, 17.4570487],
           "at": "2026-12-21T09:56:00+05:30",
           "ms": 24,
           "options": 5
         },
         {
-          "from": [
-            78.4658749,
-            17.4448889
-          ],
-          "to": [
-            78.4232069,
-            17.4300489
-          ],
+          "from": [78.4658749, 17.4448889],
+          "to": [78.4232069, 17.4300489],
           "at": "2026-12-21T12:47:00+05:30",
           "ms": 25,
           "options": 5
         },
         {
-          "from": [
-            78.3772038,
-            17.442
-          ],
-          "to": [
-            78.3888668,
-            17.4987037
-          ],
+          "from": [78.3772038, 17.442],
+          "to": [78.3888668, 17.4987037],
           "at": "2026-12-21T14:46:00+05:30",
           "ms": 30,
           "options": 5
