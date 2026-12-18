@@ -74,9 +74,12 @@ export interface CoverageFeed {
   serviceTo: string | null;
   routes: number;
   stops: number;
-  fares: 'in feed' | 'not in feed';
+  fares: 'in feed' | 'not in feed' | 'out of date';
   quality: 'good' | 'fair' | 'poor';
   validator: { errors: number; warnings: number };
+  status: 'in use' | 'expired';
+  changes: string[];
+  notes: string[];
 }
 export interface CoverageRegion {
   id: string;

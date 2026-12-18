@@ -78,9 +78,7 @@ test('transit screenshots', async ({ page, appMode }, info) => {
   await pick('from-input', 'Karol Bagh');
   await pick('to-input', 'Connaught Place', appMode === 'demo' ? 2 : 0);
   await page.getByTestId('find-routes').click();
-  const result = page
-    .getByTestId(appMode === 'demo' ? 'transit-card' : 'transit-unavailable')
-    .first();
+  const result = page.getByTestId('transit-card').first();
   await expect(result).toBeVisible({ timeout: 30_000 });
   await result.scrollIntoViewIfNeeded();
   await shot('transit');

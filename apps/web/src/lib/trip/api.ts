@@ -106,6 +106,8 @@ export interface TransitResult {
   itineraries: TransitItinerary[];
   sources: TransitSource[];
   timetableDate?: string;
+  /** Operators left out because their published timetable has ended. */
+  missing?: { operator: string; endedOn: string }[];
 }
 
 export const planTransit = (

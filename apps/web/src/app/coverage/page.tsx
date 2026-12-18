@@ -86,13 +86,24 @@ export default async function CoveragePage() {
                             </span>
                           </td>
                           <td className="py-2 pr-2 tabular-nums">
-                            {t('dated', { date: date(feed.feedDate ?? feed.fetchedOn) })}
-                            <span className="block text-xs text-ink-muted">
-                              {t('validUntil', { date: date(feed.serviceTo) })}
+                            {feed.feedDate
+                              ? t('dated', { date: date(feed.feedDate) })
+                              : t('downloaded', { date: date(feed.fetchedOn) })}
+                            <span
+                              className={`block text-xs ${feed.status === 'expired' ? 'font-semibold text-danger' : 'text-ink-muted'}`}
+                              data-status={feed.status}
+                            >
+                              {feed.status === 'expired'
+                                ? t('expired', { date: date(feed.serviceTo) })
+                                : t('validUntil', { date: date(feed.serviceTo) })}
                             </span>
                           </td>
                           <td className="py-2 pr-2">
-                            {feed.fares === 'in feed' ? t('faresOfficial') : t('faresMissing')}
+                            {feed.fares === 'in feed'
+                              ? t('faresOfficial')
+                              : feed.fares === 'out of date'
+                                ? t('faresOutOfDate')
+                                : t('faresMissing')}
                           </td>
                           <td className="py-2">
                             <span
@@ -108,9 +119,31 @@ export default async function CoveragePage() {
                   </table>
                 )}
                 {r.feeds.map((feed) => (
-                  <p key={feed.id} className="mt-2 text-xs text-ink-muted">
-                    {feed.attribution} · {feed.licence}
-                  </p>
+                  <div key={feed.id} className="mt-2 text-xs text-ink-muted">
+                    <p className="font-semibold text-ink">{feed.publisher.split(', via ')[0]}</p>
+                    {feed.notes.length > 0 && (
+                      <ul className="mb-1 list-disc pl-4 text-ink" data-testid="feed-notes">
+                        {feed.notes.map((n) => (
+                          <li key={n}>{n}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <p className="max-w-none">
+                      {feed.attribution} · {feed.licence}
+                    </p>
+                    {feed.changes.length > 0 && (
+                      <details className="mt-1" data-testid="feed-changes">
+                        <summary className="cursor-pointer text-link">
+                          {t('changesTitle', { publisher: feed.publisher })}
+                        </summary>
+                        <ul className="mt-1">
+                          {feed.changes.map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </div>
                 ))}
               </li>
             );

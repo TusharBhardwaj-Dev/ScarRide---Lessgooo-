@@ -26,11 +26,19 @@ test.describe('public transport', () => {
     await page.getByTestId('find-routes').click();
 
     if (appMode === 'live') {
-      // No Delhi timetable pack is built until the operator data is downloaded and reviewed.
-      const none = page.getByTestId('transit-unavailable');
-      await expect(none).toBeVisible({ timeout: 30_000 });
-      await expect(none).toHaveAttribute('data-coverage', /no-timetables|open-map-only/);
-      await expect(page.getByTestId('transit-card')).toHaveCount(0);
+      // Live Delhi: official bus timetables. Times are Scheduled and, with no fares in the
+      // operator files, the fare is "not available", never a guess and never Demo.
+      const live = page.getByTestId('transit-card').first();
+      await expect(live).toBeVisible({ timeout: 30_000 });
+      const results = page.getByTestId('transit-results');
+      await expect(results.locator('[data-provenance="demo"]')).toHaveCount(0);
+      await expect(results.locator('[data-provenance="official"]')).toHaveCount(0);
+      await expect(live).toContainText('Fare not available');
+      // Delhi Metro's published timetable has ended: the rider is told, next to the options.
+      await expect(page.getByTestId('transit-missing')).toContainText('Delhi Metro');
+      await expect(page.getByTestId('transit-sources')).toContainText('Delhi Transport Stack');
+      await live.locator('summary').click();
+      await expect(live.getByTestId('transit-steps')).not.toContainText('Demo');
       await expectNoA11yViolations(page);
       return;
     }
@@ -83,7 +91,27 @@ test.describe('coverage and trust (R19)', () => {
       'data-coverage',
       appMode === 'demo' ? 'demo' : 'none',
     );
+    if (appMode === 'live') {
+      // Delhi Metro's timetable has ended: listed as not used, and buses are in use.
+      const delhi = list.locator('[data-region="in-dl-ncr"]');
+      await expect(delhi.locator('[data-status="expired"]')).toHaveCount(1);
+      await expect(delhi.getByTestId('feed-notes').first()).toBeVisible();
+    }
     await expectNoA11yViolations(page);
+  });
+
+  test('long pages scroll inside the app, with no blank space below it', async ({
+    page,
+    device,
+  }) => {
+    test.skip(device !== 'desktop', 'the desktop layout scrolls its content panel');
+    for (const path of ['/coverage', '/trust', '/limits']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      expect(
+        await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight),
+      ).toBeLessThanOrEqual(0);
+    }
   });
 
   test('the trust center explains door-to-door allowances at stable anchors', async ({ page }) => {

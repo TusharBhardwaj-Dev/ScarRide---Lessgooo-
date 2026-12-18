@@ -349,7 +349,9 @@
     "estimatedShort": "estimated",
     "timetableDated": "timetable dated {date}",
     "allowanceNote": "Time inside stations and buying a ticket are ScarRide allowances, not timetable figures.",
-    "howComputed": "How these times are worked out"
+    "howComputed": "How these times are worked out",
+    "fareIncluded": "same ticket",
+    "missingOperator": "Not included: {operator}. Its published timetable ended on {date}, so a faster trip may exist."
   },
   "coverage": {
     "title": "Coverage",
@@ -380,7 +382,11 @@
     },
     "qualityTitle": "How data quality is rated",
     "qualityBody": "Good: the timetable passes MobilityData's GTFS validator with no errors or warnings, is still running, includes fares and is less than a year old. Fair: warnings, no fares, or older than a year. Poor: errors, or the timetable has run out.",
-    "trustLink": "How ScarRide works out times and prices"
+    "trustLink": "How ScarRide works out times and prices",
+    "downloaded": "Downloaded {date}",
+    "expired": "Expired on {date}: not used",
+    "changesTitle": "What ScarRide changed in the {publisher} data",
+    "faresOutOfDate": "In the file, but they differ from the operator's own fares: shown as not available"
   },
   "trust": {
     "title": "Trust center",
@@ -399,12 +405,12 @@
     },
     "transit": {
       "title": "Public transport timetables",
-      "body": "Metro, bus and rapid-rail options use only timetables the operators publish themselves (GTFS files), checked with MobilityData's validator. Times are labelled Scheduled: there are no live delays yet. Every result shows the timetable's date. Cities without an official timetable show road options only.",
+      "body": "Metro, bus and rapid-rail options use only timetables the operators publish themselves (GTFS files), checked with MobilityData's validator. A timetable whose own dates have ended is listed on Coverage but not used. Trips are worked out by two open-source planners running on our own server: OpenTripPlanner for Hyderabad and MOTIS for Delhi NCR. Times are labelled Scheduled: there are no live delays yet. Every result shows the timetable's date. Cities without an official timetable show road options only.",
       "coverageLink": "See which cities are covered and how good each timetable is"
     },
     "fares": {
       "title": "Public transport fares",
-      "body": "Fares come from the operator's fare table inside its timetable file and are labelled Official. If an operator's file has no fares, the fare is shown as not available, and that option is never ranked as cheap. Discounts for smart cards, passes or concessions are not applied."
+      "body": "A fare is labelled Official only when it comes from the operator's fare table and agrees with the operator's own published fares. No city passes that check today: the Delhi files have no fares, and the Hyderabad Metro file matched the operator's fare calculator on none of the 20 trips we checked. So public transport fares are shown as not available, and those options are never ranked as cheap. Check the fare with the operator."
     },
     "door-to-door": {
       "title": "Door-to-door time",
@@ -419,11 +425,11 @@
     },
     "known-limits": {
       "title": "Known limits",
-      "body": "Road times can differ a lot from real traffic. Official toll fees are known for very few plazas. Public transport covers only cities whose operators publish timetables, and a timetable can be out of date: check the date shown. Crowd levels and live delays are not available yet."
+      "body": "Road times can differ a lot from real traffic. Official toll fees are known for very few plazas. Public transport covers only cities whose operators publish timetables, and a timetable can be out of date: check the date shown. Delhi Metro is missing because its published timetable ended on 31 December 2025, and Namo Bharat covers only Sahibabad to Modinagar North. Last trains can differ from the operator's notice. Some changes between buses allow only a few minutes. Crowd levels and live delays are not available yet."
     },
     "changes": {
       "title": "Change log",
-      "2026-12-18-transit": "Public transport options added from official operator timetables, with fares and the door-to-door breakdown. Coverage page added.",
+      "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, Delhi NCR buses and part of Namo Bharat. Fares are not shown yet. Coverage page added.",
       "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
       "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi NCR, Mumbai, Bengaluru and Chennai."
     }

@@ -161,6 +161,19 @@ export function TransitResults({
         </fieldset>
       )}
 
+      {result.missing?.map((m) => (
+        <p
+          key={m.operator}
+          className="rounded-md border border-line bg-surface p-3 text-sm"
+          data-testid="transit-missing"
+        >
+          {t('missingOperator', {
+            operator: m.operator,
+            date: f.dateTime(new Date(m.endedOn), { dateStyle: 'medium' }),
+          })}
+        </p>
+      ))}
+
       {shown.length === 0 ? (
         <p
           className="rounded-md border border-line bg-surface p-3 text-sm"
@@ -434,6 +447,7 @@ function Steps({ it }: { it: TransitItinerary }) {
             </p>
             <p className="text-ink-muted">
               {t('stepRide', { count: l.intermediateStops.length + 1 })}
+              {l.fareIncluded && ` · ${t('fareIncluded')}`}
               {l.fare?.value != null &&
                 ` · ${t('fareShort', { amount: f.number(l.fare.value, { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }) })}`}
             </p>
