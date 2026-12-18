@@ -95,7 +95,11 @@ async function googleRoute(r) {
       regionCode: 'IN',
     }),
   });
-  if (!res.ok) return { ok: false, error: `HTTP ${res.status}` };
+  if (!res.ok) {
+    // Google's error text (never includes the key), e.g. "Routes API has not been used...".
+    const msg = (await res.json().catch(() => ({}))).error?.message ?? '';
+    return { ok: false, error: `HTTP ${res.status} ${msg}`.trim() };
+  }
   const route = (await res.json()).routes?.[0];
   if (!route) return { ok: false, error: 'no route' };
   return {
@@ -116,6 +120,20 @@ const quantile = (xs, q) => {
 // Warm up (first request loads tiles from disk).
 await valhalla(routes[0]).catch(() => {});
 
+// Don't spend Google calls if our own engine isn't answering.
+if (google) {
+  const up = await fetch(`${VALHALLA}/status`).then(
+    (r) => r.ok,
+    () => false,
+  );
+  if (!up) {
+    console.error(
+      `Valhalla is not answering at ${VALHALLA}; start it first (docs/maps/routing-services.md).`,
+    );
+    process.exit(1);
+  }
+}
+
 const rows = [];
 for (const r of routes) {
   const [ours, ref] = await Promise.all([
@@ -124,6 +142,14 @@ for (const r of routes) {
   ]);
   rows.push({ r, ours, ref });
   process.stdout.write(ours.ok && ref.ok ? '.' : 'x');
+  // Stop after 3 Google failures in a row at the start (wrong key, API not enabled, cap).
+  if (google && rows.length === 3 && rows.every((x) => !x.ref.ok)) {
+    console.error(`\nGoogle refused the first 3 requests: ${rows[0]?.ref.error}`);
+    console.error(
+      'Nothing was written. Check the key, that the Routes API is enabled, and quotas.',
+    );
+    process.exit(1);
+  }
 }
 process.stdout.write('\n');
 
