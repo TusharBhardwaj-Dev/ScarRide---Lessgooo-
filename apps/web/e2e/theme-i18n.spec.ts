@@ -52,6 +52,20 @@ test.describe('language', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Where to?');
   });
+
+  test('a language tap before the page scripts load still counts', async ({ page }) => {
+    // Hold back every script, tap, then let them through.
+    let release = () => {};
+    const held = new Promise<void>((r) => (release = r));
+    await page.route('**/_next/static/**/*.js*', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto('/', { waitUntil: 'commit' });
+    await page.getByTestId('language-toggle').click({ noWaitAfter: true });
+    release();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'hi', { timeout: 15_000 });
+  });
 });
 
 test.describe('Limits & Disclaimers page', () => {

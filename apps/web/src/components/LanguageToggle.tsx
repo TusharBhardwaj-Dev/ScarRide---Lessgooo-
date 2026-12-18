@@ -2,29 +2,35 @@
 
 import { Languages } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
+import { useFormStatus } from 'react-dom';
 import { setLocale } from '@/lib/actions';
 import { LOCALES } from '@/i18n/locales';
 
+/**
+ * A form, not a click handler: React replays a form sent before the page has finished
+ * loading its scripts, and the browser sends it even without them. Setting the cookie in the
+ * action already re-renders the page, so there is no second refresh to race with it.
+ */
 export function LanguageToggle() {
   const t = useTranslations('language');
-  const router = useRouter();
-  const [pending, start] = useTransition();
-  const next = t('switchToLang');
+  return (
+    <form action={setLocale.bind(null, t('switchToLang'))} className="contents">
+      <ToggleButton />
+    </form>
+  );
+}
+
+function ToggleButton() {
+  const t = useTranslations('language');
+  const { pending } = useFormStatus();
   return (
     <button
-      type="button"
-      lang={next}
+      type="submit"
+      lang={t('switchToLang')}
       aria-label={t('switchAria')}
       disabled={pending}
       data-testid="language-toggle"
-      onClick={() =>
-        start(async () => {
-          await setLocale(next);
-          router.refresh();
-        })
-      }
       className="inline-flex h-10 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-ink hover:bg-surface-2 disabled:opacity-60"
     >
       <Languages aria-hidden size={18} />
@@ -36,7 +42,6 @@ export function LanguageToggle() {
 export function LanguageSettings() {
   const t = useTranslations('language');
   const current = useLocale();
-  const router = useRouter();
   const [pending, start] = useTransition();
   return (
     <fieldset disabled={pending}>
@@ -53,12 +58,7 @@ export function LanguageSettings() {
               name="language"
               value={l}
               checked={current === l}
-              onChange={() =>
-                start(async () => {
-                  await setLocale(l);
-                  router.refresh();
-                })
-              }
+              onChange={() => start(() => setLocale(l))}
               className="sr-only"
             />
             {t(l)}
