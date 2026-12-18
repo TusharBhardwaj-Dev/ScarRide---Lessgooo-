@@ -1,0 +1,74 @@
+# Phase 4 acceptance references for Hyderabad (docs/plan-phase4.md §5).
+# Every value below was read by hand from the operator's own website on the date given.
+# Nothing here was fetched by a script.
+region: in-tg-hyderabad
+feed: hmrl
+checkedOn: 2026-12-18
+# A Monday: fares and the speed sample are planned on this day.
+speedDay: '2026-12-21'
+sources:
+  fares:
+    url: https://ltmetro.com/find-trip-details/
+    what: "Official 'Find Trip Details' fare calculator (one station pair at a time)"
+    note: >-
+      The ticketing page (https://ltmetro.com/ticketing/) says a 10% discount is applied to
+      the fare increase shown in the May 2025 fare chart, fare zone by zone. The calculator
+      gives the fare after that discount.
+  timings:
+    url: https://ltmetro.com/train-timings/
+    what: >-
+      "Monday to Sunday: First train at 06:00 hrs, last train from terminal stations at
+      23:00 hrs in Red & Blue line & 23:35 hrs in Green line on all days"
+# Official name on the website -> station name in the HMRL GTFS feed, where they differ.
+names:
+  MG Bus Station: Mahatma Gandhi Bus Station
+  L B Nagar: L. B. Nagar
+  Punjagutta: Panjagutta
+  Dilsukhnagar: Dilsukh Nagar
+  Sultan Bazaar: Sultan Bazar
+  Jubilee Hills Check Post: Jubilee Hills Checkpost
+# [from, to, official fare in rupees]
+fares:
+  - [Miyapur, Ameerpet, 47]
+  - [Miyapur, L B Nagar, 69]
+  - [Miyapur, JNTU College, 11]
+  - [Ameerpet, Punjagutta, 11]
+  - [Nagole, Raidurg, 69]
+  - [Nagole, Uppal, 11]
+  - [Ameerpet, HITEC City, 37]
+  - [Secunderabad East, Begumpet, 37]
+  - [JBS Parade Ground, MG Bus Station, 37]
+  - [Kukatpally, Raidurg, 56]
+  - [Uppal, Miyapur, 69]
+  - [MG Bus Station, Raidurg, 61]
+  - [Musheerabad, Sultan Bazaar, 28]
+  - [Tarnaka, Khairatabad, 51]
+  - [Nampally, Lakdi-ka-pul, 11]
+  - [Madhapur, Jubilee Hills Check Post, 11]
+  - [Erragadda, Assembly, 37]
+  - [Stadium, Paradise, 47]
+  - [Malakpet, Chaitanyapuri, 28]
+  - [L B Nagar, Raidurg, 69]
+# Pairs the official calculator could not price (not counted, kept for the record).
+faresNotGiven:
+  - [JBS Parade Ground, Secunderabad West, 'Secunderabad West has no value in the calculator list']
+  - [Dilsukhnagar, Ameerpet, 'Calculator returned no fare']
+# First and last departure from each terminal. Official: same on all days.
+firstLast:
+  days:
+    weekday: '2026-12-21'
+    sunday: '2026-12-20'
+  lines:
+    - { route: RED, terminals: [Miyapur, L B Nagar], first: '06:00', last: '23:00' }
+    - { route: BLUE, terminals: [Nagole, Raidurg], first: '06:00', last: '23:00' }
+    - {
+        route: GREEN,
+        terminals: [JBS Parade Ground, MG Bus Station],
+        first: '06:00',
+        last: '23:35',
+      }
+# The operator's site publishes no train frequency and no station-to-station times
+# (checked: train-timings, plan, find-trip-details, ticketing pages). These checks
+# cannot be run without an official reference.
+headways: null
+rideTimes: null

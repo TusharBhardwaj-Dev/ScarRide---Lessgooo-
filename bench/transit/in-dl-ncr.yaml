@@ -1,0 +1,20 @@
+# Phase 4 acceptance references for Delhi NCR (docs/plan-phase4.md §5).
+region: in-dl-ncr
+# The speed sample uses the bus feed's stops (the largest feed in use).
+feed: dtc
+checkedOn: 2026-12-18
+speedDay: '2026-12-21'
+fares: []
+faresReason: >-
+  No Delhi feed in use has fares: the bus and Namo Bharat files have no fare files, and the
+  Delhi Metro file (also without fares) is not used because its service dates ended on
+  2025-12-31. The app shows "Fare not available" for every Delhi trip, so it cannot match
+  any official fare.
+firstLast: null
+firstLastReason: >-
+  Delhi Metro is not in use (timetable expired). For DTC and cluster buses, no official
+  per-route first and last bus times were found on the operator sites. For Namo Bharat,
+  the file covers only Sahibabad to Modinagar North, while the operator lists 23 stations;
+  the operator's passenger site does not show line timings without its app.
+headways: null
+rideTimes: null

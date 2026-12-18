@@ -1,0 +1,815 @@
+{
+  "region": "in-tg-hyderabad",
+  "api": "http://localhost:4100",
+  "ranOn": "2026-12-18T10:13:38.029Z",
+  "checks": {
+    "fares": {
+      "pass": false,
+      "passMark": "100 % equal",
+      "equal": 0,
+      "total": 20,
+      "rows": [
+        {
+          "from": "Miyapur",
+          "to": "Ameerpet",
+          "official": 47,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Miyapur -> Ameerpet"],
+          "equal": false
+        },
+        {
+          "from": "Miyapur",
+          "to": "L B Nagar",
+          "official": 69,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Miyapur -> L. B. Nagar"],
+          "equal": false
+        },
+        {
+          "from": "Miyapur",
+          "to": "JNTU College",
+          "official": 11,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Miyapur -> JNTU College"],
+          "equal": false
+        },
+        {
+          "from": "Ameerpet",
+          "to": "Punjagutta",
+          "official": 11,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Ameerpet -> Panjagutta"],
+          "equal": false
+        },
+        {
+          "from": "Nagole",
+          "to": "Raidurg",
+          "official": 69,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Nagole -> Raidurg"],
+          "equal": false
+        },
+        {
+          "from": "Nagole",
+          "to": "Uppal",
+          "official": 11,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Nagole -> Uppal"],
+          "equal": false
+        },
+        {
+          "from": "Ameerpet",
+          "to": "HITEC City",
+          "official": 37,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Ameerpet -> HITEC City"],
+          "equal": false
+        },
+        {
+          "from": "Secunderabad East",
+          "to": "Begumpet",
+          "official": 37,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Secunderabad East -> Begumpet"],
+          "equal": false
+        },
+        {
+          "from": "JBS Parade Ground",
+          "to": "MG Bus Station",
+          "official": 37,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C2_GREEN: JBS Parade Ground -> Mahatma Gandhi Bus Station"],
+          "equal": false
+        },
+        {
+          "from": "Kukatpally",
+          "to": "Raidurg",
+          "official": 56,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Kukatpally -> Ameerpet", "C3_BLUE: Ameerpet -> Raidurg"],
+          "equal": false
+        },
+        {
+          "from": "Uppal",
+          "to": "Miyapur",
+          "official": 69,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Uppal -> Ameerpet", "C1_RED: Ameerpet -> Miyapur"],
+          "equal": false
+        },
+        {
+          "from": "MG Bus Station",
+          "to": "Raidurg",
+          "official": 61,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": [
+            "C1_RED: Mahatma Gandhi Bus Station -> Ameerpet",
+            "C3_BLUE: Ameerpet -> Raidurg"
+          ],
+          "equal": false
+        },
+        {
+          "from": "Musheerabad",
+          "to": "Sultan Bazaar",
+          "official": 28,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C2_GREEN: Musheerabad -> Sultan Bazar"],
+          "equal": false
+        },
+        {
+          "from": "Tarnaka",
+          "to": "Khairatabad",
+          "official": 51,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Tarnaka -> Ameerpet", "C1_RED: Ameerpet -> Khairatabad"],
+          "equal": false
+        },
+        {
+          "from": "Nampally",
+          "to": "Lakdi-ka-pul",
+          "official": 11,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Nampally -> Lakdi-ka-pul"],
+          "equal": false
+        },
+        {
+          "from": "Madhapur",
+          "to": "Jubilee Hills Check Post",
+          "official": 11,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Madhapur -> Jubilee Hills Checkpost"],
+          "equal": false
+        },
+        {
+          "from": "Erragadda",
+          "to": "Assembly",
+          "official": 37,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Erragadda -> Assembly"],
+          "equal": false
+        },
+        {
+          "from": "Stadium",
+          "to": "Paradise",
+          "official": 47,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C3_BLUE: Stadium -> Paradise"],
+          "equal": false
+        },
+        {
+          "from": "Malakpet",
+          "to": "Chaitanyapuri",
+          "official": 28,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: Malakpet -> Chaitanyapuri"],
+          "equal": false
+        },
+        {
+          "from": "L B Nagar",
+          "to": "Raidurg",
+          "official": 69,
+          "shown": null,
+          "provenance": "unavailable",
+          "rode": ["C1_RED: L. B. Nagar -> Ameerpet", "C3_BLUE: Ameerpet -> Raidurg"],
+          "equal": false
+        }
+      ]
+    },
+    "firstLast": {
+      "pass": false,
+      "passMark": "within 1 min for >= 95 %",
+      "within": 22,
+      "total": 24,
+      "rows": [
+        {
+          "day": "weekday",
+          "route": "RED",
+          "from": "Miyapur",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "RED",
+          "from": "Miyapur",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "RED",
+          "from": "L B Nagar",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "RED",
+          "from": "L B Nagar",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "BLUE",
+          "from": "Nagole",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "BLUE",
+          "from": "Nagole",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "BLUE",
+          "from": "Raidurg",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "BLUE",
+          "from": "Raidurg",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "GREEN",
+          "from": "JBS Parade Ground",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "GREEN",
+          "from": "JBS Parade Ground",
+          "which": "last",
+          "official": "23:35",
+          "timetable": "23:42",
+          "diffMin": 7,
+          "within1": false
+        },
+        {
+          "day": "weekday",
+          "route": "GREEN",
+          "from": "MG Bus Station",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "weekday",
+          "route": "GREEN",
+          "from": "MG Bus Station",
+          "which": "last",
+          "official": "23:35",
+          "timetable": "23:48",
+          "diffMin": 13,
+          "within1": false
+        },
+        {
+          "day": "sunday",
+          "route": "RED",
+          "from": "Miyapur",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "RED",
+          "from": "Miyapur",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "RED",
+          "from": "L B Nagar",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "RED",
+          "from": "L B Nagar",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "BLUE",
+          "from": "Nagole",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "BLUE",
+          "from": "Nagole",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "BLUE",
+          "from": "Raidurg",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "BLUE",
+          "from": "Raidurg",
+          "which": "last",
+          "official": "23:00",
+          "timetable": "23:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "GREEN",
+          "from": "JBS Parade Ground",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "GREEN",
+          "from": "JBS Parade Ground",
+          "which": "last",
+          "official": "23:35",
+          "timetable": "23:36",
+          "diffMin": 1,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "GREEN",
+          "from": "MG Bus Station",
+          "which": "first",
+          "official": "06:00",
+          "timetable": "06:00",
+          "diffMin": 0,
+          "within1": true
+        },
+        {
+          "day": "sunday",
+          "route": "GREEN",
+          "from": "MG Bus Station",
+          "which": "last",
+          "official": "23:35",
+          "timetable": "23:35",
+          "diffMin": 0,
+          "within1": true
+        }
+      ]
+    },
+    "headways": {
+      "pass": null,
+      "reason": "No official published value to compare against (see the references file)."
+    },
+    "rideTimes": {
+      "pass": null,
+      "reason": "No official published value to compare against (see the references file)."
+    },
+    "speed": {
+      "pass": true,
+      "passMark": "p95 <= 800 ms (Live API, including the engine)",
+      "trips": 50,
+      "redrawnOutsideRegion": 0,
+      "p50": 47,
+      "p95": 199,
+      "max": 225,
+      "sample": [
+        {
+          "from": [78.4117896, 17.4849033],
+          "to": [78.5054623, 17.4357184],
+          "at": "2026-12-21T14:12:00+05:30",
+          "ms": 89,
+          "options": 5
+        },
+        {
+          "from": [78.4995051, 17.4178744],
+          "to": [78.4649442, 17.4040433],
+          "at": "2026-12-21T14:53:00+05:30",
+          "ms": 60,
+          "options": 5
+        },
+        {
+          "from": [78.5542531, 17.4074002],
+          "to": [78.3772038, 17.442],
+          "at": "2026-12-21T06:44:00+05:30",
+          "ms": 225,
+          "options": 5
+        },
+        {
+          "from": [78.4261182, 17.4718855],
+          "to": [78.5195754, 17.4355207],
+          "at": "2026-12-21T08:52:00+05:30",
+          "ms": 76,
+          "options": 5
+        },
+        {
+          "from": [78.497584, 17.4444775],
+          "to": [78.4221082, 17.4767464],
+          "at": "2026-12-21T17:31:00+05:30",
+          "ms": 64,
+          "options": 5
+        },
+        {
+          "from": [78.4817011, 17.3820769],
+          "to": [78.540548, 17.42018],
+          "at": "2026-12-21T17:52:00+05:30",
+          "ms": 62,
+          "options": 5
+        },
+        {
+          "from": [78.4221082, 17.4767464],
+          "to": [78.540548, 17.42018],
+          "at": "2026-12-21T17:37:00+05:30",
+          "ms": 81,
+          "options": 5
+        },
+        {
+          "from": [78.4899578, 17.3943658],
+          "to": [78.4658749, 17.4448889],
+          "at": "2026-12-21T20:16:00+05:30",
+          "ms": 101,
+          "options": 5
+        },
+        {
+          "from": [78.4261182, 17.4718855],
+          "to": [78.5439622, 17.3618565],
+          "at": "2026-12-21T17:42:00+05:30",
+          "ms": 163,
+          "options": 5
+        },
+        {
+          "from": [78.4376283, 17.4486969],
+          "to": [78.4407241, 17.4431205],
+          "at": "2026-12-21T11:04:00+05:30",
+          "ms": 35,
+          "options": 4
+        },
+        {
+          "from": [78.540548, 17.42018],
+          "to": [78.4948964, 17.4003634],
+          "at": "2026-12-21T09:18:00+05:30",
+          "ms": 41,
+          "options": 4
+        },
+        {
+          "from": [78.4708797, 17.3979907],
+          "to": [78.3888668, 17.4987037],
+          "at": "2026-12-21T11:26:00+05:30",
+          "ms": 200,
+          "options": 5
+        },
+        {
+          "from": [78.4861571, 17.3797886],
+          "to": [78.4305364, 17.4629092],
+          "at": "2026-12-21T09:38:00+05:30",
+          "ms": 76,
+          "options": 5
+        },
+        {
+          "from": [78.4974687, 17.4431943],
+          "to": [78.4862436, 17.4434668],
+          "at": "2026-12-21T13:55:00+05:30",
+          "ms": 28,
+          "options": 4
+        },
+        {
+          "from": [78.4862436, 17.4434668],
+          "to": [78.4995051, 17.4178744],
+          "at": "2026-12-21T14:53:00+05:30",
+          "ms": 43,
+          "options": 4
+        },
+        {
+          "from": [78.4608678, 17.4116323],
+          "to": [78.4939356, 17.3771888],
+          "at": "2026-12-21T20:23:00+05:30",
+          "ms": 38,
+          "options": 5
+        },
+        {
+          "from": [78.4221082, 17.4767464],
+          "to": [78.4862436, 17.4434668],
+          "at": "2026-12-21T20:15:00+05:30",
+          "ms": 44,
+          "options": 5
+        },
+        {
+          "from": [78.4899578, 17.3943658],
+          "to": [78.5439622, 17.3618565],
+          "at": "2026-12-21T06:50:00+05:30",
+          "ms": 47,
+          "options": 5
+        },
+        {
+          "from": [78.4899578, 17.3943658],
+          "to": [78.4407241, 17.4431205],
+          "at": "2026-12-21T09:45:00+05:30",
+          "ms": 58,
+          "options": 5
+        },
+        {
+          "from": [78.4221082, 17.4767464],
+          "to": [78.4968023, 17.4070321],
+          "at": "2026-12-21T12:52:00+05:30",
+          "ms": 59,
+          "options": 4
+        },
+        {
+          "from": [78.4995181, 17.4338034],
+          "to": [78.4995051, 17.4178744],
+          "at": "2026-12-21T17:50:00+05:30",
+          "ms": 30,
+          "options": 4
+        },
+        {
+          "from": [78.4004257, 17.4372637],
+          "to": [78.3772038, 17.442],
+          "at": "2026-12-21T08:55:00+05:30",
+          "ms": 32,
+          "options": 5
+        },
+        {
+          "from": [78.4817011, 17.3820769],
+          "to": [78.497584, 17.4444775],
+          "at": "2026-12-21T16:51:00+05:30",
+          "ms": 43,
+          "options": 5
+        },
+        {
+          "from": [78.497584, 17.4444775],
+          "to": [78.4083721, 17.4306512],
+          "at": "2026-12-21T11:24:00+05:30",
+          "ms": 59,
+          "options": 5
+        },
+        {
+          "from": [78.4995051, 17.4178744],
+          "to": [78.4083721, 17.4306512],
+          "at": "2026-12-21T09:31:00+05:30",
+          "ms": 94,
+          "options": 5
+        },
+        {
+          "from": [78.4701612, 17.392222],
+          "to": [78.540548, 17.42018],
+          "at": "2026-12-21T12:22:00+05:30",
+          "ms": 41,
+          "options": 5
+        },
+        {
+          "from": [78.4447933, 17.4357214],
+          "to": [78.5119545, 17.3710873],
+          "at": "2026-12-21T19:49:00+05:30",
+          "ms": 67,
+          "options": 5
+        },
+        {
+          "from": [78.3875721, 17.4429466],
+          "to": [78.4004257, 17.4372637],
+          "at": "2026-12-21T13:50:00+05:30",
+          "ms": 30,
+          "options": 4
+        },
+        {
+          "from": [78.4649442, 17.4040433],
+          "to": [78.3875721, 17.4429466],
+          "at": "2026-12-21T18:13:00+05:30",
+          "ms": 47,
+          "options": 5
+        },
+        {
+          "from": [78.4137145, 17.4281969],
+          "to": [78.4948964, 17.4003634],
+          "at": "2026-12-21T16:04:00+05:30",
+          "ms": 51,
+          "options": 5
+        },
+        {
+          "from": [78.5439622, 17.3618565],
+          "to": [78.5195754, 17.4355207],
+          "at": "2026-12-21T13:01:00+05:30",
+          "ms": 58,
+          "options": 5
+        },
+        {
+          "from": [78.4861571, 17.3797886],
+          "to": [78.4974687, 17.4431943],
+          "at": "2026-12-21T21:11:00+05:30",
+          "ms": 43,
+          "options": 4
+        },
+        {
+          "from": [78.4261182, 17.4718855],
+          "to": [78.4447933, 17.4357214],
+          "at": "2026-12-21T08:14:00+05:30",
+          "ms": 31,
+          "options": 5
+        },
+        {
+          "from": [78.4840241, 17.3844473],
+          "to": [78.3831376, 17.4490055],
+          "at": "2026-12-21T08:03:00+05:30",
+          "ms": 69,
+          "options": 5
+        },
+        {
+          "from": [78.5588222, 17.3907683],
+          "to": [78.5381335, 17.3681501],
+          "at": "2026-12-21T15:39:00+05:30",
+          "ms": 34,
+          "options": 4
+        },
+        {
+          "from": [78.4764053, 17.443612],
+          "to": [78.497584, 17.4444775],
+          "at": "2026-12-21T13:57:00+05:30",
+          "ms": 26,
+          "options": 5
+        },
+        {
+          "from": [78.4995051, 17.4178744],
+          "to": [78.3730262, 17.4965452],
+          "at": "2026-12-21T18:12:00+05:30",
+          "ms": 199,
+          "options": 5
+        },
+        {
+          "from": [78.5588222, 17.3907683],
+          "to": [78.5119545, 17.3710873],
+          "at": "2026-12-21T09:45:00+05:30",
+          "ms": 43,
+          "options": 5
+        },
+        {
+          "from": [78.5479412, 17.349846],
+          "to": [78.4407241, 17.4431205],
+          "at": "2026-12-21T10:27:00+05:30",
+          "ms": 140,
+          "options": 5
+        },
+        {
+          "from": [78.5031791, 17.3734454],
+          "to": [78.497584, 17.4444775],
+          "at": "2026-12-21T20:11:00+05:30",
+          "ms": 40,
+          "options": 4
+        },
+        {
+          "from": [78.4862436, 17.4434668],
+          "to": [78.4305364, 17.4629092],
+          "at": "2026-12-21T15:41:00+05:30",
+          "ms": 47,
+          "options": 5
+        },
+        {
+          "from": [78.540548, 17.42018],
+          "to": [78.5588222, 17.3907683],
+          "at": "2026-12-21T06:48:00+05:30",
+          "ms": 31,
+          "options": 5
+        },
+        {
+          "from": [78.5054623, 17.4357184],
+          "to": [78.4261182, 17.4718855],
+          "at": "2026-12-21T13:38:00+05:30",
+          "ms": 48,
+          "options": 5
+        },
+        {
+          "from": [78.5381335, 17.3681501],
+          "to": [78.4376283, 17.4486969],
+          "at": "2026-12-21T18:52:00+05:30",
+          "ms": 174,
+          "options": 5
+        },
+        {
+          "from": [78.4899578, 17.3943658],
+          "to": [78.3888668, 17.4987037],
+          "at": "2026-12-21T12:27:00+05:30",
+          "ms": 197,
+          "options": 5
+        },
+        {
+          "from": [78.4948964, 17.4003634],
+          "to": [78.5463345, 17.4148264],
+          "at": "2026-12-21T15:38:00+05:30",
+          "ms": 34,
+          "options": 5
+        },
+        {
+          "from": [78.4708797, 17.3979907],
+          "to": [78.497584, 17.4444775],
+          "at": "2026-12-21T16:26:00+05:30",
+          "ms": 36,
+          "options": 5
+        },
+        {
+          "from": [78.4083721, 17.4306512],
+          "to": [78.4335811, 17.4570487],
+          "at": "2026-12-21T09:56:00+05:30",
+          "ms": 31,
+          "options": 5
+        },
+        {
+          "from": [78.4658749, 17.4448889],
+          "to": [78.4232069, 17.4300489],
+          "at": "2026-12-21T12:47:00+05:30",
+          "ms": 30,
+          "options": 5
+        },
+        {
+          "from": [78.3772038, 17.442],
+          "to": [78.3888668, 17.4987037],
+          "at": "2026-12-21T14:46:00+05:30",
+          "ms": 40,
+          "options": 5
+        }
+      ]
+    }
+  }
+}
