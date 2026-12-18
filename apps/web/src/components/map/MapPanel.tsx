@@ -180,8 +180,9 @@ export function MapPanel({
         renderer.current = null;
         setLastFailure(reason);
         if (!offline) reportHealth(apiUrl, session.sessionId, false, reason);
-        // Our own open-map data can still be listed without a map; Google's cannot.
-        if (session.profile === 'O' && session.sessionId && reason === 'webgl') {
+        // Our own open-map data can still be listed without a map, whatever stopped the map
+        // (no WebGL, a slow phone, a failed download); Google's cannot.
+        if (session.profile === 'O' && session.sessionId) {
           plan.current = {
             sessionId: session.sessionId,
             profile: 'O',
