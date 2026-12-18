@@ -37,5 +37,5 @@ feeds:
         were put right from the operator fare calculator. The other 5, from
         Secunderabad West to Osmania Medical College, Gandhi Bhavan, Nampally,
         Assembly and Lakdi-ka-pul, are shown as not available.
-      - Weekday last Green Line trains in the file (23:42, 23:48) are later than
-        the 23:35 the operator publishes.
+      - Last Green Line trains in the file are later than the 23:35 the operator
+        publishes (23:42 and 23:48 on weekdays, 23:42 and 23:41 on Saturdays).

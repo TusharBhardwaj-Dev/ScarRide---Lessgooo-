@@ -42,7 +42,7 @@ Full results: [benchmarks/phase4-transit.md](benchmarks/phase4-transit.md).
 | First and last trains, ≥ 95 % within 1 min | **FAIL**, 22 of 24 | Not run |
 | Frequency | Not run | Not run |
 | Ride times | Not run | **FAIL**, 9 of 21 (Namo Bharat) |
-| Speed, p95 ≤ 800 ms | PASS, 187 ms | PASS, 231 ms |
+| Speed, p95 ≤ 800 ms | PASS, 166 ms | PASS, 231 ms |
 
 "Not run" means no official published figure was found to compare with. **The brief's bar, "verified against official timetables and fares per region", is therefore not met in either city.**
 
@@ -60,7 +60,7 @@ Delhi first failed the speed check at 2,267 ms. As the plan set out, MOTIS, anot
 ## Known limits
 
 - Delhi trips ignore the metro, so they are often much slower than what a rider would really do. Every Delhi result says Delhi Metro is not included and why.
-- Hyderabad's last Green Line trains on weekdays are 7 and 13 minutes later in the file than on the operator's website. A rider could miss the last train.
+- Hyderabad's last Green Line trains, Monday to Saturday, are 6 to 13 minutes later in the file than on the operator's website. (Corrected after acceptance: the report first said weekdays only, because Saturday was not in the test.) A rider could miss the last train.
 - Namo Bharat's file is from December 2024. Its rides take up to 5.5 minutes longer than the operator's calculator shows, and departure times may have changed.
 - Fares were checked on 2026-12-18. Nothing tells the app when an operator changes them, so they need checking again from time to time.
 - Five trips from Secunderabad West show no fare, because the operator's published fare for them is wrong and its calculator cannot price them.
@@ -96,7 +96,7 @@ The Delhi licence (3.3.2) asks users to report defects. Draft for the Delhi Tran
 
 Draft for Hyderabad Metro Rail:
 
-> Your GTFS file of 1 December 2026 differs from the L&T Metro website. Fares are ₹1 to ₹6 higher than the website's fare calculator on 19 station pairs we checked, for example Miyapur to L B Nagar (₹75 against ₹69). It has no fares for JBS Parade Ground. In both the file and the website's fare chart, 25 pairs between the Green and Red lines are priced as if the trip went the long way round, for example RTC X Roads to Osmania Medical College (₹66 in the file, ₹28 in the calculator, for 4.4 km). The calculator cannot price trips from Secunderabad West. Weekday last Green Line trains are 23:42 and 23:48 in the file, against 23:35 on the website. Which is correct, and can the file be updated?
+> Your GTFS file of 1 December 2026 differs from the L&T Metro website. Fares are ₹1 to ₹6 higher than the website's fare calculator on 19 station pairs we checked, for example Miyapur to L B Nagar (₹75 against ₹69). It has no fares for JBS Parade Ground. In both the file and the website's fare chart, 25 pairs between the Green and Red lines are priced as if the trip went the long way round, for example RTC X Roads to Osmania Medical College (₹66 in the file, ₹28 in the calculator, for 4.4 km). The calculator cannot price trips from Secunderabad West. Last Green Line trains are 23:42 and 23:48 on weekdays and 23:42 and 23:41 on Saturdays in the file, against 23:35 on the website. Which is correct, and can the file be updated?
 
 ## Not started
 

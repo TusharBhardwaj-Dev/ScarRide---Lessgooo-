@@ -8,7 +8,7 @@ Run on 2026-12-18, then run again the same day after the fares were fixed. The c
 | First and last departures | within 1 min for ≥ 95 % | **FAIL**, 22 of 24 (91.7 %) | Not run |
 | Departure gap (frequency) | within 1 min for ≥ 90 % | Not run | Not run |
 | Station-to-station ride time | within max(2 min, 10 %) for ≥ 90 % | Not run | **FAIL**, 9 of 21 (Namo Bharat) |
-| Planner speed, 50 trips | p95 ≤ 800 ms | **PASS**, 187 ms or less in each run | **PASS**, 231 ms or less with MOTIS (OpenTripPlanner failed: 2,267 ms) |
+| Planner speed, 50 trips | p95 ≤ 800 ms | **PASS**, 166 ms in the final run, under 200 ms in each run | **PASS**, 231 ms or less with MOTIS (OpenTripPlanner failed: 2,267 ms) |
 
 References, with links and the date checked: [in-tg-hyderabad.yaml](../../bench/transit/in-tg-hyderabad.yaml), [in-dl-ncr.yaml](../../bench/transit/in-dl-ncr.yaml). They were read by hand; no script touched an operator's website. Raw results are in the `*-result.json` files next to them.
 
@@ -56,6 +56,8 @@ The operator says trains start at 06:00 daily, with last trains from the termina
 |---|---|---|
 | JBS Parade Ground | 23:35 | 23:42 |
 | MG Bus Station | 23:35 | 23:48 |
+
+**Correction (2026-12-18, after acceptance):** the test sampled a weekday and a Sunday only. Saturday has the same fault: 23:42 from JBS Parade Ground and 23:41 from MG Bus Station. The Red and Blue lines match on Saturday. The 22 of 24 result is kept as it was run.
 
 A rider who trusts the app could miss the last train. The difference is noted on the Coverage page.
 
