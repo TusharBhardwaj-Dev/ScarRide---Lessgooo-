@@ -23,3 +23,6 @@ apps/web/public/vendor/
 # Phase 3: OSM extracts, routing graphs, search index (rebuilt locally, not in git)
 data/
 bench/last-run.txt
+
+# Phase 4: operator GTFS zips (licences vary; rebuilt from the owner's downloads)
+packs/**/gtfs/

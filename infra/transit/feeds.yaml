@@ -1,0 +1,44 @@
+# Official timetable feeds per region (docs/plan-phase4.md §2, ADR-007).
+# The owner downloads each file (registration or a form is needed) into `downloads`;
+# nothing here logs in or fetches from operator websites.
+# `licenceReviewed: false` blocks the build until the licence has been read and recorded.
+regions:
+  in-dl-ncr:
+    downloads: data/_downloads/delhi
+    feeds:
+      - id: dmrc
+        match: 'metro'
+        mode: metro
+        publisher: 'Delhi Metro Rail Corporation, via Delhi Transport Stack'
+        url: https://delhi.transportstack.in/data-services/datadetails/2
+        licence: 'Delhi Transport Stack dataset licence (LicenceAgreement1.0.pdf)'
+        attribution: 'Pending licence review'
+        licenceReviewed: false
+      - id: dtc
+        match: 'bus'
+        mode: bus
+        publisher: 'Transport Department, Delhi (DTC and cluster buses), via Delhi Transport Stack'
+        url: https://delhi.transportstack.in/data-services
+        licence: 'Delhi Transport Stack dataset licence (LicenceAgreement1.0.pdf)'
+        attribution: 'Pending licence review'
+        licenceReviewed: false
+      - id: ncrtc
+        match: 'rapid|ncrtc|namo'
+        mode: rail
+        publisher: 'National Capital Region Transport Corporation, via Delhi Transport Stack'
+        url: https://delhi.transportstack.in/data-services
+        licence: 'Delhi Transport Stack dataset licence (LicenceAgreement1.0.pdf)'
+        attribution: 'Pending licence review'
+        licenceReviewed: false
+  in-tg-hyderabad:
+    downloads: data/_downloads/hyderabad
+    feeds:
+      - id: hmrl
+        match: '.'
+        mode: metro
+        publisher: 'Hyderabad Metro Rail Ltd.'
+        url: https://hmrl.co.in/open-data/
+        licence: 'HMRL open data terms (free, commercial use allowed, attribution required)'
+        attribution: 'Contains data provided by Hyderabad Metro Rail Ltd.'
+        licenceReviewed: true
+        licenceCheckedOn: 2026-12-18

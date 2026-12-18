@@ -69,3 +69,43 @@ export function listRegionFiles(root: string): string[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((f) => f.endsWith('.yaml') && !f.startsWith('_'));
 }
+
+/** Timetable part of a region pack, written by infra/transit/build-transit.mjs (ADR-007). */
+export const TransitFeedSchema = z.object({
+  id: z.string().regex(/^[A-Za-z0-9_-]+$/),
+  mode: z.enum(['metro', 'bus', 'rail']),
+  publisher: z.string().min(1),
+  url: z.url(),
+  licence: z.string().min(1),
+  licenceCheckedOn: z.union([
+    z.iso.date(),
+    z.date().transform((d) => d.toISOString().slice(0, 10)),
+  ]),
+  attribution: z.string().min(1),
+  file: z.string(),
+  fetchedOn: z.union([z.iso.date(), z.date().transform((d) => d.toISOString().slice(0, 10))]),
+  sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  bytes: z.number().int().positive(),
+  agencies: z.array(z.string()),
+  routes: z.number().int().min(0),
+  stops: z.number().int().min(0),
+  serviceFrom: z.string().nullable(),
+  serviceTo: z.string().nullable(),
+  feedDate: z.string().nullable(),
+  fares: z.enum(['in feed', 'not in feed']),
+  validator: z.object({
+    errors: z.number().int().min(0),
+    warnings: z.number().int().min(0),
+    codes: z.array(z.string()),
+  }),
+  quality: z.enum(['good', 'fair', 'poor']),
+});
+export type TransitFeed = z.infer<typeof TransitFeedSchema>;
+export const TransitManifestSchema = z.object({
+  region: z.string(),
+  version: z.string(),
+  builtOn: z.union([z.iso.date(), z.date().transform((d) => d.toISOString().slice(0, 10))]),
+  engine: z.string(),
+  feeds: z.array(TransitFeedSchema),
+});
+export type TransitManifest = z.infer<typeof TransitManifestSchema>;

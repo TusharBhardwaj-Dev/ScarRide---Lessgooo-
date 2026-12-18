@@ -1,11 +1,12 @@
 # Capability modes: live | demo | off  (ADR-004).
 # "demo" is ignored (treated as off) unless APP_MODE=demo.
-# Nothing is "live" yet: no integration has been verified (docs/integrations/MATRIX.md).
+# "live" means real data from a verified source (docs/integrations/MATRIX.md).
 defaults:
   maps: live
   geocoding: off
   roadRouting: off
-  transitRouting: off
+  # Demo network in Demo mode; real timetables only where a region below says live.
+  transitRouting: demo
   traffic: off
   tolls: off
   cabQuotes: demo
@@ -13,7 +14,11 @@ defaults:
   ticketing: demo
   liveDelays: demo
   crowding: demo
-regions: {}
+regions:
+  # Official operator timetables (docs/plan-phase4.md). Without a built pack these show
+  # "timetables not available", never made-up data.
+  in-dl-ncr: { transitRouting: live }
+  in-tg-hyderabad: { transitRouting: live }
 mapProfiles:
   G: true
   O: true

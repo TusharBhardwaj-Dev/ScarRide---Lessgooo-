@@ -1,0 +1,134 @@
+import type { LngLat } from './maps.js';
+import { combineSourced, type Sourced } from './provenance.js';
+
+// ---------------------------------------------------------------------------
+// Public transport (Phase 4, ADR-007). Timetables come from operator GTFS feeds
+// in a region pack, or from the labelled demo network in Demo mode.
+// ---------------------------------------------------------------------------
+
+/** Vehicle kinds we show. "rail" = rapid/suburban rail such as Namo Bharat. */
+export const TRANSIT_MODES = ['metro', 'bus', 'rail'] as const;
+export type TransitMode = (typeof TRANSIT_MODES)[number];
+
+export interface TransitPlanRequest {
+  from: LngLat;
+  to: LngLat;
+  /** ISO time with offset. Leave now = depart at the current time. */
+  time: { type: 'depart' | 'arrive'; at: string };
+  modes: TransitMode[];
+  /** At most this many options. */
+  limit: number;
+}
+
+export interface TransitStopRef {
+  name: string;
+  location: LngLat;
+  /** Feed-scoped stop id, e.g. "DMRC:1". */
+  id?: string;
+}
+
+export interface TransitLine {
+  /** "Yellow Line", "534", "Blue Line". */
+  name: string;
+  shortName?: string;
+  /** "#RRGGBB" from the feed, if any. */
+  color?: string;
+  textColor?: string;
+  operator: string;
+  /** Direction shown on the vehicle, e.g. "towards Samaypur Badli". */
+  headsign?: string;
+}
+
+export type TransitLeg =
+  | {
+      kind: 'walk';
+      from: TransitStopRef;
+      to: TransitStopRef;
+      departAt: string;
+      arriveAt: string;
+      distanceM: number;
+      geometry: { polyline: string; precision: 5 | 6 };
+    }
+  | {
+      kind: 'ride';
+      mode: TransitMode;
+      line: TransitLine;
+      from: TransitStopRef;
+      to: TransitStopRef;
+      /** Times from the timetable ('scheduled'), the demo network ('demo') or live data. */
+      departAt: Sourced<string>;
+      arriveAt: Sourced<string>;
+      /** Stops between boarding and alighting, in order. */
+      intermediateStops: string[];
+      distanceM: number;
+      geometry: { polyline: string; precision: 5 | 6 };
+      /** Fare for this ride alone, when the fare is per ride. */
+      fare?: Sourced<number>;
+    };
+
+/** R2: where the minutes go, door to door. Each part keeps its own label. */
+export interface DoorToDoor {
+  walkSec: Sourced<number>;
+  inStationSec: Sourced<number>;
+  ticketingSec: Sourced<number>;
+  waitSec: Sourced<number>;
+  rideSec: Sourced<number>;
+  /** Sum of the parts, with the weakest label. */
+  totalSec: Sourced<number>;
+}
+
+export interface TransitItinerary {
+  id: string;
+  /** Leave the start point at. */
+  departAt: string;
+  /** Reach the destination at (timetable only, before in-station allowances). */
+  arriveAt: string;
+  legs: TransitLeg[];
+  transfers: number;
+  walkDistanceM: number;
+  /** Total fare in rupees for the whole trip; 'unavailable' when any ride's fare is unknown. */
+  fare: Sourced<number>;
+  doorToDoor: DoorToDoor;
+}
+
+export interface TransitSource {
+  id: string;
+  publisher: string;
+  /** Exact credit text the licence asks for. */
+  attribution: string;
+  licence: string;
+  url: string;
+  /** Feed's own last-updated or fetch date. */
+  feedDate: string;
+}
+
+export interface TransitPlan {
+  itineraries: TransitItinerary[];
+  /** Every feed the answer used, for the source line under the results. */
+  sources: TransitSource[];
+}
+
+export interface TransitProvider {
+  plan(req: TransitPlanRequest): Promise<TransitPlan>;
+}
+
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+
+/** Adds the parts of a door-to-door breakdown into a labelled total. */
+export function doorToDoorTotal(parts: Omit<DoorToDoor, 'totalSec'>): DoorToDoor {
+  const list = [
+    parts.walkSec,
+    parts.inStationSec,
+    parts.ticketingSec,
+    parts.waitSec,
+    parts.rideSec,
+  ];
+  return { ...parts, totalSec: combineSourced(list, sum) };
+}
+
+/** Adds per-ride fares; unavailable if any ride lacks one. */
+export function totalFare(fares: Sourced<number>[], asOf: string): Sourced<number> {
+  if (fares.length === 0)
+    return { value: 0, provenance: 'official', source: 'No paid rides', asOf };
+  return combineSourced(fares, sum);
+}

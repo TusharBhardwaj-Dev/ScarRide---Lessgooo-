@@ -1,10 +1,18 @@
 import { Controller, Get, Inject, Module, type DynamicModule } from '@nestjs/common';
-import { CAPABILITIES, resolveCapability, type Flags, type Runtime } from '@scarride/config';
+import {
+  CAPABILITIES,
+  resolveCapability,
+  type Flags,
+  type Region,
+  type Runtime,
+} from '@scarride/config';
 import { API_ENV, MAP_PLATFORM, MapsController } from './maps/maps.controller.js';
 import type { MapPlatformService } from './maps/map-platform.service.js';
 import { GoogleStandInController } from './routing/google-standin.controller.js';
 import { ROUTING, RoutingController } from './routing/routing.controller.js';
 import type { RoutingService } from './routing/routing.service.js';
+import { REGIONS, TRANSIT, TransitController } from './transit/transit.controller.js';
+import type { TransitService } from './transit/transit.service.js';
 
 export const RUNTIME = Symbol('RUNTIME');
 export const FLAGS = Symbol('FLAGS');
@@ -38,6 +46,8 @@ export class AppModule {
     flags: Flags,
     maps: MapPlatformService,
     routing: RoutingService,
+    transit: TransitService,
+    regions: Region[],
     env: Record<string, string | undefined>,
   ): DynamicModule {
     return {
@@ -46,6 +56,7 @@ export class AppModule {
         MetaController,
         MapsController,
         RoutingController,
+        TransitController,
         ...(runtime.deployEnv === 'test' ? [GoogleStandInController] : []),
       ],
       providers: [
@@ -53,6 +64,8 @@ export class AppModule {
         { provide: FLAGS, useValue: flags },
         { provide: MAP_PLATFORM, useValue: maps },
         { provide: ROUTING, useValue: routing },
+        { provide: TRANSIT, useValue: transit },
+        { provide: REGIONS, useValue: regions },
         { provide: API_ENV, useValue: env },
       ],
     };

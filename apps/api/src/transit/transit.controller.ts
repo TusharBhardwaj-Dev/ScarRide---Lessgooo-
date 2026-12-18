@@ -1,0 +1,110 @@
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpException,
+  Inject,
+  Post,
+  Req,
+} from '@nestjs/common';
+import type { FastifyRequest } from 'fastify';
+import { z } from 'zod';
+import { RoutingError, TRANSIT_MODES, type LngLat } from '@scarride/geo-core';
+import type { Region } from '@scarride/config';
+import { TransitService } from './transit.service.js';
+
+export const TRANSIT = Symbol('TRANSIT');
+export const REGIONS = Symbol('REGIONS');
+
+const Point = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
+const Time = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('now') }),
+  z.object({ type: z.literal('depart'), at: z.iso.datetime({ offset: true }) }),
+  z.object({ type: z.literal('arrive'), at: z.iso.datetime({ offset: true }) }),
+]);
+const PlanBody = z.object({
+  sessionId: z.uuid(),
+  from: Point,
+  to: Point,
+  time: Time.default({ type: 'now' }),
+  modes: z
+    .array(z.enum(TRANSIT_MODES))
+    .min(1)
+    .default([...TRANSIT_MODES]),
+});
+
+const STATUS: Record<RoutingError['code'], number> = {
+  'no-route': 422,
+  'outside-region': 422,
+  'too-many-stops': 400,
+  'provider-down': 503,
+  'profile-unavailable': 409,
+  'session-expired': 409,
+};
+
+@Controller()
+export class TransitController {
+  constructor(
+    @Inject(TRANSIT) private readonly transit: TransitService,
+    @Inject(REGIONS) private readonly regions: Region[],
+  ) {}
+
+  @Post('v1/transit/plan')
+  @HttpCode(200)
+  async plan(@Body() raw: unknown, @Req() req: FastifyRequest) {
+    const r = PlanBody.safeParse(raw ?? {});
+    if (!r.success)
+      throw new BadRequestException(r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`));
+    if (!this.transit.allow(req.ip))
+      throw new HttpException(
+        { code: 'rate-limited', message: 'Too many route requests, try again in a minute' },
+        429,
+      );
+    try {
+      return await this.transit.plan(r.data.sessionId, {
+        from: r.data.from as LngLat,
+        to: r.data.to as LngLat,
+        time: r.data.time,
+        modes: r.data.modes,
+      });
+    } catch (err) {
+      if (err instanceof RoutingError)
+        throw new HttpException({ code: err.code, message: err.message }, STATUS[err.code]);
+      throw err;
+    }
+  }
+
+  /** Public coverage list for the Coverage and Trust pages (R19). */
+  @Get('v1/transit/coverage')
+  coverage() {
+    return {
+      regions: this.regions.map((r) => {
+        const s = this.transit.status(r.id);
+        return {
+          id: r.id,
+          name: r.name,
+          mode: s.mode,
+          coverage: s.coverage,
+          feeds: (s.manifest?.feeds ?? []).map((f) => ({
+            id: f.id,
+            mode: f.mode,
+            publisher: f.publisher,
+            url: f.url,
+            licence: f.licence,
+            attribution: f.attribution,
+            feedDate: f.feedDate,
+            fetchedOn: f.fetchedOn,
+            serviceTo: f.serviceTo,
+            routes: f.routes,
+            stops: f.stops,
+            fares: f.fares,
+            quality: f.quality,
+            validator: { errors: f.validator.errors, warnings: f.validator.warnings },
+          })),
+        };
+      }),
+    };
+  }
+}

@@ -1,0 +1,2 @@
+fare_id,price,currency_type,payment_method,transfers
+F20,20.00,INR,1,0

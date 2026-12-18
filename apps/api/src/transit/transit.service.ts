@@ -1,0 +1,168 @@
+import {
+  inBBox,
+  RoutingError,
+  type LngLat,
+  type TransitItinerary,
+  type TransitMode,
+  type TransitProvider,
+  type TransitSource,
+} from '@scarride/geo-core';
+import { RateLimiter } from '@scarride/map-platform';
+import {
+  resolveCapability,
+  type AppMode,
+  type Budgets,
+  type Flags,
+  type Region,
+  type TransitManifest,
+} from '@scarride/config';
+import type { MapPlatformService } from '../maps/map-platform.service.js';
+
+/**
+ * Public transport answers for a map session's region (ADR-007).
+ * - live: the region's OpenTripPlanner graph built from official feeds
+ * - demo: the labelled demo network (APP_MODE=demo only; flags downgrade it otherwise)
+ * - off or no timetables: an honest "not available"
+ */
+
+export type TransitCoverage =
+  /** Timetables are loaded and the engine answered. */
+  | 'timetables'
+  /** No official timetables for this region yet. */
+  | 'no-timetables'
+  /** Google map session: our routes need open-map place data (ADR-007 §4). */
+  | 'open-map-only';
+
+export interface TransitResult {
+  regionId: string;
+  mode: 'live' | 'demo' | 'off';
+  coverage: TransitCoverage;
+  itineraries: TransitItinerary[];
+  sources: TransitSource[];
+  /** Oldest feed date among the sources, so the page can show "timetable dated …". */
+  timetableDate?: string;
+}
+
+export interface TransitDeps {
+  maps: MapPlatformService;
+  flags: Flags;
+  appMode: AppMode;
+  budgets: Budgets;
+  /** Live engines per region, built from packs that have a transit.yaml. */
+  live: Map<string, TransitProvider>;
+  manifests: Map<string, TransitManifest>;
+  demo: (region: Region) => TransitProvider;
+  now?: () => number;
+}
+
+const BBOX_MARGIN = 0.02;
+
+export function sourcesFrom(m: TransitManifest): TransitSource[] {
+  return m.feeds.map((f) => ({
+    id: f.id,
+    publisher: f.publisher,
+    attribution: f.attribution,
+    licence: f.licence,
+    url: f.url,
+    feedDate: f.feedDate ?? f.fetchedOn,
+  }));
+}
+
+export class TransitService {
+  private readonly limiter: RateLimiter;
+  private readonly now: () => number;
+  private readonly demoCache = new Map<string, TransitProvider>();
+
+  constructor(private readonly deps: TransitDeps) {
+    this.limiter = new RateLimiter(deps.budgets.rateLimits.routesPerMinutePerIp, 60_000);
+    this.now = deps.now ?? Date.now;
+  }
+
+  allow(ip: string) {
+    return this.limiter.allow(ip, this.now());
+  }
+
+  /** What a region offers, for the planner and the Coverage page. */
+  status(regionId: string) {
+    const mode = resolveCapability(
+      this.deps.flags,
+      'transitRouting',
+      this.deps.appMode,
+      regionId,
+    ).mode;
+    const manifest = this.deps.manifests.get(regionId);
+    const hasLive = mode === 'live' && this.deps.live.has(regionId);
+    // A demo deployment shows the labelled demo network where real timetables are missing.
+    const effective = !hasLive && this.deps.appMode === 'demo' && mode !== 'off' ? 'demo' : mode;
+    return {
+      mode: effective,
+      coverage: (hasLive || effective === 'demo'
+        ? 'timetables'
+        : 'no-timetables') as TransitCoverage,
+      manifest,
+    };
+  }
+
+  async plan(
+    sessionId: string,
+    req: {
+      from: LngLat;
+      to: LngLat;
+      time: { type: 'now' } | { type: 'depart' | 'arrive'; at: string };
+      modes: TransitMode[];
+    },
+  ): Promise<TransitResult> {
+    const s = this.deps.maps.lookupSession(sessionId);
+    if (!s) throw new RoutingError('session-expired', 'Unknown or expired map session');
+    const [w, so, e, n] = s.region.bbox;
+    const box = [w - BBOX_MARGIN, so - BBOX_MARGIN, e + BBOX_MARGIN, n + BBOX_MARGIN] as const;
+    if (!inBBox(req.from, box) || !inBBox(req.to, box))
+      throw new RoutingError('outside-region', `From and To must be inside ${s.region.name.en}`);
+
+    const { mode, coverage } = this.status(s.region.id);
+    const empty = (c: TransitCoverage): TransitResult => ({
+      regionId: s.region.id,
+      mode,
+      coverage: c,
+      itineraries: [],
+      sources: [],
+    });
+    if (coverage === 'no-timetables' || mode === 'off') return empty('no-timetables');
+    // Live answers start from open-map places; a Google session's places are Google content.
+    if (s.profile === 'G' && mode === 'live') return empty('open-map-only');
+
+    const provider =
+      mode === 'demo'
+        ? this.demoFor(s.region)
+        : (this.deps.live.get(s.region.id) as TransitProvider);
+    const time =
+      req.time.type === 'now'
+        ? { type: 'depart' as const, at: new Date(this.now()).toISOString() }
+        : req.time;
+    const plan = await provider.plan({
+      from: req.from,
+      to: req.to,
+      time,
+      modes: req.modes,
+      limit: 5,
+    });
+    const dates = plan.sources.map((x) => x.feedDate).sort();
+    return {
+      regionId: s.region.id,
+      mode,
+      coverage: 'timetables',
+      itineraries: plan.itineraries,
+      sources: plan.sources,
+      ...(mode === 'live' && dates[0] ? { timetableDate: dates[0] } : {}),
+    };
+  }
+
+  private demoFor(region: Region): TransitProvider {
+    let p = this.demoCache.get(region.id);
+    if (!p) {
+      p = this.deps.demo(region);
+      this.demoCache.set(region.id, p);
+    }
+    return p;
+  }
+}

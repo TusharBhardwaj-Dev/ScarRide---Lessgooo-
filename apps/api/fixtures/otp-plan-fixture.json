@@ -1,0 +1,413 @@
+{
+  "data": {
+    "planConnection": {
+      "edges": [
+        {
+          "node": {
+            "start": "2026-12-18T10:04:38+05:30",
+            "end": "2026-12-18T10:38:52+05:30",
+            "duration": 2054,
+            "numberOfTransfers": 0,
+            "walkDistance": 1279.53,
+            "waitingTime": 0,
+            "legs": [
+              {
+                "mode": "WALK",
+                "transitLeg": false,
+                "distance": 1058.71,
+                "headsign": null,
+                "start": {
+                  "scheduledTime": "2026-12-18T10:04:38+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:20:00+05:30"
+                },
+                "from": {
+                  "name": "Start",
+                  "lat": 17.444,
+                  "lon": 78.379,
+                  "stop": null
+                },
+                "to": {
+                  "name": "Fixture Stop 1",
+                  "lat": 17.4435,
+                  "lon": 78.3772,
+                  "stop": {
+                    "gtfsId": "FIX:S1"
+                  }
+                },
+                "route": null,
+                "intermediateStops": null,
+                "legGeometry": {
+                  "points": "_`niBokk}MD@`CTFCDEF[NgBH{@@KBOD@VFPBTBR@d@Aj@Kh@YRODGFAFENFPHxBhAPHPJpAz@SXARwAzCYh@MzAk@v@y@Fo@?M?yH@QL?RX?????"
+                },
+                "fareProducts": []
+              },
+              {
+                "mode": "SUBWAY",
+                "transitLeg": true,
+                "distance": 12836.0,
+                "headsign": "Fixture Stop 3",
+                "start": {
+                  "scheduledTime": "2026-12-18T10:20:00+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:34:00+05:30"
+                },
+                "from": {
+                  "name": "Fixture Stop 1",
+                  "lat": 17.4435,
+                  "lon": 78.3772,
+                  "stop": {
+                    "gtfsId": "FIX:S1"
+                  }
+                },
+                "to": {
+                  "name": "Fixture Stop 3",
+                  "lat": 17.437,
+                  "lon": 78.498,
+                  "stop": {
+                    "gtfsId": "FIX:S3"
+                  }
+                },
+                "route": {
+                  "gtfsId": "FIX:R1",
+                  "shortName": "F",
+                  "longName": "Fixture Line",
+                  "color": "7C3AED",
+                  "textColor": "FFFFFF",
+                  "agency": {
+                    "name": "Engine test fixture (not a real service)"
+                  }
+                },
+                "intermediateStops": [
+                  {
+                    "name": "Fixture Stop 2"
+                  }
+                ],
+                "legGeometry": {
+                  "points": "{|miBo`k}MzT_iIvQ_hL"
+                },
+                "fareProducts": [
+                  {
+                    "product": {
+                      "name": "regular",
+                      "price": {
+                        "amount": 20.0,
+                        "currency": {
+                          "code": "INR"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "mode": "WALK",
+                "transitLeg": false,
+                "distance": 220.82,
+                "headsign": null,
+                "start": {
+                  "scheduledTime": "2026-12-18T10:34:00+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:38:52+05:30"
+                },
+                "from": {
+                  "name": "Fixture Stop 3",
+                  "lat": 17.437,
+                  "lon": 78.498,
+                  "stop": {
+                    "gtfsId": "FIX:S3"
+                  }
+                },
+                "to": {
+                  "name": "Destination",
+                  "lat": 17.4372,
+                  "lon": 78.496,
+                  "stop": null
+                },
+                "route": null,
+                "intermediateStops": null,
+                "legGeometry": {
+                  "points": "gtliBosb~Me@DDj@LdA?DJz@?T@NY`AICIhACf@"
+                },
+                "fareProducts": []
+              }
+            ]
+          }
+        },
+        {
+          "node": {
+            "start": "2026-12-18T10:14:38+05:30",
+            "end": "2026-12-18T10:48:52+05:30",
+            "duration": 2054,
+            "numberOfTransfers": 0,
+            "walkDistance": 1279.53,
+            "waitingTime": 0,
+            "legs": [
+              {
+                "mode": "WALK",
+                "transitLeg": false,
+                "distance": 1058.71,
+                "headsign": null,
+                "start": {
+                  "scheduledTime": "2026-12-18T10:14:38+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:30:00+05:30"
+                },
+                "from": {
+                  "name": "Start",
+                  "lat": 17.444,
+                  "lon": 78.379,
+                  "stop": null
+                },
+                "to": {
+                  "name": "Fixture Stop 1",
+                  "lat": 17.4435,
+                  "lon": 78.3772,
+                  "stop": {
+                    "gtfsId": "FIX:S1"
+                  }
+                },
+                "route": null,
+                "intermediateStops": null,
+                "legGeometry": {
+                  "points": "_`niBokk}MD@`CTFCDEF[NgBH{@@KBOD@VFPBTBR@d@Aj@Kh@YRODGFAFENFPHxBhAPHPJpAz@SXARwAzCYh@MzAk@v@y@Fo@?M?yH@QL?RX?????"
+                },
+                "fareProducts": []
+              },
+              {
+                "mode": "SUBWAY",
+                "transitLeg": true,
+                "distance": 12836.0,
+                "headsign": "Fixture Stop 3",
+                "start": {
+                  "scheduledTime": "2026-12-18T10:30:00+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:44:00+05:30"
+                },
+                "from": {
+                  "name": "Fixture Stop 1",
+                  "lat": 17.4435,
+                  "lon": 78.3772,
+                  "stop": {
+                    "gtfsId": "FIX:S1"
+                  }
+                },
+                "to": {
+                  "name": "Fixture Stop 3",
+                  "lat": 17.437,
+                  "lon": 78.498,
+                  "stop": {
+                    "gtfsId": "FIX:S3"
+                  }
+                },
+                "route": {
+                  "gtfsId": "FIX:R1",
+                  "shortName": "F",
+                  "longName": "Fixture Line",
+                  "color": "7C3AED",
+                  "textColor": "FFFFFF",
+                  "agency": {
+                    "name": "Engine test fixture (not a real service)"
+                  }
+                },
+                "intermediateStops": [
+                  {
+                    "name": "Fixture Stop 2"
+                  }
+                ],
+                "legGeometry": {
+                  "points": "{|miBo`k}MzT_iIvQ_hL"
+                },
+                "fareProducts": [
+                  {
+                    "product": {
+                      "name": "regular",
+                      "price": {
+                        "amount": 20.0,
+                        "currency": {
+                          "code": "INR"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "mode": "WALK",
+                "transitLeg": false,
+                "distance": 220.82,
+                "headsign": null,
+                "start": {
+                  "scheduledTime": "2026-12-18T10:44:00+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:48:52+05:30"
+                },
+                "from": {
+                  "name": "Fixture Stop 3",
+                  "lat": 17.437,
+                  "lon": 78.498,
+                  "stop": {
+                    "gtfsId": "FIX:S3"
+                  }
+                },
+                "to": {
+                  "name": "Destination",
+                  "lat": 17.4372,
+                  "lon": 78.496,
+                  "stop": null
+                },
+                "route": null,
+                "intermediateStops": null,
+                "legGeometry": {
+                  "points": "gtliBosb~Me@DDj@LdA?DJz@?T@NY`AICIhACf@"
+                },
+                "fareProducts": []
+              }
+            ]
+          }
+        },
+        {
+          "node": {
+            "start": "2026-12-18T10:24:38+05:30",
+            "end": "2026-12-18T10:58:52+05:30",
+            "duration": 2054,
+            "numberOfTransfers": 0,
+            "walkDistance": 1279.53,
+            "waitingTime": 0,
+            "legs": [
+              {
+                "mode": "WALK",
+                "transitLeg": false,
+                "distance": 1058.71,
+                "headsign": null,
+                "start": {
+                  "scheduledTime": "2026-12-18T10:24:38+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:40:00+05:30"
+                },
+                "from": {
+                  "name": "Start",
+                  "lat": 17.444,
+                  "lon": 78.379,
+                  "stop": null
+                },
+                "to": {
+                  "name": "Fixture Stop 1",
+                  "lat": 17.4435,
+                  "lon": 78.3772,
+                  "stop": {
+                    "gtfsId": "FIX:S1"
+                  }
+                },
+                "route": null,
+                "intermediateStops": null,
+                "legGeometry": {
+                  "points": "_`niBokk}MD@`CTFCDEF[NgBH{@@KBOD@VFPBTBR@d@Aj@Kh@YRODGFAFENFPHxBhAPHPJpAz@SXARwAzCYh@MzAk@v@y@Fo@?M?yH@QL?RX?????"
+                },
+                "fareProducts": []
+              },
+              {
+                "mode": "SUBWAY",
+                "transitLeg": true,
+                "distance": 12836.0,
+                "headsign": "Fixture Stop 3",
+                "start": {
+                  "scheduledTime": "2026-12-18T10:40:00+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:54:00+05:30"
+                },
+                "from": {
+                  "name": "Fixture Stop 1",
+                  "lat": 17.4435,
+                  "lon": 78.3772,
+                  "stop": {
+                    "gtfsId": "FIX:S1"
+                  }
+                },
+                "to": {
+                  "name": "Fixture Stop 3",
+                  "lat": 17.437,
+                  "lon": 78.498,
+                  "stop": {
+                    "gtfsId": "FIX:S3"
+                  }
+                },
+                "route": {
+                  "gtfsId": "FIX:R1",
+                  "shortName": "F",
+                  "longName": "Fixture Line",
+                  "color": "7C3AED",
+                  "textColor": "FFFFFF",
+                  "agency": {
+                    "name": "Engine test fixture (not a real service)"
+                  }
+                },
+                "intermediateStops": [
+                  {
+                    "name": "Fixture Stop 2"
+                  }
+                ],
+                "legGeometry": {
+                  "points": "{|miBo`k}MzT_iIvQ_hL"
+                },
+                "fareProducts": [
+                  {
+                    "product": {
+                      "name": "regular",
+                      "price": {
+                        "amount": 20.0,
+                        "currency": {
+                          "code": "INR"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "mode": "WALK",
+                "transitLeg": false,
+                "distance": 220.82,
+                "headsign": null,
+                "start": {
+                  "scheduledTime": "2026-12-18T10:54:00+05:30"
+                },
+                "end": {
+                  "scheduledTime": "2026-12-18T10:58:52+05:30"
+                },
+                "from": {
+                  "name": "Fixture Stop 3",
+                  "lat": 17.437,
+                  "lon": 78.498,
+                  "stop": {
+                    "gtfsId": "FIX:S3"
+                  }
+                },
+                "to": {
+                  "name": "Destination",
+                  "lat": 17.4372,
+                  "lon": 78.496,
+                  "stop": null
+                },
+                "route": null,
+                "intermediateStops": null,
+                "legGeometry": {
+                  "points": "gtliBosb~Me@DDj@LdA?DJz@?T@NY`AICIhACf@"
+                },
+                "fareProducts": []
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

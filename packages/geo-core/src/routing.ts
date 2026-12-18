@@ -40,7 +40,7 @@ export interface PlacesProvider<P extends MapProfile = MapProfile> {
 }
 
 // ---------------------------------------------------------------------------
-// Road routing (Phase 3). Transit arrives in Phase 4 (ADR-003).
+// Road routing (Phase 3). Transit is in transit.ts (Phase 4, ADR-007).
 // ---------------------------------------------------------------------------
 
 export const ROAD_MODES = ['car', 'two-wheeler', 'walk'] as const;
@@ -97,15 +97,6 @@ export interface RoutingProvider<P extends MapProfile = MapProfile> {
   /** True when durations include live traffic. */
   readonly hasLiveTraffic: boolean;
   route(req: RouteRequest): Promise<ProfileScoped<P, RoadRoute[]>>;
-}
-
-export interface TransitProvider<P extends MapProfile = MapProfile> {
-  readonly profile: P;
-  plan(
-    from: LngLat,
-    to: LngLat,
-    opts: { departAt?: string; arriveBy?: string },
-  ): Promise<ProfileScoped<P, unknown[]>>;
 }
 
 /** Errors a routing provider can raise; the API turns them into honest messages. */

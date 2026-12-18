@@ -1,0 +1,4 @@
+stop_id,stop_name,stop_lat,stop_lon
+S1,Fixture Stop 1,17.4435,78.3772
+S2,Fixture Stop 2,17.4400,78.4300
+S3,Fixture Stop 3,17.4370,78.4980

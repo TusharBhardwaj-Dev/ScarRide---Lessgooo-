@@ -13,6 +13,8 @@ import {
   type Region,
   TollTableSchema,
   type TollTable,
+  TransitManifestSchema,
+  type TransitManifest,
 } from './regions.js';
 
 /** Finds the repository root (the folder holding config/contact.yaml). */
@@ -99,4 +101,24 @@ export function loadBudgets(
 ): Budgets {
   const file = override ?? join(/* turbopackIgnore: true */ root, 'config', 'budgets.yaml');
   return readYaml(file, BudgetsSchema);
+}
+
+/**
+ * Timetable manifests for every region whose pack has one (packs/<id>/<version>/transit.yaml).
+ * The manifest must name the same region and version as the region config.
+ */
+export function loadTransitManifests(
+  regions: readonly Region[],
+  packsDir: string,
+): Map<string, TransitManifest> {
+  const out = new Map<string, TransitManifest>();
+  for (const r of regions) {
+    const file = join(/* turbopackIgnore: true */ packsDir, r.id, r.pack.version, 'transit.yaml');
+    if (!existsSync(/* turbopackIgnore: true */ file)) continue;
+    const m = readYaml(file, TransitManifestSchema);
+    if (m.region !== r.id || m.version !== r.pack.version)
+      throw new Error(`${file} is for ${m.region} ${m.version}, not ${r.id} ${r.pack.version}`);
+    out.set(r.id, m);
+  }
+  return out;
 }
