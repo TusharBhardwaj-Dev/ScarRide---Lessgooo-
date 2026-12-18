@@ -1,0 +1,237 @@
+'use client';
+
+import type { LngLat, Place } from '@scarride/geo-core';
+import { Building2, LocateFixed, MapPin, Plane, TrainFrontTunnel, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useEffect, useId, useRef, useState } from 'react';
+import { placeDetails, searchPlaces, TripApiError } from '@/lib/trip/api';
+
+export interface ChosenPlace {
+  id: string;
+  name: string;
+  secondary?: string;
+  location: LngLat;
+}
+
+const KIND_ICON = { station: TrainFrontTunnel, airport: Plane, locality: Building2 } as const;
+
+/**
+ * Place search box (WAI-ARIA combobox with a listbox popup). Suggestions come
+ * from the map's own profile; picking one resolves its location.
+ */
+export function PlaceInput({
+  label,
+  placeholder,
+  value,
+  onChange,
+  apiUrl,
+  getSession,
+  near,
+  lang,
+  onLocate,
+  onSessionError,
+  testId,
+}: {
+  label: string;
+  placeholder: string;
+  value: ChosenPlace | null;
+  onChange: (p: ChosenPlace | null) => void;
+  apiUrl: string;
+  getSession: () => Promise<{ sessionId: string } | null>;
+  near?: LngLat;
+  lang: string;
+  onLocate?: () => void;
+  /** The API refused the map session (switch maps or renew it). */
+  onSessionError: (code: string) => void;
+  testId: string;
+}) {
+  const t = useTranslations('trip');
+  const id = useId();
+  const listId = `${id}-list`;
+  const [text, setText] = useState(value?.name ?? '');
+  const [open, setOpen] = useState(false);
+  const [items, setItems] = useState<Place[]>([]);
+  const [active, setActive] = useState(-1);
+  const [status, setStatus] = useState<'idle' | 'searching' | 'none' | 'error'>('idle');
+  const [source, setSource] = useState('');
+  const token = useRef<string>('');
+  const abort = useRef<AbortController | null>(null);
+
+  useEffect(() => setText(value?.name ?? ''), [value]);
+
+  // Debounced search while typing.
+  useEffect(() => {
+    const q = text.trim();
+    if (!open || q.length < 2 || q === value?.name) return;
+    const timer = setTimeout(async () => {
+      abort.current?.abort();
+      const ctrl = new AbortController();
+      abort.current = ctrl;
+      setStatus('searching');
+      try {
+        const s = await getSession();
+        if (!s) return setStatus('error');
+        token.current ||= crypto.randomUUID();
+        const res = await searchPlaces(
+          apiUrl,
+          { sessionId: s.sessionId, q, near, sessionToken: token.current, lang },
+          ctrl.signal,
+        );
+        setItems(res.value ?? []);
+        setSource(res.source);
+        setActive(-1);
+        setStatus((res.value ?? []).length ? 'idle' : 'none');
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return;
+        if (
+          err instanceof TripApiError &&
+          (err.code === 'profile-unavailable' || err.code === 'session-expired')
+        )
+          onSessionError(err.code);
+        setStatus('error');
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [text, open, apiUrl, getSession, near, lang, value?.name, onSessionError]);
+
+  async function choose(p: Place) {
+    setOpen(false);
+    setItems([]);
+    let location = p.location;
+    if (!location) {
+      const s = await getSession();
+      if (!s) return;
+      const res = await placeDetails(apiUrl, {
+        sessionId: s.sessionId,
+        id: p.id,
+        sessionToken: token.current,
+        lang,
+      }).catch(() => null);
+      location = res?.place?.location;
+    }
+    token.current = ''; // a session ends when a place is picked
+    if (location)
+      onChange({
+        id: p.id,
+        name: p.name,
+        ...(p.secondary ? { secondary: p.secondary } : {}),
+        location,
+      });
+  }
+
+  function onKey(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setOpen(true);
+      setActive((a) => Math.min(a + 1, items.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActive((a) => Math.max(a - 1, 0));
+    } else if (e.key === 'Enter' && open && active >= 0 && items[active]) {
+      e.preventDefault();
+      void choose(items[active]);
+    } else if (e.key === 'Escape') {
+      setOpen(false);
+    }
+  }
+
+  const showList = open && text.trim().length >= 2 && text.trim() !== value?.name;
+  return (
+    <div className="relative">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium">
+        {label}
+      </label>
+      <div className="flex items-center gap-1 rounded-md border border-line bg-bg focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-focus">
+        <input
+          id={id}
+          role="combobox"
+          aria-expanded={showList}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
+          autoComplete="off"
+          value={text}
+          placeholder={placeholder}
+          onChange={(e) => {
+            setText(e.target.value);
+            setOpen(true);
+            if (value) onChange(null);
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onKeyDown={onKey}
+          className="h-11 min-w-0 flex-1 bg-transparent px-3 text-ink outline-none placeholder:text-ink-muted"
+          data-testid={testId}
+        />
+        {text && (
+          <button
+            type="button"
+            onClick={() => {
+              setText('');
+              onChange(null);
+            }}
+            className="grid size-9 place-items-center rounded text-ink-muted hover:text-ink"
+            aria-label={t('clear', { field: label })}
+          >
+            <X aria-hidden size={16} />
+          </button>
+        )}
+        {onLocate && (
+          <button
+            type="button"
+            onClick={onLocate}
+            className="mr-1 grid size-9 place-items-center rounded text-link hover:bg-surface-2"
+            aria-label={t('useMyLocation')}
+            title={t('useMyLocation')}
+            data-testid="use-my-location"
+          >
+            <LocateFixed aria-hidden size={18} />
+          </button>
+        )}
+      </div>
+      {showList && (
+        <div className="absolute inset-x-0 top-full z-20 mt-1 overflow-hidden rounded-md border border-line bg-surface shadow-2">
+          <ul
+            id={listId}
+            role="listbox"
+            aria-label={label}
+            className="max-h-72 overflow-y-auto py-1"
+          >
+            {items.map((p, i) => {
+              const Icon = KIND_ICON[p.kind as keyof typeof KIND_ICON] ?? MapPin;
+              return (
+                <li
+                  key={p.id}
+                  id={`${listId}-${i}`}
+                  role="option"
+                  aria-selected={i === active}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => void choose(p)}
+                  className={`flex cursor-pointer items-start gap-2 px-3 py-2 ${i === active ? 'bg-surface-2' : ''}`}
+                  data-testid="place-option"
+                >
+                  <Icon aria-hidden size={16} className="mt-0.5 shrink-0 text-ink-muted" />
+                  <span className="min-w-0">
+                    <span className="block truncate font-medium">{p.name}</span>
+                    {p.secondary && (
+                      <span className="block truncate text-sm text-ink-muted">{p.secondary}</span>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="border-t border-line px-3 py-1.5 text-xs text-ink-muted" aria-live="polite">
+            {status === 'searching'
+              ? t('searching')
+              : status === 'none'
+                ? t('noPlaces')
+                : status === 'error'
+                  ? t('searchFailed')
+                  : source && t('searchSource', { source })}
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}

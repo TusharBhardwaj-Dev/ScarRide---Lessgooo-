@@ -1,0 +1,58 @@
+import { expect, expectNoA11yViolations, test } from './fixtures';
+
+/**
+ * Trip planner (Phase 3). Live talks to the real Profile O services (Photon on 2322,
+ * Valhalla on 8002: docker compose -f infra/routing/docker-compose.yml up -d).
+ * Demo talks to the simulated Google stand-in, so every value must be labelled Demo.
+ */
+async function pick(page: import('@playwright/test').Page, testId: string, text: string) {
+  await page.getByTestId(testId).fill(text);
+  const option = page.getByTestId('place-option').first();
+  await expect(option).toBeVisible({ timeout: 15_000 });
+  await option.click();
+}
+
+test.describe('trip planner', () => {
+  test('asks for both places before planning', async ({ page }) => {
+    await page.goto('/');
+    await page.getByTestId('find-routes').click();
+    await expect(page.getByTestId('planner-status')).toContainText('Choose both From and To');
+  });
+
+  test('plans a car trip and labels every figure', async ({ page, appMode }) => {
+    await page.goto('/');
+    if (appMode === 'demo') await page.getByTestId('show-map').click();
+    await pick(page, 'from-input', 'India Gate');
+    await pick(page, 'to-input', 'Connaught Place');
+    await page.getByTestId('find-routes').click();
+    const cards = page.getByTestId('route-card');
+    await expect(cards.first()).toBeVisible({ timeout: 30_000 });
+    const chip = cards
+      .first()
+      .getByTestId('route-duration')
+      .locator('xpath=..')
+      .getByTestId('source-chip');
+    await expect(chip).toHaveAttribute(
+      'data-provenance',
+      appMode === 'live' ? 'estimated' : 'demo',
+    );
+    if (appMode === 'live') await expect(page.getByTestId('no-live-traffic')).toBeVisible();
+    await expect(page.locator('[data-route-count]')).not.toHaveAttribute('data-route-count', '0');
+    await expectNoA11yViolations(page);
+  });
+
+  test('the cost-versus-time slider re-ranks options', async ({ page, appMode }) => {
+    test.skip(appMode === 'demo', 'Toll trade-offs are checked on Live data');
+    await page.goto('/');
+    await page.getByTestId('region-select').selectOption('in-tn-chennai');
+    await pick(page, 'from-input', 'Thiruvanmiyur');
+    await pick(page, 'to-input', 'Kovalam');
+    await page.getByTestId('find-routes').click();
+    await expect(page.getByTestId('route-card').first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId('toll-free-comparison')).toBeVisible();
+    const slider = page.getByTestId('cost-time-slider').getByRole('slider');
+    await slider.fill('0');
+    await expect(page.getByTestId('vot-value')).toContainText('0');
+    await expect(page.getByTestId('best-for-you')).toHaveCount(1);
+  });
+});

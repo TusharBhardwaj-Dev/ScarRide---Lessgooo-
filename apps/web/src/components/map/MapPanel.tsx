@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { CloudOff, Download, Info, MapPinned, Trash2 } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { MapFailureReason, MapProfile } from '@scarride/geo-core';
 import { reportHealth, requestSession } from '@/lib/maps/api';
 import {
@@ -17,6 +17,7 @@ import {
 import {
   MapLoadError,
   type BrowserMapRenderer,
+  type DrawnRoute,
   type GoogleConfig,
   type MapSession,
   type OpenConfig,
@@ -78,7 +79,37 @@ async function createRenderer(session: MapSession): Promise<BrowserMapRenderer> 
  * reported and the next profile is requested; if none works, the page keeps
  * working without a map. A paid map shows a preview until the visitor taps.
  */
-export function MapPanel({ apiUrl }: { apiUrl: string }) {
+/** What the trip planner needs from the map: a session to search and route with. */
+export interface PlanSession {
+  sessionId: string;
+  profile: MapProfile;
+  region: MapSession['region'];
+  /** False when the map could not be drawn here: results are shown as a list only. */
+  mapShown: boolean;
+}
+
+export interface MapHandle {
+  /** A session for planning; loads a paid map first if it is still a preview. */
+  ensureSession(): Promise<PlanSession | null>;
+  /** The API said this profile can't serve now: switch to the next one. */
+  failover(): Promise<PlanSession | null>;
+  /** The session expired: get a new one on the same kind of map. */
+  renew(): Promise<PlanSession | null>;
+  /** Draws routes; ignored unless they come from the map's own profile (ADR-002). */
+  showRoutes(profile: MapProfile, routes: DrawnRoute[]): void;
+}
+
+export function MapPanel({
+  apiUrl,
+  regionId,
+  onSession,
+  ref,
+}: {
+  apiUrl: string;
+  regionId?: string;
+  onSession?: (s: PlanSession | null) => void;
+  ref?: React.Ref<MapHandle>;
+}) {
   const t = useTranslations('map');
   const format = useFormatter();
   const locale = useLocale();
@@ -96,6 +127,19 @@ export function MapPanel({ apiUrl }: { apiUrl: string }) {
   /** Bumped whenever a load is replaced or the panel goes away: stale loads are dropped
    * quietly, never reported as provider failures. */
   const generation = useRef(0);
+  const plan = useRef<PlanSession | null>(null);
+  const pending = useRef<((s: PlanSession | null) => void)[]>([]);
+  const onSessionRef = useRef(onSession);
+  onSessionRef.current = onSession;
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const excluded = useRef<MapProfile[]>([]);
+
+  const publish = useCallback((s: PlanSession | null) => {
+    plan.current = s;
+    onSessionRef.current?.(s);
+    for (const resolve of pending.current.splice(0)) resolve(s);
+  }, []);
 
   const mount = useCallback(
     async (session: MapSession, offline: boolean): Promise<'ok' | 'failed' | 'stale'> => {
@@ -120,6 +164,14 @@ export function MapPanel({ apiUrl }: { apiUrl: string }) {
         if (mine !== generation.current) return 'stale';
         if (!offline) reportHealth(apiUrl, session.sessionId, true);
         setState({ kind: 'ready', session, offline });
+        if (session.sessionId)
+          publish({
+            sessionId: session.sessionId,
+            profile: session.profile,
+            region: session.region,
+            mapShown: true,
+          });
+        else publish(null);
         return 'ok';
       } catch (err) {
         if (mine !== generation.current) return 'stale';
@@ -128,6 +180,15 @@ export function MapPanel({ apiUrl }: { apiUrl: string }) {
         renderer.current = null;
         setLastFailure(reason);
         if (!offline) reportHealth(apiUrl, session.sessionId, false, reason);
+        // Our own open-map data can still be listed without a map; Google's cannot.
+        if (session.profile === 'O' && session.sessionId && reason === 'webgl') {
+          plan.current = {
+            sessionId: session.sessionId,
+            profile: 'O',
+            region: session.region,
+            mapShown: false,
+          };
+        }
         return 'failed';
       }
     },
@@ -142,12 +203,14 @@ export function MapPanel({ apiUrl }: { apiUrl: string }) {
     }
     // Only say "offline" when the browser is; otherwise the API refused or is down.
     setState({ kind: 'unavailable', offline: !navigator.onLine });
-  }, [mount]);
+    publish(null);
+  }, [mount, publish]);
 
   /** Opens a billed/real session, trying the next profile whenever one fails here. */
   const start = useCallback(
     async (regionId?: string) => {
-      const exclude: MapProfile[] = [];
+      const exclude: MapProfile[] = [...excluded.current];
+      plan.current = null;
       for (let attempt = 0; attempt < 3; attempt++) {
         let session: MapSession;
         try {
@@ -156,15 +219,19 @@ export function MapPanel({ apiUrl }: { apiUrl: string }) {
           return startOffline();
         }
         if (session.alternate) setAlternate(true);
-        if (!session.profile) return setState({ kind: 'unavailable', offline: false });
+        if (!session.profile) {
+          setState({ kind: 'unavailable', offline: false });
+          return publish(plan.current);
+        }
         const result = await mount(session, false);
         if (result !== 'failed') return;
         exclude.push(session.profile);
         setAlternate(true);
       }
       setState({ kind: 'unavailable', offline: false });
+      publish(plan.current);
     },
-    [apiUrl, mount, startOffline],
+    [apiUrl, mount, startOffline, publish],
   );
 
   // First load: ask which profile would serve (a preview is never billed).
@@ -174,23 +241,73 @@ export function MapPanel({ apiUrl }: { apiUrl: string }) {
     (async () => {
       let preview: MapSession;
       try {
-        preview = await requestSession(apiUrl, { preview: true });
+        preview = await requestSession(apiUrl, {
+          preview: true,
+          region: regionId,
+          exclude: excluded.current,
+        });
       } catch {
         if (!cancelled) await startOffline();
         return;
       }
       if (cancelled) return;
       if (preview.alternate) setAlternate(true);
-      if (!preview.profile) setState({ kind: 'unavailable', offline: false });
-      else if (preview.profile === 'G' || preferTapToLoad())
+      if (!preview.profile) {
+        setState({ kind: 'unavailable', offline: false });
+        publish(null);
+      } else if (preview.profile === 'G' || preferTapToLoad()) {
         setState({ kind: 'preview', session: preview });
-      else await start(preview.region.id);
+        publish(null);
+      } else await start(preview.region.id);
     })();
     return () => {
       cancelled = true;
       generation.current++;
     };
-  }, [mounted, apiUrl, start, startOffline]);
+  }, [mounted, apiUrl, regionId, start, startOffline, publish]);
+
+  const waitForSession = useCallback(
+    () => new Promise<PlanSession | null>((resolve) => pending.current.push(resolve)),
+    [],
+  );
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      async ensureSession() {
+        if (plan.current) return plan.current;
+        const st = stateRef.current;
+        if (st.kind === 'preview') {
+          const wait = waitForSession();
+          void start(st.session.region.id);
+          return wait;
+        }
+        if (st.kind === 'checking' || st.kind === 'loading') return waitForSession();
+        return null;
+      },
+      async failover() {
+        const current = plan.current?.profile;
+        if (current) excluded.current = [...new Set([...excluded.current, current])];
+        setAlternate(true);
+        const region = plan.current?.region.id ?? regionId;
+        const wait = waitForSession();
+        void start(region);
+        return wait;
+      },
+      async renew() {
+        const region = plan.current?.region.id ?? regionId;
+        const wait = waitForSession();
+        void start(region);
+        return wait;
+      },
+      showRoutes(profile, routes) {
+        const r = renderer.current;
+        if (!r || r.profile !== profile) return;
+        r.showRoutes(routes);
+      },
+    }),
+    [start, waitForSession, regionId],
+  );
 
   useEffect(() => () => renderer.current?.destroy(), []);
 

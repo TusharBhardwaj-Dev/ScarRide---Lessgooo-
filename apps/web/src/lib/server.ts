@@ -1,7 +1,13 @@
 import 'server-only';
 import { cache } from 'react';
 import { cookies } from 'next/headers';
-import { loadContact, loadLimits, resolveRuntime, type ContentLang } from '@scarride/config';
+import {
+  loadContact,
+  loadLimits,
+  loadRegions,
+  resolveRuntime,
+  type ContentLang,
+} from '@scarride/config';
 
 export const SESSION_COOKIE = 'sr_session';
 
@@ -9,6 +15,19 @@ export const SESSION_COOKIE = 'sr_session';
 export const getRuntime = cache(() => resolveRuntime());
 export const getContact = cache(() => loadContact());
 export const getLimits = cache((lang: ContentLang) => loadLimits(lang));
+/** Cities the planner covers (config/regions). */
+export const getRegions = cache(() => {
+  const { regions, defaultId } = loadRegions();
+  return {
+    defaultId,
+    regions: regions.map(({ id, name, center, bbox }) => ({
+      id,
+      name,
+      center,
+      bbox: [bbox[0], bbox[1], bbox[2], bbox[3]] as [number, number, number, number],
+    })),
+  };
+});
 
 /** Where browsers reach the API (maps, packs). */
 export function publicApiUrl(): string {

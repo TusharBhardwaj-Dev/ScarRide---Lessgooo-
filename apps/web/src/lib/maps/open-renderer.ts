@@ -7,6 +7,7 @@ import {
   LOAD_TIMEOUT_MS,
   MapLoadError,
   type BrowserMapRenderer,
+  type DrawnRoute,
   type MountOptions,
   type OpenConfig,
 } from './types';
@@ -50,11 +51,23 @@ function webglAvailable(): boolean {
 }
 
 /** Profile O: MapLibre + OpenStreetMap vector tiles from the region pack (ADR-002). */
+/** MapLibre's own control labels in Hindi (its defaults are English). */
+const HINDI_CONTROLS = {
+  'NavigationControl.ZoomIn': 'ज़ूम इन करें',
+  'NavigationControl.ZoomOut': 'ज़ूम आउट करें',
+  'NavigationControl.ResetBearing': 'उत्तर दिशा पर लौटें',
+  'AttributionControl.ToggleAttribution': 'स्रोत जानकारी दिखाएँ या छिपाएँ',
+  'Map.Title': 'नक्शा',
+};
+
 export class OpenMapRenderer implements BrowserMapRenderer {
   readonly profile = 'O' as const;
   private map: maplibregl.Map | null = null;
   private key = '';
   private lang = 'en';
+  private theme: 'light' | 'dark' = 'light';
+  private routes: DrawnRoute[] = [];
+  private container: HTMLElement | null = null;
   /** True when tiles come from the copy saved on this device. */
   usingSavedPack = false;
 
@@ -71,6 +84,8 @@ export class OpenMapRenderer implements BrowserMapRenderer {
     proto.add(archive);
     this.key = archive.source.getKey();
     this.lang = opts.lang;
+    this.theme = opts.theme;
+    this.container = container;
 
     const [w, s, e, n] = opts.bounds;
     const padLng = (e - w) * 0.1;
@@ -88,6 +103,7 @@ export class OpenMapRenderer implements BrowserMapRenderer {
       ],
       attributionControl: { compact: true },
       cooperativeGestures: false,
+      ...(opts.lang === 'hi' ? { locale: HINDI_CONTROLS } : {}),
     });
     this.map = map;
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -113,7 +129,74 @@ export class OpenMapRenderer implements BrowserMapRenderer {
   }
 
   setTheme(theme: 'light' | 'dark'): void {
+    this.theme = theme;
     this.map?.setStyle(styleFor(this.config, this.key, theme, this.lang), { diff: true });
+    // A new style drops our own layers: draw the routes again once it is in place.
+    this.map?.once('styledata', () => this.drawRoutes(false));
+  }
+
+  showRoutes(routes: DrawnRoute[]): void {
+    this.routes = routes;
+    this.drawRoutes(true);
+  }
+
+  private drawRoutes(fit: boolean): void {
+    const map = this.map;
+    if (!map) return;
+    const ordered = [...this.routes].sort((a, b) => Number(a.selected) - Number(b.selected));
+    const data: maplibregl.GeoJSONSourceSpecification['data'] = {
+      type: 'FeatureCollection',
+      features: ordered.map((r) => ({
+        type: 'Feature',
+        properties: { id: r.id, selected: r.selected ? 1 : 0 },
+        geometry: { type: 'LineString', coordinates: r.points.map((p) => [p[0], p[1]]) },
+      })),
+    };
+    const src = map.getSource('sr-routes') as maplibregl.GeoJSONSource | undefined;
+    if (src) src.setData(data);
+    else {
+      map.addSource('sr-routes', { type: 'geojson', data });
+      const dark = this.theme === 'dark';
+      map.addLayer({
+        id: 'sr-routes-casing',
+        type: 'line',
+        source: 'sr-routes',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': dark ? '#08162A' : '#FFFFFF',
+          'line-width': ['case', ['==', ['get', 'selected'], 1], 9, 6],
+        },
+      });
+      map.addLayer({
+        id: 'sr-routes-line',
+        type: 'line',
+        source: 'sr-routes',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          // Selected: brand link blue; others: muted grey. Never colour alone: width differs too.
+          'line-color': [
+            'case',
+            ['==', ['get', 'selected'], 1],
+            dark ? '#7CC4FF' : '#1F6FB5',
+            dark ? '#5B6B80' : '#8A97A8',
+          ],
+          'line-width': ['case', ['==', ['get', 'selected'], 1], 5.5, 3.5],
+        },
+      });
+    }
+    this.container?.setAttribute('data-route-count', String(this.routes.length));
+    if (fit && this.routes.length) {
+      const all = this.routes.flatMap((r) => r.points);
+      const lngs = all.map((p) => p[0]);
+      const lats = all.map((p) => p[1]);
+      map.fitBounds(
+        [
+          [Math.min(...lngs), Math.min(...lats)],
+          [Math.max(...lngs), Math.max(...lats)],
+        ],
+        { padding: 48, duration: 0, maxZoom: 15 },
+      );
+    }
   }
 
   /** For tests and diagnostics: true once the visible tiles are drawn. */

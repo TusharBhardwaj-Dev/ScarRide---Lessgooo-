@@ -42,10 +42,19 @@ export interface MountOptions {
   lang: string;
 }
 
+/** A route line to draw. Only routes from the map's own profile are ever passed in. */
+export interface DrawnRoute {
+  id: string;
+  points: LngLat[];
+  selected: boolean;
+}
+
 export interface BrowserMapRenderer {
   readonly profile: MapProfile;
   mount(container: HTMLElement, opts: MountOptions): Promise<void>;
   setTheme(theme: 'light' | 'dark'): void;
+  /** Replaces the drawn routes and fits the view to them (empty list clears). */
+  showRoutes(routes: DrawnRoute[]): void;
   destroy(): void;
 }
 

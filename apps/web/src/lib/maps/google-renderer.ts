@@ -2,19 +2,28 @@ import {
   LOAD_TIMEOUT_MS,
   MapLoadError,
   type BrowserMapRenderer,
+  type DrawnRoute,
   type GoogleConfig,
   type MountOptions,
 } from './types';
 
+interface GooglePolylineLike {
+  setMap(map: GoogleMapLike | null): void;
+}
 interface GoogleMapsGlobal {
   maps: {
-    importLibrary(
-      name: string,
-    ): Promise<{ Map: new (el: HTMLElement, opts: Record<string, unknown>) => GoogleMapLike }>;
+    importLibrary(name: string): Promise<{
+      Map: new (el: HTMLElement, opts: Record<string, unknown>) => GoogleMapLike;
+      Polyline: new (opts: Record<string, unknown>) => GooglePolylineLike;
+    }>;
   };
 }
 interface GoogleMapLike {
   addListener(event: string, cb: () => void): { remove(): void };
+  fitBounds(
+    bounds: { west: number; south: number; east: number; north: number },
+    padding?: number,
+  ): void;
 }
 
 declare global {
@@ -67,6 +76,9 @@ function loadScript(
 export class GoogleMapRenderer implements BrowserMapRenderer {
   readonly profile = 'G' as const;
   private holder: HTMLElement | null = null;
+  private map: GoogleMapLike | null = null;
+  private lines: GooglePolylineLike[] = [];
+  private Polyline: (new (opts: Record<string, unknown>) => GooglePolylineLike) | null = null;
 
   constructor(private readonly config: GoogleConfig) {}
 
@@ -79,7 +91,8 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
       loadScript(this.config, opts.lang, () => authFailed?.()),
       authFailure,
     ]);
-    const { Map } = await google.maps.importLibrary('maps');
+    const { Map, Polyline } = await google.maps.importLibrary('maps');
+    this.Polyline = Polyline;
     const holder = document.createElement('div');
     holder.style.cssText = 'position:absolute;inset:0';
     container.appendChild(holder);
@@ -94,6 +107,7 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
       clickableIcons: false,
       gestureHandling: 'greedy',
     });
+    this.map = map;
     await Promise.race([
       new Promise<void>((resolve) => map.addListener('tilesloaded', resolve)),
       authFailure,
@@ -107,7 +121,44 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
     // Applied on the next load (see class comment).
   }
 
+  showRoutes(routes: DrawnRoute[]): void {
+    for (const l of this.lines) l.setMap(null);
+    this.lines = [];
+    const map = this.map;
+    const Polyline = this.Polyline;
+    if (!map || !Polyline) return;
+    const ordered = [...routes].sort((a, b) => Number(a.selected) - Number(b.selected));
+    for (const r of ordered) {
+      this.lines.push(
+        new Polyline({
+          map,
+          path: r.points.map(([lng, lat]) => ({ lat, lng })),
+          strokeColor: r.selected ? '#1F6FB5' : '#8A97A8',
+          strokeWeight: r.selected ? 6 : 4,
+          strokeOpacity: 0.95,
+          zIndex: r.selected ? 2 : 1,
+        }),
+      );
+    }
+    this.holder?.setAttribute('data-route-count', String(routes.length));
+    const all = routes.flatMap((r) => r.points);
+    if (all.length) {
+      map.fitBounds(
+        {
+          west: Math.min(...all.map((p) => p[0])),
+          south: Math.min(...all.map((p) => p[1])),
+          east: Math.max(...all.map((p) => p[0])),
+          north: Math.max(...all.map((p) => p[1])),
+        },
+        48,
+      );
+    }
+  }
+
   destroy(): void {
+    for (const l of this.lines) l.setMap(null);
+    this.lines = [];
+    this.map = null;
     this.holder?.remove();
     this.holder = null;
   }

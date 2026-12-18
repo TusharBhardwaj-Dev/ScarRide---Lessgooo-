@@ -10,9 +10,9 @@ import {
 } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { MapPanel } from '@/components/map/MapPanel';
+import { TripPlanner } from '@/components/trip/TripPlanner';
 import { SourceChip } from '@/components/SourceChip';
-import { publicApiUrl } from '@/lib/server';
+import { getRegions, publicApiUrl } from '@/lib/server';
 
 const MODES = [
   { key: 'metro', icon: TrainFrontTunnel },
@@ -29,40 +29,14 @@ export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   const t = await getTranslations('home');
+  const { regions, defaultId } = getRegions();
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6 lg:px-8 lg:py-10">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 lg:px-8 lg:py-10">
       <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{t('title')}</h1>
 
       <div className="mt-4">
-        <MapPanel apiUrl={publicApiUrl()} />
+        <TripPlanner apiUrl={publicApiUrl()} regions={regions} defaultRegionId={defaultId} />
       </div>
-
-      <form
-        className="mt-4 rounded-lg border border-line bg-surface p-4 shadow-1"
-        aria-describedby="planner-status"
-      >
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block">
-            <span className="mb-1 block text-sm font-medium">{t('from')}</span>
-            <input
-              disabled
-              placeholder={t('fromPlaceholder')}
-              className="h-11 w-full rounded-md border border-line bg-bg px-3 text-ink placeholder:text-ink-muted disabled:cursor-not-allowed"
-            />
-          </label>
-          <label className="block">
-            <span className="mb-1 block text-sm font-medium">{t('to')}</span>
-            <input
-              disabled
-              placeholder={t('toPlaceholder')}
-              className="h-11 w-full rounded-md border border-line bg-bg px-3 text-ink placeholder:text-ink-muted disabled:cursor-not-allowed"
-            />
-          </label>
-        </div>
-        <p id="planner-status" className="mt-3 text-sm text-ink-muted" data-testid="planner-status">
-          {t('notOpen')}
-        </p>
-      </form>
 
       <section className="mt-10" aria-labelledby="modes-title">
         <h2 id="modes-title" className="text-lg font-semibold">
