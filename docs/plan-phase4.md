@@ -1,6 +1,6 @@
 # ScarRide - Lessgooo! — Phase 4 plan: transit engine and region packs
 
-Date: 2026-12-18 · Status: **awaiting owner approval** · Brief: [BRIEF.md](BRIEF.md) §12
+Date: 2026-12-18 · Status: **approved as planned and, once built, accepted as recorded on 2026-12-18** ([report](phase4-report.md)) · Brief: [BRIEF.md](BRIEF.md) §12
 
 > **Phase 4, Transit engine and region packs.** GTFS/OSM ingest for the first regions (chosen by data availability), fares, transfers, crowd estimates, coverage and Trust pages (R19), door-to-door time (R2). *Accept:* verified against official timetables and fares per region.
 

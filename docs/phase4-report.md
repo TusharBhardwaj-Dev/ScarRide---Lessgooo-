@@ -1,6 +1,6 @@
 # Phase 4 report: public transport and region packs
 
-Date: 2026-12-18. **Status: on hold at the owner's request to fix fares. Hyderabad and Namo Bharat fares are fixed. The pre-set acceptance test still does not pass overall.**
+Date: 2026-12-18. **Status: accepted by the owner as recorded on 2026-12-18**, after a hold to fix fares. The pre-set acceptance test does not pass overall; the shortfalls below stand as known limits.
 
 Brief: "Transit engine and region packs. GTFS/OSM ingest for the first regions (chosen by data availability), fares, transfers, crowd estimates, coverage and Trust pages (R19), door-to-door time (R2). *Accept:* verified against official timetables and fares per region."
 
@@ -77,10 +77,10 @@ Delhi first failed the speed check at 2,267 ms. As the plan set out, MOTIS, anot
 - Public transport and road options side by side. Today you switch between them with the travel mode buttons.
 - In-station times from the official gate locations. With Delhi Metro off, there is nothing to use them for yet.
 
-## Decisions for the owner
+## Decisions
 
-1. **Accept Phase 4 as recorded, or keep holding it.** What still fails needs newer files from the operators.
-2. **Delhi Metro.** Recommended: keep it off until a current file is published. The builder can use the old file (`useExpired`), but its times are from 2024.
+1. **Phase 4: accepted as recorded** by the owner on 2026-12-18. What still fails needs newer files from the operators.
+2. **Delhi Metro: stays off** until a current file is published, as recommended; the owner has not asked for the old file. The builder can use the old file (`useExpired`), but its times are from 2024.
 
 ## Messages for you to send
 
