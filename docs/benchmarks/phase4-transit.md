@@ -1,24 +1,52 @@
 # Phase 4 acceptance: public transport
 
-Run on 2026-12-18. The checks and pass marks come from [plan-phase4.md §5](../plan-phase4.md) and were fixed before any run. **Result: FAIL.** Speed passes in both cities. Fares fail in both cities, and Hyderabad's last trains fail. Four checks could not be run because no official reference was found.
+Run on 2026-12-18, then run again the same day after the fares were fixed. The checks and pass marks come from [plan-phase4.md §5](../plan-phase4.md) and were fixed before any run. **Result: still FAIL overall.** Hyderabad's fares now pass. Its last trains fail, Namo Bharat's ride times fail, and Delhi's buses have no official fares to check.
 
 | Check | Pass mark | Hyderabad | Delhi NCR |
 |---|---|---|---|
-| Fares | 100 % equal | **FAIL**, 0 of 20 | **FAIL**, no fares in any file |
+| Fares | 100 % equal | **PASS**, 20 of 20 (first run: 0 of 20) | Namo Bharat 21 of 21, but typed in from the same source; buses **have no official fares** |
 | First and last departures | within 1 min for ≥ 95 % | **FAIL**, 22 of 24 (91.7 %) | Not run |
 | Departure gap (frequency) | within 1 min for ≥ 90 % | Not run | Not run |
-| Station-to-station ride time | within max(2 min, 10 %) for ≥ 90 % | Not run | Not run |
-| Planner speed, 50 trips | p95 ≤ 800 ms | **PASS**, 199 ms | **PASS**, 138 ms with MOTIS (OpenTripPlanner failed: 2,267 ms) |
+| Station-to-station ride time | within max(2 min, 10 %) for ≥ 90 % | Not run | **FAIL**, 9 of 21 (Namo Bharat) |
+| Planner speed, 50 trips | p95 ≤ 800 ms | **PASS**, 187 ms or less in each run | **PASS**, 231 ms or less with MOTIS (OpenTripPlanner failed: 2,267 ms) |
 
 References, with links and the date checked: [in-tg-hyderabad.yaml](../../bench/transit/in-tg-hyderabad.yaml), [in-dl-ncr.yaml](../../bench/transit/in-dl-ncr.yaml). They were read by hand; no script touched an operator's website. Raw results are in the `*-result.json` files next to them.
 
 ## Fares
 
-**Hyderabad.** The operator's file has fares, but every one of the 20 station pairs differs from the operator's own [fare calculator](https://ltmetro.com/find-trip-details/). On 19 pairs the file is ₹1 to ₹6 higher, for example Miyapur to L B Nagar ₹75 against ₹69. The 20th, JBS Parade Ground to MG Bus Station, has no fare in the file. The likely reason is the 10 % discount the operator describes on its ticketing page, which the file does not seem to include. Those figures are in [in-tg-hyderabad-feed-fares-result.json](../../bench/transit/in-tg-hyderabad-feed-fares-result.json).
+### Hyderabad
 
-Because the file is wrong, the app now shows "Fare not available" for Hyderabad instead of labelling a wrong fare Official. The later results file therefore shows no fare on all 20 pairs.
+**What was wrong with the file.** Two faults, both checked against the operator's own [fare calculator](https://ltmetro.com/find-trip-details/):
 
-**Delhi NCR.** None of the files has fares. The dataset page for buses says fares are included, but the download has no fare files.
+1. **Old prices.** The file still has the fares from before the 10 % discount of 24 May 2025, so they are ₹1 to ₹6 too high. The operator published the current fare for each distance zone in a [notice of 23 May 2025](https://ltmetro.com/wp-content/uploads/2025/05/Hyderabad-Metro-Rail-Revised-Fare-Chart-Final.pdf).
+2. **25 station pairs priced the long way round.** They link the northern Green Line with the central Red Line. RTC X Roads to Osmania Medical College is 4.4 km, but is priced as more than 18 km. The operator's own [station chart](https://ltmetro.com/wp-content/uploads/2025/05/New-Fare-Chart-Final.pdf) has the same mistake; its calculator does not.
+
+The file also has no fares for JBS Parade Ground.
+
+**How the app's table is made.** The file's pairs are repriced with the notice. JBS Parade Ground is typed in from the chart. Of the 25 faulty pairs, 20 were corrected from the calculator. The other 5 start at Secunderabad West, which the calculator cannot price, so they show "Fare not available". The build compares every one of the 1,596 pairs with the track distance and stops if one does not fit.
+
+**Results.**
+
+| Sample | Result |
+|---|---|
+| The 20 pairs fixed before the first run | **20 of 20** equal |
+| 25 new pairs: 18 drawn at random, 7 at the edge of a distance zone | 23 equal, 2 not comparable |
+| 2 of the 5 unknown pairs | Both show "not available" |
+
+None of the 45 checked fares was used to make the table. In the two pairs that could not be compared, the app suggests getting off at a nearby station and walking. The fare it shows for that trip equals the official one.
+
+The random sample alone would have missed the second fault: all its pairs matched. It was found by looking up one odd value in the chart.
+
+The first run's figures are in [in-tg-hyderabad-feed-fares-result.json](../../bench/transit/in-tg-hyderabad-feed-fares-result.json).
+
+### Delhi NCR
+
+- **Namo Bharat:** Standard class fares for all 21 pairs of the 7 stations in the file, typed in from the operator's [fare calculator](https://namobharat.ncrtc.in/). The 21 of 21 shows they were entered and displayed correctly. It is not an independent check.
+- **Buses:** no official fare table was found on DTC's website, and the file does not say which buses have AC, which changes the fare. Bus fares stay "not available".
+
+## Ride times (Namo Bharat)
+
+The operator's calculator also shows ride times. Only 9 of 21 pairs are within the limit. The file, dated December 2024, is slower on the rest, by 2.5 to 5.5 minutes: Sahibabad to Modinagar North takes 29 minutes in the file and 23.5 in the calculator. Departure times may have changed too. Only a newer file can fix this; the Coverage page says so.
 
 ## First and last departures (Hyderabad)
 
@@ -34,7 +62,7 @@ A rider who trusts the app could miss the last train. The difference is noted on
 ## Checks that were not run
 
 - **Hyderabad frequency and ride times:** the operator's website publishes neither.
-- **Delhi NCR first/last, frequency and ride times:** Delhi Metro is not in use because its file ended on 2025-12-31. No official per-route bus times were found. No Namo Bharat line timings were found on the operator's passenger site.
+- **Delhi NCR first/last and frequency, and bus ride times:** Delhi Metro is not in use because its file ended on 2025-12-31. No official per-route bus times were found. No Namo Bharat line timings were found on the operator's passenger site.
 
 ## Speed, and the choice of engine for Delhi
 

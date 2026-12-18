@@ -17,7 +17,7 @@ Phase 4 adds metro, bus and rapid-rail options (brief R2, R19). ADR-003 picked O
 
    **Why MOTIS for Delhi:** the gate is p95 ≤ 800 ms on 50 trips. OpenTripPlanner took 2,267 ms on Delhi's 2,574 bus routes. Tighter search limits brought it to 708–743 ms, but then it returned nothing for a real trip (Anand Vihar to Ghaziabad). MOTIS takes 138 ms with a 45-minute walk limit, uses a quarter of the memory, and reaches the destination at the same time (median difference 0 min). All runs: [phase4-transit.md](../benchmarks/phase4-transit.md).
 
-   **MOTIS limits we accept:** its fare support is experimental, so the adapter never reads fares, and a region that needs fares from its file must stay on OpenTripPlanner for now. It also keeps searching into the next day, so the adapter drops options that leave more than 3 hours after the requested time (or arrive more than 3 hours before it).
+   **MOTIS limits we accept:** its fare support is experimental, so the adapter never reads fares. Fares come from the operator fare tables below, which work with either engine. It also keeps searching into the next day, so the adapter drops options that leave more than 3 hours after the requested time (or arrive more than 3 hours before it).
 2. **Timetable packs** are built by `infra/transit/build-transit.mjs` from operator downloads listed in `infra/transit/feeds.yaml`:
    - Every feed is checked with MobilityData's GTFS validator. The report is kept under `data/transit/validation/`.
    - The feed gets a quality badge (good / fair / poor; rules on `/coverage`).
@@ -28,6 +28,7 @@ Phase 4 adds metro, bus and rapid-rail options (brief R2, R19). ADR-003 picked O
    - The raw GTFS and the engine data stay out of git and out of `packs/`. The Delhi licence does not allow passing the data on by itself, so the API serves only map file types from `packs/`.
 3. **Labels:**
    - Timetable times: **Scheduled** (no live delays yet).
+   - Fares from an operator fare table (`fareTable`): **Official**. The table is made from the operator's published fares in `packs/<region>/fares/<feed>.yaml` and built into the pack's `fares.yaml` by `infra/transit/fares.mjs`. The app looks up the first and last station of a ticket (`apps/api/src/transit/fares.ts`) and ignores the engine's own fares. An unknown pair is **Not available**: an engine would add up two shorter tickets, a price nobody pays. The build checks every zone-based fare against the track distance and stops if one does not fit, because Hyderabad's file had 25 such faults.
    - Fares from the feed's GTFS fare files: **Official**. If a feed has no fares, or its fares disagree with the operator's own published fares (`faresDisagree`), the fare is **Not available**, and that option is never ranked on money. Today that is every feed. One ticket that covers several rides is counted once.
    - The door-to-door allowances (below): **Estimated**.
    - Totals: the weakest label of their parts.
