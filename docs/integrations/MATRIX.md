@@ -48,8 +48,8 @@ Last reviewed: 2026-12-17 (Phase 2: map rows updated). Owner: tech lead.
 | Renderer | MapLibre GL JS 6.22 | BSD-3 | WebGL; raster fallback still to build | `verified-sandbox` (licence file checked 2026-12-17) |
 | Base data | OpenStreetMap | ODbL 1.0 | Attribution "© OpenStreetMap contributors" shown on the map and on the Attributions page; share-alike applies to derived *databases* we publish | `verified-sandbox` (in use in dev/test; legal review pending) |
 | Tiles | Protomaps basemap as PMTiles, self-hosted (served by our API locally; object storage + CDN later) | ODbL data, BSD tools; fonts Noto Sans (OFL) | One PMTiles file per region pack; same file powers offline. Delhi NCR pack 2026.12.0 from build 20261216, sources in `packs/in-dl-ncr/2026.12.0/manifest.yaml` | `verified-sandbox` (legal review pending) |
-| Road routing | Valhalla (primary), OSRM (fallback) | MIT / BSD-2 | Valhalla supports costing per mode (auto, motorcycle, bicycle, pedestrian) and avoid-tolls; no live traffic of its own | `candidate` |
-| Geocoding | Photon (search-as-you-type) + Nominatim (reverse), both self-hosted | Apache-2.0 / GPL-2.0 (software) | Public Nominatim instance forbids heavy use: self-host only | `candidate` |
+| Road routing | Valhalla (self-hosted, `infra/routing/`); OSRM only as benchmark reference | MIT / BSD-2 | Car, two-wheeler (motorcycle costing), walk; `exclude_tolls` for the toll-free option; no live traffic, so times are Estimated. Graph from Geofabrik India extract 2026-12-17 (md5 checked), 4 cities | `verified-sandbox` (Phase 3; benchmark in `docs/benchmarks/`) |
+| Geocoding | Photon 1.3.0, self-hosted (search-as-you-type and reverse) | Apache-2.0 (software), ODbL (data) | GraphHopper's Photon India database (2026-12-15 build, md5 checked); runs in a container. Nominatim not needed so far | `verified-sandbox` (Phase 3) |
 | Live traffic | None in open data | n/a | Show "Live traffic not available on this map" honestly; later: consented probe data (brief §3.4) | n/a |
 
 Fallback for the whole profile: list and step view without a map (brief §3.3).
@@ -117,11 +117,11 @@ Driver counts and "cabs nearby" are never shown in Live mode unless a partner su
 | Source | Use | Status |
 |---|---|---|
 | Google Routes toll info | Profile G only | `candidate` |
-| NHAI toll plaza fee information (public website) | Build a toll table per region pack, with the fetch date; check reuse terms first, no automated scraping unless terms allow | `researching` |
-| State highway authorities | Same, per state | `candidate` |
+| NHAI toll plaza fee information (tis.nhai.gov.in) | Hand-entered toll table per region (`config/tolls/`), with link, validity and date checked; no scraping | `researching` (site timed out from our network on 2026-12-17, so no fees entered yet; NHAI plazas show "fee not available") |
+| State highway authorities | Same, per state. TNRDC (Tamil Nadu) toll page read 2026-12-17: ECR Akkarai–Mahabalipuram entered. MSRDC and MMRDA sites failed certificate checks | `verified-sandbox` (TNRDC ECR only) |
 | Mappls toll info | Profile I, if adopted | `researching` |
 
-Fallback: "Toll estimate" chip with source and date, or "Toll info not available".
+Fallback: Google's toll price is labelled Estimated; otherwise "Toll road: fee not available". Fees from news reports or third-party toll calculators are not used.
 
 ---
 

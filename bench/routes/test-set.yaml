@@ -1,0 +1,404 @@
+# Phase 3 route test set (docs/benchmarks/route-tolerance.md).
+# Points are approximate landmark coordinates; routers snap them to the nearest road.
+# Tags: short (<8 km), cross-city, airport, toll (a toll road is likely on the fastest route).
+routes:
+  - id: in-dl-ncr-01
+    region: in-dl-ncr
+    from: { name: 'Connaught Place', at: [77.2195, 28.6315] }
+    to: { name: 'India Gate', at: [77.2295, 28.6129] }
+    tags: [short]
+  - id: in-dl-ncr-02
+    region: in-dl-ncr
+    from: { name: 'New Delhi Railway Station', at: [77.2197, 28.6431] }
+    to: { name: 'IGI Airport T3', at: [77.0868, 28.5562] }
+    tags: [airport]
+  - id: in-dl-ncr-03
+    region: in-dl-ncr
+    from: { name: 'Rajiv Chowk', at: [77.2195, 28.6328] }
+    to: { name: 'Noida Sector 18', at: [77.326, 28.5708] }
+    tags: [cross-city]
+  - id: in-dl-ncr-04
+    region: in-dl-ncr
+    from: { name: 'Kashmere Gate ISBT', at: [77.2295, 28.6675] }
+    to: { name: 'Gurugram Cyber City', at: [77.0888, 28.495] }
+    tags: [cross-city]
+  - id: in-dl-ncr-05
+    region: in-dl-ncr
+    from: { name: 'Hauz Khas', at: [77.2066, 28.5494] }
+    to: { name: 'Nehru Place', at: [77.2513, 28.5494] }
+    tags: [short]
+  - id: in-dl-ncr-06
+    region: in-dl-ncr
+    from: { name: 'Dwarka Sector 21', at: [77.059, 28.5522] }
+    to: { name: 'Rohini Sector 18', at: [77.115, 28.738] }
+    tags: [cross-city]
+  - id: in-dl-ncr-07
+    region: in-dl-ncr
+    from: { name: 'Lajpat Nagar', at: [77.2373, 28.5677] }
+    to: { name: 'Vaishali, Ghaziabad', at: [77.339, 28.646] }
+    tags: [cross-city]
+  - id: in-dl-ncr-08
+    region: in-dl-ncr
+    from: { name: 'AIIMS', at: [77.209, 28.5672] }
+    to: { name: 'Faridabad Sector 15', at: [77.32, 28.395] }
+    tags: [cross-city]
+  - id: in-dl-ncr-09
+    region: in-dl-ncr
+    from: { name: 'HUDA City Centre, Gurugram', at: [77.0727, 28.4595] }
+    to: { name: 'Manesar', at: [76.935, 28.357] }
+    tags: [toll]
+  - id: in-dl-ncr-10
+    region: in-dl-ncr
+    from: { name: 'IGI Airport T3', at: [77.0868, 28.5562] }
+    to: { name: 'Golf Course Road, Gurugram', at: [77.096, 28.456] }
+    tags: [airport]
+  - id: in-dl-ncr-11
+    region: in-dl-ncr
+    from: { name: 'Chandni Chowk', at: [77.23, 28.6506] }
+    to: { name: 'Karol Bagh', at: [77.1907, 28.6519] }
+    tags: [short]
+  - id: in-dl-ncr-12
+    region: in-dl-ncr
+    from: { name: 'Noida Sector 62', at: [77.365, 28.627] }
+    to: { name: 'Pari Chowk, Greater Noida', at: [77.505, 28.465] }
+    tags: [cross-city]
+  - id: in-dl-ncr-13
+    region: in-dl-ncr
+    from: { name: 'Anand Vihar ISBT', at: [77.316, 28.6469] }
+    to: { name: 'Raj Nagar Extension', at: [77.428, 28.688] }
+    tags: [cross-city]
+  - id: in-dl-ncr-14
+    region: in-dl-ncr
+    from: { name: 'Saket', at: [77.2167, 28.5245] }
+    to: { name: 'Vasant Kunj', at: [77.158, 28.52] }
+    tags: [short]
+  - id: in-dl-ncr-15
+    region: in-dl-ncr
+    from: { name: 'Janakpuri', at: [77.082, 28.6219] }
+    to: { name: 'Pitampura', at: [77.131, 28.703] }
+    tags: [cross-city]
+  - id: in-dl-ncr-16
+    region: in-dl-ncr
+    from: { name: 'Okhla', at: [77.281, 28.5355] }
+    to: { name: 'Noida Film City', at: [77.315, 28.58] }
+    tags: [short]
+  - id: in-dl-ncr-17
+    region: in-dl-ncr
+    from: { name: 'Sohna Road, Gurugram', at: [77.043, 28.41] }
+    to: { name: 'Mehrauli', at: [77.185, 28.524] }
+    tags: [cross-city]
+  - id: in-dl-ncr-18
+    region: in-dl-ncr
+    from: { name: 'Mayur Vihar Phase 1', at: [77.295, 28.608] }
+    to: { name: 'Connaught Place', at: [77.2195, 28.6315] }
+    tags: [cross-city]
+  - id: in-dl-ncr-19
+    region: in-dl-ncr
+    from: { name: 'Narela', at: [77.093, 28.853] }
+    to: { name: 'Rajouri Garden', at: [77.122, 28.649] }
+    tags: [cross-city]
+  - id: in-dl-ncr-20
+    region: in-dl-ncr
+    from: { name: 'Indirapuram', at: [77.37, 28.64] }
+    to: { name: 'Pilkhuwa', at: [77.656, 28.712] }
+    tags: [toll]
+  - id: in-mh-mumbai-01
+    region: in-mh-mumbai
+    from: { name: 'CSMT', at: [72.8355, 18.9398] }
+    to: { name: 'Gateway of India', at: [72.8347, 18.922] }
+    tags: [short]
+  - id: in-mh-mumbai-02
+    region: in-mh-mumbai
+    from: { name: 'CSMT', at: [72.8355, 18.9398] }
+    to: { name: 'Mumbai Airport T2', at: [72.874, 19.099] }
+    tags: [airport]
+  - id: in-mh-mumbai-03
+    region: in-mh-mumbai
+    from: { name: 'Bandra station', at: [72.84, 19.0544] }
+    to: { name: 'Worli', at: [72.817, 19.017] }
+    tags: [toll]
+  - id: in-mh-mumbai-04
+    region: in-mh-mumbai
+    from: { name: 'Andheri station', at: [72.8468, 19.1197] }
+    to: { name: 'Powai', at: [72.905, 19.1176] }
+    tags: [short]
+  - id: in-mh-mumbai-05
+    region: in-mh-mumbai
+    from: { name: 'Dadar', at: [72.8426, 19.0178] }
+    to: { name: 'Thane station', at: [72.975, 19.186] }
+    tags: [cross-city]
+  - id: in-mh-mumbai-06
+    region: in-mh-mumbai
+    from: { name: 'Churchgate', at: [72.827, 18.9353] }
+    to: { name: 'Vashi', at: [73.0, 19.077] }
+    tags: [toll]
+  - id: in-mh-mumbai-07
+    region: in-mh-mumbai
+    from: { name: 'Sewri', at: [72.854, 18.999] }
+    to: { name: 'Ulwe', at: [73.03, 18.97] }
+    tags: [toll]
+  - id: in-mh-mumbai-08
+    region: in-mh-mumbai
+    from: { name: 'Borivali', at: [72.8567, 19.229] }
+    to: { name: 'Goregaon', at: [72.8496, 19.1647] }
+    tags: [short]
+  - id: in-mh-mumbai-09
+    region: in-mh-mumbai
+    from: { name: 'Kurla', at: [72.879, 19.065] }
+    to: { name: 'Bandra Kurla Complex', at: [72.865, 19.066] }
+    tags: [short]
+  - id: in-mh-mumbai-10
+    region: in-mh-mumbai
+    from: { name: 'Ghatkopar', at: [72.908, 19.086] }
+    to: { name: 'Chembur', at: [72.897, 19.062] }
+    tags: [short]
+  - id: in-mh-mumbai-11
+    region: in-mh-mumbai
+    from: { name: 'Malad', at: [72.848, 19.187] }
+    to: { name: 'Juhu', at: [72.827, 19.1] }
+    tags: [cross-city]
+  - id: in-mh-mumbai-12
+    region: in-mh-mumbai
+    from: { name: 'Mulund', at: [72.956, 19.172] }
+    to: { name: 'Airoli', at: [72.998, 19.158] }
+    tags: [toll]
+  - id: in-mh-mumbai-13
+    region: in-mh-mumbai
+    from: { name: 'Panvel', at: [73.11, 18.9894] }
+    to: { name: 'CBD Belapur', at: [73.039, 19.023] }
+    tags: [cross-city]
+  - id: in-mh-mumbai-14
+    region: in-mh-mumbai
+    from: { name: 'Dahisar', at: [72.86, 19.25] }
+    to: { name: 'Mira Road', at: [72.87, 19.281] }
+    tags: [toll]
+  - id: in-mh-mumbai-15
+    region: in-mh-mumbai
+    from: { name: 'Lower Parel', at: [72.83, 19.0] }
+    to: { name: 'SEEPZ, Andheri East', at: [72.87, 19.128] }
+    tags: [cross-city]
+  - id: in-mh-mumbai-16
+    region: in-mh-mumbai
+    from: { name: 'Ghodbunder Road, Thane', at: [72.97, 19.24] }
+    to: { name: 'Thane station', at: [72.975, 19.186] }
+    tags: [short]
+  - id: in-mh-mumbai-17
+    region: in-mh-mumbai
+    from: { name: 'Vashi', at: [73.0, 19.077] }
+    to: { name: 'Panvel', at: [73.11, 18.9894] }
+    tags: [cross-city]
+  - id: in-mh-mumbai-18
+    region: in-mh-mumbai
+    from: { name: 'Nariman Point', at: [72.822, 18.925] }
+    to: { name: 'Bandra Kurla Complex', at: [72.865, 19.066] }
+    tags: [cross-city]
+  - id: in-mh-mumbai-19
+    region: in-mh-mumbai
+    from: { name: 'Sion', at: [72.862, 19.043] }
+    to: { name: 'Kharghar', at: [73.07, 19.03] }
+    tags: [toll]
+  - id: in-mh-mumbai-20
+    region: in-mh-mumbai
+    from: { name: 'Wadala', at: [72.865, 19.017] }
+    to: { name: 'Kalyan', at: [73.13, 19.24] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-01
+    region: in-ka-bengaluru
+    from: { name: 'KSR Bengaluru station', at: [77.57, 12.978] }
+    to: { name: 'MG Road', at: [77.607, 12.975] }
+    tags: [short]
+  - id: in-ka-bengaluru-02
+    region: in-ka-bengaluru
+    from: { name: 'KSR Bengaluru station', at: [77.57, 12.978] }
+    to: { name: 'Kempegowda Airport', at: [77.7066, 13.1986] }
+    tags: [airport, toll]
+  - id: in-ka-bengaluru-03
+    region: in-ka-bengaluru
+    from: { name: 'Koramangala', at: [77.6245, 12.9352] }
+    to: { name: 'Electronic City', at: [77.67, 12.845] }
+    tags: [toll]
+  - id: in-ka-bengaluru-04
+    region: in-ka-bengaluru
+    from: { name: 'Whitefield', at: [77.75, 12.9698] }
+    to: { name: 'Indiranagar', at: [77.6408, 12.9784] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-05
+    region: in-ka-bengaluru
+    from: { name: 'Jayanagar', at: [77.5838, 12.925] }
+    to: { name: 'Hebbal', at: [77.597, 13.0358] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-06
+    region: in-ka-bengaluru
+    from: { name: 'Yeshwanthpur', at: [77.54, 13.028] }
+    to: { name: 'Nelamangala', at: [77.395, 13.097] }
+    tags: [toll]
+  - id: in-ka-bengaluru-07
+    region: in-ka-bengaluru
+    from: { name: 'Marathahalli', at: [77.699, 12.956] }
+    to: { name: 'Silk Board', at: [77.623, 12.917] }
+    tags: [short]
+  - id: in-ka-bengaluru-08
+    region: in-ka-bengaluru
+    from: { name: 'Banashankari', at: [77.548, 12.925] }
+    to: { name: 'Kengeri', at: [77.482, 12.91] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-09
+    region: in-ka-bengaluru
+    from: { name: 'KR Puram', at: [77.695, 13.007] }
+    to: { name: 'Hoskote', at: [77.798, 13.071] }
+    tags: [toll]
+  - id: in-ka-bengaluru-10
+    region: in-ka-bengaluru
+    from: { name: 'Electronic City', at: [77.67, 12.845] }
+    to: { name: 'Attibele', at: [77.77, 12.78] }
+    tags: [toll]
+  - id: in-ka-bengaluru-11
+    region: in-ka-bengaluru
+    from: { name: 'Malleshwaram', at: [77.57, 13.003] }
+    to: { name: 'Bannerghatta Road', at: [77.6, 12.89] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-12
+    region: in-ka-bengaluru
+    from: { name: 'HSR Layout', at: [77.645, 12.912] }
+    to: { name: 'Sarjapur', at: [77.786, 12.86] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-13
+    region: in-ka-bengaluru
+    from: { name: 'Rajajinagar', at: [77.555, 12.99] }
+    to: { name: 'Bidadi', at: [77.39, 12.797] }
+    tags: [toll]
+  - id: in-ka-bengaluru-14
+    region: in-ka-bengaluru
+    from: { name: 'Bellandur', at: [77.676, 12.926] }
+    to: { name: 'Manyata Tech Park', at: [77.621, 13.045] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-15
+    region: in-ka-bengaluru
+    from: { name: 'Yelahanka', at: [77.596, 13.1] }
+    to: { name: 'Cubbon Park', at: [77.595, 12.976] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-16
+    region: in-ka-bengaluru
+    from: { name: 'Hebbal', at: [77.597, 13.0358] }
+    to: { name: 'Whitefield', at: [77.75, 12.9698] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-17
+    region: in-ka-bengaluru
+    from: { name: 'Jayanagar', at: [77.5838, 12.925] }
+    to: { name: 'Kanakapura Road', at: [77.546, 12.864] }
+    tags: [short]
+  - id: in-ka-bengaluru-18
+    region: in-ka-bengaluru
+    from: { name: 'Peenya', at: [77.518, 13.029] }
+    to: { name: 'Electronic City', at: [77.67, 12.845] }
+    tags: [cross-city]
+  - id: in-ka-bengaluru-19
+    region: in-ka-bengaluru
+    from: { name: 'Indiranagar', at: [77.6408, 12.9784] }
+    to: { name: 'Kempegowda Airport', at: [77.7066, 13.1986] }
+    tags: [airport, toll]
+  - id: in-ka-bengaluru-20
+    region: in-ka-bengaluru
+    from: { name: 'BTM Layout', at: [77.61, 12.916] }
+    to: { name: 'Hennur', at: [77.64, 13.035] }
+    tags: [cross-city]
+  - id: in-tn-chennai-01
+    region: in-tn-chennai
+    from: { name: 'Chennai Central', at: [80.275, 13.0827] }
+    to: { name: 'Marina Beach', at: [80.283, 13.05] }
+    tags: [short]
+  - id: in-tn-chennai-02
+    region: in-tn-chennai
+    from: { name: 'Chennai Central', at: [80.275, 13.0827] }
+    to: { name: 'Chennai Airport', at: [80.169, 12.994] }
+    tags: [airport]
+  - id: in-tn-chennai-03
+    region: in-tn-chennai
+    from: { name: 'T Nagar', at: [80.234, 13.041] }
+    to: { name: 'Adyar', at: [80.257, 13.006] }
+    tags: [short]
+  - id: in-tn-chennai-04
+    region: in-tn-chennai
+    from: { name: 'Guindy', at: [80.22, 13.01] }
+    to: { name: 'Sholinganallur', at: [80.227, 12.901] }
+    tags: [toll]
+  - id: in-tn-chennai-05
+    region: in-tn-chennai
+    from: { name: 'Tambaram', at: [80.117, 12.925] }
+    to: { name: 'Velachery', at: [80.221, 12.979] }
+    tags: [cross-city]
+  - id: in-tn-chennai-06
+    region: in-tn-chennai
+    from: { name: 'Koyambedu', at: [80.195, 13.069] }
+    to: { name: 'Sriperumbudur', at: [79.97, 12.967] }
+    tags: [toll]
+  - id: in-tn-chennai-07
+    region: in-tn-chennai
+    from: { name: 'Anna Nagar', at: [80.21, 13.085] }
+    to: { name: 'Porur', at: [80.156, 13.036] }
+    tags: [cross-city]
+  - id: in-tn-chennai-08
+    region: in-tn-chennai
+    from: { name: 'Mylapore', at: [80.268, 13.033] }
+    to: { name: 'Thiruvanmiyur', at: [80.259, 12.983] }
+    tags: [short]
+  - id: in-tn-chennai-09
+    region: in-tn-chennai
+    from: { name: 'Egmore', at: [80.261, 13.078] }
+    to: { name: 'Perambur', at: [80.233, 13.117] }
+    tags: [short]
+  - id: in-tn-chennai-10
+    region: in-tn-chennai
+    from: { name: 'Velachery', at: [80.221, 12.979] }
+    to: { name: 'Kelambakkam', at: [80.22, 12.785] }
+    tags: [toll]
+  - id: in-tn-chennai-11
+    region: in-tn-chennai
+    from: { name: 'Thiruvanmiyur', at: [80.259, 12.983] }
+    to: { name: 'Kovalam', at: [80.25, 12.79] }
+    tags: [toll]
+  - id: in-tn-chennai-12
+    region: in-tn-chennai
+    from: { name: 'Ambattur', at: [80.154, 13.114] }
+    to: { name: 'Guindy', at: [80.22, 13.01] }
+    tags: [cross-city]
+  - id: in-tn-chennai-13
+    region: in-tn-chennai
+    from: { name: 'Tambaram', at: [80.117, 12.925] }
+    to: { name: 'Poonamallee', at: [80.095, 13.048] }
+    tags: [toll]
+  - id: in-tn-chennai-14
+    region: in-tn-chennai
+    from: { name: 'Madhavaram', at: [80.23, 13.148] }
+    to: { name: 'Koyambedu', at: [80.195, 13.069] }
+    tags: [cross-city]
+  - id: in-tn-chennai-15
+    region: in-tn-chennai
+    from: { name: 'Royapettah', at: [80.265, 13.054] }
+    to: { name: 'Nungambakkam', at: [80.24, 13.06] }
+    tags: [short]
+  - id: in-tn-chennai-16
+    region: in-tn-chennai
+    from: { name: 'Chromepet', at: [80.144, 12.951] }
+    to: { name: 'Siruseri', at: [80.224, 12.827] }
+    tags: [cross-city]
+  - id: in-tn-chennai-17
+    region: in-tn-chennai
+    from: { name: 'Avadi', at: [80.1, 13.115] }
+    to: { name: 'Chennai Central', at: [80.275, 13.0827] }
+    tags: [cross-city]
+  - id: in-tn-chennai-18
+    region: in-tn-chennai
+    from: { name: 'Porur', at: [80.156, 13.036] }
+    to: { name: 'Sholinganallur', at: [80.227, 12.901] }
+    tags: [cross-city]
+  - id: in-tn-chennai-19
+    region: in-tn-chennai
+    from: { name: 'Washermanpet', at: [80.285, 13.115] }
+    to: { name: 'Ennore', at: [80.32, 13.214] }
+    tags: [cross-city]
+  - id: in-tn-chennai-20
+    region: in-tn-chennai
+    from: { name: 'Pallavaram', at: [80.15, 12.968] }
+    to: { name: 'Guduvanchery', at: [80.06, 12.845] }
+    tags: [cross-city]

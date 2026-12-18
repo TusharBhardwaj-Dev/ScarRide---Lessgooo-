@@ -1,0 +1,105 @@
+# Phase 3 report: search and road routing
+
+Date: 2026-12-18. Brief: "Places, FROM/TO, traffic-aware routes, tolls and toll-free alternative, cost-vs-time slider (R7). *Accept:* routes match the provider within a documented tolerance on a multi-city test set."
+
+**Short version:** The planner works end to end in four cities: real place search, car, two-wheeler and walking routes, toll detection, the toll-free comparison, and the R7 slider. All of it carries Live, Official, Estimated or Demo labels. **The acceptance test does not pass yet.** Against OSRM (the open reference you chose for now), 4 of 6 pre-set checks pass, distance agreement is below the bar, and durations differ a lot. Google, the provider that would settle it, needs your key. Official toll fees could be confirmed for only one plaza.
+
+## What was built
+
+| Area | What works | Labels |
+|---|---|---|
+| Place search | Search as you type (250 ms pause), keyboard and screen-reader combobox, "Use my location" (asks the browser, checks you're in the chosen city, names the nearest place). Open map: self-hosted Photon on OSM. Google map: Places API (New) through the API. | Results show their source ("OpenStreetMap (Photon)") |
+| Trip form | City picker (Delhi NCR, Mumbai, Bengaluru, Chennai), From/To, swap, up to 3 stops, car / two-wheeler / walk, leave now / depart at / arrive by (India time) | n/a |
+| Road routes | Open map: self-hosted Valhalla, up to 3 options, turn-by-turn steps in English or Hindi, "leave by" time for arrive-by. Google map: Routes API with traffic (built; not run against real Google). | Times **Estimated** on the open map, with "Live traffic isn't available on this map"; **Live** on Google |
+| Tolls | Router says whether a toll road is used. Fees only from `config/tolls/*.yaml`, typed in from the operator's own page, with link, validity and date checked. Plaza list and fee source shown per route. | **Official** for a cited fee; "Toll road: fee not available" otherwise; Google's toll price **Estimated** |
+| Toll-free option | When the fastest route uses tolls, a second request avoids them: "Toll-free adds N min, saves ₹X", or "No toll-free route was found". The saving is shown only when the fee is known. | Saving takes the fee's label |
+| R7 slider | "What's an hour of your time worth?" (₹0–1,000, default ₹300, shown on screen, kept on the device only) plus optional running cost per km. "Best for you" = lowest money + time at your rate. Each slower option says "N min slower, saves ₹X (₹Y for each extra minute)". A route with an unknown fee is never ranked. | Uses the labelled figures only |
+| Map | Routes drawn on the map that produced them (open map or Google, never mixed), selected one on top. Phone order: form, map, results. Desktop: map on the right, sticky. | n/a |
+| Safety | Google calls each count against their own cap (all 0 now, so nothing is billed). An open-map answer is never put on a Google map: the API says "switch maps" and the page does. Per-IP limits: 120 searches and 30 route requests a minute. | n/a |
+
+Data (all downloaded with your approval, checksums matched):
+
+| File | Source | Checksum |
+|---|---|---|
+| India OSM extract, 1.72 GB, 2026-12-17 | Geofabrik | md5 168e4854… matches published |
+| Photon India database, 613 MB, 2026-12-15 build | GraphHopper | md5 73ce6f42… matches published |
+| Photon 1.3.0 jar, 98 MB | GitHub release | sha256 a89707c0… (size matches release) |
+| Map packs Mumbai 23.5 MB, Bengaluru 40.4 MB, Chennai 20.4 MB | Protomaps build 20261216 | sha256 in each `.sha256` |
+
+Setup and rebuild: [maps/routing-services.md](maps/routing-services.md). Decision record: [ADR-006](adr/ADR-006-search-and-road-routing.md).
+
+## Acceptance test: route benchmark
+
+Tolerances were written **before** the first run: [benchmarks/route-tolerance.md](benchmarks/route-tolerance.md). Test set: 80 car routes, 20 per city ([bench/routes/test-set.yaml](../bench/routes/test-set.yaml)). Full results: [benchmarks/phase3-routes.md](benchmarks/phase3-routes.md).
+
+**Result against OSRM (same OSM data): FAIL, 4 of 6 checks pass.**
+
+| Check | Result | Required | Pass |
+|---|---|---|---|
+| Route found by both | 80 / 80 | 80 / 80 | yes |
+| Distance within 10 % | 77.5 % of routes | ≥ 90 % | **no** |
+| Median distance difference | 2.5 % | ≤ 5 % | yes |
+| Duration within 25 % | 11.3 % of routes | ≥ 80 % | **no** |
+| Toll-road answer agrees | 91.3 % | ≥ 85 % | yes |
+| Valhalla p95 speed | 51 ms | ≤ 500 ms | yes |
+
+What the failures mean:
+
+1. **Durations:** on the same paths (distances within a few percent), Valhalla's times are 1.6–2× OSRM's in every city. OSRM's car profile is known to be optimistic in dense cities. Connaught Place → India Gate (4.2 km) is 6 min in OSRM, which is 42 km/h through central Delhi, and 12 min in Valhalla. So this comparison can't tell which is closer to reality. Only a real-world reference can (Google without traffic, or measured trips).
+2. **Distance:** most gaps over 10 % are Valhalla choosing faster, bigger roads where OSRM takes shorter streets. Examples: Outer Ring Road for BTM → Hennur (27 vs 17 km), the Sea Link for CSMT → Airport, the toll bypass for Tambaram → Poonamallee. These are reasonable fastest-route choices, but they count against the bar as written.
+3. **A real bug the benchmark caught, now fixed:** CSMT → Gateway of India came back as a 22 km car trip via the Elephanta ferry, because the stop snapped onto the ferry line at the jetty. Cars and two-wheelers now never use passenger ferries (unit test added). The route is now 2.3 km.
+
+**Google comparison:** `node bench/run-route-bench.mjs --google` is ready. It needs `GOOGLE_MAPS_SERVER_KEY` set by you, makes at most 80 calls (about 80 Routes "Essentials" requests), and stores only the differences, never Google's own figures. Not run.
+
+## Tolls: what could be confirmed
+
+| Plaza | Fee | Source |
+|---|---|---|
+| ECR Toll Plaza, Uthandi (Chennai) | Car ₹50 one way, two-wheelers exempt. **Official.** | TNRDC toll rates page, read 2026-12-17 |
+| ECR Toll Plaza, Kovalam (Chennai) | Not available | Same page gives one rate for the stretch and mentions passes for "crossing only one plaza"; whether a trip through both pays once or twice isn't stated |
+| OMR plazas (ITEL, Chennai) | Not available | TNRDC's ITEL card (car ₹33, from 1 July 2022) doesn't say which plazas it covers or how fees add up; ITEL's own site shows a hosting default page |
+| All NHAI plazas (Kherki Daula, Electronic City, Attibele, Hoskote, Devanahalli, Nelamangala, Sriperumbudur, Vanagaram…) | Not available | tis.nhai.gov.in timed out from this network every time (browser and fetch, several tries); nhai.gov.in itself loads |
+| Bandra–Worli Sea Link (MSRDC), Atal Setu (MMRDA) | Not available | msrdc.in and mmrda.maharashtra.gov.in failed certificate checks |
+
+News reports and toll-calculator sites give figures for most of these, but I did not use them: your decision was official notices only.
+
+## Checks run
+
+**Unit tests:** 123 pass (geo-core 21, design-tokens 31, config 22, map-platform 14, api 35).
+
+**End-to-end:** 214 passed, 38 skipped (mode-specific and evidence-only), 0 failed. Live and Demo × phone and desktop × light and dark, plus the serial admin project. New planner tests:
+- the form asks for both places;
+- a car trip shows route cards with **Estimated** (Live) or **Demo** (Demo) labels, draws routes on the map, and passes axe;
+- the Chennai toll trip shows the toll-free comparison and re-ranks with the slider.
+
+Zero axe WCAG 2.2 A/AA violations with results on screen. Live tests run against the real Photon and Valhalla containers; Demo against the simulated Google stand-in.
+
+**Lighthouse 13.9, home page** (headless, local): mobile 69 / 100 / 100 / 100 (FCP 1.1 s, TBT 4.7 s), desktop 71 / 100 / 100 / 100 (FCP 0.3 s, TBT 0.9 s). Same range as Phase 2. The planner adds no measurable cost; the map start-up is still the drag.
+
+**Screenshots:** [evidence/phase3/](evidence/phase3/), 24 images. Search, routes and full page, for each of the 8 combinations. Live uses a Chennai toll trip; Demo uses a Delhi trip on the simulated Google map.
+
+## Fixed along the way
+
+- **Sessions ended too early:** the API dropped a map session as soon as the map reported it had loaded, so place search failed on a working map. Sessions now stay valid. An expired one gets its own answer (`session-expired`) and the page renews it on the same map instead of abandoning it.
+- **Google stand-in routes never matched** (`\:` instead of Fastify's `::` for a literal colon). A test now calls the stand-in at Google's real paths.
+- **MapLibre's controls** (zoom buttons, map title) are now in Hindi when the site is.
+
+## Not done, deviations and risks
+
+- **Acceptance not met** (above). You decide how to close it; options are in the question below.
+- **Real Google not verified** (Places, Routes, toll prices): key and caps are yours to set.
+- **Live traffic:** none on the open map, as designed. The brief's "traffic-aware routes" holds only on the Google profile.
+- **Toll fees are sparse:** one official fee. NHAI's site has to be reachable to go further.
+- **Two-wheeler** routes use Valhalla's motorcycle costing, which is not tuned for Indian two-wheelers. Not separately benchmarked.
+- **Saved places and recent trips** were left out: they would store personal data, which needs your OK (brief §13.6).
+- **Running the open profile** needs three containers and about 1 GB of routing data plus 830 MB of search data per environment. Hosting isn't set up (no cloud resources created).
+- **Data refresh** is manual (monthly download and rebuild, then the benchmark again).
+
+## What you need to decide or provide
+
+1. **How to settle the acceptance test:**
+   - **(a)** Add a Google key with a small Routes cap (for example 200 calls), then I run the Google comparison.
+   - **(b)** Calibrate Valhalla's speeds for Indian cities and re-run against OSRM.
+   - **(c)** Accept with the OSRM result as recorded.
+2. **Tolls:** check whether tis.nhai.gov.in opens for you. If it does, I'll read the plaza pages there and enter the fees.
+3. **Open Phase 0 items still pending:** maskable icon (Q2), GitHub repo (Q4), Hindi reviewer (Q5).
