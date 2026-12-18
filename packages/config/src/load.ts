@@ -13,7 +13,9 @@ import {
   type Region,
   TollTableSchema,
   type TollTable,
+  PackFaresSchema,
   TransitManifestSchema,
+  type FareTable,
   type TransitManifest,
 } from './regions.js';
 
@@ -119,6 +121,23 @@ export function loadTransitManifests(
     if (m.region !== r.id || m.version !== r.pack.version)
       throw new Error(`${file} is for ${m.region} ${m.version}, not ${r.id} ${r.pack.version}`);
     out.set(r.id, m);
+  }
+  return out;
+}
+
+/** Fare tables for every region whose pack has them (packs/<id>/<version>/fares.yaml). */
+export function loadFareTables(
+  regions: readonly Region[],
+  packsDir: string,
+): Map<string, FareTable[]> {
+  const out = new Map<string, FareTable[]>();
+  for (const r of regions) {
+    const file = join(/* turbopackIgnore: true */ packsDir, r.id, r.pack.version, 'fares.yaml');
+    if (!existsSync(/* turbopackIgnore: true */ file)) continue;
+    const f = readYaml(file, PackFaresSchema);
+    if (f.region !== r.id || f.version !== r.pack.version)
+      throw new Error(`${file} is for ${f.region} ${f.version}, not ${r.id} ${r.pack.version}`);
+    out.set(r.id, f.tables);
   }
   return out;
 }

@@ -93,7 +93,8 @@ export const TransitFeedSchema = z.object({
   serviceTo: z.string().nullable(),
   feedDate: z.string().nullable(),
   /** 'out of date': the file has fares, but they disagree with the operator's own figures. */
-  fares: z.enum(['in feed', 'not in feed', 'out of date']),
+  /** 'operator table': typed in from the operator's published fares (fares.yaml in the pack). */
+  fares: z.enum(['in feed', 'not in feed', 'out of date', 'operator table']),
   validator: z.object({
     errors: z.number().int().min(0),
     warnings: z.number().int().min(0),
@@ -116,3 +117,30 @@ export const TransitManifestSchema = z.object({
   feeds: z.array(TransitFeedSchema),
 });
 export type TransitManifest = z.infer<typeof TransitManifestSchema>;
+
+/** Station-to-station fares from an operator's published figures, built by infra/transit. */
+export const FareTableSchema = z
+  .object({
+    feed: z.string(),
+    source: z.string().min(1),
+    url: z.url(),
+    effectiveFrom: z.iso.date().nullable(),
+    checkedOn: z.iso.date(),
+    /** Station pairs joined by a walkway, where one ticket covers the change. */
+    interchanges: z.array(z.tuple([z.string(), z.string()])),
+    stations: z.array(z.string()).min(2),
+    /** rows[i][j] is the fare in rupees from station i to station i + 1 + j; null when unknown. */
+    rows: z.array(z.array(z.number().positive().nullable())),
+  })
+  .refine(
+    (t) =>
+      t.rows.length === t.stations.length &&
+      t.rows.every((r, i) => r.length === t.stations.length - 1 - i),
+    'rows must have one fare for every later station',
+  );
+export type FareTable = z.infer<typeof FareTableSchema>;
+export const PackFaresSchema = z.object({
+  region: z.string(),
+  version: z.string(),
+  tables: z.array(FareTableSchema),
+});

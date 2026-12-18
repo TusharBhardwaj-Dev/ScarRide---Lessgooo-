@@ -21,7 +21,7 @@ feeds:
     serviceFrom: 2026-12-01
     serviceTo: 2030-01-01
     feedDate: 2026-12-01
-    fares: out of date
+    fares: operator table
     validator:
       errors: 0
       warnings: 63
@@ -30,9 +30,12 @@ feeds:
     status: in use
     changes: []
     notes:
-      - The file's fares are ₹1 to ₹6 higher than the operator's own fare
-        calculator on 19 of 20 station pairs checked on 2026-12-18, and missing
-        for the other, so fares are shown as not available.
-      - The file has no fares for the Green Line platforms at MG Bus Station.
+      - Fares are the operator's current ones (10% discount since 24 May 2025),
+        not the file's, which are ₹1 to ₹6 higher.
+      - The file and the operator chart overprice 25 station pairs between the
+        Green Line and the Red Line, as if the rider went the long way round. 20
+        were put right from the operator fare calculator. The other 5, from
+        Secunderabad West to Osmania Medical College, Gandhi Bhavan, Nampally,
+        Assembly and Lakdi-ka-pul, are shown as not available.
       - Weekday last Green Line trains in the file (23:42, 23:48) are later than
         the 23:35 the operator publishes.

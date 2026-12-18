@@ -10,8 +10,8 @@ feeds:
     licence: Delhi Transport Stack licence 1.0 (free; derivatives allowed; data not
       redistributed on its own)
     licenceCheckedOn: 2026-12-18
-    attribution: 'Delhi Metro data: Delhi Transport Stack (delhi.transportstack.in),
-      from DMRC. Changed by ScarRide: see Coverage.'
+    attribution: "Delhi Metro data: Delhi Transport Stack (delhi.transportstack.in),
+      from DMRC. Changed by ScarRide: see Coverage."
     file: dmrc_static_gtfs_v1.zip
     fetchedOn: 2026-12-18
     sha256: bd184a7e13907a223032b3b7886babe52ac16b6149f8404f508712b87492fc1b
@@ -46,8 +46,8 @@ feeds:
     licence: Delhi Transport Stack licence 1.0 (free; derivatives allowed; data not
       redistributed on its own)
     licenceCheckedOn: 2026-12-18
-    attribution: 'Delhi bus data: Delhi Transport Stack (delhi.transportstack.in),
-      from DTC / Transport Department, Delhi.'
+    attribution: "Delhi bus data: Delhi Transport Stack (delhi.transportstack.in),
+      from DTC / Transport Department, Delhi."
     file: delhi_buses_static_gtfs_v1.zip
     fetchedOn: 2026-12-18
     sha256: 8eb05d9c21e7a6b42d7b49de45cb095b70ddee5b8f7716859330c9784c322f05
@@ -80,9 +80,9 @@ feeds:
     licence: Delhi Transport Stack licence 1.0 (free; derivatives allowed; data not
       redistributed on its own)
     licenceCheckedOn: 2026-12-18
-    attribution: 'Namo Bharat data: Delhi Transport Stack (delhi.transportstack.in),
+    attribution: "Namo Bharat data: Delhi Transport Stack (delhi.transportstack.in),
       from NCRTC; line shapes © OpenStreetMap contributors. Changed by ScarRide:
-      see Coverage.'
+      see Coverage."
     file: ncrtc_static_gtfs_v1.zip
     fetchedOn: 2026-12-18
     sha256: b5947d408ea8aadaadd3fa264f24c6973b361505f24c50988db219f705f2543d
@@ -94,7 +94,7 @@ feeds:
     serviceFrom: 2024-01-01
     serviceTo: 2029-01-01
     feedDate: 2024-12-02
-    fares: not in feed
+    fares: operator table
     validator:
       errors: 0
       warnings: 154
@@ -106,11 +106,16 @@ feeds:
       - Moved the GTFS files out of the folder ncrtc_w_shapes_v1.
       - Filled in the missing empty columns in attributions.txt so every row
         matches its header.
-      - 'Route type changed from 3 (bus) to 2 (rail) for 2 routes: the service
-        is a train.'
+      - "Route type changed from 3 (bus) to 2 (rail) for 2 routes: the service
+        is a train."
     notes:
       - The file has trains for only 7 of its 16 stations (Sahibabad to
         Modinagar North). The operator lists 23 stations, Sarai Kale Khan to
         Modipuram (namobharat.ncrtc.in, checked 2026-12-18), so other Namo
         Bharat stations are not offered.
-      - The file has no fares.
+      - The file has no fares. Fares shown are for Standard class, from the
+        operator's fare calculator.
+      - The timetable is from December 2024. Its rides take up to 5.5 minutes
+        longer than the operator's own calculator shows today (12 of 21 station
+        pairs differ by more than 2 minutes), so departure times may have
+        changed too.

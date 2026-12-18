@@ -9,7 +9,9 @@ import {
   type TransitPlan,
   type TransitSource,
 } from '@scarride/geo-core';
+import type { FareTable } from '@scarride/config';
 import { ALLOWANCES, allowanceMethod } from './allowances.js';
+import { FareBook } from './fares.js';
 
 /**
  * Turns an engine's answer into ScarRide itineraries. Shared by every engine adapter, so
@@ -65,6 +67,8 @@ export interface FeedOptions {
   faresInFeed: Record<string, boolean>;
   /** Per feed id: why its fares are not shown, when the file has fares but they are wrong. */
   fareGaps?: Record<string, string>;
+  /** Operators' own fare tables. A feed with one never uses the engine's fares. */
+  fareTables?: FareTable[];
 }
 
 interface ComposerOptions extends FeedOptions {
@@ -86,7 +90,11 @@ const hex = (c?: string | null) =>
   c && /^[0-9a-f]{6}$/i.test(c) ? `#${c.toUpperCase()}` : undefined;
 
 export class ItineraryComposer {
-  constructor(private readonly opts: ComposerOptions) {}
+  private readonly fareBook: FareBook;
+
+  constructor(private readonly opts: ComposerOptions) {
+    this.fareBook = new FareBook(opts.fareTables ?? []);
+  }
 
   plan(answers: EngineItinerary[], asOf: string): TransitPlan {
     const itineraries = answers
@@ -109,6 +117,10 @@ export class ItineraryComposer {
     let rideSec = 0;
     let walkSec = 0;
     let metroEntries = 0;
+    const tickets = this.fareBook.tickets(
+      it.legs.filter((l) => l.transitLeg),
+      asOf,
+    );
     for (const l of it.legs) {
       const geometry = { polyline: l.legGeometry?.points ?? '', precision: this.opts.precision };
       const durSec = (Date.parse(l.end.scheduledTime) - Date.parse(l.start.scheduledTime)) / 1000;
@@ -139,9 +151,14 @@ export class ItineraryComposer {
       });
       // A fare the engine attaches to several rides (one ticket across lines) counts once.
       const use = (l.fareProducts ?? []).find((f) => f.product.price?.currency.code === 'INR');
-      const included = !!use?.id && ticketsSeen.has(use.id);
+      const ticket = tickets.get(l);
+      const included = ticket ? ticket === 'included' : !!use?.id && ticketsSeen.has(use.id);
       if (use?.id) ticketsSeen.add(use.id);
-      const fare = included ? undefined : this.fare(l, feedId, source, asOf);
+      const fare = included
+        ? undefined
+        : ticket && ticket !== 'included'
+          ? ticket
+          : this.fare(l, feedId, source, asOf);
       if (fare) rideFares.push(fare);
       legs.push({
         kind: 'ride',

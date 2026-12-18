@@ -9,6 +9,8 @@
 #   manifest and shown on /coverage (Delhi licence, Schedule 1 §8 "Integrity").
 # useExpired: a feed whose own service dates have ended is listed but not used,
 #   unless the owner sets this to true.
+# fareTable: the operator's own published fares, typed in by hand, used instead of the
+#   file's (fares.mjs).
 # faresDisagree: the file has fares, but they differ from the operator's own published
 #   fares; they are then shown as "not available", never as Official.
 # notes: known gaps in the operator's data, shown on /coverage.
@@ -69,6 +71,7 @@ regions:
         licenceCheckedOn: *delhi-checked
         feedDate: 2024-12-02
         feedDateSource: 'Last updated on, dataset page'
+        fareTable: packs/in-dl-ncr/fares/ncrtc.yaml
         fixes:
           # The feed codes Namo Bharat as a bus (route_type 3); it is a rail service.
           routeType: 2
@@ -76,7 +79,8 @@ regions:
           padShortRows: [attributions.txt]
         notes:
           - 'The file has trains for only 7 of its 16 stations (Sahibabad to Modinagar North). The operator lists 23 stations, Sarai Kale Khan to Modipuram (namobharat.ncrtc.in, checked 2026-12-18), so other Namo Bharat stations are not offered.'
-          - 'The file has no fares.'
+          - "The file has no fares. Fares shown are for Standard class, from the operator's fare calculator."
+          - "The timetable is from December 2024. Its rides take up to 5.5 minutes longer than the operator's own calculator shows today (12 of 21 station pairs differ by more than 2 minutes), so departure times may have changed too."
   in-tg-hyderabad:
     downloads: data/_downloads/hyderabad
     feeds:
@@ -91,7 +95,8 @@ regions:
         licenceCheckedOn: 2026-12-18
         feedDate: 2026-12-01
         feedDateSource: 'Date in the published file name'
-        faresDisagree: "The file's fares are ₹1 to ₹6 higher than the operator's own fare calculator on 19 of 20 station pairs checked on 2026-12-18, and missing for the other, so fares are shown as not available."
+        fareTable: packs/in-tg-hyderabad/fares/hmrl.yaml
         notes:
-          - 'The file has no fares for the Green Line platforms at MG Bus Station.'
+          - "Fares are the operator's current ones (10% discount since 24 May 2025), not the file's, which are ₹1 to ₹6 higher."
+          - 'The file and the operator chart overprice 25 station pairs between the Green Line and the Red Line, as if the rider went the long way round. 20 were put right from the operator fare calculator. The other 5, from Secunderabad West to Osmania Medical College, Gandhi Bhavan, Nampally, Assembly and Lakdi-ka-pul, are shown as not available.'
           - 'Weekday last Green Line trains in the file (23:42, 23:48) are later than the 23:35 the operator publishes.'

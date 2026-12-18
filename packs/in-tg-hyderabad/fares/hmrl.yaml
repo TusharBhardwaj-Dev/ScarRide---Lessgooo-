@@ -1,0 +1,116 @@
+# Hyderabad Metro fares: the operator's published figures, typed in by hand.
+# infra/transit/fares.mjs turns this and the timetable file into one station-to-station table.
+feed: hmrl
+source: Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)
+url: https://ltmetro.com/wp-content/uploads/2025/05/Hyderabad-Metro-Rail-Revised-Fare-Chart-Final.pdf
+effectiveFrom: '2025-05-24'
+checkedOn: '2026-12-18'
+# Press release L&TMRHL/CCD/PR/189/23-05-2025. `before` is the fare before the discount, which
+# is what the timetable file still has; `fare` is what riders pay.
+zones:
+  - { upToKm: 2, before: 12, fare: 11 }
+  - { upToKm: 4, before: 18, fare: 17 }
+  - { upToKm: 6, before: 30, fare: 28 }
+  - { upToKm: 9, before: 40, fare: 37 }
+  - { upToKm: 12, before: 50, fare: 47 }
+  - { upToKm: 15, before: 55, fare: 51 }
+  - { upToKm: 18, before: 60, fare: 56 }
+  - { upToKm: 21, before: 66, fare: 61 }
+  - { upToKm: 24, before: 70, fare: 65 }
+  - { upToKm: null, before: 75, fare: 69 }
+# One ticket covers a change between these two stations, which are joined by a walkway.
+interchanges:
+  - [Parade Ground, JBS Parade Ground]
+# The file has no fares for JBS Parade Ground. This is its row in the operator's chart, before
+# the discount: https://ltmetro.com/wp-content/uploads/2025/05/New-Fare-Chart-Final.pdf
+missingBefore:
+  JBS Parade Ground:
+    Nagole: 50
+    Uppal: 50
+    Stadium: 40
+    NGRI: 40
+    Habsiguda: 40
+    Tarnaka: 30
+    Mettuguda: 18
+    Secunderabad East: 12
+    Parade Ground: 12
+    Paradise: 12
+    Rasoolpura: 18
+    Prakash Nagar: 18
+    Begumpet: 30
+    Ameerpet: 40
+    Madhura Nagar: 40
+    Yusufguda: 40
+    Road No 5 Jubilee Hills: 50
+    Jubilee Hills Checkpost: 50
+    Peddamma Gudi: 50
+    Madhapur: 55
+    Durgam Cheruvu: 55
+    HITEC City: 55
+    Raidurg: 60
+    Miyapur: 60
+    JNTU College: 60
+    KPHB Colony: 55
+    Kukatpally: 55
+    Balanagar: 50
+    Moosapet: 50
+    Bharat Nagar: 50
+    Erragadda: 50
+    ESI Hospital: 40
+    S. R. Nagar: 40
+    Panjagutta: 40
+    Erra Manzil: 40
+    Khairatabad: 50
+    Lakdi-ka-pul: 50
+    Assembly: 50
+    Nampally: 50
+    Gandhi Bhavan: 50
+    Osmania Medical College: 50
+    Mahatma Gandhi Bus Station: 40
+    Malakpet: 50
+    New Market: 50
+    Musarambagh: 50
+    Dilsukh Nagar: 55
+    Chaitanyapuri: 55
+    Victoria Memorial: 60
+    L. B. Nagar: 60
+    Secunderabad West: 12
+    Gandhi Hospital: 18
+    Musheerabad: 18
+    RTC Cross Roads: 30
+    Chikkadpally: 30
+    Narayanaguda: 40
+    Sultan Bazar: 40
+# The file and the chart price these trips as if the rider went the long way round. Fares here
+# are from the operator's calculator, one pair at a time: https://ltmetro.com/find-trip-details/
+corrected:
+  - [RTC Cross Roads, Osmania Medical College, 28]
+  - [RTC Cross Roads, Gandhi Bhavan, 28]
+  - [RTC Cross Roads, Nampally, 37]
+  - [RTC Cross Roads, Assembly, 37]
+  - [RTC Cross Roads, Lakdi-ka-pul, 37]
+  - [RTC Cross Roads, Khairatabad, 37]
+  - [RTC Cross Roads, Erra Manzil, 47]
+  - [RTC Cross Roads, Panjagutta, 47]
+  - [Musheerabad, Osmania Medical College, 28]
+  - [Musheerabad, Gandhi Bhavan, 37]
+  - [Musheerabad, Nampally, 37]
+  - [Musheerabad, Assembly, 37]
+  - [Musheerabad, Lakdi-ka-pul, 47]
+  - [Musheerabad, Khairatabad, 47]
+  - [Gandhi Hospital, Osmania Medical College, 37]
+  - [Gandhi Hospital, Gandhi Bhavan, 37]
+  - [Gandhi Hospital, Nampally, 37]
+  - [Gandhi Hospital, Assembly, 37]
+  - [Gandhi Hospital, Lakdi-ka-pul, 47]
+  - [Gandhi Hospital, Khairatabad, 47]
+# Same fault, but the calculator cannot price Secunderabad West. Shown as not available.
+unknown:
+  - [Secunderabad West, Osmania Medical College]
+  - [Secunderabad West, Gandhi Bhavan]
+  - [Secunderabad West, Nampally]
+  - [Secunderabad West, Assembly]
+  - [Secunderabad West, Lakdi-ka-pul]
+# The calculator confirms the file here (₹51): it measures a longer route than the shortest one.
+confirmed:
+  - [Begumpet, Mahatma Gandhi Bus Station]

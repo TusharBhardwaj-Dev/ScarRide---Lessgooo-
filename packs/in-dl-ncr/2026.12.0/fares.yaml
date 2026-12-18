@@ -1,0 +1,27 @@
+# Built by infra/transit/build-transit.mjs from packs/in-dl-ncr/fares/. Do not edit.
+{
+  region: in-dl-ncr,
+  version: 2026.12.0,
+  tables:
+    [
+      {
+          feed: ncrtc,
+          source: "Namo Bharat fare calculator, Standard class",
+          url: https://namobharat.ncrtc.in/,
+          effectiveFrom: null,
+          checkedOn: 2026-12-18,
+          interchanges: [],
+          stations: [ Duhai, Ghaziabad, Guldhar, Modinagar North, Modinagar South, Murad Nagar, Sahibabad ],
+          rows:
+            [
+              [ 30, 20, 50, 40, 20, 40 ],
+              [ 20, 80, 60, 40, 30 ],
+              [ 60, 50, 30, 30 ],
+              [ 20, 30, 90 ],
+              [ 20, 80 ],
+              [ 60 ],
+              []
+            ]
+        }
+    ]
+}

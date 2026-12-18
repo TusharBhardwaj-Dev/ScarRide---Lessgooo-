@@ -1,0 +1,29 @@
+# Namo Bharat Standard class fares for the stations the timetable file covers.
+# Read one pair at a time from the operator's fare calculator (namobharat.ncrtc.in).
+feed: ncrtc
+source: Namo Bharat fare calculator, Standard class
+url: https://namobharat.ncrtc.in/
+effectiveFrom: null
+checkedOn: '2026-12-18'
+fares:
+  - [Sahibabad, Ghaziabad, 30]
+  - [Sahibabad, Guldhar, 30]
+  - [Sahibabad, Duhai, 40]
+  - [Sahibabad, Murad Nagar, 60]
+  - [Sahibabad, Modinagar South, 80]
+  - [Sahibabad, Modinagar North, 90]
+  - [Ghaziabad, Guldhar, 20]
+  - [Ghaziabad, Duhai, 30]
+  - [Ghaziabad, Murad Nagar, 40]
+  - [Ghaziabad, Modinagar South, 60]
+  - [Ghaziabad, Modinagar North, 80]
+  - [Guldhar, Duhai, 20]
+  - [Guldhar, Murad Nagar, 30]
+  - [Guldhar, Modinagar South, 50]
+  - [Guldhar, Modinagar North, 60]
+  - [Duhai, Murad Nagar, 20]
+  - [Duhai, Modinagar South, 40]
+  - [Duhai, Modinagar North, 50]
+  - [Murad Nagar, Modinagar South, 20]
+  - [Murad Nagar, Modinagar North, 30]
+  - [Modinagar South, Modinagar North, 20]

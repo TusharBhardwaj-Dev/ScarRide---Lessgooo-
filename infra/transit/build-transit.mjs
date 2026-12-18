@@ -7,6 +7,7 @@
  *      (never in packs/, never served: the raw data is not ours to pass on)
  *   3. validates it with MobilityData's GTFS validator (Docker)
  *   4. writes packs/<region>/<version>/transit.yaml: sources, licence, dates, quality, changes
+ *      and fares.yaml, the operators' own station-to-station fares (see fares.mjs)
  *   5. builds the region's engine data from the feeds in use and the region's OSM extract:
  *      an OpenTripPlanner graph in data/otp/<region>/, or with `engine: motis` in feeds.yaml
  *      a MOTIS dataset in the Docker volume scarride-motis-<region>.
@@ -30,6 +31,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unzipSync, zipSync, strFromU8 } from 'fflate';
+import { buildFareTable } from './fares.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(join(root, 'packages/config/package.json'));
@@ -427,11 +429,13 @@ function main() {
       serviceFrom: f.described.serviceFrom,
       serviceTo: f.described.serviceTo,
       feedDate: f.described.feedDate,
-      fares: f.faresDisagree
-        ? 'out of date'
-        : f.described.fares.v1 || f.described.fares.v2
-          ? 'in feed'
-          : 'not in feed',
+      fares: f.fareTable
+        ? 'operator table'
+        : f.faresDisagree
+          ? 'out of date'
+          : f.described.fares.v1 || f.described.fares.v2
+            ? 'in feed'
+            : 'not in feed',
       validator: {
         errors: f.validation.errors,
         warnings: f.validation.warnings,
@@ -444,6 +448,31 @@ function main() {
     })),
   };
   writeFileSync(join(packDir, 'transit.yaml'), stringify(manifest));
+  const tables = feeds
+    .filter((f) => f.fareTable && f.status === 'in use')
+    .map((f) => {
+      const files = unzipSync(new Uint8Array(readFileSync(f.path)));
+      const read = (n) => (files[n] ? csv(strFromU8(files[n])) : []);
+      return buildFareTable(parse(readFileSync(join(root, f.fareTable), 'utf8')), {
+        stops: read('stops.txt'),
+        stopTimes: read('stop_times.txt'),
+        fareAttributes: read('fare_attributes.txt'),
+        fareRules: read('fare_rules.txt'),
+      });
+    });
+  if (tables.length) {
+    const body = { region: arg, version: regionCfg.pack.version, tables };
+    writeFileSync(
+      join(packDir, 'fares.yaml'),
+      `# Built by infra/transit/build-transit.mjs from packs/${arg}/fares/. Do not edit.\n${stringify(body, { collectionStyle: 'flow', lineWidth: 100 })}`,
+    );
+    for (const t of tables) {
+      const all = t.rows.flat();
+      console.log(
+        `fares ${t.feed}: ${all.length} station pairs, ${all.filter((x) => x === null).length} unknown`,
+      );
+    }
+  }
   console.log(`wrote ${join(packDir, 'transit.yaml')}`);
   const inUse = feeds.filter((f) => f.status === 'in use');
   if (inUse.length === 0) {

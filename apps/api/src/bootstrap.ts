@@ -10,6 +10,7 @@ import {
   loadFlags,
   loadRegions,
   loadTolls,
+  loadFareTables,
   loadTransitManifests,
   resolveRuntime,
 } from '@scarride/config';
@@ -81,6 +82,7 @@ export async function createApp(
 
   // Public transport: a live engine only where the pack has official timetables and a URL.
   const manifests = loadTransitManifests(regions, packsDir);
+  const fareTables = loadFareTables(regions, packsDir);
   const live = new Map<string, TransitProvider>();
   const engines = [
     ...[...parseEngineUrls(env.OTP_URLS)].map(
@@ -105,6 +107,7 @@ export async function createApp(
             .filter((f) => f.fares === 'out of date')
             .map((f) => [f.id, "The operator file's fares are out of date"]),
         ),
+        fareTables: fareTables.get(id) ?? [],
       }),
     );
   }
