@@ -1,0 +1,127 @@
+import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
+import Link from 'next/link';
+import { Page } from '@/components/Page';
+import { getRuntime, getTransitCoverage } from '@/lib/server';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata() {
+  return { title: (await getTranslations('coverage'))('title') };
+}
+
+const QUALITY_CLASS = {
+  good: 'bg-chip-live-bg text-chip-live',
+  fair: 'bg-chip-estimated-bg text-chip-estimated',
+  poor: 'bg-chip-unavailable-bg text-chip-unavailable',
+} as const;
+
+/** Which cities have public transport timetables, from which operator, and how good the data is (R19). */
+export default async function CoveragePage() {
+  const t = await getTranslations('coverage');
+  const f = await getFormatter();
+  const lang = (await getLocale()) === 'hi' ? 'hi' : 'en';
+  const regions = await getTransitCoverage();
+  const { appMode } = getRuntime();
+  const date = (d: string | null) => (d ? f.dateTime(new Date(d), { dateStyle: 'medium' }) : '—');
+
+  return (
+    <Page title={t('title')} note={t('intro')}>
+      {appMode === 'demo' && <p data-testid="coverage-demo-note">{t('demoNote')}</p>}
+      {!regions ? (
+        <p role="alert">{t('unavailable')}</p>
+      ) : (
+        <ul className="mt-4 list-none space-y-3 pl-0" data-testid="coverage-list">
+          {regions.map((r) => {
+            const live = r.mode === 'live' && r.coverage === 'timetables';
+            return (
+              <li
+                key={r.id}
+                className="rounded-lg border border-line bg-surface p-4"
+                data-region={r.id}
+                data-coverage={live ? 'timetables' : r.mode === 'demo' ? 'demo' : 'none'}
+              >
+                <h2 className="mt-0 mb-0 text-lg font-semibold">{r.name[lang]}</h2>
+                <p className="mt-1 max-w-none text-sm">
+                  {live ? t('hasTimetables') : r.mode === 'demo' ? t('demoOnly') : t('roadsOnly')}
+                </p>
+                {r.feeds.length > 0 && (
+                  <table className="mt-3 w-full text-left text-sm">
+                    <caption className="sr-only">
+                      {t('feedsCaption', { region: r.name[lang] })}
+                    </caption>
+                    <thead className="text-xs text-ink-muted">
+                      <tr>
+                        <th scope="col" className="py-1 pr-2 font-medium">
+                          {t('colOperator')}
+                        </th>
+                        <th scope="col" className="py-1 pr-2 font-medium">
+                          {t('colTimetable')}
+                        </th>
+                        <th scope="col" className="py-1 pr-2 font-medium">
+                          {t('colFares')}
+                        </th>
+                        <th scope="col" className="py-1 font-medium">
+                          {t('colQuality')}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {r.feeds.map((feed) => (
+                        <tr
+                          key={feed.id}
+                          className="border-t border-line align-top"
+                          data-feed={feed.id}
+                        >
+                          <td className="py-2 pr-2">
+                            <a
+                              href={feed.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-link underline"
+                            >
+                              {feed.publisher}
+                            </a>
+                            <span className="block text-xs text-ink-muted">
+                              {t(`mode.${feed.mode}`)}
+                            </span>
+                          </td>
+                          <td className="py-2 pr-2 tabular-nums">
+                            {t('dated', { date: date(feed.feedDate ?? feed.fetchedOn) })}
+                            <span className="block text-xs text-ink-muted">
+                              {t('validUntil', { date: date(feed.serviceTo) })}
+                            </span>
+                          </td>
+                          <td className="py-2 pr-2">
+                            {feed.fares === 'in feed' ? t('faresOfficial') : t('faresMissing')}
+                          </td>
+                          <td className="py-2">
+                            <span
+                              className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${QUALITY_CLASS[feed.quality]}`}
+                              data-quality={feed.quality}
+                            >
+                              {t(`quality.${feed.quality}`)}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+                {r.feeds.map((feed) => (
+                  <p key={feed.id} className="mt-2 text-xs text-ink-muted">
+                    {feed.attribution} · {feed.licence}
+                  </p>
+                ))}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <h2>{t('qualityTitle')}</h2>
+      <p>{t('qualityBody')}</p>
+      <p>
+        <Link href="/trust">{t('trustLink')}</Link>
+      </p>
+    </Page>
+  );
+}

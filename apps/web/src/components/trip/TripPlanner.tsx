@@ -4,11 +4,13 @@ import {
   decodePolyline,
   inBBox,
   ROAD_MODES,
+  TRANSIT_MODES,
   type LngLat,
   type RoadMode,
+  type TransitItinerary,
   type TripTime,
 } from '@scarride/geo-core';
-import { ArrowDownUp, Bike, Car, Footprints, Plus, Trash2 } from 'lucide-react';
+import { ArrowDownUp, Bike, Car, Footprints, Plus, TramFront, Trash2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MapPanel, type MapHandle, type PlanSession } from '../map/MapPanel';
@@ -16,12 +18,15 @@ import {
   istInputToIso,
   istNowInput,
   planRoutes,
+  planTransit,
   reversePlace,
   TripApiError,
   type RoutesResult,
+  type TransitResult,
 } from '@/lib/trip/api';
 import { PlaceInput, type ChosenPlace } from './PlaceInput';
 import { CostTimeSlider, RouteResults } from './RouteResults';
+import { TransitResults } from './TransitResults';
 
 export interface RegionOption {
   id: string;
@@ -30,13 +35,34 @@ export interface RegionOption {
   bbox: [number, number, number, number];
 }
 
-const MODE_ICON: Record<RoadMode, typeof Car> = { car: Car, 'two-wheeler': Bike, walk: Footprints };
+type PlanMode = RoadMode | 'transit';
+const PLAN_MODES: PlanMode[] = [...ROAD_MODES, 'transit'];
+const MODE_ICON: Record<PlanMode, typeof Car> = {
+  car: Car,
+  'two-wheeler': Bike,
+  walk: Footprints,
+  transit: TramFront,
+};
+
+/** Map lines for transit options: the selected one leg by leg in line colours, walks dotted. */
+function transitLines(its: TransitItinerary[], selectedId: string | null) {
+  return its.flatMap((it) => {
+    const legs = it.legs.map((l, i) => ({
+      id: `${it.id}-${i}`,
+      points: decodePolyline(l.geometry.polyline, l.geometry.precision),
+      selected: it.id === selectedId,
+      dashed: l.kind === 'walk',
+      ...(l.kind === 'ride' && l.line.color ? { color: l.line.color } : {}),
+    }));
+    return it.id === selectedId ? legs : legs.filter((l) => !l.dashed);
+  });
+}
 const MAX_STOPS = 3;
 const PREFS_KEY = 'sr-trip-prefs';
 
 type Status = { kind: 'idle' } | { kind: 'loading' } | { kind: 'error'; code: string };
 
-/** FROM/TO planner with road routes (Phase 3). Transit arrives in Phase 4. */
+/** FROM/TO planner: road routes (Phase 3) and public transport (Phase 4). */
 export function TripPlanner({
   apiUrl,
   regions,
@@ -57,10 +83,11 @@ export function TripPlanner({
   const [from, setFrom] = useState<ChosenPlace | null>(null);
   const [to, setTo] = useState<ChosenPlace | null>(null);
   const [stops, setStops] = useState<(ChosenPlace | null)[]>([]);
-  const [mode, setMode] = useState<RoadMode>('car');
+  const [mode, setMode] = useState<PlanMode>('car');
   const [timeType, setTimeType] = useState<TripTime['type']>('now');
   const [timeValue, setTimeValue] = useState(() => istNowInput(30));
   const [result, setResult] = useState<RoutesResult | null>(null);
+  const [transit, setTransit] = useState<TransitResult | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [locError, setLocError] = useState<string | null>(null);
@@ -98,6 +125,7 @@ export function TripPlanner({
     setTo(null);
     setStops([]);
     setResult(null);
+    setTransit(null);
     setStatus({ kind: 'idle' });
   }
 
@@ -134,10 +162,25 @@ export function TripPlanner({
     const points = [from, ...stops.filter((s): s is ChosenPlace => !!s), to].map((p) => p.location);
     setStatus({ kind: 'loading' });
     setResult(null);
+    setTransit(null);
     let s = await getSession();
     for (let attempt = 0; attempt < 2; attempt++) {
       if (!s) return setStatus({ kind: 'error', code: 'no-session' });
       try {
+        if (mode === 'transit') {
+          // Public transport goes From → To; stops on the way are for road trips.
+          const res = await planTransit(apiUrl, {
+            sessionId: s.sessionId,
+            from: from.location,
+            to: to.location,
+            time,
+            modes: [...TRANSIT_MODES],
+          });
+          setTransit(res);
+          setSelectedId(res.itineraries[0]?.id ?? null);
+          setStatus({ kind: 'idle' });
+          return;
+        }
         const res = await planRoutes(apiUrl, {
           sessionId: s.sessionId,
           stops: points,
@@ -152,7 +195,8 @@ export function TripPlanner({
         setStatus({ kind: 'idle' });
         return;
       } catch (err) {
-        const code = err instanceof TripApiError ? err.code : 'error';
+        const raw = err instanceof TripApiError ? err.code : 'error';
+        const code = mode === 'transit' && raw === 'provider-down' ? 'transit-down' : raw;
         // The profile can't serve (e.g. Google over budget): switch maps, then plan again.
         if (code === 'profile-unavailable' && attempt === 0) {
           s = (await map.current?.failover()) ?? null;
@@ -169,6 +213,12 @@ export function TripPlanner({
 
   // Draw the routes on the map of the same profile; the selected one on top.
   useEffect(() => {
+    if (transit && session) {
+      return map.current?.showRoutes(
+        session.profile,
+        transitLines(transit.itineraries, selectedId),
+      );
+    }
     if (!result) return map.current?.showRoutes(session?.profile ?? 'O', []);
     map.current?.showRoutes(
       result.profile,
@@ -178,7 +228,7 @@ export function TripPlanner({
         selected: o.id === selectedId,
       })),
     );
-  }, [result, selectedId, session?.profile]);
+  }, [result, transit, selectedId, session]);
 
   // A new map (failover or region) can't show the old profile's routes: drop them.
   useEffect(() => {
@@ -197,6 +247,7 @@ export function TripPlanner({
             network: t('errNetwork'),
             'rate-limited': t('errRateLimited'),
             'no-session': t('errNoSession'),
+            'transit-down': t('errTransitDown'),
           } as Record<string, string>
         )[status.code] ?? t('errGeneric'))
       : null;
@@ -297,7 +348,7 @@ export function TripPlanner({
               <ArrowDownUp aria-hidden size={15} />
               {t('swap')}
             </button>
-            {stops.length < MAX_STOPS && (
+            {stops.length < MAX_STOPS && mode !== 'transit' && (
               <button
                 type="button"
                 onClick={() => setStops((s) => [...s, null])}
@@ -311,12 +362,13 @@ export function TripPlanner({
 
           <fieldset>
             <legend className="mb-1 text-sm font-medium">{t('travelBy')}</legend>
-            <div className="grid grid-cols-3 gap-1 rounded-md border border-line p-1">
-              {ROAD_MODES.map((m) => {
+            <div className="grid grid-cols-2 gap-1 rounded-md border border-line p-1 sm:grid-cols-4">
+              {PLAN_MODES.map((m) => {
                 const Icon = MODE_ICON[m];
                 return (
                   <label
                     key={m}
+                    data-testid={`mode-${m}`}
                     className={`flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus ${mode === m ? 'bg-primary text-on-primary' : 'hover:bg-surface-2'}`}
                   >
                     <input
@@ -333,6 +385,9 @@ export function TripPlanner({
                 );
               })}
             </div>
+            {mode === 'transit' && stops.some(Boolean) && (
+              <p className="mt-1 text-xs text-ink-muted">{t('stopsIgnored')}</p>
+            )}
           </fieldset>
 
           <fieldset className="flex flex-wrap items-end gap-2">
@@ -381,6 +436,25 @@ export function TripPlanner({
         <MapPanel ref={map} apiUrl={apiUrl} regionId={regionId} onSession={setSession} />
       </div>
       <div className="space-y-4 lg:col-start-1 lg:row-start-2">
+        {transit && (
+          <>
+            {transit.itineraries.length > 1 && (
+              <CostTimeSlider
+                valueOfHour={valueOfHour}
+                onValueOfHour={setValueOfHour}
+                runningCost={null}
+                help={t('valueOfTimeHelpTransit')}
+              />
+            )}
+            <TransitResults
+              result={transit}
+              regionName={region?.name[lang] ?? ''}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+              valueOfHour={valueOfHour}
+            />
+          </>
+        )}
         {result && (
           <>
             {result.options.length > 1 && (

@@ -1,6 +1,17 @@
 'use client';
 
-import { Gauge, Handshake, House, Info, LifeBuoy, LogIn, LogOut, Settings } from 'lucide-react';
+import {
+  Gauge,
+  Handshake,
+  House,
+  Info,
+  LifeBuoy,
+  LogIn,
+  LogOut,
+  Map as MapIcon,
+  Settings,
+  ShieldCheck,
+} from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -9,11 +20,15 @@ import { logOut } from '@/lib/actions';
 
 interface Item {
   href: string;
-  key: 'home' | 'settings' | 'help' | 'partners' | 'limits' | 'adminMaps';
+  key: 'home' | 'coverage' | 'trust' | 'settings' | 'help' | 'partners' | 'limits' | 'adminMaps';
   icon: ComponentType<{ size?: number; 'aria-hidden'?: boolean }>;
 }
 
-const MAIN: Item[] = [{ href: '/', key: 'home', icon: House }];
+const MAIN: Item[] = [
+  { href: '/', key: 'home', icon: House },
+  { href: '/coverage', key: 'coverage', icon: MapIcon },
+  { href: '/trust', key: 'trust', icon: ShieldCheck },
+];
 const ADMIN: Item[] = [{ href: '/admin/maps', key: 'adminMaps', icon: Gauge }];
 
 /**

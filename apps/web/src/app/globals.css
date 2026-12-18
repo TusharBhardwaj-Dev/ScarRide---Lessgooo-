@@ -87,4 +87,15 @@
   .prose-sr p + p {
     margin-top: 0.75rem;
   }
+  .prose-sr ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+  }
+  .prose-sr ul > li + li {
+    margin-top: 0.375rem;
+  }
+  .prose-sr a {
+    text-decoration: underline;
+  }
 }

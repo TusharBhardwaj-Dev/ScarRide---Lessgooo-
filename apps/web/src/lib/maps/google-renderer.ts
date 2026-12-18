@@ -133,9 +133,13 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
         new Polyline({
           map,
           path: r.points.map(([lng, lat]) => ({ lat, lng })),
-          strokeColor: r.selected ? '#1F6FB5' : '#8A97A8',
-          strokeWeight: r.selected ? 6 : 4,
-          strokeOpacity: 0.95,
+          strokeColor: r.selected
+            ? r.color && /^#[0-9A-Fa-f]{6}$/.test(r.color)
+              ? r.color
+              : '#1F6FB5'
+            : '#8A97A8',
+          strokeWeight: r.dashed ? 3 : r.selected ? 6 : 4,
+          strokeOpacity: r.dashed ? 0.6 : 0.95,
           zIndex: r.selected ? 2 : 1,
         }),
       );

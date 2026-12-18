@@ -61,3 +61,42 @@ export async function adminFetch(path: string, init?: RequestInit): Promise<Resp
     },
   });
 }
+
+export interface CoverageFeed {
+  id: string;
+  mode: 'metro' | 'bus' | 'rail';
+  publisher: string;
+  url: string;
+  licence: string;
+  attribution: string;
+  feedDate: string | null;
+  fetchedOn: string;
+  serviceTo: string | null;
+  routes: number;
+  stops: number;
+  fares: 'in feed' | 'not in feed';
+  quality: 'good' | 'fair' | 'poor';
+  validator: { errors: number; warnings: number };
+}
+export interface CoverageRegion {
+  id: string;
+  name: { en: string; hi: string };
+  mode: 'live' | 'demo' | 'off';
+  coverage: 'timetables' | 'no-timetables';
+  feeds: CoverageFeed[];
+}
+
+/** Public transport coverage per city, from the API (R19). Null when the API can't be reached. */
+export async function getTransitCoverage(): Promise<CoverageRegion[] | null> {
+  const base = process.env.ADMIN_API_URL ?? publicApiUrl();
+  try {
+    const res = await fetch(`${base}/v1/transit/coverage`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    return ((await res.json()) as { regions: CoverageRegion[] }).regions;
+  } catch {
+    return null;
+  }
+}

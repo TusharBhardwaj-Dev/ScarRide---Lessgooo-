@@ -27,11 +27,15 @@ export function CostTimeSlider({
   onValueOfHour,
   runningCost,
   onRunningCost,
+  help,
 }: {
   valueOfHour: number;
   onValueOfHour: (v: number) => void;
   runningCost: number | null;
-  onRunningCost: (v: number | null) => void;
+  /** Leave out for public transport, where there is no vehicle running cost. */
+  onRunningCost?: (v: number | null) => void;
+  /** What "money" means for these options (tolls for roads, fares for transit). */
+  help?: string;
 }) {
   const t = useTranslations('trip');
   const money = useMoney();
@@ -59,25 +63,27 @@ export function CostTimeSlider({
         <span>{t('fastestEnd')}</span>
       </div>
       <p id="vot-help" className="mt-2 text-xs text-ink-muted">
-        {t('valueOfTimeHelp')}
+        {help ?? t('valueOfTimeHelp')}
       </p>
-      <label className="mt-3 flex items-center gap-2 text-sm">
-        <span>{t('runningCost')}</span>
-        <input
-          type="number"
-          inputMode="decimal"
-          min={0}
-          max={50}
-          step={0.5}
-          value={runningCost ?? ''}
-          placeholder={t('runningCostNone')}
-          onChange={(e) =>
-            onRunningCost(e.target.value === '' ? null : Math.max(0, Number(e.target.value)))
-          }
-          className="h-9 w-24 rounded-md border border-line bg-bg px-2 tabular-nums"
-          data-testid="running-cost"
-        />
-      </label>
+      {onRunningCost && (
+        <label className="mt-3 flex items-center gap-2 text-sm">
+          <span>{t('runningCost')}</span>
+          <input
+            type="number"
+            inputMode="decimal"
+            min={0}
+            max={50}
+            step={0.5}
+            value={runningCost ?? ''}
+            placeholder={t('runningCostNone')}
+            onChange={(e) =>
+              onRunningCost(e.target.value === '' ? null : Math.max(0, Number(e.target.value)))
+            }
+            className="h-9 w-24 rounded-md border border-line bg-bg px-2 tabular-nums"
+            data-testid="running-cost"
+          />
+        </label>
+      )}
     </div>
   );
 }

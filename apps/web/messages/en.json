@@ -20,7 +20,9 @@
     "terms": "Terms",
     "attributions": "Attributions",
     "draftNotice": "Draft. Legal review pending.",
-    "adminMaps": "Map status"
+    "adminMaps": "Map status",
+    "coverage": "Coverage",
+    "trust": "Trust center"
   },
   "theme": {
     "toDark": "Switch to dark theme",
@@ -239,7 +241,8 @@
     "mode": {
       "car": "Car",
       "two-wheeler": "Two-wheeler",
-      "walk": "Walk"
+      "walk": "Walk",
+      "transit": "Transit"
     },
     "when": "When",
     "leaveNow": "Leave now",
@@ -289,6 +292,140 @@
     "valueOfTimeHelp": "“Best for you” is the lowest of money spent plus your time at this rate. Money means tolls, plus running cost if you add it.",
     "runningCost": "Running cost, ₹ per km (optional)",
     "runningCostNone": "none",
-    "fastagNote": "Toll fees are for a car, one way, paid by FASTag. Paying without a valid FASTag costs more. Fees change; check signs at the plaza."
+    "fastagNote": "Toll fees are for a car, one way, paid by FASTag. Paying without a valid FASTag costs more. Fees change; check signs at the plaza.",
+    "stopsIgnored": "Stops on the way are used for road trips only.",
+    "errTransitDown": "Public transport planning isn't available right now. Road options still work.",
+    "valueOfTimeHelpTransit": "“Best for you” is the lowest of fare plus your time at this rate. Options without a known fare are not ranked."
+  },
+  "transit": {
+    "resultsTitle": "{count, plural, one {# public transport option} other {# public transport options}}",
+    "noTimetables": "Public transport timetables for {region} aren't available in ScarRide yet.",
+    "openMapOnly": "Public transport options are shown on the open map. Switch to it to see them.",
+    "onlyOfficial": "ScarRide uses only official operator timetables and never guesses one. Road options still work.",
+    "seeCoverage": "See which cities are covered",
+    "noItineraries": "No public transport option was found for this trip at this time. Try another time or a road option.",
+    "allFiltered": "Every option uses a mode you've hidden. Show it again above.",
+    "sortLabel": "Sort options",
+    "sort": {
+      "fastest": "Fastest",
+      "fewestChanges": "Fewest changes",
+      "leastWalking": "Least walking",
+      "cheapest": "Cheapest"
+    },
+    "modesLabel": "Show modes",
+    "mode": {
+      "metro": "Metro",
+      "bus": "Bus",
+      "rail": "Rapid rail"
+    },
+    "bestForYou": "Best for you",
+    "fare": "Fare {amount}",
+    "fareShort": "fare {amount}",
+    "fareUnavailable": "Fare not available",
+    "changes": "{count, plural, =0 {No changes} one {# change} other {# changes}}",
+    "walk": "{km} km walk",
+    "walkMin": "{duration}",
+    "legsLabel": "Trip parts in order",
+    "leaveAt": "Leave at {time}.",
+    "catchAt": "Catch {line} at {stop} at {time}.",
+    "vsFastestSaves": "{minutes} min slower than the fastest, saves {saves}.",
+    "showOnMap": "Show on map",
+    "onMap": "On the map",
+    "steps": "Step by step",
+    "stepWalk": "Walk {distance} to {to}",
+    "stepBoard": "Board {line} towards {towards} at {stop}, {time}",
+    "stepRide": "{count, plural, one {Ride # stop} other {Ride # stops}}",
+    "stepAlight": "Get off at {stop}, {time}",
+    "metres": "{m} m",
+    "kmShort": "{km} km",
+    "doorToDoor": "Door to door",
+    "part": {
+      "walkSec": "Walk {m} min",
+      "inStationSec": "In stations {m} min",
+      "ticketingSec": "Ticket {m} min",
+      "waitSec": "Wait {m} min",
+      "rideSec": "Ride {m} min"
+    },
+    "estimatedShort": "estimated",
+    "timetableDated": "timetable dated {date}",
+    "allowanceNote": "Time inside stations and buying a ticket are ScarRide allowances, not timetable figures.",
+    "howComputed": "How these times are worked out"
+  },
+  "coverage": {
+    "title": "Coverage",
+    "intro": "Which cities have public transport timetables in ScarRide, where they come from and how good the data is.",
+    "demoNote": "This is Demo mode: cities without official timetables show a simulated demo network, clearly labelled.",
+    "unavailable": "Coverage can't be loaded right now. Please try again later.",
+    "hasTimetables": "Public transport: official operator timetables. Road routes: available.",
+    "demoOnly": "Public transport: demo network only (simulated). Road routes: available.",
+    "roadsOnly": "Public transport: no official timetables yet. Road routes: available.",
+    "feedsCaption": "Timetable sources for {region}",
+    "colOperator": "Operator",
+    "colTimetable": "Timetable",
+    "colFares": "Fares",
+    "colQuality": "Data quality",
+    "mode": {
+      "metro": "Metro",
+      "bus": "Bus",
+      "rail": "Rapid rail"
+    },
+    "dated": "Dated {date}",
+    "validUntil": "Runs until {date}",
+    "faresOfficial": "Official, in the timetable",
+    "faresMissing": "Not in the timetable: shown as not available",
+    "quality": {
+      "good": "Good",
+      "fair": "Fair",
+      "poor": "Poor"
+    },
+    "qualityTitle": "How data quality is rated",
+    "qualityBody": "Good: the timetable passes MobilityData's GTFS validator with no errors or warnings, is still running, includes fares and is less than a year old. Fair: warnings, no fares, or older than a year. Poor: errors, or the timetable has run out.",
+    "trustLink": "How ScarRide works out times and prices"
+  },
+  "trust": {
+    "title": "Trust center",
+    "intro": "How ScarRide works out every time and price it shows, where each source comes from, and what we know is missing.",
+    "labels": {
+      "title": "What the labels mean",
+      "body": "Every time and price carries a label. Live: real-time from a provider we are allowed to use. Official: published by the operator, such as a fare table or toll notice. Scheduled: from the operator's published timetable, with no live information. Estimated: worked out by a ScarRide method described on this page. Demo: simulated, shown only in Demo mode. Not available: we have nothing honest to show."
+    },
+    "road-times": {
+      "title": "Road routes and times",
+      "body": "On the open map, road routes come from Valhalla, an open-source routing engine, running on OpenStreetMap data. Times are worked out from road types and speed limits, without live traffic, so they are labelled Estimated. In a test on 80 routes in four cities in December 2026, 72.5 % of our distances were within 10 % of Google's, and 60 % of our times were within 20 %. Treat road times as a rough guide."
+    },
+    "tolls": {
+      "title": "Tolls",
+      "body": "Toll plazas come from OpenStreetMap. A fee is shown only when we have found the operator's official fee notice, with its link and the date we checked it. Everywhere else the route says \"Toll road, fee not available\"."
+    },
+    "transit": {
+      "title": "Public transport timetables",
+      "body": "Metro, bus and rapid-rail options use only timetables the operators publish themselves (GTFS files), checked with MobilityData's validator. Times are labelled Scheduled: there are no live delays yet. Every result shows the timetable's date. Cities without an official timetable show road options only.",
+      "coverageLink": "See which cities are covered and how good each timetable is"
+    },
+    "fares": {
+      "title": "Public transport fares",
+      "body": "Fares come from the operator's fare table inside its timetable file and are labelled Official. If an operator's file has no fares, the fare is shown as not available, and that option is never ranked as cheap. Discounts for smart cards, passes or concessions are not applied."
+    },
+    "door-to-door": {
+      "title": "Door-to-door time",
+      "body": "A public transport trip is more than the ride. The breakdown bar shows walking, time inside stations, buying a ticket, waiting and riding:",
+      "inStation": "Inside stations: 4 minutes for each metro or rail ride, for entry, security and reaching the platform, and leaving at the other end. Labelled Estimated.",
+      "ticketing": "Ticket: 2 minutes once per trip that uses metro or rail, for a token machine or card top-up. Labelled Estimated.",
+      "timetable": "Walking, waiting and riding come from the timetable and walking paths on OpenStreetMap, and are labelled Scheduled. The total takes the weakest label of its parts."
+    },
+    "demo-mode": {
+      "title": "Demo mode",
+      "body": "Demo mode shows how ScarRide works with simulated data. Every simulated value is labelled Demo. Demo public transport lines are laid out for each trip and do not exist. Demo mode is never switched on for real use."
+    },
+    "known-limits": {
+      "title": "Known limits",
+      "body": "Road times can differ a lot from real traffic. Official toll fees are known for very few plazas. Public transport covers only cities whose operators publish timetables, and a timetable can be out of date: check the date shown. Crowd levels and live delays are not available yet."
+    },
+    "changes": {
+      "title": "Change log",
+      "2026-12-18-transit": "Public transport options added from official operator timetables, with fares and the door-to-door breakdown. Coverage page added.",
+      "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
+      "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi NCR, Mumbai, Bengaluru and Chennai."
+    }
   }
 }

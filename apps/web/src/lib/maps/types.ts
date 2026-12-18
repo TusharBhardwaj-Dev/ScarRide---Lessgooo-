@@ -47,6 +47,10 @@ export interface DrawnRoute {
   id: string;
   points: LngLat[];
   selected: boolean;
+  /** Line colour for a selected transit ride ("#RRGGBB"); default is the brand route colour. */
+  color?: string;
+  /** Walking parts of a transit trip are dotted. */
+  dashed?: boolean;
 }
 
 export interface BrowserMapRenderer {

@@ -148,7 +148,12 @@ export class OpenMapRenderer implements BrowserMapRenderer {
       type: 'FeatureCollection',
       features: ordered.map((r) => ({
         type: 'Feature',
-        properties: { id: r.id, selected: r.selected ? 1 : 0 },
+        properties: {
+          id: r.id,
+          selected: r.selected ? 1 : 0,
+          dashed: r.dashed ? 1 : 0,
+          ...(r.selected && r.color && /^#[0-9A-Fa-f]{6}$/.test(r.color) ? { color: r.color } : {}),
+        },
         geometry: { type: 'LineString', coordinates: r.points.map((p) => [p[0], p[1]]) },
       })),
     };
@@ -161,25 +166,42 @@ export class OpenMapRenderer implements BrowserMapRenderer {
         id: 'sr-routes-casing',
         type: 'line',
         source: 'sr-routes',
+        filter: ['!=', ['get', 'dashed'], 1],
         layout: { 'line-join': 'round', 'line-cap': 'round' },
         paint: {
           'line-color': dark ? '#08162A' : '#FFFFFF',
           'line-width': ['case', ['==', ['get', 'selected'], 1], 9, 6],
         },
       });
+      const lineColor: maplibregl.ExpressionSpecification = [
+        'case',
+        ['==', ['get', 'selected'], 1],
+        ['coalesce', ['get', 'color'], dark ? '#7CC4FF' : '#1F6FB5'],
+        dark ? '#5B6B80' : '#8A97A8',
+      ];
+      // Walking legs of a transit trip: dotted, drawn on their own layer.
+      map.addLayer({
+        id: 'sr-routes-walk',
+        type: 'line',
+        source: 'sr-routes',
+        filter: ['==', ['get', 'dashed'], 1],
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': lineColor,
+          'line-width': ['case', ['==', ['get', 'selected'], 1], 4, 3],
+          'line-dasharray': [0.1, 2],
+        },
+      });
       map.addLayer({
         id: 'sr-routes-line',
         type: 'line',
         source: 'sr-routes',
+        filter: ['!=', ['get', 'dashed'], 1],
         layout: { 'line-join': 'round', 'line-cap': 'round' },
         paint: {
-          // Selected: brand link blue; others: muted grey. Never colour alone: width differs too.
-          'line-color': [
-            'case',
-            ['==', ['get', 'selected'], 1],
-            dark ? '#7CC4FF' : '#1F6FB5',
-            dark ? '#5B6B80' : '#8A97A8',
-          ],
+          // Selected: brand link blue (or the transit line's own colour); others: muted grey.
+          // Never colour alone: width differs too.
+          'line-color': lineColor,
           'line-width': ['case', ['==', ['get', 'selected'], 1], 5.5, 3.5],
         },
       });

@@ -5,6 +5,9 @@ import type {
   RoadMode,
   RoadRoute,
   Sourced,
+  TransitItinerary,
+  TransitMode,
+  TransitSource,
   TripTime,
 } from '@scarride/geo-core';
 
@@ -94,6 +97,21 @@ export const planRoutes = (
     lang: string;
   },
 ) => post<RoutesResult>(apiUrl, '/v1/routes', b);
+
+export interface TransitResult {
+  regionId: string;
+  mode: 'live' | 'demo' | 'off';
+  /** timetables: answered; no-timetables: none for this region yet; open-map-only: Google map session. */
+  coverage: 'timetables' | 'no-timetables' | 'open-map-only';
+  itineraries: TransitItinerary[];
+  sources: TransitSource[];
+  timetableDate?: string;
+}
+
+export const planTransit = (
+  apiUrl: string,
+  b: { sessionId: string; from: LngLat; to: LngLat; time: TripTime; modes: TransitMode[] },
+) => post<TransitResult>(apiUrl, '/v1/transit/plan', b);
 
 /** "2026-12-18T09:00" typed in a date-time field, read as India time. */
 export function istInputToIso(v: string): string {
