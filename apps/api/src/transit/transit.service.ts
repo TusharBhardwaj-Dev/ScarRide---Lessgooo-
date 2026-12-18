@@ -13,6 +13,7 @@ import {
   type AppMode,
   type Budgets,
   type Flags,
+  type PackStations,
   type Region,
   type TransitManifest,
 } from '@scarride/config';
@@ -53,6 +54,8 @@ export interface TransitDeps {
   /** Live engines per region, built from packs that have a transit.yaml. */
   live: Map<string, TransitProvider>;
   manifests: Map<string, TransitManifest>;
+  /** Station guides per region, from packs that have a stations.yaml. */
+  stations?: Map<string, PackStations>;
   demo: (region: Region) => TransitProvider;
   now?: () => number;
 }
@@ -80,6 +83,17 @@ export function missingFrom(m: TransitManifest | undefined) {
   );
 }
 
+/** Stop id in the engine's answers -> platform number and station code. */
+export function platformsFrom(g: PackStations | undefined) {
+  return new Map(
+    (g?.stations ?? []).flatMap((s) =>
+      Object.entries(s.platforms).map(
+        ([stop, platform]) => [`${g?.feed}:${stop}`, { platform, station: s.id }] as const,
+      ),
+    ),
+  );
+}
+
 export class TransitService {
   private readonly limiter: RateLimiter;
   private readonly now: () => number;
@@ -92,6 +106,10 @@ export class TransitService {
 
   allow(ip: string) {
     return this.limiter.allow(ip, this.now());
+  }
+
+  stationGuides(regionId: string): PackStations | undefined {
+    return this.deps.stations?.get(regionId);
   }
 
   /** What a region offers, for the planner and the Coverage page. */

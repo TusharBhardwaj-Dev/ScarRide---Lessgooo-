@@ -11,6 +11,7 @@ import {
   loadRegions,
   loadTolls,
   loadFareTables,
+  loadStationGuides,
   loadTransitManifests,
   resolveRuntime,
 } from '@scarride/config';
@@ -26,7 +27,7 @@ import { ValhallaRoutingProvider } from './routing/valhalla.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
 import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
-import { sourcesFrom, TransitService } from './transit/transit.service.js';
+import { platformsFrom, sourcesFrom, TransitService } from './transit/transit.service.js';
 
 /** File types the map needs from a pack. Everything else under packs/ is never served. */
 export const PACK_FILE = /\.(pmtiles|pbf|json|png)$/i;
@@ -83,6 +84,7 @@ export async function createApp(
   // Public transport: a live engine only where the pack has official timetables and a URL.
   const manifests = loadTransitManifests(regions, packsDir);
   const fareTables = loadFareTables(regions, packsDir);
+  const stations = loadStationGuides(regions, packsDir);
   const live = new Map<string, TransitProvider>();
   const engines = [
     ...[...parseEngineUrls(env.OTP_URLS)].map(
@@ -108,6 +110,7 @@ export async function createApp(
             .map((f) => [f.id, "The operator file's fares are out of date"]),
         ),
         fareTables: fareTables.get(id) ?? [],
+        platforms: platformsFrom(stations.get(id)),
       }),
     );
   }
@@ -118,6 +121,7 @@ export async function createApp(
     budgets,
     live,
     manifests,
+    stations,
     demo: (region) => new DemoTransitProvider(region),
   });
 

@@ -96,7 +96,16 @@ regions:
         feedDate: 2026-12-01
         feedDateSource: 'Date in the published file name'
         fareTable: packs/in-tg-hyderabad/fares/hmrl.yaml
+        # HMRL's terms allow copying and adapting with credit, so guides may be sent to phones.
+        stationGuides: true
+        fixes:
+          lines: { RED: Red Line, BLUE: Blue Line, GREEN: Green Line }
+          # https://ltmetro.com/train-timings/ (checked 2026-12-18): Green Line last train 23:35
+          # from the terminals on all days. The file has later ones, Monday to Saturday.
+          lastTrains:
+            - { route: GREEN, published: '23:35' }
         notes:
           - "Fares are the operator's current ones (10% discount since 24 May 2025), not the file's, which are ₹1 to ₹6 higher."
           - 'The file and the operator chart overprice 25 station pairs between the Green Line and the Red Line, as if the rider went the long way round. 20 were put right from the operator fare calculator. The other 5, from Secunderabad West to Osmania Medical College, Gandhi Bhavan, Nampally, Assembly and Lakdi-ka-pul, are shown as not available.'
-          - 'Last Green Line trains in the file are later than the 23:35 the operator publishes (23:42 and 23:48 on weekdays, 23:42 and 23:41 on Saturdays).'
+          - 'Last Green Line trains: the file has trains up to 13 minutes after 23:35, the last one the operator publishes. ScarRide leaves those out until the operator confirms them, so Monday to Saturday the last Green Line train shown leaves between 23:25 and 23:30.'
+          - 'Station entrances come from the same file. Some positions look wrong and are marked in the station guide. The file does not say whether a lift reaches the platform or is working.'

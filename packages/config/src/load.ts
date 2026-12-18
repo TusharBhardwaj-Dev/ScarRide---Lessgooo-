@@ -14,6 +14,8 @@ import {
   TollTableSchema,
   type TollTable,
   PackFaresSchema,
+  PackStationsSchema,
+  type PackStations,
   TransitManifestSchema,
   type FareTable,
   type TransitManifest,
@@ -138,6 +140,23 @@ export function loadFareTables(
     if (f.region !== r.id || f.version !== r.pack.version)
       throw new Error(`${file} is for ${f.region} ${f.version}, not ${r.id} ${r.pack.version}`);
     out.set(r.id, f.tables);
+  }
+  return out;
+}
+
+/** Station guides for every region whose pack has them (packs/<id>/<version>/stations.yaml). */
+export function loadStationGuides(
+  regions: readonly Region[],
+  packsDir: string,
+): Map<string, PackStations> {
+  const out = new Map<string, PackStations>();
+  for (const r of regions) {
+    const file = join(/* turbopackIgnore: true */ packsDir, r.id, r.pack.version, 'stations.yaml');
+    if (!existsSync(/* turbopackIgnore: true */ file)) continue;
+    const g = readYaml(file, PackStationsSchema);
+    if (g.region !== r.id || g.version !== r.pack.version)
+      throw new Error(`${file} is for ${g.region} ${g.version}, not ${r.id} ${r.pack.version}`);
+    out.set(r.id, g);
   }
   return out;
 }

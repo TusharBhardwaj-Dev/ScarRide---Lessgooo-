@@ -76,6 +76,27 @@ export class TransitController {
     }
   }
 
+  /** Station guides (Phase 5): official platforms and entrances, for regions that have them. */
+  @Get('v1/transit/stations')
+  stations() {
+    return {
+      regions: this.regions.flatMap((r) => {
+        const g = this.transit.stationGuides(r.id);
+        if (!g) return [];
+        const { source, attribution, feedDate } = g;
+        // Stop ids are for matching trips; riders only need the platform numbers by direction.
+        const list = g.stations.map(({ id, name, location, lines, entrances }) => ({
+          id,
+          name,
+          location,
+          lines,
+          entrances,
+        }));
+        return [{ id: r.id, name: r.name, source, attribution, feedDate, stations: list }];
+      }),
+    };
+  }
+
   /** Public coverage list for the Coverage and Trust pages (R19). */
   @Get('v1/transit/coverage')
   coverage() {

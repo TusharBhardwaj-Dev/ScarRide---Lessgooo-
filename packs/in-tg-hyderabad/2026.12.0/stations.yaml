@@ -1,0 +1,2765 @@
+# Built by infra/transit/build-transit.mjs from the operator's file. Do not edit.
+{
+  region: in-tg-hyderabad,
+  version: 2026.12.0,
+  feed: hmrl,
+  source: 'Hyderabad Metro Rail Ltd., via Open Data Telangana',
+  attribution: Contains data provided by Hyderabad Metro Rail Ltd.,
+  feedDate: 2026-12-01,
+  stations:
+    [
+      {
+        id: MYP,
+        name: Miyapur,
+        location: [78.3730262, 17.4965452],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions: [{ towards: L. B. Nagar, platforms: ['1'] }],
+            },
+          ],
+        platforms: { MYP1: '1', MYP2: '2' },
+        entrances:
+          [
+            { id: MYP_ENT01, arm: A, kinds: [stairs], location: [78.3736588, 17.4963648] },
+            { id: MYP_ENT02, arm: A, kinds: [lift], location: [78.3733665, 17.4963479] },
+            {
+              id: MYP_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.3724185, 17.4963756],
+            },
+            { id: MYP_ENT04, arm: C, kinds: [lift], location: [78.3727422, 17.496703] },
+            { id: MYP_ENT05, arm: C, kinds: [stairs, escalator], location: [78.37241, 17.4967171] },
+            {
+              id: MYP_ENT06,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.3737029, 17.4966966],
+            },
+          ],
+      },
+      {
+        id: JNT,
+        name: JNTU College,
+        location: [78.3888668, 17.4987037],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { JNT1: '1', JNT2: '2' },
+        entrances:
+          [
+            { id: JNT_ENT01, arm: A, kinds: [lift], location: [78.3891904, 17.49844423] },
+            {
+              id: JNT_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.3895247, 17.4984143],
+            },
+            { id: JNT_ENT03, arm: B, kinds: [stairs], location: [78.3882406, 17.4985714] },
+            { id: JNT_ENT04, arm: C, kinds: [lift], location: [78.3886454, 17.498861] },
+            {
+              id: JNT_ENT05,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.3882906, 17.4988974],
+            },
+            { id: JNT_ENT06, arm: D, kinds: [stairs], location: [78.3889768, 17.4988232] },
+          ],
+      },
+      {
+        id: KPH,
+        name: KPHB Colony,
+        location: [78.4018258, 17.4937602],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { KPH1: '1', KPH2: '2' },
+        entrances:
+          [
+            { id: KPH_ENT01, arm: A, kinds: [stairs], location: [78.4017087, 17.4935653] },
+            {
+              id: KPH_ENT02,
+              arm: A,
+              kinds: [lift],
+              location: [78.4020052, 17.4934253],
+              doubt: shared position,
+            },
+            {
+              id: KPH_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4020052, 17.4934253],
+              doubt: shared position,
+            },
+            { id: KPH_ENT04, arm: C, kinds: [stairs], location: [78.4017893, 17.493965] },
+            { id: KPH_ENT05, arm: C, kinds: [lift], location: [78.4015309, 17.4941065] },
+            { id: KPH_ENT06, arm: D, kinds: [stairs], location: [78.4024401, 17.4936727] },
+            { id: KPH_ENT07, arm: D, kinds: [escalator], location: [78.4019036, 17.4939291] },
+          ],
+      },
+      {
+        id: KUK,
+        name: Kukatpally,
+        location: [78.4117896, 17.4849033],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { KUK1: '1', KUK2: '2' },
+        entrances:
+          [
+            { id: KUK_ENT01, arm: A, kinds: [lift], location: [78.4116935, 17.4847658] },
+            { id: KUK_ENT02, arm: A, kinds: [stairs], location: [78.4118688, 17.4845311] },
+            { id: KUK_ENT03, arm: B, kinds: [stairs], location: [78.4111497, 17.4855337] },
+            { id: KUK_ENT04, arm: B, kinds: [escalator], location: [78.4114849, 17.4850594] },
+            { id: KUK_ENT05, arm: C, kinds: [lift], location: [78.4116273, 17.4854283] },
+            { id: KUK_ENT06, arm: C, kinds: [stairs], location: [78.4113932, 17.4857464] },
+            { id: KUK_ENT07, arm: D, kinds: [escalator], location: [78.4121196, 17.4847373] },
+            { id: KUK_ENT08, arm: D, kinds: [stairs], location: [78.4117524, 17.4852546] },
+          ],
+      },
+      {
+        id: BLR,
+        name: Balanagar,
+        location: [78.4221082, 17.4767464],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { BLR1: '1', BLR2: '2' },
+        entrances:
+          [
+            { id: BLR_ENT01, arm: A, kinds: [stairs], location: [78.4224433, 17.4763376] },
+            { id: BLR_ENT02, arm: A, kinds: [lift], location: [78.4222188, 17.4764787] },
+            { id: BLR_ENT03, arm: B, kinds: [stairs], location: [78.421342, 17.4770577] },
+            { id: BLR_ENT04, arm: B, kinds: [escalator], location: [78.4218804, 17.4766958] },
+            { id: BLR_ENT05, arm: C, kinds: [stairs], location: [78.4211374, 17.4775665] },
+            { id: BLR_ENT06, arm: C, kinds: [lift], location: [78.4213552, 17.4774279] },
+            { id: BLR_ENT07, arm: D, kinds: [stairs], location: [78.4226356, 17.4765953] },
+            { id: BLR_ENT08, arm: D, kinds: [escalator], location: [78.4221454, 17.4769129] },
+          ],
+      },
+      {
+        id: MSP,
+        name: Moosapet,
+        location: [78.4261182, 17.4718855],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { MSP1: '1', MSP2: '2' },
+        entrances:
+          [
+            {
+              id: MSP_ENT01,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4261823, 17.4714706],
+            },
+            { id: MSP_ENT02, arm: B, kinds: [stairs], location: [78.4253532, 17.4727184] },
+            { id: MSP_ENT03, arm: B, kinds: [lift], location: [78.4254953, 17.472522] },
+            { id: MSP_ENT04, arm: C, kinds: [stairs], location: [78.4260605, 17.4722616] },
+            {
+              id: MSP_ENT05,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4265123, 17.4716317],
+            },
+            { id: MSP_ENT06, arm: D, kinds: [lift], location: [78.4263358, 17.4718886] },
+          ],
+      },
+      {
+        id: BTN,
+        name: Bharat Nagar,
+        location: [78.4305364, 17.4629092],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { BTN1: '1', BTN2: '2' },
+        entrances:
+          [
+            { id: BTN_ENT01, arm: A, kinds: [stairs, escalator], location: [78.4304517, 17.46308] },
+            {
+              id: BTN_ENT02,
+              arm: B,
+              kinds: [stairs],
+              location: [78.4297594, 17.4645819],
+              doubt: far from station,
+            },
+            {
+              id: BTN_ENT03,
+              arm: B,
+              kinds: [lift],
+              location: [78.4297798, 17.4645988],
+              doubt: far from station,
+            },
+            {
+              id: BTN_ENT04,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4302177, 17.4640788],
+            },
+            { id: BTN_ENT05, arm: D, kinds: [stairs], location: [78.4304692, 17.4635251] },
+            { id: BTN_ENT06, arm: D, kinds: [lift], location: [78.4303468, 17.4637936] },
+          ],
+      },
+      {
+        id: ERA,
+        name: Erragadda,
+        location: [78.4335811, 17.4570487],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { ERA1: '1', ERA2: '2' },
+        entrances:
+          [
+            { id: ERA_ENT01, arm: A, kinds: [stairs], location: [78.4336119, 17.4565983] },
+            { id: ERA_ENT02, arm: A, kinds: [escalator], location: [78.4333813, 17.4571091] },
+            { id: ERA_ENT03, arm: A, kinds: [lift], location: [78.4333813, 17.4571091] },
+            {
+              id: ERA_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4333813, 17.4571091],
+            },
+            { id: ERA_ENT05, arm: B, kinds: [stairs], location: [78.4333364, 17.4572154] },
+            { id: ERA_ENT06, arm: B, kinds: [lift], location: [78.4332164, 17.4574842] },
+            { id: ERA_ENT07, arm: C, kinds: [stairs], location: [78.4334947, 17.458319] },
+            { id: ERA_ENT08, arm: C, kinds: [lift], location: [78.4335981, 17.4575858] },
+            { id: ERA_ENT09, arm: D, kinds: [stairs], location: [78.4339361, 17.4567343] },
+            { id: ERA_ENT10, arm: D, kinds: [escalator], location: [78.4337089, 17.4572486] },
+          ],
+      },
+      {
+        id: ESI,
+        name: ESI Hospital,
+        location: [78.4376283, 17.4486969],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { ESI1: '1', ESI2: '2' },
+        entrances:
+          [
+            { id: ESI_ENT01, arm: A, kinds: [stairs], location: [78.4382922, 17.4471721] },
+            {
+              id: ESI_ENT02,
+              arm: A,
+              kinds: [escalator],
+              location: [78.4385343, 17.4467245],
+              doubt: far from station,
+            },
+            { id: ESI_ENT03, arm: B, kinds: [stairs], location: [78.4381614, 17.4473389] },
+            { id: ESI_ENT04, arm: B, kinds: [lift], location: [78.4381032, 17.4475586] },
+            { id: ESI_ENT05, arm: C, kinds: [stairs], location: [78.4383761, 17.4477877] },
+            { id: ESI_ENT06, arm: C, kinds: [lift], location: [78.4383908, 17.4476973] },
+            { id: ESI_ENT07, arm: D, kinds: [stairs], location: [78.4386147, 17.4473403] },
+            {
+              id: ESI_ENT08,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4388637, 17.4468818],
+              doubt: far from station,
+            },
+          ],
+      },
+      {
+        id: SRN,
+        name: S. R. Nagar,
+        location: [78.4407241, 17.4431205],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { SRN1: '1', SRN2: '2' },
+        entrances:
+          [
+            {
+              id: SRN_ENT01,
+              arm: A,
+              kinds: [lift],
+              location: [78.4417303, 17.4412764],
+              doubt: far from station,
+            },
+            {
+              id: SRN_ENT02,
+              arm: A,
+              kinds: [stairs],
+              location: [78.4419123, 17.4409751],
+              doubt: far from station,
+            },
+            { id: SRN_ENT03, arm: B, kinds: [stairs], location: [78.441261, 17.442046] },
+            { id: SRN_ENT04, arm: B, kinds: [escalator], location: [78.4415552, 17.4415707] },
+            { id: SRN_ENT05, arm: C, kinds: [lift], location: [78.4417028, 17.4420124] },
+            { id: SRN_ENT06, arm: C, kinds: [stairs], location: [78.4418482, 17.4417641] },
+            {
+              id: SRN_ENT07,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4422274, 17.4411422],
+              doubt: far from station,
+            },
+            {
+              id: SRN_ENT08,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4418968, 17.441686],
+              doubt: far from station,
+            },
+          ],
+      },
+      {
+        id: AME,
+        name: Ameerpet,
+        location: [78.4447933, 17.4357214],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['4'] }, { towards: Raidurg, platforms: ['3'] }],
+            },
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { AME3: '3', AME4: '4', AME1: '1', AME2: '2' },
+        entrances:
+          [
+            { id: AME_ENT01, arm: A, kinds: [lift], location: [78.444722, 17.435176] },
+            {
+              id: AME_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4448447, 17.4349165],
+              doubt: shared position,
+            },
+            {
+              id: AME_ENT03,
+              arm: B,
+              kinds: [stairs],
+              location: [78.4448447, 17.4349165],
+              doubt: shared position,
+            },
+            {
+              id: AME_ENT04,
+              arm: B,
+              kinds: [escalator],
+              location: [78.4448447, 17.4349165],
+              doubt: shared position,
+            },
+            { id: AME_ENT05, arm: B, kinds: [lift], location: [78.4443205, 17.4357655] },
+            {
+              id: AME_ENT06,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4441655, 17.4360642],
+              doubt: shared position,
+            },
+            {
+              id: AME_ENT07,
+              arm: C,
+              kinds: [stairs],
+              location: [78.4441655, 17.4360642],
+              doubt: shared position,
+            },
+            {
+              id: AME_ENT08,
+              arm: C,
+              kinds: [escalator],
+              location: [78.4441655, 17.4360642],
+              doubt: shared position,
+            },
+            { id: AME_ENT09, arm: C, kinds: [lift], location: [78.4446453, 17.4360383] },
+            {
+              id: AME_ENT10,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4445013, 17.4362852],
+              doubt: shared position,
+            },
+            {
+              id: AME_ENT11,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4445013, 17.4362852],
+              doubt: shared position,
+            },
+            {
+              id: AME_ENT12,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4445013, 17.4362852],
+              doubt: shared position,
+            },
+            { id: AME_ENT13, arm: D, kinds: [lift], location: [78.4450301, 17.4354321] },
+            {
+              id: AME_ENT14,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4448843, 17.4356718],
+            },
+          ],
+      },
+      {
+        id: PUN,
+        name: Panjagutta,
+        location: [78.450955, 17.4289362],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { PUN1: '1', PUN2: '2' },
+        entrances:
+          [
+            { id: PUN_ENT01, arm: A, kinds: [stairs], location: [78.4514618, 17.4279725] },
+            { id: PUN_ENT02, arm: A, kinds: [lift], location: [78.4513182, 17.4281866] },
+            { id: PUN_ENT03, arm: B, kinds: [stairs], location: [78.4507538, 17.4289675] },
+            { id: PUN_ENT04, arm: B, kinds: [escalator], location: [78.451076, 17.4285033] },
+            { id: PUN_ENT05, arm: C, kinds: [stairs], location: [78.4512859, 17.4286886] },
+            { id: PUN_ENT06, arm: D, kinds: [stairs], location: [78.4506861, 17.4295042] },
+            { id: PUN_ENT07, arm: E, kinds: [stairs], location: [78.4509582, 17.4291393] },
+            { id: PUN_ENT08, arm: E, kinds: [lift], location: [78.4512753, 17.4286921] },
+            { id: PUN_ENT09, arm: F, kinds: [stairs], location: [78.451324, 17.4286267] },
+            { id: PUN_ENT10, arm: F, kinds: [lift], location: [78.4515586, 17.4282909] },
+          ],
+      },
+      {
+        id: IRM,
+        name: Erra Manzil,
+        location: [78.4563489, 17.4202292],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { IRM1: '1', IRM2: '2' },
+        entrances:
+          [
+            { id: IRM_ENT01, arm: A, kinds: [lift], location: [78.4562133, 17.420151099999998] },
+            { id: IRM_ENT02, arm: A, kinds: [stairs], location: [78.4559541, 17.4203915] },
+            { id: IRM_ENT03, arm: B, kinds: [stairs], location: [78.4554336, 17.4213627] },
+            { id: IRM_ENT04, arm: B, kinds: [escalator], location: [78.4557648, 17.4208556] },
+            { id: IRM_ENT05, arm: C, kinds: [stairs], location: [78.4561488, 17.4212838] },
+            { id: IRM_ENT06, arm: C, kinds: [escalator], location: [78.4555708, 17.4215994] },
+            { id: IRM_ENT07, arm: D, kinds: [stairs], location: [78.4566376, 17.420019] },
+            { id: IRM_ENT08, arm: D, kinds: [lift], location: [78.4563565, 17.4204175] },
+          ],
+      },
+      {
+        id: KHA,
+        name: Khairatabad,
+        location: [78.4608678, 17.4116323],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { KHA1: '1', KHA2: '2' },
+        entrances:
+          [
+            { id: KHA_ENT01, arm: A, kinds: [stairs], location: [78.4608301, 17.4108969] },
+            { id: KHA_ENT02, arm: A, kinds: [escalator], location: [78.4607278, 17.4115518] },
+            { id: KHA_ENT03, arm: B, kinds: [stairs], location: [78.4603895, 17.4125745] },
+            { id: KHA_ENT04, arm: B, kinds: [lift], location: [78.4605308, 17.4123498] },
+            { id: KHA_ENT05, arm: C, kinds: [lift], location: [78.4608, 17.4125731] },
+            {
+              id: KHA_ENT06,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4606701, 17.412713],
+            },
+          ],
+      },
+      {
+        id: LKP,
+        name: Lakdi-ka-pul,
+        location: [78.4649442, 17.4040433],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { LKP1: '1', LKP2: '2' },
+        entrances:
+          [
+            { id: LKP_ENT01, arm: A, kinds: [stairs], location: [78.4652777, 17.4032959] },
+            { id: LKP_ENT02, arm: A, kinds: [escalator], location: [78.4648293, 17.4037307] },
+            { id: LKP_ENT03, arm: A, kinds: [lift], location: [78.4650407, 17.4035529] },
+            { id: LKP_ENT04, arm: B, kinds: [stairs], location: [78.4642053, 17.4046873] },
+            { id: LKP_ENT05, arm: C, kinds: [escalator], location: [78.4645994, 17.4046041] },
+            { id: LKP_ENT06, arm: C, kinds: [lift], location: [78.4650213, 17.4041495] },
+            { id: LKP_ENT07, arm: D, kinds: [stairs], location: [78.4657705, 17.4033282] },
+          ],
+      },
+      {
+        id: ASM,
+        name: Assembly,
+        location: [78.4708797, 17.3979907],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { ASM1: '1', ASM2: '2' },
+        entrances:
+          [
+            { id: ASM_ENT01, arm: A, kinds: [stairs], location: [78.470867, 17.397029] },
+            { id: ASM_ENT02, arm: B, kinds: [stairs], location: [78.4708174, 17.397357] },
+            { id: ASM_ENT03, arm: B, kinds: [escalator], location: [78.4707188, 17.3979657] },
+            {
+              id: ASM_ENT04,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4708976, 17.398629],
+            },
+            { id: ASM_ENT05, arm: E, kinds: [stairs], location: [78.4710918, 17.3972809] },
+            { id: ASM_ENT06, arm: E, kinds: [lift], location: [78.4710315, 17.3976523] },
+          ],
+      },
+      {
+        id: NAM,
+        name: Nampally,
+        location: [78.4701612, 17.392222],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { NAM1: '1', NAM2: '2' },
+        entrances:
+          [
+            { id: NAM_ENT01, arm: A, kinds: [stairs], location: [78.4696326, 17.3920328] },
+            {
+              id: NAM_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4696935, 17.3921823],
+            },
+            { id: NAM_ENT03, arm: B, kinds: [stairs], location: [78.469708, 17.3924285] },
+            { id: NAM_ENT04, arm: B, kinds: [lift], location: [78.4699526, 17.3924313] },
+            {
+              id: NAM_ENT05,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4697351, 17.3922718],
+            },
+            {
+              id: NAM_ENT06,
+              arm: C,
+              kinds: [stairs],
+              location: [78.4702977665619, 17.392133729557],
+            },
+            { id: NAM_ENT07, arm: D, kinds: [stairs], location: [78.4702453, 17.3916217] },
+            { id: NAM_ENT08, arm: D, kinds: [lift], location: [78.4702719, 17.3918588] },
+          ],
+      },
+      {
+        id: GAB,
+        name: Gandhi Bhavan,
+        location: [78.4733347, 17.3858253],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { GAB1: '1', GAB2: '2' },
+        entrances:
+          [
+            { id: GAB_ENT01, arm: A, kinds: [stairs], location: [78.473817, 17.3848547] },
+            { id: GAB_ENT02, arm: B, kinds: [lift], location: [78.4728251, 17.386186] },
+            {
+              id: GAB_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4730667, 17.3858198],
+            },
+            { id: GAB_ENT04, arm: C, kinds: [lift], location: [78.4731391, 17.3863871] },
+            {
+              id: GAB_ENT05,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4734015, 17.3860407],
+            },
+            { id: GAB_ENT06, arm: D, kinds: [stairs], location: [78.4740122, 17.3851351] },
+          ],
+      },
+      {
+        id: OMC,
+        name: Osmania Medical College,
+        location: [78.4817011, 17.3820769],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { OMC1: '1', OMC2: '2' },
+        entrances:
+          [
+            {
+              id: OMC_ENT01,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4813492, 17.3817646],
+            },
+            { id: OMC_ENT02, arm: B, kinds: [stairs], location: [78.4801219, 17.3827461] },
+            { id: OMC_ENT03, arm: B, kinds: [lift], location: [78.4803179, 17.3826712] },
+            { id: OMC_ENT04, arm: C, kinds: [stairs], location: [78.4806655, 17.3827739] },
+            { id: OMC_ENT05, arm: C, kinds: [escalator], location: [78.4814003, 17.38241] },
+            { id: OMC_ENT06, arm: C, kinds: [lift], location: [78.4810528, 17.3826015] },
+            { id: OMC_ENT07, arm: D, kinds: [stairs], location: [78.481877, 17.3823681] },
+          ],
+      },
+      {
+        id: MGB,
+        name: Mahatma Gandhi Bus Station,
+        location: [78.4861571, 17.3797886],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions: [{ towards: JBS Parade Ground, platforms: ['3'] }],
+            },
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { MGB1: '1', MGB2: '2', MGB3: '3', MGB4: '4' },
+        entrances:
+          [
+            { id: MGB_ENT01, arm: A, kinds: [lift], location: [78.4848741, 17.379362] },
+            {
+              id: MGB_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4846781, 17.3793931],
+            },
+            {
+              id: MGB_ENT03,
+              arm: B,
+              kinds: [lift],
+              location: [78.4879675, 17.3783475],
+              doubt: far from station,
+            },
+            {
+              id: MGB_ENT04,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4880724, 17.3781583],
+              doubt: far from station,
+            },
+          ],
+      },
+      {
+        id: MKL,
+        name: Malakpet,
+        location: [78.4939356, 17.3771888],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { MKL1: '1', MKL2: '2' },
+        entrances:
+          [
+            { id: MKL_ENT01, arm: B, kinds: [stairs], location: [78.4927018, 17.3771967] },
+            { id: MKL_ENT02, arm: B, kinds: [escalator], location: [78.4933575, 17.3771391] },
+            { id: MKL_ENT03, arm: C, kinds: [stairs], location: [78.4935118, 17.3775275] },
+            { id: MKL_ENT04, arm: D, kinds: [lift], location: [78.4945077, 17.3772986] },
+            {
+              id: MKL_ENT05,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4941662, 17.3773407],
+            },
+          ],
+      },
+      {
+        id: NEM,
+        name: New Market,
+        location: [78.5031791, 17.3734454],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { NEM1: '1', NEM2: '2' },
+        entrances:
+          [
+            { id: NEM_ENT01, arm: A, kinds: [stairs], location: [78.5042671, 17.3731382] },
+            { id: NEM_ENT02, arm: A, kinds: [escalator], location: [78.5037212, 17.3732076] },
+            { id: NEM_ENT03, arm: B, kinds: [stairs], location: [78.5030327, 17.3733106] },
+            { id: NEM_ENT04, arm: B, kinds: [lift], location: [78.5025714, 17.3733854] },
+            { id: NEM_ENT05, arm: C, kinds: [stairs], location: [78.5025349, 17.3736697] },
+            { id: NEM_ENT06, arm: C, kinds: [lift], location: [78.5029653, 17.3735879] },
+            { id: NEM_ENT07, arm: D, kinds: [stairs], location: [78.5032116, 17.3735654] },
+            { id: NEM_ENT08, arm: D, kinds: [escalator], location: [78.5037566, 17.3734899] },
+          ],
+      },
+      {
+        id: MSB,
+        name: Musarambagh,
+        location: [78.5119545, 17.3710873],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { MSB1: '1', MSB2: '2' },
+        entrances:
+          [
+            { id: MSB_ENT01, arm: A, kinds: [stairs], location: [78.5124269, 17.3706509] },
+            { id: MSB_ENT02, arm: B, kinds: [lift], location: [78.5116232, 17.3711009] },
+            {
+              id: MSB_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.5113881, 17.3712284],
+            },
+            { id: MSB_ENT04, arm: C, kinds: [stairs], location: [78.5120082, 17.371257] },
+            { id: MSB_ENT05, arm: D, kinds: [lift], location: [78.5123626, 17.3710591] },
+            {
+              id: MSB_ENT06,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.5126291, 17.3709213],
+            },
+          ],
+      },
+      {
+        id: DSN,
+        name: Dilsukh Nagar,
+        location: [78.5253873, 17.3685493],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { DSN1: '1', DSN2: '2' },
+        entrances:
+          [
+            { id: DSN_ENT01, arm: A, kinds: [stairs], location: [78.5264142, 17.368404] },
+            { id: DSN_ENT02, arm: B, kinds: [lift], location: [78.5253811, 17.368397] },
+            {
+              id: DSN_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.5251262, 17.3684246],
+            },
+            { id: DSN_ENT04, arm: C, kinds: [lift], location: [78.5250883, 17.368734] },
+            {
+              id: DSN_ENT05,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.5248587, 17.3687619],
+            },
+            { id: DSN_ENT06, arm: D, kinds: [stairs], location: [78.5257902, 17.3687089] },
+          ],
+      },
+      {
+        id: CHP,
+        name: Chaitanyapuri,
+        location: [78.5381335, 17.3681501],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { CHP1: '1', CHP2: '2' },
+        entrances:
+          [
+            { id: CHP_ENT01, arm: A, kinds: [stairs], location: [78.5365324, 17.3681566] },
+            {
+              id: CHP_ENT02,
+              arm: A,
+              kinds: [lift],
+              location: [78.5362224, 17.3681371],
+              doubt: far from station,
+            },
+            {
+              id: CHP_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.5352648, 17.3681869],
+              doubt: far from station,
+            },
+            {
+              id: CHP_ENT04,
+              arm: C,
+              kinds: [lift],
+              location: [78.5355288, 17.3684702],
+              doubt: far from station,
+            },
+            {
+              id: CHP_ENT05,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.5352714, 17.3685246],
+              doubt: far from station,
+            },
+            { id: CHP_ENT06, arm: D, kinds: [stairs], location: [78.5365053, 17.3684933] },
+          ],
+      },
+      {
+        id: VOM,
+        name: Victoria Memorial,
+        location: [78.5439622, 17.3618565],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions:
+                [
+                  { towards: L. B. Nagar, platforms: ['1'] },
+                  { towards: Miyapur, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { VOM1: '1', VOM2: '2' },
+        entrances:
+          [
+            { id: VOM_ENT01, arm: A, kinds: [lift], location: [78.5438284, 17.3614645] },
+            {
+              id: VOM_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.543928, 17.3612394],
+            },
+            { id: VOM_ENT03, arm: B, kinds: [stairs], location: [78.5436237, 17.362391] },
+            { id: VOM_ENT04, arm: C, kinds: [lift], location: [78.5440019, 17.3621724] },
+            {
+              id: VOM_ENT05,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.5439558, 17.3625185],
+            },
+            { id: VOM_ENT06, arm: D, kinds: [stairs], location: [78.5442703, 17.3613347] },
+          ],
+      },
+      {
+        id: LBN,
+        name: L. B. Nagar,
+        location: [78.5479412, 17.349846],
+        lines:
+          [
+            {
+              name: Red Line,
+              color: '#E31E24',
+              textColor: '#FFFFFF',
+              directions: [{ towards: Miyapur, platforms: ['2'] }],
+            },
+          ],
+        platforms: { LBN1: '1', LBN2: '2' },
+        entrances:
+          [
+            { id: LBN_ENT01, arm: A, kinds: [lift], location: [78.5480894, 17.34935] },
+            {
+              id: LBN_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.5479452, 17.3495721],
+            },
+            {
+              id: LBN_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.5475331, 17.3500893],
+            },
+            { id: LBN_ENT04, arm: C, kinds: [lift], location: [78.5479746, 17.350036] },
+            {
+              id: LBN_ENT05,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.5478238, 17.3502938],
+            },
+            { id: LBN_ENT06, arm: D, kinds: [stairs], location: [78.5485306, 17.3493733] },
+          ],
+      },
+      {
+        id: SUB,
+        name: Sultan Bazar,
+        location: [78.4840241, 17.3844473],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions:
+                [
+                  { towards: JBS Parade Ground, platforms: ['1'] },
+                  { towards: Mahatma Gandhi Bus Station, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { SUB1: '1', SUB2: '2' },
+        entrances:
+          [
+            { id: SUB_ENT01, arm: A, kinds: [stairs], location: [78.4830473, 17.3831886] },
+            { id: SUB_ENT02, arm: A, kinds: [escalator], location: [78.4834836, 17.3836278] },
+            { id: SUB_ENT03, arm: A, kinds: [lift], location: [78.4834836, 17.3836278] },
+            {
+              id: SUB_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4834836, 17.3836278],
+            },
+            { id: SUB_ENT05, arm: B, kinds: [stairs], location: [78.4833542, 17.3838954] },
+            { id: SUB_ENT06, arm: B, kinds: [escalator], location: [78.4833542, 17.3838954] },
+            { id: SUB_ENT07, arm: B, kinds: [lift], location: [78.4834197, 17.3839651] },
+            {
+              id: SUB_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4834197, 17.3839651],
+            },
+            { id: SUB_ENT09, arm: C, kinds: [stairs], location: [78.4840146, 17.3846683] },
+            {
+              id: SUB_ENT10,
+              arm: C,
+              kinds: [escalator],
+              location: [78.483637, 17.3842552],
+              doubt: shared position,
+            },
+            {
+              id: SUB_ENT11,
+              arm: C,
+              kinds: [lift],
+              location: [78.483637, 17.3842552],
+              doubt: shared position,
+            },
+            {
+              id: SUB_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.483637, 17.3842552],
+              doubt: shared position,
+            },
+            {
+              id: SUB_ENT13,
+              arm: D,
+              kinds: [stairs],
+              location: [78.483637, 17.3842552],
+              doubt: shared position,
+            },
+            {
+              id: SUB_ENT14,
+              arm: D,
+              kinds: [escalator],
+              location: [78.483637, 17.3842552],
+              doubt: shared position,
+            },
+            {
+              id: SUB_ENT15,
+              arm: D,
+              kinds: [lift],
+              location: [78.483637, 17.3842552],
+              doubt: shared position,
+            },
+            {
+              id: SUB_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.483637, 17.3842552],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: NAR,
+        name: Narayanaguda,
+        location: [78.4899578, 17.3943658],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions:
+                [
+                  { towards: JBS Parade Ground, platforms: ['1'] },
+                  { towards: Mahatma Gandhi Bus Station, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { NAR1: '1', NAR2: '2' },
+        entrances:
+          [
+            { id: NAR_ENT01, arm: A, kinds: [stairs], location: [78.4903511, 17.3950545] },
+            { id: NAR_ENT02, arm: A, kinds: [escalator], location: [78.4903511, 17.3950545] },
+            { id: NAR_ENT03, arm: A, kinds: [lift], location: [78.4901166, 17.3944221] },
+            {
+              id: NAR_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4901166, 17.3944221],
+            },
+            { id: NAR_ENT05, arm: B, kinds: [stairs], location: [78.4897935, 17.3934114] },
+            { id: NAR_ENT06, arm: B, kinds: [escalator], location: [78.4900651, 17.3942493] },
+            { id: NAR_ENT07, arm: B, kinds: [lift], location: [78.4900651, 17.3942493] },
+            {
+              id: NAR_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4900651, 17.3942493],
+            },
+            { id: NAR_ENT09, arm: C, kinds: [stairs], location: [78.4900206, 17.3949029] },
+            {
+              id: NAR_ENT10,
+              arm: C,
+              kinds: [escalator],
+              location: [78.4897947, 17.3941987],
+              doubt: shared position,
+            },
+            {
+              id: NAR_ENT11,
+              arm: C,
+              kinds: [lift],
+              location: [78.4897947, 17.3941987],
+              doubt: shared position,
+            },
+            {
+              id: NAR_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4897947, 17.3941987],
+              doubt: shared position,
+            },
+            {
+              id: NAR_ENT13,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4897947, 17.3941987],
+              doubt: shared position,
+            },
+            {
+              id: NAR_ENT14,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4897947, 17.3941987],
+              doubt: shared position,
+            },
+            {
+              id: NAR_ENT15,
+              arm: D,
+              kinds: [lift],
+              location: [78.4897947, 17.3941987],
+              doubt: shared position,
+            },
+            {
+              id: NAR_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4897947, 17.3941987],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: CDP,
+        name: Chikkadpally,
+        location: [78.4948964, 17.4003634],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions:
+                [
+                  { towards: JBS Parade Ground, platforms: ['1'] },
+                  { towards: Mahatma Gandhi Bus Station, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { CDP1: '1', CDP2: '2' },
+        entrances:
+          [
+            { id: CDP_ENT01, arm: A, kinds: [stairs], location: [78.4951103, 17.4014796] },
+            { id: CDP_ENT02, arm: A, kinds: [escalator], location: [78.4951103, 17.4014796] },
+            { id: CDP_ENT03, arm: A, kinds: [lift], location: [78.495097, 17.4010082] },
+            {
+              id: CDP_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.495097, 17.4010082],
+            },
+            { id: CDP_ENT05, arm: B, kinds: [stairs], location: [78.4949714, 17.4000034] },
+            { id: CDP_ENT06, arm: B, kinds: [escalator], location: [78.4950495, 17.4006315] },
+            { id: CDP_ENT07, arm: B, kinds: [lift], location: [78.4950495, 17.4006315] },
+            {
+              id: CDP_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4950495, 17.4006315],
+            },
+            { id: CDP_ENT09, arm: C, kinds: [stairs], location: [78.4948296, 17.4007852] },
+            {
+              id: CDP_ENT10,
+              arm: C,
+              kinds: [escalator],
+              location: [78.4948784, 17.4013285],
+              doubt: shared position,
+            },
+            {
+              id: CDP_ENT11,
+              arm: C,
+              kinds: [lift],
+              location: [78.4948784, 17.4013285],
+              doubt: shared position,
+            },
+            {
+              id: CDP_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4948784, 17.4013285],
+              doubt: shared position,
+            },
+            {
+              id: CDP_ENT13,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4948784, 17.4013285],
+              doubt: shared position,
+            },
+            {
+              id: CDP_ENT14,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4948784, 17.4013285],
+              doubt: shared position,
+            },
+            {
+              id: CDP_ENT15,
+              arm: D,
+              kinds: [lift],
+              location: [78.4948784, 17.4013285],
+              doubt: shared position,
+            },
+            {
+              id: CDP_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4948784, 17.4013285],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: RTC,
+        name: RTC Cross Roads,
+        location: [78.4968023, 17.4070321],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions:
+                [
+                  { towards: JBS Parade Ground, platforms: ['1'] },
+                  { towards: Mahatma Gandhi Bus Station, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { RTC1: '1', RTC2: '2' },
+        entrances:
+          [
+            { id: RTC_ENT01, arm: A, kinds: [stairs], location: [78.4974064, 17.40799] },
+            { id: RTC_ENT02, arm: A, kinds: [escalator], location: [78.4972212, 17.4076282] },
+            { id: RTC_ENT03, arm: A, kinds: [lift], location: [78.4972212, 17.4076282] },
+            {
+              id: RTC_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4972212, 17.4076282],
+            },
+            { id: RTC_ENT05, arm: B, kinds: [stairs], location: [78.4969376, 17.4069553] },
+            { id: RTC_ENT06, arm: B, kinds: [escalator], location: [78.4969376, 17.4069553] },
+            { id: RTC_ENT07, arm: B, kinds: [lift], location: [78.4969232, 17.4070398] },
+            {
+              id: RTC_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4969232, 17.4070398],
+            },
+            { id: RTC_ENT09, arm: C, kinds: [stairs], location: [78.4971955, 17.4083486] },
+            {
+              id: RTC_ENT10,
+              arm: C,
+              kinds: [escalator],
+              location: [78.4970213, 17.4077637],
+              doubt: shared position,
+            },
+            {
+              id: RTC_ENT11,
+              arm: C,
+              kinds: [lift],
+              location: [78.4970213, 17.4077637],
+              doubt: shared position,
+            },
+            {
+              id: RTC_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4970213, 17.4077637],
+              doubt: shared position,
+            },
+            {
+              id: RTC_ENT13,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4970213, 17.4077637],
+              doubt: shared position,
+            },
+            {
+              id: RTC_ENT14,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4970213, 17.4077637],
+              doubt: shared position,
+            },
+            {
+              id: RTC_ENT15,
+              arm: D,
+              kinds: [lift],
+              location: [78.4970213, 17.4077637],
+              doubt: shared position,
+            },
+            {
+              id: RTC_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4970213, 17.4077637],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: MSH,
+        name: Musheerabad,
+        location: [78.4995051, 17.4178744],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions:
+                [
+                  { towards: JBS Parade Ground, platforms: ['1'] },
+                  { towards: Mahatma Gandhi Bus Station, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { MSH1: '1', MSH2: '2' },
+        entrances:
+          [
+            { id: MSH_ENT01, arm: A, kinds: [stairs], location: [78.4997669, 17.4183856] },
+            { id: MSH_ENT02, arm: A, kinds: [escalator], location: [78.499635, 17.4180833] },
+            { id: MSH_ENT03, arm: A, kinds: [lift], location: [78.499809, 17.4185134] },
+            {
+              id: MSH_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.499809, 17.4185134],
+            },
+            { id: MSH_ENT05, arm: B, kinds: [stairs], location: [78.4995734, 17.4178824] },
+            { id: MSH_ENT06, arm: B, kinds: [escalator], location: [78.4995734, 17.4178824] },
+            { id: MSH_ENT07, arm: B, kinds: [lift], location: [78.4995734, 17.4178824] },
+            {
+              id: MSH_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4995734, 17.4178824],
+            },
+            { id: MSH_ENT09, arm: C, kinds: [stairs], location: [78.4995512, 17.4185193] },
+            { id: MSH_ENT10, arm: C, kinds: [escalator], location: [78.4995512, 17.4185193] },
+            {
+              id: MSH_ENT11,
+              arm: C,
+              kinds: [lift],
+              location: [78.4994214, 17.4181845],
+              doubt: shared position,
+            },
+            {
+              id: MSH_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4994214, 17.4181845],
+              doubt: shared position,
+            },
+            {
+              id: MSH_ENT13,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4994214, 17.4181845],
+              doubt: shared position,
+            },
+            {
+              id: MSH_ENT14,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4994214, 17.4181845],
+              doubt: shared position,
+            },
+            {
+              id: MSH_ENT15,
+              arm: D,
+              kinds: [lift],
+              location: [78.4994214, 17.4181845],
+              doubt: shared position,
+            },
+            {
+              id: MSH_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4994214, 17.4181845],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: GNH,
+        name: Gandhi Hospital,
+        location: [78.501956, 17.4255155],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions:
+                [
+                  { towards: JBS Parade Ground, platforms: ['1'] },
+                  { towards: Mahatma Gandhi Bus Station, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { GNH1: '1', GNH2: '2' },
+        entrances:
+          [
+            {
+              id: GNH_ENT01,
+              arm: A,
+              kinds: [stairs],
+              location: [78.5020595, 17.4255433],
+              doubt: shared position,
+            },
+            {
+              id: GNH_ENT02,
+              arm: A,
+              kinds: [escalator],
+              location: [78.5020595, 17.4255433],
+              doubt: shared position,
+            },
+            {
+              id: GNH_ENT03,
+              arm: A,
+              kinds: [lift],
+              location: [78.5020595, 17.4255433],
+              doubt: shared position,
+            },
+            {
+              id: GNH_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.5020595, 17.4255433],
+              doubt: shared position,
+            },
+            {
+              id: GNH_ENT05,
+              arm: B,
+              kinds: [stairs],
+              location: [78.5020595, 17.4255433],
+              doubt: shared position,
+            },
+            {
+              id: GNH_ENT06,
+              arm: B,
+              kinds: [escalator],
+              location: [78.5020595, 17.4255433],
+              doubt: shared position,
+            },
+            { id: GNH_ENT07, arm: B, kinds: [lift], location: [78.5020536, 17.4251902] },
+            {
+              id: GNH_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.5020523, 17.4246643],
+            },
+            { id: GNH_ENT09, arm: C, kinds: [stairs], location: [78.5017864, 17.4252498] },
+            { id: GNH_ENT10, arm: C, kinds: [escalator], location: [78.5017864, 17.4252498] },
+            { id: GNH_ENT11, arm: C, kinds: [lift], location: [78.5017864, 17.4252498] },
+            {
+              id: GNH_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.5017864, 17.4252498],
+            },
+            { id: GNH_ENT13, arm: D, kinds: [stairs], location: [78.5018137, 17.4260577] },
+            { id: GNH_ENT14, arm: D, kinds: [escalator], location: [78.5018137, 17.4260577] },
+            { id: GNH_ENT15, arm: D, kinds: [lift], location: [78.5018042, 17.4257468] },
+            {
+              id: GNH_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.5018042, 17.4257468],
+            },
+          ],
+      },
+      {
+        id: SCR,
+        name: Secunderabad West,
+        location: [78.4995181, 17.4338034],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions:
+                [
+                  { towards: JBS Parade Ground, platforms: ['1'] },
+                  { towards: Mahatma Gandhi Bus Station, platforms: ['2'] },
+                ],
+            },
+          ],
+        platforms: { SCR1: '1', SCR2: '2' },
+        entrances:
+          [
+            { id: SCR_ENT01, arm: A, kinds: [lift], location: [78.5000023, 17.4340158] },
+            {
+              id: SCR_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.5000775, 17.4336811],
+            },
+            {
+              id: SCR_ENT03,
+              arm: B,
+              kinds: [stairs],
+              location: [78.49898, 17.4334206],
+              doubt: shared position,
+            },
+            {
+              id: SCR_ENT04,
+              arm: B,
+              kinds: [escalator],
+              location: [78.49898, 17.4334206],
+              doubt: shared position,
+            },
+            {
+              id: SCR_ENT05,
+              arm: B,
+              kinds: [lift],
+              location: [78.49898, 17.4334206],
+              doubt: shared position,
+            },
+            {
+              id: SCR_ENT06,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.49898, 17.4334206],
+              doubt: shared position,
+            },
+            {
+              id: SCR_ENT07,
+              arm: C,
+              kinds: [stairs],
+              location: [78.49898, 17.4334206],
+              doubt: shared position,
+            },
+            { id: SCR_ENT08, arm: C, kinds: [escalator], location: [78.4985954, 17.4332787] },
+            { id: SCR_ENT09, arm: C, kinds: [lift], location: [78.4984817, 17.4332021] },
+            {
+              id: SCR_ENT10,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4984817, 17.4332021],
+            },
+            { id: SCR_ENT11, arm: D, kinds: [stairs], location: [78.5000742, 17.4343409] },
+            { id: SCR_ENT12, arm: D, kinds: [escalator], location: [78.5000742, 17.4343409] },
+            { id: SCR_ENT13, arm: D, kinds: [lift], location: [78.5000742, 17.4343409] },
+            {
+              id: SCR_ENT14,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.5000742, 17.4343409],
+            },
+          ],
+      },
+      {
+        id: JBS,
+        name: JBS Parade Ground,
+        location: [78.497584, 17.4444775],
+        lines:
+          [
+            {
+              name: Green Line,
+              color: '#009846',
+              textColor: '#000000',
+              directions: [{ towards: Mahatma Gandhi Bus Station, platforms: ['4'] }],
+            },
+          ],
+        platforms: { PRG4: '4' },
+        entrances:
+          [
+            { id: JBS_ENT01, arm: A, kinds: [stairs], location: [78.4970158, 17.4452408] },
+            { id: JBS_ENT02, arm: A, kinds: [escalator], location: [78.4970158, 17.4452408] },
+            { id: JBS_ENT03, arm: A, kinds: [lift], location: [78.4970158, 17.4452408] },
+            {
+              id: JBS_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4970158, 17.4452408],
+            },
+            {
+              id: JBS_ENT05,
+              arm: B,
+              kinds: [stairs],
+              location: [78.4983831, 17.4441907],
+              doubt: shared position,
+            },
+            {
+              id: JBS_ENT06,
+              arm: B,
+              kinds: [escalator],
+              location: [78.4983831, 17.4441907],
+              doubt: shared position,
+            },
+            {
+              id: JBS_ENT07,
+              arm: B,
+              kinds: [lift],
+              location: [78.4983831, 17.4441907],
+              doubt: shared position,
+            },
+            {
+              id: JBS_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4983831, 17.4441907],
+              doubt: shared position,
+            },
+            {
+              id: JBS_ENT09,
+              arm: C,
+              kinds: [stairs],
+              location: [78.4983831, 17.4441907],
+              doubt: shared position,
+            },
+            {
+              id: JBS_ENT10,
+              arm: C,
+              kinds: [escalator],
+              location: [78.4983831, 17.4441907],
+              doubt: shared position,
+            },
+            { id: JBS_ENT11, arm: C, kinds: [lift], location: [78.4975214, 17.4443712] },
+            {
+              id: JBS_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4975515, 17.4443031],
+            },
+            { id: JBS_ENT13, arm: D, kinds: [stairs], location: [78.4969583, 17.444976] },
+            { id: JBS_ENT14, arm: D, kinds: [escalator], location: [78.4969583, 17.444976] },
+            { id: JBS_ENT15, arm: D, kinds: [lift], location: [78.4969583, 17.444976] },
+            {
+              id: JBS_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4969583, 17.444976],
+            },
+          ],
+      },
+      {
+        id: NAG,
+        name: Nagole,
+        location: [78.5588222, 17.3907683],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions: [{ towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { NAG1: '1', NAG2: '2' },
+        entrances:
+          [
+            { id: NAG_ENT01, arm: A, kinds: [stairs], location: [78.5589785, 17.3913978] },
+            { id: NAG_ENT02, arm: A, kinds: [escalator], location: [78.5589879, 17.3908889] },
+            { id: NAG_ENT03, arm: B, kinds: [stairs], location: [78.5589498, 17.3902699] },
+            { id: NAG_ENT04, arm: B, kinds: [lift], location: [78.5590055, 17.3905454] },
+            { id: NAG_ENT05, arm: C, kinds: [stairs], location: [78.5586275, 17.3902177] },
+            { id: NAG_ENT06, arm: C, kinds: [lift], location: [78.5586404, 17.3905076] },
+            { id: NAG_ENT07, arm: D, kinds: [stairs], location: [78.5586387, 17.3909247] },
+          ],
+      },
+      {
+        id: UPL,
+        name: Uppal,
+        location: [78.5601868, 17.4000665],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { UPL1: '1', UPL2: '2' },
+        entrances:
+          [
+            { id: UPL_ENT01, arm: A, kinds: [stairs], location: [78.5604973, 17.4005831] },
+            { id: UPL_ENT02, arm: A, kinds: [escalator], location: [78.5604606, 17.3998555] },
+            { id: UPL_ENT03, arm: B, kinds: [stairs], location: [78.5604319, 17.3993743] },
+            { id: UPL_ENT04, arm: B, kinds: [lift], location: [78.5604287, 17.3996562] },
+            { id: UPL_ENT05, arm: C, kinds: [stairs], location: [78.5600436, 17.4000126] },
+            { id: UPL_ENT06, arm: D, kinds: [lift], location: [78.5600302, 17.4003255] },
+            { id: UPL_ENT07, arm: D, kinds: [stairs], location: [78.5600776, 17.4006344] },
+          ],
+      },
+      {
+        id: STD,
+        name: Stadium,
+        location: [78.5542531, 17.4074002],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { SOI1: '1', SOI2: '2' },
+        entrances:
+          [
+            { id: STD_ENT01, arm: A, kinds: [stairs], location: [78.5537601, 17.4082843] },
+            { id: STD_ENT02, arm: A, kinds: [lift], location: [78.5538923, 17.4080736] },
+            { id: STD_ENT03, arm: B, kinds: [stairs], location: [78.5540102, 17.4079988] },
+            { id: STD_ENT04, arm: B, kinds: [escalator], location: [78.5544375, 17.4075067] },
+            { id: STD_ENT05, arm: C, kinds: [stairs], location: [78.5545718, 17.4068615] },
+            { id: STD_ENT06, arm: C, kinds: [escalator], location: [78.5542105, 17.407251] },
+            { id: STD_ENT07, arm: D, kinds: [lift], location: [78.5539137, 17.407575] },
+            { id: STD_ENT08, arm: D, kinds: [stairs], location: [78.5537449, 17.4077754] },
+          ],
+      },
+      {
+        id: NGR,
+        name: NGRI,
+        location: [78.5463345, 17.4148264],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { NGR1: '1', NGR2: '2' },
+        entrances:
+          [
+            { id: NGR_ENT01, arm: A, kinds: [stairs], location: [78.5459974, 17.4153603] },
+            { id: NGR_ENT02, arm: A, kinds: [escalator], location: [78.5464067, 17.4149871] },
+            { id: NGR_ENT03, arm: B, kinds: [stairs], location: [78.54693, 17.414536] },
+            { id: NGR_ENT04, arm: B, kinds: [lift], location: [78.546678, 17.4147279] },
+            { id: NGR_ENT05, arm: C, kinds: [stairs], location: [78.5466979, 17.4143187] },
+            { id: NGR_ENT06, arm: C, kinds: [escalator], location: [78.5463119, 17.4146264] },
+            { id: NGR_ENT07, arm: D, kinds: [lift], location: [78.5459595, 17.4149439] },
+            { id: NGR_ENT08, arm: D, kinds: [stairs], location: [78.5458182, 17.4150979] },
+          ],
+      },
+      {
+        id: HSG,
+        name: Habsiguda,
+        location: [78.540548, 17.42018],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { HSG1: '1', HSG2: '2' },
+        entrances:
+          [
+            { id: HSG_ENT01, arm: A, kinds: [stairs], location: [78.5403256, 17.4207321] },
+            { id: HSG_ENT02, arm: A, kinds: [lift], location: [78.5404547, 17.4205143] },
+            { id: HSG_ENT03, arm: B, kinds: [stairs], location: [78.5410646, 17.4197467] },
+            { id: HSG_ENT04, arm: B, kinds: [escalator], location: [78.5406883, 17.420238] },
+            { id: HSG_ENT05, arm: C, kinds: [stairs], location: [78.5408241, 17.419597] },
+            { id: HSG_ENT06, arm: C, kinds: [escalator], location: [78.5404418, 17.4200478] },
+            { id: HSG_ENT07, arm: D, kinds: [stairs], location: [78.5398699, 17.4209033] },
+            { id: HSG_ENT08, arm: D, kinds: [lift], location: [78.5399918, 17.4207006] },
+          ],
+      },
+      {
+        id: TAR,
+        name: Tarnaka,
+        location: [78.5300079, 17.4274418],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { TAR1: '1', TAR2: '2' },
+        entrances:
+          [
+            {
+              id: TAR_ENT01,
+              arm: A,
+              kinds: [stairs],
+              location: [78.5284433, 17.4286838],
+              doubt: far from station,
+            },
+            { id: TAR_ENT02, arm: A, kinds: [escalator], location: [78.5285676, 17.4284712] },
+            { id: TAR_ENT03, arm: B, kinds: [stairs], location: [78.5286995, 17.4284101] },
+            { id: TAR_ENT04, arm: B, kinds: [lift], location: [78.5289055, 17.4282853] },
+            { id: TAR_ENT05, arm: C, kinds: [stairs], location: [78.5290977, 17.4279104] },
+            { id: TAR_ENT06, arm: C, kinds: [escalator], location: [78.5286156, 17.4281165] },
+            {
+              id: TAR_ENT07,
+              arm: D,
+              kinds: [stairs],
+              location: [78.5279169, 17.4284427],
+              doubt: far from station,
+            },
+            {
+              id: TAR_ENT08,
+              arm: D,
+              kinds: [lift],
+              location: [78.5281465, 17.4283152],
+              doubt: far from station,
+            },
+          ],
+      },
+      {
+        id: MET,
+        name: Mettuguda,
+        location: [78.5195754, 17.4355207],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { MET1: '1', MET2: '2' },
+        entrances:
+          [
+            { id: MET_ENT01, arm: A, kinds: [stairs], location: [78.5197013, 17.4356612] },
+            { id: MET_ENT02, arm: A, kinds: [lift], location: [78.5194284, 17.4358383] },
+            { id: MET_ENT03, arm: B, kinds: [stairs], location: [78.5197504, 17.4356216] },
+            { id: MET_ENT04, arm: B, kinds: [escalator], location: [78.5201922, 17.4352295] },
+            { id: MET_ENT05, arm: C, kinds: [stairs], location: [78.5199888, 17.4350389] },
+            { id: MET_ENT06, arm: C, kinds: [lift], location: [78.5197869, 17.4352053] },
+            { id: MET_ENT07, arm: D, kinds: [stairs], location: [78.5189998, 17.4359196] },
+            { id: MET_ENT08, arm: D, kinds: [escalator], location: [78.5194774, 17.4354933] },
+          ],
+      },
+      {
+        id: SEC_E,
+        name: Secunderabad East,
+        location: [78.5054623, 17.4357184],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { SEC1: '1', SEC2: '2' },
+        entrances:
+          [
+            { id: SEC_E_ENT01, arm: A, kinds: [stairs], location: [78.5053297, 17.4366659] },
+            { id: SEC_E_ENT02, arm: A, kinds: [escalator], location: [78.5053297, 17.4366659] },
+            { id: SEC_E_ENT03, arm: A, kinds: [lift], location: [78.5054017, 17.4364272] },
+            {
+              id: SEC_E_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.5054017, 17.4364272],
+            },
+            { id: SEC_E_ENT05, arm: B, kinds: [stairs], location: [78.5057182, 17.4352941] },
+            { id: SEC_E_ENT06, arm: B, kinds: [escalator], location: [78.5055628, 17.4357929] },
+            { id: SEC_E_ENT07, arm: B, kinds: [lift], location: [78.5055628, 17.4357929] },
+            {
+              id: SEC_E_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.5055628, 17.4357929],
+            },
+            { id: SEC_E_ENT09, arm: C, kinds: [stairs], location: [78.5052501, 17.434704] },
+            { id: SEC_E_ENT10, arm: C, kinds: [escalator], location: [78.5052501, 17.434704] },
+            { id: SEC_E_ENT11, arm: C, kinds: [lift], location: [78.5052795, 17.4346629] },
+            {
+              id: SEC_E_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.5052795, 17.4346629],
+            },
+            { id: SEC_E_ENT13, arm: D, kinds: [stairs], location: [78.5053195, 17.4357839] },
+            { id: SEC_E_ENT14, arm: D, kinds: [escalator], location: [78.5053195, 17.4357839] },
+            { id: SEC_E_ENT15, arm: D, kinds: [lift], location: [78.5052501, 17.4360501] },
+            {
+              id: SEC_E_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.5052501, 17.4360501],
+            },
+          ],
+      },
+      {
+        id: PRG,
+        name: Parade Ground,
+        location: [78.4974687, 17.4431943],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { PRG1: '1', PRG2: '2' },
+        entrances:
+          [
+            {
+              id: PRG_ENT01,
+              arm: A,
+              kinds: [stairs],
+              location: [78.496832, 17.4431815],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT02,
+              arm: A,
+              kinds: [escalator],
+              location: [78.496832, 17.4431815],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT03,
+              arm: A,
+              kinds: [lift],
+              location: [78.496832, 17.4431815],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.496832, 17.4431815],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT05,
+              arm: B,
+              kinds: [stairs],
+              location: [78.496832, 17.4431815],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT06,
+              arm: B,
+              kinds: [escalator],
+              location: [78.496832, 17.4431815],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT07,
+              arm: B,
+              kinds: [lift],
+              location: [78.496832, 17.4431815],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4988979, 17.4434277],
+            },
+            { id: PRG_ENT09, arm: B, kinds: [lift], location: [78.4988255, 17.4432478] },
+            {
+              id: PRG_ENT10,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4987593, 17.4433069],
+            },
+            {
+              id: PRG_ENT11,
+              arm: C,
+              kinds: [stairs],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT12,
+              arm: C,
+              kinds: [escalator],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT13,
+              arm: C,
+              kinds: [lift],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT14,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT15,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT16,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT17,
+              arm: D,
+              kinds: [lift],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+            {
+              id: PRG_ENT18,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4973139, 17.4433201],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: PAR,
+        name: Paradise,
+        location: [78.4862436, 17.4434668],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { PAR1: '1', PAR2: '2' },
+        entrances:
+          [
+            { id: PAR_ENT01, arm: A, kinds: [stairs], location: [78.485517, 17.4435531] },
+            { id: PAR_ENT02, arm: A, kinds: [escalator], location: [78.4848714, 17.4435597] },
+            { id: PAR_ENT03, arm: A, kinds: [lift], location: [78.4848714, 17.4435597] },
+            {
+              id: PAR_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4848714, 17.4435597],
+            },
+            { id: PAR_ENT05, arm: B, kinds: [stairs], location: [78.4868641, 17.4435649] },
+            { id: PAR_ENT06, arm: B, kinds: [escalator], location: [78.4868641, 17.4435649] },
+            {
+              id: PAR_ENT07,
+              arm: B,
+              kinds: [lift],
+              location: [78.487041, 17.4435287],
+              doubt: shared position,
+            },
+            {
+              id: PAR_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.487041, 17.4435287],
+              doubt: shared position,
+            },
+            {
+              id: PAR_ENT09,
+              arm: C,
+              kinds: [stairs],
+              location: [78.487041, 17.4435287],
+              doubt: shared position,
+            },
+            {
+              id: PAR_ENT10,
+              arm: C,
+              kinds: [escalator],
+              location: [78.487041, 17.4435287],
+              doubt: shared position,
+            },
+            { id: PAR_ENT11, arm: C, kinds: [lift], location: [78.4852993, 17.443063] },
+            {
+              id: PAR_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4853914, 17.4427577],
+              doubt: shared position,
+            },
+            {
+              id: PAR_ENT13,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4853914, 17.4427577],
+              doubt: shared position,
+            },
+            {
+              id: PAR_ENT14,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4853914, 17.4427577],
+              doubt: shared position,
+            },
+            {
+              id: PAR_ENT15,
+              arm: D,
+              kinds: [lift],
+              location: [78.4853914, 17.4427577],
+              doubt: shared position,
+            },
+            {
+              id: PAR_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4853914, 17.4427577],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: ROP,
+        name: Rasoolpura,
+        location: [78.4764053, 17.443612],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { ROP1: '1', ROP2: '2' },
+        entrances:
+          [
+            { id: ROP_ENT01, arm: A, kinds: [stairs], location: [78.4758286, 17.4438175] },
+            { id: ROP_ENT02, arm: A, kinds: [escalator], location: [78.4764144, 17.4437827] },
+            { id: ROP_ENT03, arm: A, kinds: [lift], location: [78.4764144, 17.4437827] },
+            {
+              id: ROP_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4764144, 17.4437827],
+            },
+            { id: ROP_ENT05, arm: B, kinds: [stairs], location: [78.4771017, 17.4437349] },
+            { id: ROP_ENT06, arm: B, kinds: [escalator], location: [78.4771017, 17.4437349] },
+            { id: ROP_ENT07, arm: B, kinds: [lift], location: [78.4767584, 17.4437539] },
+            {
+              id: ROP_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4767584, 17.4437539],
+            },
+            { id: ROP_ENT09, arm: C, kinds: [stairs], location: [78.4770801, 17.4434601] },
+            { id: ROP_ENT10, arm: C, kinds: [escalator], location: [78.4770801, 17.4434601] },
+            { id: ROP_ENT11, arm: C, kinds: [lift], location: [78.4767914, 17.4434829] },
+            {
+              id: ROP_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4767914, 17.4434829],
+            },
+            { id: ROP_ENT13, arm: D, kinds: [stairs], location: [78.4758057, 17.4435356] },
+            { id: ROP_ENT14, arm: D, kinds: [escalator], location: [78.4763915, 17.4435061] },
+            { id: ROP_ENT15, arm: D, kinds: [lift], location: [78.4763915, 17.4435061] },
+            {
+              id: ROP_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4763915, 17.4435061],
+            },
+          ],
+      },
+      {
+        id: PRN,
+        name: Prakash Nagar,
+        location: [78.4658749, 17.4448889],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { PRN1: '1', PRN2: '2' },
+        entrances:
+          [
+            { id: PRN_ENT01, arm: A, kinds: [stairs], location: [78.4651442, 17.4451694] },
+            { id: PRN_ENT02, arm: A, kinds: [escalator], location: [78.4658321, 17.4450513] },
+            { id: PRN_ENT03, arm: A, kinds: [lift], location: [78.4658321, 17.4450513] },
+            {
+              id: PRN_ENT04,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4658321, 17.4450513],
+            },
+            { id: PRN_ENT05, arm: B, kinds: [stairs], location: [78.4668962, 17.4448915] },
+            { id: PRN_ENT06, arm: B, kinds: [escalator], location: [78.4668962, 17.4448915] },
+            { id: PRN_ENT07, arm: B, kinds: [lift], location: [78.4666325, 17.444941] },
+            {
+              id: PRN_ENT08,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4666325, 17.444941],
+            },
+            { id: PRN_ENT09, arm: C, kinds: [stairs], location: [78.4661214, 17.444725] },
+            { id: PRN_ENT10, arm: C, kinds: [escalator], location: [78.4661214, 17.444725] },
+            { id: PRN_ENT11, arm: C, kinds: [lift], location: [78.4665596, 17.4446631] },
+            {
+              id: PRN_ENT12,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4665596, 17.4446631],
+            },
+            { id: PRN_ENT13, arm: D, kinds: [stairs], location: [78.4657636, 17.4447849] },
+            { id: PRN_ENT14, arm: D, kinds: [escalator], location: [78.4650817, 17.4448661] },
+            { id: PRN_ENT15, arm: D, kinds: [lift], location: [78.4650817, 17.4448661] },
+            {
+              id: PRN_ENT16,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4650817, 17.4448661],
+            },
+          ],
+      },
+      {
+        id: BEG,
+        name: Begumpet,
+        location: [78.4569341, 17.4375661],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { BEG1: '1', BEG2: '2' },
+        entrances:
+          [
+            { id: BEG_ENT01, arm: A, kinds: [lift], location: [78.4566583, 17.4368001] },
+            {
+              id: BEG_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4569484, 17.4372788],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT03,
+              arm: B,
+              kinds: [stairs],
+              location: [78.4569484, 17.4372788],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT04,
+              arm: B,
+              kinds: [escalator],
+              location: [78.4569484, 17.4372788],
+              doubt: shared position,
+            },
+            { id: BEG_ENT05, arm: B, kinds: [lift], location: [78.4571974, 17.4382194] },
+            {
+              id: BEG_ENT06,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT07,
+              arm: C,
+              kinds: [stairs],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT08,
+              arm: C,
+              kinds: [escalator],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT09,
+              arm: C,
+              kinds: [lift],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT10,
+              arm: C,
+              kinds: [stairs, escalator],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT11,
+              arm: D,
+              kinds: [stairs],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT12,
+              arm: D,
+              kinds: [escalator],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT13,
+              arm: D,
+              kinds: [lift],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+            {
+              id: BEG_ENT14,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4571181, 17.4376588],
+              doubt: shared position,
+            },
+          ],
+      },
+      {
+        id: MUN,
+        name: Madhura Nagar,
+        location: [78.4390993, 17.4369652],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { MUN1: '1', MUN2: '2' },
+        entrances:
+          [
+            { id: MUN_ENT01, arm: A, kinds: [lift], location: [78.4385434, 17.4364384] },
+            {
+              id: MUN_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.4381931, 17.4363082],
+            },
+            { id: MUN_ENT03, arm: B, kinds: [lift], location: [78.4395884, 17.4373743] },
+            {
+              id: MUN_ENT04,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.4399314, 17.4374851],
+            },
+            { id: MUN_ENT05, arm: C, kinds: [stairs], location: [78.4388264, 17.4364067] },
+          ],
+      },
+      {
+        id: YUG,
+        name: Yusufguda,
+        location: [78.4273216, 17.4351132],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { YUG1: '1', YUG2: '2' },
+        entrances:
+          [
+            { id: YUG_ENT01, arm: A, kinds: [stairs], location: [78.4270582, 17.4346109] },
+            { id: YUG_ENT02, arm: A, kinds: [escalator], location: [78.4272787, 17.4351539] },
+            { id: YUG_ENT03, arm: B, kinds: [stairs], location: [78.427493, 17.4356703] },
+            { id: YUG_ENT04, arm: B, kinds: [lift], location: [78.4273033, 17.4352363] },
+            { id: YUG_ENT05, arm: C, kinds: [stairs], location: [78.427723, 17.4355928] },
+            { id: YUG_ENT06, arm: C, kinds: [escalator], location: [78.4275216, 17.4351068] },
+            { id: YUG_ENT07, arm: D, kinds: [stairs], location: [78.4272971, 17.434549] },
+            { id: YUG_ENT08, arm: D, kinds: [lift], location: [78.42747, 17.4349888] },
+          ],
+      },
+      {
+        id: JR5,
+        name: Road No 5 Jubilee Hills,
+        location: [78.4232069, 17.4300489],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { JR51: '1', JR52: '2' },
+        entrances:
+          [
+            { id: JR5_ENT01, arm: A, kinds: [stairs], location: [78.4225475, 17.4303835] },
+            { id: JR5_ENT02, arm: A, kinds: [escalator], location: [78.4233002, 17.4301375] },
+            { id: JR5_ENT03, arm: B, kinds: [stairs], location: [78.4237727, 17.4299872] },
+            { id: JR5_ENT04, arm: B, kinds: [lift], location: [78.4234234, 17.4300981] },
+            { id: JR5_ENT05, arm: C, kinds: [stairs], location: [78.4236863, 17.4297583] },
+            { id: JR5_ENT06, arm: C, kinds: [escalator], location: [78.4230427, 17.4299699] },
+            { id: JR5_ENT07, arm: D, kinds: [stairs], location: [78.4221877, 17.430249] },
+            { id: JR5_ENT08, arm: D, kinds: [lift], location: [78.4227935, 17.4300579] },
+          ],
+      },
+      {
+        id: JCP,
+        name: Jubilee Hills Checkpost,
+        location: [78.4137145, 17.4281969],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { JCP1: '1', JCP2: '2' },
+        entrances:
+          [
+            { id: JCP_ENT01, arm: A, kinds: [stairs], location: [78.412721, 17.4294362] },
+            { id: JCP_ENT02, arm: A, kinds: [lift], location: [78.4131761, 17.4289793] },
+            { id: JCP_ENT03, arm: B, kinds: [stairs], location: [78.4136953, 17.4284726] },
+            { id: JCP_ENT04, arm: B, kinds: [escalator], location: [78.4146083, 17.4275569] },
+            { id: JCP_ENT05, arm: C, kinds: [stairs], location: [78.4134398, 17.428363] },
+            { id: JCP_ENT06, arm: C, kinds: [lift], location: [78.4142357, 17.4275711] },
+            {
+              id: JCP_ENT07,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.4127632, 17.4290534],
+            },
+          ],
+      },
+      {
+        id: PED,
+        name: Peddamma Gudi,
+        location: [78.4083721, 17.4306512],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { PED1: '1', PED2: '2' },
+        entrances:
+          [
+            { id: PED_ENT01, arm: A, kinds: [stairs], location: [78.4081012, 17.4310092] },
+            { id: PED_ENT02, arm: A, kinds: [escalator], location: [78.4086015, 17.4306951] },
+            { id: PED_ENT03, arm: B, kinds: [stairs], location: [78.4091989, 17.4303225] },
+            { id: PED_ENT04, arm: B, kinds: [lift], location: [78.408753, 17.4306105] },
+            { id: PED_ENT05, arm: C, kinds: [stairs], location: [78.4089879, 17.4301677] },
+            { id: PED_ENT06, arm: C, kinds: [escalator], location: [78.4085136, 17.4304717] },
+            { id: PED_ENT07, arm: D, kinds: [stairs], location: [78.4079302, 17.430813] },
+            { id: PED_ENT08, arm: D, kinds: [lift], location: [78.4082505, 17.4306262] },
+          ],
+      },
+      {
+        id: MAD,
+        name: Madhapur,
+        location: [78.4004257, 17.4372637],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { MAD1: '1', MAD2: '2' },
+        entrances:
+          [
+            { id: MAD_ENT01, arm: A, kinds: [stairs], location: [78.4005269, 17.437519] },
+            { id: MAD_ENT02, arm: A, kinds: [escalator], location: [78.4002182, 17.4379977] },
+            { id: MAD_ENT03, arm: B, kinds: [stairs], location: [78.4008653, 17.4369545] },
+            { id: MAD_ENT04, arm: B, kinds: [lift], location: [78.4007063, 17.4372206] },
+            { id: MAD_ENT05, arm: C, kinds: [stairs], location: [78.4006475, 17.4367691] },
+            { id: MAD_ENT06, arm: C, kinds: [lift], location: [78.4004196, 17.4371462] },
+            { id: MAD_ENT07, arm: D, kinds: [stairs], location: [78.399996, 17.4378381] },
+            { id: MAD_ENT08, arm: D, kinds: [escalator], location: [78.400324, 17.4372918] },
+          ],
+      },
+      {
+        id: DGC,
+        name: Durgam Cheruvu,
+        location: [78.3875721, 17.4429466],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { DGC1: '1', DGC2: '2' },
+        entrances:
+          [
+            { id: DGC_ENT01, arm: B, kinds: [stairs], location: [78.3880486, 17.4422929] },
+            { id: DGC_ENT02, arm: B, kinds: [lift], location: [78.3878264, 17.4427693] },
+            { id: DGC_ENT03, arm: C, kinds: [stairs], location: [78.3878307, 17.4421701] },
+            { id: DGC_ENT04, arm: C, kinds: [lift], location: [78.3877015, 17.4425208] },
+            { id: DGC_ENT05, arm: D, kinds: [stairs], location: [78.3875555, 17.4428103] },
+            { id: DGC_ENT06, arm: D, kinds: [escalator], location: [78.3873377, 17.4433743] },
+          ],
+      },
+      {
+        id: HTC,
+        name: HITEC City,
+        location: [78.3831376, 17.4490055],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions:
+                [{ towards: Nagole, platforms: ['2'] }, { towards: Raidurg, platforms: ['1'] }],
+            },
+          ],
+        platforms: { HTC1: '1', HTC2: '2' },
+        entrances:
+          [
+            { id: HTC_ENT01, arm: A, kinds: [stairs], location: [78.3828394, 17.4497146] },
+            { id: HTC_ENT02, arm: A, kinds: [escalator], location: [78.3833448, 17.4490862] },
+            { id: HTC_ENT03, arm: B, kinds: [stairs], location: [78.3834261, 17.4490082] },
+            { id: HTC_ENT04, arm: B, kinds: [lift], location: [78.3836288, 17.4488116] },
+            { id: HTC_ENT05, arm: C, kinds: [stairs], location: [78.383445, 17.4484724] },
+            { id: HTC_ENT06, arm: D, kinds: [lift], location: [78.3829052, 17.4491887] },
+            {
+              id: HTC_ENT07,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.3825917, 17.4495302],
+            },
+          ],
+      },
+      {
+        id: RDG,
+        name: Raidurg,
+        location: [78.3772038, 17.442],
+        lines:
+          [
+            {
+              name: Blue Line,
+              color: '#007ABB',
+              textColor: '#000000',
+              directions: [{ towards: Nagole, platforms: ['1', '2'] }],
+            },
+          ],
+        platforms: { RDG1: '1', RDG2: '2' },
+        entrances:
+          [
+            { id: RDG_ENT01, arm: A, kinds: [lift], location: [78.3770326, 17.4416472] },
+            {
+              id: RDG_ENT02,
+              arm: A,
+              kinds: [stairs, escalator],
+              location: [78.3770231, 17.4418977],
+            },
+            {
+              id: RDG_ENT03,
+              arm: B,
+              kinds: [stairs, escalator],
+              location: [78.3770288, 17.4432291],
+            },
+            { id: RDG_ENT04, arm: C, kinds: [stairs], location: [78.3773841, 17.443211] },
+            { id: RDG_ENT05, arm: C, kinds: [lift], location: [78.3774143, 17.4430177] },
+            {
+              id: RDG_ENT06,
+              arm: D,
+              kinds: [stairs, escalator],
+              location: [78.3776512, 17.4412396],
+            },
+          ],
+      },
+    ],
+}

@@ -144,3 +144,53 @@ export const PackFaresSchema = z.object({
   version: z.string(),
   tables: z.array(FareTableSchema),
 });
+
+/** Station guides built from the operator's own file by infra/transit/stations.mjs (Phase 5). */
+export const StationGuideSchema = z.object({
+  /** The operator's station code, e.g. "AME". */
+  id: z.string().regex(/^[A-Za-z0-9_-]+$/),
+  name: z.string().min(1),
+  location: LngLat,
+  lines: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+        textColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+        directions: z.array(
+          z.object({
+            towards: z.string().min(1),
+            /** More than one when trains leave from either, so the platform depends on the train. */
+            platforms: z.array(z.string().min(1)).min(1),
+          }),
+        ),
+      }),
+    )
+    .min(1),
+  /** Platform number per stop id in the timetable. */
+  platforms: z.record(z.string(), z.string()),
+  entrances: z
+    .array(
+      z.object({
+        id: z.string(),
+        /** The operator's name for one leg of the station, "A" to "F". */
+        arm: z.string().min(1),
+        kinds: z.array(z.enum(['stairs', 'escalator', 'lift'])).min(1),
+        location: LngLat,
+        /** Why the position needs a check on the spot; absent when nothing looks wrong. */
+        doubt: z.enum(['shared position', 'far from station']).optional(),
+      }),
+    )
+    .min(1),
+});
+export type StationGuide = z.infer<typeof StationGuideSchema>;
+export const PackStationsSchema = z.object({
+  region: z.string(),
+  version: z.string(),
+  feed: z.string(),
+  source: z.string().min(1),
+  attribution: z.string().min(1),
+  feedDate: z.iso.date(),
+  stations: z.array(StationGuideSchema).min(1),
+});
+export type PackStations = z.infer<typeof PackStationsSchema>;

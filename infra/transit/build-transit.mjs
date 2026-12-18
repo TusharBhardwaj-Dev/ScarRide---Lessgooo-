@@ -8,6 +8,7 @@
  *   3. validates it with MobilityData's GTFS validator (Docker)
  *   4. writes packs/<region>/<version>/transit.yaml: sources, licence, dates, quality, changes
  *      and fares.yaml, the operators' own station-to-station fares (see fares.mjs)
+ *      and stations.yaml, the station guides (see stations.mjs), where the licence allows it
  *   5. builds the region's engine data from the feeds in use and the region's OSM extract:
  *      an OpenTripPlanner graph in data/otp/<region>/, or with `engine: motis` in feeds.yaml
  *      a MOTIS dataset in the Docker volume scarride-motis-<region>.
@@ -32,6 +33,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unzipSync, zipSync, strFromU8 } from 'fflate';
 import { buildFareTable } from './fares.mjs';
+import { buildStationGuides, guideFacts } from './stations.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(join(root, 'packages/config/package.json'));
@@ -170,7 +172,57 @@ export function normaliseFeed(zipBuf, fixes = {}) {
     }
     out['routes.txt'] = new TextEncoder().encode(toCsv(routes, keys));
   }
+  if (routesTxt && fixes.lines) {
+    const routes = csv(strFromU8(out['routes.txt']));
+    const renamed = [];
+    for (const r of routes) {
+      const name = fixes.lines[r.route_id];
+      if (!name) continue;
+      renamed.push(`"${r.route_short_name}" → "${name}"`);
+      r.route_short_name = name;
+      r.route_long_name = name;
+    }
+    out['routes.txt'] = new TextEncoder().encode(toCsv(routes, Object.keys(routes[0])));
+    changes.push(`Line names made readable: ${renamed.join(', ')}.`);
+  }
+
+  for (const rule of fixes.lastTrains ?? []) changes.push(dropLateTrains(out, rule));
   return { zip: zipSync(out, { level: 6 }), changes };
+}
+
+/**
+ * Leaves out trains that start after the last one the operator publishes. Sending someone
+ * to a train that may not run is worse than showing one train too few.
+ */
+export function dropLateTrains(out, { route, published, graceMin = 1 }) {
+  const sec = (t) => {
+    const [h, m, s = 0] = t.split(':').map(Number);
+    return h * 3600 + m * 60 + s;
+  };
+  const limit = sec(published) + graceMin * 60;
+  const trips = csv(strFromU8(out['trips.txt']));
+  const times = csv(strFromU8(out['stop_times.txt']));
+  const onRoute = new Set(trips.filter((t) => t.route_id === route).map((t) => t.trip_id));
+  const first = new Map();
+  for (const st of times) {
+    if (!onRoute.has(st.trip_id)) continue;
+    const s = sec(st.departure_time);
+    if (s < (first.get(st.trip_id) ?? Infinity)) first.set(st.trip_id, s);
+  }
+  const late = new Set([...first].filter(([, s]) => s > limit).map(([id]) => id));
+  if (late.size === 0) throw new Error(`lastTrains: no ${route} train starts after ${published}`);
+  const write = (name, rows) => {
+    const keys = Object.keys(rows[0]);
+    out[name] = new TextEncoder().encode(
+      toCsv(
+        rows.filter((r) => !late.has(r.trip_id)),
+        keys,
+      ),
+    );
+  };
+  write('trips.txt', trips);
+  write('stop_times.txt', times);
+  return `Left out ${late.size} ${route} trains that start after ${published}, the last train the operator publishes, because they may not run.`;
 }
 
 /** What the feed says about itself: service dates, operators, stops, fares. */
@@ -472,6 +524,32 @@ function main() {
         `fares ${t.feed}: ${all.length} station pairs, ${all.filter((x) => x === null).length} unknown`,
       );
     }
+  }
+  // Station guides are served to phones, so only from feeds whose licence allows passing data on.
+  const guided = feeds.find((f) => f.stationGuides && f.status === 'in use');
+  if (guided) {
+    const files = unzipSync(new Uint8Array(readFileSync(guided.path)));
+    const read = (n) => csv(strFromU8(files[n]));
+    const stations = buildStationGuides({
+      stops: read('stops.txt'),
+      stopTimes: read('stop_times.txt'),
+      trips: read('trips.txt'),
+      routes: read('routes.txt'),
+    });
+    const body = {
+      region: arg,
+      version: regionCfg.pack.version,
+      feed: guided.id,
+      source: guided.publisher,
+      attribution: guided.attribution,
+      feedDate: guided.described.feedDate,
+      stations,
+    };
+    writeFileSync(
+      join(packDir, 'stations.yaml'),
+      `# Built by infra/transit/build-transit.mjs from the operator's file. Do not edit.\n${stringify(body, { collectionStyle: 'flow', lineWidth: 100 })}`,
+    );
+    console.log('station guides', JSON.stringify(guideFacts(stations)));
   }
   console.log(`wrote ${join(packDir, 'transit.yaml')}`);
   const inUse = feeds.filter((f) => f.status === 'in use');

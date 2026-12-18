@@ -1,13 +1,13 @@
 import {
   doorToDoorTotal,
   totalFare,
-  type LngLat,
   type Sourced,
   type TransitItinerary,
   type TransitLeg,
   type TransitMode,
   type TransitPlan,
   type TransitSource,
+  type TransitStopRef,
 } from '@scarride/geo-core';
 import type { FareTable } from '@scarride/config';
 import { ALLOWANCES, allowanceMethod } from './allowances.js';
@@ -69,6 +69,8 @@ export interface FeedOptions {
   fareGaps?: Record<string, string>;
   /** Operators' own fare tables. A feed with one never uses the engine's fares. */
   fareTables?: FareTable[];
+  /** Platform and station per feed-scoped stop id, from the pack's station guides. */
+  platforms?: Map<string, { platform: string; station: string }>;
 }
 
 interface ComposerOptions extends FeedOptions {
@@ -80,12 +82,6 @@ interface ComposerOptions extends FeedOptions {
   mode: (engineMode: string) => TransitMode | null;
 }
 
-const place = (p: EnginePlace) => ({
-  name: p.name,
-  location: [p.lon, p.lat] as LngLat,
-  ...(p.stop?.gtfsId ? { id: p.stop.gtfsId } : {}),
-});
-
 const hex = (c?: string | null) =>
   c && /^[0-9a-f]{6}$/i.test(c) ? `#${c.toUpperCase()}` : undefined;
 
@@ -94,6 +90,14 @@ export class ItineraryComposer {
 
   constructor(private readonly opts: ComposerOptions) {
     this.fareBook = new FareBook(opts.fareTables ?? []);
+  }
+
+  private place(p: EnginePlace): TransitStopRef {
+    return {
+      name: p.name,
+      location: [p.lon, p.lat],
+      ...(p.stop?.gtfsId ? { id: p.stop.gtfsId, ...this.opts.platforms?.get(p.stop.gtfsId) } : {}),
+    };
   }
 
   plan(answers: EngineItinerary[], asOf: string): TransitPlan {
@@ -128,8 +132,8 @@ export class ItineraryComposer {
         walkSec += durSec;
         legs.push({
           kind: 'walk',
-          from: place(l.from),
-          to: place(l.to),
+          from: this.place(l.from),
+          to: this.place(l.to),
           departAt: l.start.scheduledTime,
           arriveAt: l.end.scheduledTime,
           distanceM: Math.round(l.distance),
@@ -171,8 +175,8 @@ export class ItineraryComposer {
           operator: l.route.agency?.name ?? source?.publisher ?? feedId,
           ...(l.headsign ? { headsign: l.headsign } : {}),
         },
-        from: place(l.from),
-        to: place(l.to),
+        from: this.place(l.from),
+        to: this.place(l.to),
         departAt: sched(l.start.scheduledTime),
         arriveAt: sched(l.end.scheduledTime),
         intermediateStops: (l.intermediateStops ?? []).map((s) => s.name),

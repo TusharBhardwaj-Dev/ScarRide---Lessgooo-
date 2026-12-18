@@ -25,6 +25,10 @@ export interface TransitStopRef {
   location: LngLat;
   /** Feed-scoped stop id, e.g. "DMRC:1". */
   id?: string;
+  /** Platform number from the operator's file, for this train. */
+  platform?: string;
+  /** Station code with a station guide, e.g. "AME". */
+  station?: string;
 }
 
 export interface TransitLine {

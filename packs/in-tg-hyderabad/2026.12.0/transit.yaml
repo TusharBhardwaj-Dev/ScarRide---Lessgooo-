@@ -24,11 +24,15 @@ feeds:
     fares: operator table
     validator:
       errors: 0
-      warnings: 63
+      warnings: 66
       codes: []
     quality: fair
     status: in use
-    changes: []
+    changes:
+      - 'Line names made readable: "C1_RED" → "Red Line", "C2_GREEN" → "Green
+        Line", "C3_BLUE" → "Blue Line".'
+      - Left out 5 GREEN trains that start after 23:35, the last train the
+        operator publishes, because they may not run.
     notes:
       - Fares are the operator's current ones (10% discount since 24 May 2025),
         not the file's, which are ₹1 to ₹6 higher.
@@ -37,5 +41,10 @@ feeds:
         were put right from the operator fare calculator. The other 5, from
         Secunderabad West to Osmania Medical College, Gandhi Bhavan, Nampally,
         Assembly and Lakdi-ka-pul, are shown as not available.
-      - Last Green Line trains in the file are later than the 23:35 the operator
-        publishes (23:42 and 23:48 on weekdays, 23:42 and 23:41 on Saturdays).
+      - 'Last Green Line trains: the file has trains up to 13 minutes after
+        23:35, the last one the operator publishes. ScarRide leaves those out
+        until the operator confirms them, so Monday to Saturday the last Green
+        Line train shown leaves between 23:25 and 23:30.'
+      - Station entrances come from the same file. Some positions look wrong and
+        are marked in the station guide. The file does not say whether a lift
+        reaches the platform or is working.
