@@ -71,10 +71,14 @@ No city is assumed. Each region pack lists its own sources (see `docs/data-pack-
 
 | Source | Data | Format | Licence to verify | Status |
 |---|---|---|---|---|
-| Delhi Open Transit Data (OTD) portal | Delhi buses (static + realtime), possibly DMRC | GTFS, GTFS-Realtime | Portal terms; registration required | `candidate` |
-| Kochi Metro (KMRL) | Metro schedules | GTFS | Publisher terms | `candidate` |
-| BMTC / BMRCL (Bengaluru) | Bus and metro schedules | GTFS (verify availability) | Publisher terms | `candidate` |
-| Other operators (Mumbai, Chennai, Hyderabad, Kolkata, Pune, Ahmedabad, Lucknow, …) | Varies | GTFS where published; otherwise OSM relations | Per operator | `candidate` |
+| Delhi Transport Stack (delhi.transportstack.in) | DMRC metro, DTC and cluster buses (with fares), NCRTC rapid rail, metro gate locations | GTFS | Listed as Open and free; per-dataset `LicenceAgreement1.0.pdf` **not yet read**; registration required (owner) | `chosen, licence pending` (Phase 4, ADR-007) |
+| Hyderabad Metro Rail (HMRL) | Metro schedules | GTFS | Free, commercial use allowed; attribution "Contains data provided by Hyderabad Metro Rail Ltd."; download via the operator's form (owner) | `chosen` (Phase 4, ADR-007) |
+| DMRC hourly footfall | Station entries/exits by hour | CSV | Approval-based (owner may apply) | `candidate` (crowd levels) |
+| Kochi Metro (KMRL) | Metro schedules | GTFS | Attribution "Contains data provided by Kochi Metro Rail Limited"; check the feed is current | `candidate` (optional Phase 4 region) |
+| BMTC / BMRCL (Bengaluru) | Bus and metro schedules | GTFS (verify availability) | No official open GTFS found (Dec 2026) | `not available` |
+| Other operators (Mumbai, Chennai, Kolkata, Pune, Ahmedabad, Lucknow, …) | Varies | GTFS where published; otherwise OSM relations | Per operator. Mumbai and Chennai: no official open GTFS found (Dec 2026); Chennai community feeds are partly taken from operator apps, so they are ruled out | `candidate` |
+| OpenTripPlanner 2.10 | Public transport routing engine (self-hosted) | Software | LGPL-3.0 | `chosen` (ADR-007) |
+| MobilityData GTFS validator | Feed checks for the quality badge | Software | Apache-2.0 | `chosen` (ADR-007) |
 | data.gov.in | Some transport datasets | CSV/JSON | Government Open Data Licence – India (verify per dataset) | `candidate` |
 | OpenStreetMap | Metro lines, stations, entrances (`railway=subway_entrance`), indoor where mapped | OSM | ODbL | `candidate` |
 | Google Routes `TRANSIT` | Itineraries where Google has the feed | API | Google ToS (Profile G only) | `candidate` |

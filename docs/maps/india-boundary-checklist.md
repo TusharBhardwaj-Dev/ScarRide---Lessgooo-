@@ -29,3 +29,4 @@ Maps shown to the public in India must depict India's external boundaries as the
 | Date | Pack / profile | Checked by | Result |
 |---|---|---|---|
 | 2026-12-17 | `in-dl-ncr` 2026.12.0 (Profile O) | Claude (engineering check only) | No international border in bbox; pan and zoom limits hold. Needs legal sign-off. |
+| 2026-12-18 | `in-tg-hyderabad` 2026.12.0 (Profile O) | Claude (engineering check only) | Bbox [78.20, 17.20, 78.75, 17.65] lies inside Telangana, with no international border. Visual check at min zoom not yet done. Needs legal sign-off. |

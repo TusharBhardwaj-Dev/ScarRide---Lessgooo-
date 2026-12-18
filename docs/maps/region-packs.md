@@ -44,3 +44,26 @@ Copy `config/regions/in-dl-ncr.yaml`, set `id`, names (en/hi), `center`, `zoom`,
 ## Serving
 
 Locally the API serves `packs/` with HTTP range requests (`/packs/...`, `Accept-Ranges`, long cache on versioned files). In production this moves to object storage + CDN; the browser code only needs the URL the API returns in the map session.
+
+## Public transport timetables (Phase 4, ADR-007)
+
+A region gets public transport only from its operators' own GTFS files, listed in `infra/transit/feeds.yaml`.
+
+1. **Owner:** download each feed into the folder `feeds.yaml` names (for example `data/_downloads/hyderabad/`). Accounts, licence acceptance and forms are the owner's to do.
+2. **Licence:** read the feed's licence and record it in `feeds.yaml` (`licenceReviewed: true`, `licence`, `attribution`, `licenceCheckedOn`). The builder refuses any feed whose licence is not reviewed.
+3. **Build:** `node infra/transit/build-transit.mjs <region>`. It:
+   - checks each feed with MobilityData's GTFS validator (report in `data/transit/validation/<region>/<feed>/`);
+   - writes `packs/<region>/<version>/transit.yaml`, with source, dates, counts, fares and quality;
+   - builds the OpenTripPlanner graph in `data/otp/<region>/` (Docker, about 3 GB of memory while building).
+4. **Run:** start OTP on the graph and name it in the API's `OTP_URLS`, for example:
+
+   ```
+   docker run -d --name scarride-otp-hyd -p 8081:8080 -v "<repo>/data/otp/in-tg-hyderabad:/var/opentripplanner" opentripplanner/opentripplanner:2.10.0 --load --serve
+   OTP_URLS="in-tg-hyderabad=http://localhost:8081"
+   ```
+
+5. **Check:** `/coverage` lists the feed with its date and quality badge, and a trip in that city shows Scheduled times and the feed's attribution.
+
+The engine test uses a small made-up feed (`infra/transit/fixture-gtfs/`, built with `--fixture`). Its agency says it is not a real service, and it is never put in a pack.
+
+Refresh: download the new feed, re-run the build (bump the pack version if the region's other files change), restart that region's OTP, and add a line to the Trust center's change log.
