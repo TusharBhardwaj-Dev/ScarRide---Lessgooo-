@@ -1,8 +1,10 @@
 # Phase 3 report: search and road routing
 
-Date: 2026-12-18. Brief: "Places, FROM/TO, traffic-aware routes, tolls and toll-free alternative, cost-vs-time slider (R7). *Accept:* routes match the provider within a documented tolerance on a multi-city test set."
+Date: 2026-12-18. **Status: accepted by the owner as recorded on 2026-12-18**, with the benchmark shortfalls below standing as known limits. Road times stay labelled Estimated.
 
-**Short version:** The planner works end to end in four cities: real place search, car, two-wheeler and walking routes, toll detection, the toll-free comparison, and the R7 slider. All of it carries Live, Official, Estimated or Demo labels. **The acceptance test does not pass yet.** Against Google (run 2026-12-18 with your demo key), 3 of 5 pre-set checks pass. Distance agreement (72.5 % within 10 %, need 90 %) and duration agreement (60 % within 20 %, need 80 %) are below the bar. Against OSRM, 4 of 6 pass. Official toll fees could be confirmed for only one plaza.
+Brief: "Places, FROM/TO, traffic-aware routes, tolls and toll-free alternative, cost-vs-time slider (R7). *Accept:* routes match the provider within a documented tolerance on a multi-city test set."
+
+**Short version:** The planner works end to end in four cities: real place search, car, two-wheeler and walking routes, toll detection, the toll-free comparison, and the R7 slider. All of it carries Live, Official, Estimated or Demo labels. **The pre-set acceptance test did not pass; the owner accepted the phase as recorded.** Against Google (run 2026-12-18 with your demo key), 3 of 5 pre-set checks pass. Distance agreement (72.5 % within 10 %, need 90 %) and duration agreement (60 % within 20 %, need 80 %) are below the bar. Against OSRM, 4 of 6 pass. Official toll fees could be confirmed for only one plaza.
 
 ## What was built
 
