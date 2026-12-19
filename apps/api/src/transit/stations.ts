@@ -1,5 +1,5 @@
 import type { PackStations, StationGuide } from '@scarride/config';
-import type { RideHelp, TransitStopRef } from '@scarride/geo-core';
+import type { ListedLift, RideHelp, TransitStopRef } from '@scarride/geo-core';
 
 /** Looks things up in a region's station guides (ADR-008). Says nothing it cannot find. */
 export class StationBook {
@@ -27,6 +27,15 @@ export class StationBook {
   /** Entrances whose position is not in doubt. */
   entrances(station: string) {
     return this.byId.get(station)?.entrances.filter((e) => !e.doubt) ?? [];
+  }
+
+  /** Arms of a station with a lift, in order. In doubt when every position given looks wrong. */
+  lifts(station: string): ListedLift[] {
+    const all = (this.byId.get(station)?.entrances ?? []).filter((e) => e.kinds.includes('lift'));
+    return [...new Set(all.map((e) => e.arm))].sort().map((arm) => ({
+      arm,
+      ...(all.every((e) => e.arm !== arm || e.doubt) ? { doubt: true as const } : {}),
+    }));
   }
 
   /** What to do after a missed stop or a train the wrong way. */

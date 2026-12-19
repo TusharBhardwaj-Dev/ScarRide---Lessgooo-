@@ -31,6 +31,17 @@ export interface TransitStopRef {
   station?: string;
   /** Street entrance this walk uses, from the operator's file. */
   entrance?: StationEntrance;
+  /**
+   * On a trip that needs lifts, where no single entrance could be picked: every arm of the
+   * station with a lift in the operator's file.
+   */
+  lifts?: ListedLift[];
+}
+
+export interface ListedLift {
+  arm: string;
+  /** The file's position for this lift looks wrong. */
+  doubt?: true;
 }
 
 export interface StationEntrance {
@@ -79,6 +90,8 @@ export type TransitLeg =
       arriveAt: string;
       distanceM: number;
       geometry: { polyline: string; precision: 5 | 6 };
+      /** On a trip that needs lifts: no way without mapped steps was found for this walk. */
+      steps?: true;
     }
   | {
       kind: 'ride';
@@ -123,6 +136,8 @@ export interface TransitItinerary {
   /** Total fare in rupees for the whole trip; 'unavailable' when any ride's fare is unknown. */
   fare: Sourced<number>;
   doorToDoor: DoorToDoor;
+  /** Planned for someone who needs lifts: metro entrances are ones with a lift. */
+  lift?: true;
 }
 
 export interface TransitSource {

@@ -21,6 +21,7 @@ import {
 } from '@scarride/config';
 import type { MapPlatformService } from '../maps/map-platform.service.js';
 import type { Walker } from '../routing/walker.js';
+import { demoLift } from './demo-transit.js';
 import { useEntrances } from './entrances.js';
 import type { StationBook } from './stations.js';
 
@@ -51,6 +52,8 @@ export interface TransitResult {
   missing?: { operator: string; endedOn: string }[];
   /** The operators' ticket rules, for the trip guide. */
   tickets?: TicketRules[];
+  /** Only when lifts were asked for: whether this city has any lift information. */
+  lifts?: 'entrances' | 'no-data';
 }
 
 export interface TransitDeps {
@@ -159,6 +162,7 @@ export class TransitService {
       to: LngLat;
       time: { type: 'now' } | { type: 'depart' | 'arrive'; at: string };
       modes: TransitMode[];
+      lift?: boolean;
     },
   ): Promise<TransitResult> {
     const s = this.deps.maps.lookupSession(sessionId);
@@ -201,8 +205,10 @@ export class TransitService {
     const book = this.deps.books?.get(s.region.id);
     const timed =
       mode === 'live' && book && this.deps.walker
-        ? await useEntrances(plan.itineraries, book, this.deps.walker)
-        : plan.itineraries;
+        ? await useEntrances(plan.itineraries, book, this.deps.walker, { lift: !!req.lift })
+        : mode === 'demo' && req.lift
+          ? plan.itineraries.map(demoLift)
+          : plan.itineraries;
     const asked = Date.parse(time.at);
     const itineraries = timed
       .filter((it) =>
@@ -227,6 +233,9 @@ export class TransitService {
       ...(mode === 'live' && dates[0] ? { timetableDate: dates[0] } : {}),
       ...(missing.length ? { missing } : {}),
       ...(tickets.length ? { tickets } : {}),
+      ...(req.lift
+        ? { lifts: mode === 'demo' || (book && this.deps.walker) ? 'entrances' : 'no-data' }
+        : {}),
     };
   }
 

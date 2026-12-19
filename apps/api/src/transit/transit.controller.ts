@@ -33,6 +33,8 @@ const PlanBody = z.object({
     .array(z.enum(TRANSIT_MODES))
     .min(1)
     .default([...TRANSIT_MODES]),
+  /** Use station entrances with a lift. */
+  lift: z.boolean().default(false),
 });
 
 const STATUS: Record<RoutingError['code'], number> = {
@@ -68,6 +70,7 @@ export class TransitController {
         to: r.data.to as LngLat,
         time: r.data.time,
         modes: r.data.modes,
+        lift: r.data.lift,
       });
     } catch (err) {
       if (err instanceof RoutingError)

@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { findRepoRoot, loadRegions, loadStationGuides, loadTicketRules } from '@scarride/config';
-import { guideSteps, type LngLat, type TransitItinerary } from '@scarride/geo-core';
+import { guideSteps, liftEnds, type LngLat, type TransitItinerary } from '@scarride/geo-core';
 import type { Walker } from './routing/walker.js';
 import { ItineraryComposer, type EngineLeg } from './transit/compose.js';
 import { useEntrances } from './transit/entrances.js';
@@ -137,6 +137,75 @@ describe('street entrances', () => {
     const [out] = await useEntrances([before], book, broken);
     expect(out?.legs[0]?.to.entrance).toBeUndefined();
     expect(out?.departAt).toBe(before.departAt);
+  });
+});
+
+describe('trips that need a lift', () => {
+  const walks: (boolean | undefined)[] = [];
+  const walker: Walker = {
+    times: async (one, many, _way, o) => {
+      walks.push(o?.avoidSteps);
+      return many.map((p) => Math.hypot(p[0] - one[0], p[1] - one[1]) * 111_000);
+    },
+    path: async (_from, _to, o) => {
+      walks.push(o?.avoidSteps);
+      return {
+        sec: 420,
+        distanceM: 450,
+        geometry: { polyline: 'x', precision: 6 },
+        steps: true,
+      };
+    },
+  };
+
+  it('end the walk at an entrance with a lift whose position is certain', async () => {
+    const [out] = await useEntrances([trip()], book, walker, { lift: true });
+    const used = out?.legs[0]?.to.entrance;
+    expect(used?.kinds).toEqual(['lift']);
+    const match = guides.stations
+      .find((s) => s.id === 'BEG')
+      ?.entrances.find((e) => e.location[0] === used?.location[0] && e.kinds.includes('lift'));
+    expect(match).toMatchObject({ arm: used?.arm });
+    expect(match?.doubt).toBeUndefined();
+    expect(walks.every(Boolean)).toBe(true);
+  });
+
+  it('say what is known at both ends, and own up to steps on the way', async () => {
+    const [out] = await useEntrances([trip()], book, walker, { lift: true });
+    if (!out) throw new Error('no trip');
+    const [into, from] = liftEnds(out);
+    expect(into).toMatchObject({ way: 'in', station: 'Begumpet', steps: true });
+    expect(into?.arm).toBeTruthy();
+    // This trip ends at the station itself, so every lift there is listed.
+    expect(from).toEqual({ way: 'out', station: 'Nampally', lifts: book.lifts('NAM') });
+    expect(from?.lifts?.length).toBeGreaterThan(0);
+    const steps = guideSteps(out) ?? [];
+    expect(steps[0]).toMatchObject({ kind: 'enter', walk: { steps: true } });
+    expect(steps.find((s) => s.kind === 'change')).toMatchObject({ lift: true });
+    expect(steps.at(-1)).toMatchObject({ kind: 'exit', lifts: book.lifts('NAM') });
+  });
+
+  it('never send anyone to a lift whose position looks wrong', async () => {
+    // Every lift at Chaitanyapuri shares its position with another arm.
+    expect(book.lifts('CHP').length).toBeGreaterThan(0);
+    expect(book.lifts('CHP').every((l) => l.doubt)).toBe(true);
+    const before = trip();
+    const [walk, ride, ...rest] = before.legs;
+    if (walk?.kind !== 'walk' || ride?.kind !== 'ride') throw new Error('unexpected trip');
+    const legs = [walk, { ...ride, from: { ...ride.from, station: 'CHP' } }, ...rest];
+    const [out] = await useEntrances([{ ...before, legs }], book, walker, { lift: true });
+    expect(out?.legs[0]?.to.entrance).toBeUndefined();
+    expect(out && liftEnds(out)[0]).toMatchObject({ lifts: book.lifts('CHP') });
+  });
+
+  it('leave other trips as they were', async () => {
+    const [out] = await useEntrances([trip()], book, { ...walker });
+    expect(out).not.toHaveProperty('lift');
+    expect(out && liftEnds(out)).toEqual([]);
+  });
+
+  it('every station with a guide lists a lift', () => {
+    expect(guides.stations.filter((s) => book.lifts(s.id).length === 0)).toEqual([]);
   });
 });
 

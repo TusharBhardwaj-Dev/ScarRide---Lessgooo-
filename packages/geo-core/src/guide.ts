@@ -1,5 +1,6 @@
 import type { Sourced } from './provenance.js';
 import type {
+  ListedLift,
   RideHelp,
   StationEntrance,
   TransitItinerary,
@@ -15,7 +16,14 @@ import type {
 type Ride = Extract<TransitLeg, { kind: 'ride' }>;
 
 export type GuideStep =
-  | { kind: 'enter'; station: string; stationId?: string; walk?: Walk; entrance?: StationEntrance }
+  | {
+      kind: 'enter';
+      station: string;
+      stationId?: string;
+      walk?: Walk;
+      entrance?: StationEntrance;
+      lifts?: ListedLift[];
+    }
   | { kind: 'ticket'; to: string; fare: Sourced<number> }
   | { kind: 'platform'; board: Board }
   | {
@@ -34,13 +42,23 @@ export type GuideStep =
       walkTo?: { station: string; distanceM: number };
       /** Minutes between getting off and the next train. */
       minutes: number;
+      /** The rider needs a lift here. */
+      lift?: true;
     }
-  | { kind: 'exit'; station: string; stationId?: string; entrance?: StationEntrance }
+  | {
+      kind: 'exit';
+      station: string;
+      stationId?: string;
+      entrance?: StationEntrance;
+      lifts?: ListedLift[];
+    }
   | { kind: 'walk'; walk: Walk };
 
 export interface Walk {
   distanceM: number;
   sec: number;
+  /** The way has steps, on a trip that needs lifts. */
+  steps?: true;
 }
 export interface Board {
   station: string;
@@ -54,7 +72,11 @@ const MIN_WALK_M = 30;
 
 const walkOf = (l: TransitLeg | undefined): Walk | undefined =>
   l?.kind === 'walk' && l.distanceM >= MIN_WALK_M
-    ? { distanceM: l.distanceM, sec: (Date.parse(l.arriveAt) - Date.parse(l.departAt)) / 1000 }
+    ? {
+        distanceM: l.distanceM,
+        sec: (Date.parse(l.arriveAt) - Date.parse(l.departAt)) / 1000,
+        ...(l.steps ? { steps: true } : {}),
+      }
     : undefined;
 
 /**
@@ -92,6 +114,7 @@ export function guideSteps(it: TransitItinerary): GuideStep[] | null {
       ...id(first.ride.from.station),
       ...(walkIn ? { walk: walkIn } : {}),
       ...(entrance ? { entrance } : {}),
+      ...(first.ride.from.lifts ? { lifts: first.ride.from.lifts } : {}),
     },
     { kind: 'ticket', to: last.ride.to.name, fare: it.fare },
   ];
@@ -118,6 +141,7 @@ export function guideSteps(it: TransitItinerary): GuideStep[] | null {
         minutes: Math.floor(
           (Date.parse(ride.departAt.value ?? '') - Date.parse(prev.arriveAt.value ?? '')) / 60_000,
         ),
+        ...(it.lift ? { lift: true } : {}),
       });
     }
     steps.push({
@@ -133,7 +157,42 @@ export function guideSteps(it: TransitItinerary): GuideStep[] | null {
     station: last.ride.to.name,
     ...id(last.ride.to.station),
     ...(exit ? { entrance: exit } : {}),
+    ...(last.ride.to.lifts ? { lifts: last.ride.to.lifts } : {}),
   });
   if (walkOut) steps.push({ kind: 'walk', walk: walkOut });
   return steps;
+}
+
+export interface LiftEnd {
+  way: 'in' | 'out';
+  station: string;
+  /** The arm whose lift the walk uses. */
+  arm?: string;
+  /** Otherwise every lift in the operator's file; empty when it lists none. */
+  lifts?: ListedLift[];
+  /** The walk has steps that could not be avoided. */
+  steps?: true;
+}
+
+/** Where a trip that needs lifts goes into and out of the metro. Empty for other trips. */
+export function liftEnds(it: TransitItinerary): LiftEnd[] {
+  if (!it.lift) return [];
+  const end = (way: 'in' | 'out', i: number): LiftEnd[] => {
+    const ride = it.legs[i];
+    if (ride?.kind !== 'ride' || ride.mode !== 'metro') return [];
+    const stop = way === 'in' ? ride.from : ride.to;
+    const walk = it.legs[way === 'in' ? i - 1 : i + 1];
+    const arm =
+      walk?.kind === 'walk' ? (way === 'in' ? walk.to : walk.from).entrance?.arm : undefined;
+    return [
+      {
+        way,
+        station: stop.name,
+        ...(arm ? { arm } : { lifts: stop.lifts ?? [] }),
+        ...(walk?.kind === 'walk' && walk.steps ? { steps: true as const } : {}),
+      },
+    ];
+  };
+  const isRide = (l: TransitLeg) => l.kind === 'ride';
+  return [...end('in', it.legs.findIndex(isRide)), ...end('out', it.legs.findLastIndex(isRide))];
 }

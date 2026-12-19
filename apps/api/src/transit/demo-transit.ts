@@ -12,6 +12,7 @@ import {
   type TransitPlan,
   type TransitPlanRequest,
   type TransitProvider,
+  type TransitStopRef,
 } from '@scarride/geo-core';
 import type { Region } from '@scarride/config';
 
@@ -306,3 +307,16 @@ export class DemoTransitProvider implements TransitProvider {
     };
   }
 }
+
+/** The made-up entrances all have a lift, so a trip that needs one only says so. */
+export const demoLift = (it: TransitItinerary): TransitItinerary => {
+  const only = (p: TransitStopRef): TransitStopRef =>
+    p.entrance ? { ...p, entrance: { ...p.entrance, kinds: ['lift'] } } : p;
+  return {
+    ...it,
+    lift: true,
+    legs: it.legs.map((l) =>
+      l.kind === 'walk' ? { ...l, from: only(l.from), to: only(l.to) } : l,
+    ),
+  };
+};
