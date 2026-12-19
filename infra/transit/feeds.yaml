@@ -98,6 +98,8 @@ regions:
         fareTable: packs/in-tg-hyderabad/fares/hmrl.yaml
         # HMRL's terms allow copying and adapting with credit, so guides may be sent to phones.
         stationGuides: true
+        # Same terms: the whole timetable may be saved on phones, with the credit shown.
+        offlineTimetable: true
         fixes:
           lines: { RED: Red Line, BLUE: Blue Line, GREEN: Green Line }
           # https://ltmetro.com/train-timings/ (checked 2026-12-18): Green Line last train 23:35

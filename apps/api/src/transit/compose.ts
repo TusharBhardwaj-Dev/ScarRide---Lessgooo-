@@ -1,6 +1,8 @@
 import {
-  totalFare,
+  allowanceMethod,
   type Sourced,
+  timeTrip,
+  totalFare,
   type TransitItinerary,
   type TransitLeg,
   type TransitMode,
@@ -9,10 +11,8 @@ import {
   type TransitStopRef,
 } from '@scarride/geo-core';
 import type { FareTable } from '@scarride/config';
-import { allowanceMethod } from './allowances.js';
 import { FareBook } from './fares.js';
 import type { StationBook } from './stations.js';
-import { timeTrip } from './times.js';
 
 /**
  * Turns an engine's answer into ScarRide itineraries. Shared by every engine adapter, so

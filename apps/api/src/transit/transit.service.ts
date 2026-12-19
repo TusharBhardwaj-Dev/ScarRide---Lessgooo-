@@ -16,6 +16,7 @@ import {
   type PackStations,
   type Region,
   type TicketRules,
+  type TimetableFile,
   type TransitManifest,
 } from '@scarride/config';
 import type { MapPlatformService } from '../maps/map-platform.service.js';
@@ -66,6 +67,8 @@ export interface TransitDeps {
   books?: Map<string, StationBook>;
   walker?: Walker;
   tickets?: Map<string, TicketRules[]>;
+  /** Timetables phones may save, from packs that have a timetable.json. */
+  timetables?: Map<string, TimetableFile>;
   demo: (region: Region) => TransitProvider;
   now?: () => number;
 }
@@ -121,6 +124,11 @@ export class TransitService {
 
   stationGuides(regionId: string): PackStations | undefined {
     return this.deps.stations?.get(regionId);
+  }
+
+  /** Only where the real timetable is what riders see: never beside the demo network. */
+  timetable(regionId: string): TimetableFile | undefined {
+    return this.status(regionId).mode === 'live' ? this.deps.timetables?.get(regionId) : undefined;
   }
 
   /** What a region offers, for the planner and the Coverage page. */

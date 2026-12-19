@@ -13,6 +13,7 @@ import {
   loadFareTables,
   loadStationGuides,
   loadTicketRules,
+  loadTimetables,
   loadTransitManifests,
   resolveRuntime,
 } from '@scarride/config';
@@ -137,6 +138,7 @@ export async function createApp(
     books,
     walker: new ValhallaWalker(valhallaUrl),
     tickets: loadTicketRules(regions, packsDir),
+    timetables: loadTimetables(regions, packsDir),
     demo: (region) => new DemoTransitProvider(region),
   });
 
@@ -157,7 +159,8 @@ export async function createApp(
 
   // Region packs (PMTiles base maps, fonts, sprites). Range requests are supported.
   // Only map files are served: timetable manifests and any operator data stay private
-  // (the Delhi Transport Stack licence forbids passing on the raw data by itself).
+  // (the Delhi Transport Stack licence forbids passing on the raw data by itself). The one
+  // exception is timetable.json, built only from feeds whose licence allows it (feeds.yaml).
   await app.register(fastifyStatic, {
     root: packsDir,
     prefix: '/packs/',

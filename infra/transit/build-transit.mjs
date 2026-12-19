@@ -9,6 +9,7 @@
  *   4. writes packs/<region>/<version>/transit.yaml: sources, licence, dates, quality, changes
  *      and fares.yaml, the operators' own station-to-station fares (see fares.mjs)
  *      and stations.yaml, the station guides (see stations.mjs), where the licence allows it
+ *      and timetable.json, the timetable for phones (see timetable.mjs), on the same condition
  *   5. builds the region's engine data from the feeds in use and the region's OSM extract:
  *      an OpenTripPlanner graph in data/otp/<region>/, or with `engine: motis` in feeds.yaml
  *      a MOTIS dataset in the Docker volume scarride-motis-<region>.
@@ -36,6 +37,7 @@ import { unzipSync, zipSync, strFromU8 } from 'fflate';
 import { countStops, loadCityFinder } from './cities.mjs';
 import { buildFareTable } from './fares.mjs';
 import { buildLines, buildStationGuides, guideFacts } from './stations.mjs';
+import { buildTimetable } from './timetable.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const require = createRequire(join(root, 'packages/config/package.json'));
@@ -587,6 +589,32 @@ function main() {
       `# Built by infra/transit/build-transit.mjs from the operator's file. Do not edit.\n${stringify(body, { collectionStyle: 'flow', lineWidth: 100 })}`,
     );
     console.log('station guides', JSON.stringify(guideFacts(stations)));
+  }
+  // Phones download this file, so the same licence condition applies.
+  const offline = feeds.find((f) => f.offlineTimetable && f.status === 'in use');
+  if (offline) {
+    const files = unzipSync(new Uint8Array(readFileSync(offline.path)));
+    const read = (n) => (files[n] ? csv(strFromU8(files[n])) : []);
+    const body = JSON.stringify({
+      format: 1,
+      area: arg,
+      feed: offline.id,
+      publisher: offline.publisher,
+      attribution: offline.attribution,
+      feedDate: offline.described.feedDate,
+      from: offline.described.serviceFrom,
+      to: offline.described.serviceTo,
+      ...buildTimetable({
+        stops: read('stops.txt'),
+        stopTimes: read('stop_times.txt'),
+        trips: read('trips.txt'),
+        routes: read('routes.txt'),
+        calendar: read('calendar.txt'),
+        calendarDates: read('calendar_dates.txt'),
+      }),
+    });
+    writeFileSync(join(packDir, 'timetable.json'), `${body}\n`);
+    console.log(`timetable for phones: ${Math.round(body.length / 1000)} KB`);
   }
   console.log(`wrote ${join(packDir, 'transit.yaml')}`);
   const inUse = feeds.filter((f) => f.status === 'in use');

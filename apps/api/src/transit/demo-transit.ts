@@ -1,9 +1,11 @@
 import {
+  ALLOWANCES,
   encodePolyline,
   haversine,
-  totalFare,
   type LngLat,
   type Sourced,
+  timeTrip,
+  totalFare,
   type TransitItinerary,
   type TransitLeg,
   type TransitMode,
@@ -12,8 +14,6 @@ import {
   type TransitProvider,
 } from '@scarride/geo-core';
 import type { Region } from '@scarride/config';
-import { ALLOWANCES } from './allowances.js';
-import { timeTrip } from './times.js';
 
 /**
  * Demo transit (ADR-004, ADR-007). For each trip it lays out made-up lines near

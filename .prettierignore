@@ -7,3 +7,4 @@ assets/brand
 docs/evidence
 docs/**/*.md
 apps/web/next-env.d.ts
+packs/**/timetable.json

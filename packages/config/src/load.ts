@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { z } from 'zod';
+import { z } from 'zod';
 import { ContactSchema, LimitsContentSchema, type Contact, type LimitsContent } from './schemas.js';
 import { FlagsSchema, type Flags } from './flags.js';
 import {
@@ -175,6 +176,50 @@ export function loadStationGuides(
     if (g.region !== r.area || g.version !== r.pack.version)
       throw new Error(`${file} is for ${g.region} ${g.version}, not ${r.area} ${r.pack.version}`);
     out.set(r.id, g);
+  }
+  return out;
+}
+
+/** A timetable phones may save (packs/<area>/<version>/timetable.json). */
+export interface TimetableFile {
+  /** Path under /packs/, with the content's own mark so that a changed file is noticed. */
+  path: string;
+  mark: string;
+  bytes: number;
+  area: string;
+  feed: string;
+  publisher: string;
+  feedDate: string;
+  /** Last date it has trains for. */
+  to: string;
+}
+
+const TimetableHeadSchema = z.object({
+  format: z.literal(1),
+  area: z.string(),
+  feed: z.string(),
+  publisher: z.string(),
+  attribution: z.string().min(1),
+  feedDate: z.iso.date(),
+  to: z.iso.date(),
+});
+
+export function loadTimetables(
+  regions: readonly Region[],
+  packsDir: string,
+): Map<string, TimetableFile> {
+  const out = new Map<string, TimetableFile>();
+  for (const r of regions) {
+    const dir = `${r.area}/${r.pack.version}`;
+    const file = join(/* turbopackIgnore: true */ packsDir, dir, 'timetable.json');
+    if (!existsSync(/* turbopackIgnore: true */ file)) continue;
+    const raw = readFileSync(/* turbopackIgnore: true */ file);
+    const head = TimetableHeadSchema.parse(JSON.parse(raw.toString('utf8')));
+    if (head.area !== r.area) throw new Error(`${file} is for ${head.area}, not ${r.area}`);
+    const mark = createHash('sha256').update(raw).digest('hex').slice(0, 12);
+    const { area, feed, publisher, feedDate, to } = head;
+    const path = `${dir}/timetable.json?v=${mark}`;
+    out.set(r.id, { path, mark, bytes: raw.length, area, feed, publisher, feedDate, to });
   }
   return out;
 }

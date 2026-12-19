@@ -97,6 +97,17 @@ export class TransitController {
     };
   }
 
+  /** Timetables a phone may save for use without a connection (R9), where the licence allows it. */
+  @Get('v1/transit/timetables')
+  timetables() {
+    return {
+      regions: this.regions.flatMap((r) => {
+        const t = this.transit.timetable(r.id);
+        return t ? [{ id: r.id, ...t }] : [];
+      }),
+    };
+  }
+
   /** Public coverage list for the Coverage and Trust pages (R19). */
   @Get('v1/transit/coverage')
   coverage() {

@@ -1,10 +1,10 @@
+import type { Sourced } from './provenance.js';
 import {
   doorToDoorTotal,
   type DoorToDoor,
-  type Sourced,
   type TransitItinerary,
   type TransitLeg,
-} from '@scarride/geo-core';
+} from './transit.js';
 import { ALLOWANCES } from './allowances.js';
 
 /**

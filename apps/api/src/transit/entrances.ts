@@ -1,12 +1,12 @@
 import {
   haversine,
   type LngLat,
+  retime,
   type StationEntrance,
   type TransitItinerary,
   type TransitLeg,
 } from '@scarride/geo-core';
 import type { Walker, WalkPath } from '../routing/walker.js';
-import { retime } from './times.js';
 import type { StationBook } from './stations.js';
 
 /**

@@ -7,3 +7,6 @@ export * from './polyline.js';
 export * from './ride-log.js';
 export * from './guide.js';
 export * from './preview.js';
+export * from './allowances.js';
+export * from './times.js';
+export * from './timetable.js';
