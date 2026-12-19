@@ -47,6 +47,9 @@ Phase 5 guides a first-time rider through a Hyderabad Metro trip, using GPS and 
 28. **Only Chrome and Edge are asked whether they recognise speech on the phone.** The question (`SpeechRecognition.available`) crashes the page in plain Chromium 160. Other browsers are treated as sending the sound away. A browser that stays silent for 15 seconds is stopped.
 29. **Voice search listens for Indian English in both languages.** Photon, our place search, has no Hindi names, so a place written in Hindi script finds nothing. The page says to use English letters. Hindi names need a search index built with them, which is not planned yet.
 30. **Every page must work at twice the text size** on a phone, without sideways scrolling or cut-off steps. A browser test checks this.
+31. **The demo ride is a script, not a tracker.** `demoRide` in geo-core puts a made-up rider on the made-up Demo network and says what guidance would say: to plan, after a missed stop, with a lost signal, and on a wrong train. It knows where the rider is because it put them there. It shows the wording and the screen, and proves nothing about following a real phone. Live guidance (slice 7) may reuse the prompts, but how it finds the rider is still decided after the first outing.
+32. **A demo ride can't be made from a real trip.** It needs the whole line (`demoLine`), which only the Demo network sends, and times labelled Demo. Live never shows the button. The player carries the Demo label, says that live guidance isn't available for real trips yet, and says "Demo ride" first when it speaks.
+33. **Demo metro lines go on for two stations past both ends of a ride,** so that a stop can be missed, and lines that cross share one station, "Demo Junction". A change there now takes at least 2 minutes. Trains the other way are as made up as the line.
 
 ## Decided after the first outing
 

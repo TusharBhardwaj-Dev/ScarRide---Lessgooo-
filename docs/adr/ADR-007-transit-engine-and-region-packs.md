@@ -38,7 +38,7 @@ Phase 4 adds metro, bus and rapid-rail options (brief R2, R19). ADR-003 picked O
    - Ticket: 2 min once per trip that uses metro or rail.
    - Both are ScarRide allowances, documented at `/trust#door-to-door` and linked from each figure. They come from no survey data; they are kept simple until footfall or gate data can calibrate them.
 5. **One profile end to end (ADR-002):** a Live request from a Google map session gets `coverage: open-map-only`. Its points come from Google places, which are Google content, and must not be fed to our own engine. The rider is asked to switch to the open map.
-6. **Demo mode (ADR-004):** `DemoTransitProvider` lays out made-up lines for each trip near From and To: a direct metro, a bus, and a metro with one change. It uses a regular 05:30–23:30 IST timetable and made-up fare slabs. Every name says "Demo" and every figure is labelled Demo. In demo it fills in where no real timetable exists. It is never built in Live.
+6. **Demo mode (ADR-004):** `DemoTransitProvider` lays out made-up lines for each trip near From and To: a direct metro, a bus, and a metro with one change. Metro lines go on past both ends of the trip, for the demo ride (ADR-008, decisions 31 to 33). It uses a regular 05:30–23:30 IST timetable and made-up fare slabs. Every name says "Demo" and every figure is labelled Demo. In demo it fills in where no real timetable exists. It is never built in Live.
 7. **Crowd levels:** Not available. DMRC hourly footfall is approval-only; if the owner gets it, it would give an Estimated station crowd level. Nothing is shown until then.
 8. **R19 pages:**
    - `/coverage` lists each city's mode, feeds, dates, fares and quality, from `GET /v1/transit/coverage`.
