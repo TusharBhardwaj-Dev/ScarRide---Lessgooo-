@@ -1,0 +1,10 @@
+id: in-hr-bahadurgarh
+name: { en: 'Bahadurgarh', hi: 'बहादुरगढ़' }
+state: { en: 'Haryana', hi: 'हरियाणा' }
+center: [76.9332, 28.6933]
+zoom: 13
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { km: 6 }
+maps:
+  order: [G, O]

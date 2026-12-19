@@ -1,0 +1,10 @@
+id: in-up-noida
+name: { en: 'Noida', hi: 'नोएडा' }
+state: { en: 'Uttar Pradesh', hi: 'उत्तर प्रदेश' }
+center: [77.345, 28.565]
+zoom: 12
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['8:Noida'] }
+maps:
+  order: [G, O]

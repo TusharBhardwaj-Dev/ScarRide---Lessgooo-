@@ -1,0 +1,9 @@
+# Map, road and timetable files shared by Delhi and the cities around it. This is not a place a
+# visitor can pick: every city has its own file in config/regions. They share one set of files so
+# that a trip can cross from one city to the next, for example Noida to Delhi.
+id: in-dl-ncr
+bbox: [76.80, 28.05, 77.90, 29.10]
+minZoom: 9
+pack:
+  version: 2026.12.1
+  basemap: in-dl-ncr/2026.12.1/basemap.pmtiles

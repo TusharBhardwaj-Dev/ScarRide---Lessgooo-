@@ -1,0 +1,10 @@
+id: in-hr-gurugram
+name: { en: 'Gurugram', hi: 'गुरुग्राम' }
+state: { en: 'Haryana', hi: 'हरियाणा' }
+center: [77.0299, 28.4646]
+zoom: 12
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['6:Gurgaon', '6:Manesar', '6:Farrukhnagar', '6:Sohna'] }
+maps:
+  order: [G, O]

@@ -1,0 +1,10 @@
+id: in-hr-sonipat
+name: { en: 'Sonipat', hi: 'सोनीपत' }
+state: { en: 'Haryana', hi: 'हरियाणा' }
+center: [77.0234, 28.9954]
+zoom: 12
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['6:Sonipat', '6:Kharkhoda'] }
+maps:
+  order: [G, O]

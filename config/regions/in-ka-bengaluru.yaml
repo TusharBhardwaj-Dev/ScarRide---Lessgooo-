@@ -1,5 +1,6 @@
 id: in-ka-bengaluru
 name: { en: 'Bengaluru', hi: 'बेंगलुरु' }
+state: { en: 'Karnataka', hi: 'कर्नाटक' }
 center: [77.5946, 12.9716]
 zoom: 11
 minZoom: 9

@@ -20,7 +20,8 @@ const SECTIONS = [
 
 /** Dated changes to methods and sources (newest first). */
 const CHANGES = [
-  '2026-12-18-preview',
+  '2026-12-19-cities',
+  '2026-12-19-preview',
   '2026-12-18-steps',
   '2026-12-18-guides',
   '2026-12-18-transit',

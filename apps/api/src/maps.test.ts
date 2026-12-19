@@ -8,14 +8,14 @@ import { createApp } from './bootstrap.js';
 /** A temp packs folder with a small stand-in basemap, so tests do not need the real 49 MB pack. */
 function tempPacks(): string {
   const dir = mkdtempSync(join(tmpdir(), 'sr-packs-'));
-  mkdirSync(join(dir, 'in-dl-ncr', '2026.12.0'), { recursive: true });
+  mkdirSync(join(dir, 'in-dl-ncr', '2026.12.1'), { recursive: true });
   const fake = Buffer.alloc(4096, 0);
   fake.write('PMTiles', 0, 'ascii');
-  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.0', 'basemap.pmtiles'), fake);
+  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.1', 'basemap.pmtiles'), fake);
   // Files that must never leave the server (operator data, manifests).
-  mkdirSync(join(dir, 'in-dl-ncr', '2026.12.0', 'gtfs'), { recursive: true });
-  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.0', 'gtfs', 'dmrc.zip'), 'zip');
-  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.0', 'manifest.yaml'), 'id: x');
+  mkdirSync(join(dir, 'in-dl-ncr', '2026.12.1', 'gtfs'), { recursive: true });
+  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.1', 'gtfs', 'dmrc.zip'), 'zip');
+  writeFileSync(join(dir, 'in-dl-ncr', '2026.12.1', 'manifest.yaml'), 'id: x');
   return dir;
 }
 
@@ -72,14 +72,14 @@ describe('map sessions', () => {
     expect(body.profile).toBe('O');
     expect(body.alternate).toBe(false);
     expect(body.skipped).toEqual([{ profile: 'G', reason: 'not-configured' }]);
-    expect(body.config?.basemapUrl).toMatch(/\/packs\/in-dl-ncr\/2026\.12\.0\/basemap\.pmtiles$/);
+    expect(body.config?.basemapUrl).toMatch(/\/packs\/in-dl-ncr\/2026\.12\.1\/basemap\.pmtiles$/);
   });
 
   it('serves the pack with range requests', async () => {
     const a = await start();
     const res = await a.inject({
       method: 'GET',
-      url: '/packs/in-dl-ncr/2026.12.0/basemap.pmtiles',
+      url: '/packs/in-dl-ncr/2026.12.1/basemap.pmtiles',
       headers: { range: 'bytes=0-6' },
     });
     expect(res.statusCode).toBe(206);
@@ -90,8 +90,8 @@ describe('map sessions', () => {
   it('serves only map files from packs, never operator data or manifests', async () => {
     const a = await start();
     for (const url of [
-      '/packs/in-dl-ncr/2026.12.0/gtfs/dmrc.zip',
-      '/packs/in-dl-ncr/2026.12.0/manifest.yaml',
+      '/packs/in-dl-ncr/2026.12.1/gtfs/dmrc.zip',
+      '/packs/in-dl-ncr/2026.12.1/manifest.yaml',
     ])
       expect((await a.inject({ method: 'GET', url })).statusCode, url).toBe(404);
   });

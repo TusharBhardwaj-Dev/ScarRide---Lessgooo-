@@ -17,7 +17,13 @@ defaults:
 regions:
   # Official operator timetables (docs/plan-phase4.md). Without a built pack these show
   # "timetables not available", never made-up data.
-  in-dl-ncr: { transitRouting: live }
+  # Around Delhi, only the cities where a timetable in use has stops (transit.yaml, "cities").
+  in-dl-delhi: { transitRouting: live }
+  in-hr-bahadurgarh: { transitRouting: live }
+  in-hr-gurugram: { transitRouting: live }
+  in-hr-sonipat: { transitRouting: live }
+  in-up-ghaziabad: { transitRouting: live }
+  in-up-noida: { transitRouting: live }
   in-tg-hyderabad: { transitRouting: live }
 mapProfiles:
   G: true

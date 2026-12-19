@@ -93,6 +93,11 @@ export function missingFrom(m: TransitManifest | undefined) {
   );
 }
 
+/** The feeds with stops in a city: all of them when the pack is for that city alone. */
+export function feedsFor(m: TransitManifest | undefined, regionId: string) {
+  return (m?.feeds ?? []).filter((f) => !f.cities || (f.cities[regionId] ?? 0) > 0);
+}
+
 /** Most options shown for one trip. */
 const LIMIT = 5;
 /** Asked of a live engine, because options that can no longer be reached in time are dropped. */
@@ -153,7 +158,10 @@ export class TransitService {
     const [w, so, e, n] = s.region.bbox;
     const box = [w - BBOX_MARGIN, so - BBOX_MARGIN, e + BBOX_MARGIN, n + BBOX_MARGIN] as const;
     if (!inBBox(req.from, box) || !inBBox(req.to, box))
-      throw new RoutingError('outside-region', `From and To must be inside ${s.region.name.en}`);
+      throw new RoutingError(
+        'outside-region',
+        `From and To must be in or near ${s.region.name.en}`,
+      );
 
     const { mode, coverage, manifest } = this.status(s.region.id);
     const empty = (c: TransitCoverage): TransitResult => ({

@@ -233,7 +233,7 @@
     "locationUnsupported": "This browser can't share your location.",
     "locationDenied": "Location permission was turned down. You can type a place instead.",
     "locationFailed": "Your location couldn't be found. Try again or type a place.",
-    "locationOutside": "You seem to be outside {region}. Pick the city you're in, or type a place.",
+    "locationOutside": "You seem to be too far from {region}. Pick the city you're in, or type a place.",
     "searching": "Searching…",
     "noPlaces": "No places found. Try another spelling or a nearby landmark.",
     "searchFailed": "Search isn't working right now.",
@@ -254,7 +254,7 @@
     "findRoutes": "Find routes",
     "finding": "Finding routes…",
     "errMissing": "Choose both From and To from the suggestions.",
-    "errOutside": "Every place must be inside {region}.",
+    "errOutside": "Every place must be in or near {region}.",
     "errNoRoute": "No road route was found between these places. Try a nearby point on a road.",
     "errDown": "Routing isn't available right now. Please try again in a few minutes.",
     "errNetwork": "Can't reach ScarRide. Check your connection.",
@@ -391,7 +391,9 @@
     "downloaded": "Downloaded {date}",
     "expired": "Expired on {date}: not used",
     "changesTitle": "What ScarRide changed in the {publisher} data",
-    "faresOutOfDate": "In the file, but they differ from the operator's own fares: shown as not available"
+    "faresOutOfDate": "In the file, but they differ from the operator's own fares: shown as not available",
+    "stopsHere": "{count, plural, one {# stop} other {# stops}} in or around {city}",
+    "onlyExpired": "Public transport: the only official timetable for this city has run out, so it isn't used. Road routes: available."
   },
   "trust": {
     "title": "Trust center",
@@ -410,7 +412,7 @@
     },
     "transit": {
       "title": "Public transport timetables",
-      "body": "Metro, bus and rapid-rail options use only timetables the operators publish themselves (GTFS files), checked with MobilityData's validator. A timetable whose own dates have ended is listed on Coverage but not used. Trips are worked out by two open-source planners running on our own server: OpenTripPlanner for Hyderabad and MOTIS for Delhi NCR. Times are labelled Scheduled: there are no live delays yet. Every result shows the timetable's date. Cities without an official timetable show road options only.",
+      "body": "Metro, bus and rapid-rail options use only timetables the operators publish themselves (GTFS files), checked with MobilityData's validator. A timetable whose own dates have ended is listed on Coverage but not used. Trips are worked out by two open-source planners running on our own server: OpenTripPlanner for Hyderabad and MOTIS for Delhi and nearby cities. Times are labelled Scheduled: there are no live delays yet. Every result shows the timetable's date. Cities without an official timetable show road options only.",
       "coverageLink": "See which cities are covered and how good each timetable is"
     },
     "fares": {
@@ -434,12 +436,13 @@
     },
     "changes": {
       "title": "Change log",
-      "2026-12-18-preview": "Play trip added: a preview that moves along a public transport trip on the map, part by part. It is marked as a preview and isn't a live position. It doesn't move by itself on devices that ask for less motion.",
+      "2026-12-19-cities": "Delhi, Gurugram, Faridabad, Noida, Greater Noida and Ghaziabad are now separate cities, each with its own timetable coverage. Meerut, Sonipat, Bahadurgarh, Hapur, Palwal and Bulandshahr were added. Trips can still cross from one of these cities to another.",
+      "2026-12-19-preview": "Play trip added: a preview that moves along a public transport trip on the map, part by part. It is marked as a preview and isn't a live position. It doesn't move by itself on devices that ask for less motion.",
       "2026-12-18-steps": "Step-by-step guide added for Hyderabad Metro trips, with a first-timer mode. Trips now end and start at a real station entrance where its position is certain. \"Leave at\" now allows time to buy a ticket and reach the platform, and walking times are labelled Estimated instead of Scheduled.",
       "2026-12-18-guides": "Station guides added for Hyderabad Metro: platforms by direction, and entrances with stairs, escalator or lift. Green Line trains after the operator's published last train are no longer offered.",
-      "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, Delhi NCR buses and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
+      "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, buses in and around Delhi and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
       "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
-      "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi NCR, Mumbai, Bengaluru and Chennai."
+      "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi and nearby cities, Mumbai, Bengaluru and Chennai."
     }
   },
   "metro": {

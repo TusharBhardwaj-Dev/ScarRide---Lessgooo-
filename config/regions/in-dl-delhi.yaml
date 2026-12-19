@@ -1,0 +1,10 @@
+id: in-dl-delhi
+name: { en: 'Delhi', hi: 'दिल्ली' }
+state: { en: 'Delhi', hi: 'दिल्ली' }
+center: [77.209, 28.6139]
+zoom: 11
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['4:Delhi'] }
+maps:
+  order: [G, O]

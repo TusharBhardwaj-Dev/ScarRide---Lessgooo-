@@ -21,9 +21,10 @@ export const getRegions = cache(() => {
   const { regions, defaultId } = loadRegions();
   return {
     defaultId,
-    regions: regions.map(({ id, name, center, bbox }) => ({
+    regions: regions.map(({ id, name, state, center, bbox }) => ({
       id,
       name,
+      state,
       center,
       bbox: [bbox[0], bbox[1], bbox[2], bbox[3]] as [number, number, number, number],
     })),
@@ -75,6 +76,8 @@ export interface CoverageFeed {
   serviceTo: string | null;
   routes: number;
   stops: number;
+  /** Stops in this city, when the timetable covers several. */
+  stopsHere?: number;
   fares: 'in feed' | 'not in feed' | 'out of date' | 'operator table';
   quality: 'good' | 'fair' | 'poor';
   validator: { errors: number; warnings: number };
@@ -85,6 +88,7 @@ export interface CoverageFeed {
 export interface CoverageRegion {
   id: string;
   name: { en: string; hi: string };
+  state: { en: string; hi: string };
   mode: 'live' | 'demo' | 'off';
   coverage: 'timetables' | 'no-timetables';
   feeds: CoverageFeed[];

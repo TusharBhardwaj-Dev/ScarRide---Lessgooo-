@@ -39,9 +39,9 @@ const OFFROAD: LngLat = [77.2, 28.6];
 const table = (fee: number | null): Map<string, TollTable> =>
   new Map([
     [
-      'in-dl-ncr',
+      'in-dl-delhi',
       {
-        region: 'in-dl-ncr',
+        region: 'in-dl-delhi',
         plazas: [
           {
             id: 'test-plaza',
@@ -131,12 +131,12 @@ function setup(
   } = {},
 ) {
   const packsDir = mkdtempSync(join(tmpdir(), 'sr-packs-'));
-  mkdirSync(join(packsDir, 'in-dl-ncr', '2026.12.0'), { recursive: true });
-  writeFileSync(join(packsDir, 'in-dl-ncr', '2026.12.0', 'basemap.pmtiles'), 'PMTiles');
+  mkdirSync(join(packsDir, 'in-dl-ncr', '2026.12.1'), { recursive: true });
+  writeFileSync(join(packsDir, 'in-dl-ncr', '2026.12.1', 'basemap.pmtiles'), 'PMTiles');
   const b = budgets(opts.googleRoutes);
   const maps = new MapPlatformService({
     regions,
-    defaultRegionId: 'in-dl-ncr',
+    defaultRegionId: 'in-dl-delhi',
     flags,
     budgets: b,
     packsDir,
@@ -157,7 +157,7 @@ function setup(
     routers: { O: router, G: fakeRouter('G', [route('g', 30, false)], []) },
     places: {},
   });
-  const sid = maps.openSession('in-dl-ncr', [], false, '1.1.1.1')?.sessionId ?? '';
+  const sid = maps.openSession('in-dl-delhi', [], false, '1.1.1.1')?.sessionId ?? '';
   return { service, maps, sid, router };
 }
 
@@ -175,7 +175,7 @@ describe('toll service', () => {
   it('charges a plaza the route passes, with the cited official fee', () => {
     const r = new TollService(table(85)).apply(
       route('r', 40, true),
-      'in-dl-ncr',
+      'in-dl-delhi',
       'car',
       'en',
       asOf,
@@ -187,7 +187,7 @@ describe('toll service', () => {
   it('never guesses: an unknown fee makes the total unavailable', () => {
     const r = new TollService(table(null)).apply(
       route('r', 40, true),
-      'in-dl-ncr',
+      'in-dl-delhi',
       'car',
       'en',
       asOf,
@@ -197,7 +197,7 @@ describe('toll service', () => {
   it('a toll road with no plaza in our table is "fee not available", not free', () => {
     const r = new TollService(new Map()).apply(
       route('r', 40, true),
-      'in-dl-ncr',
+      'in-dl-delhi',
       'car',
       'en',
       asOf,
@@ -211,7 +211,7 @@ describe('toll service', () => {
   it('ignores a plaza near a route that uses no toll road', () => {
     const r = new TollService(table(85)).apply(
       route('r', 40, false),
-      'in-dl-ncr',
+      'in-dl-delhi',
       'car',
       'en',
       asOf,
@@ -222,7 +222,7 @@ describe('toll service', () => {
   it('uses the two-wheeler fee for two-wheelers', () => {
     const r = new TollService(table(85)).apply(
       route('r', 40, true),
-      'in-dl-ncr',
+      'in-dl-delhi',
       'two-wheeler',
       'en',
       asOf,
@@ -318,7 +318,7 @@ describe('routing service', () => {
 
   it('a Google map with no routes budget is told to switch maps, never given open-map routes', async () => {
     const { service, maps } = setup({ google: true, googleRoutes: 0 });
-    const g = maps.openSession('in-dl-ncr', [], false, '1.1.1.1');
+    const g = maps.openSession('in-dl-delhi', [], false, '1.1.1.1');
     expect(g?.profile).toBe('G');
     await expect(service.routes(g?.sessionId ?? '', req())).rejects.toMatchObject({
       code: 'profile-unavailable',
@@ -327,7 +327,7 @@ describe('routing service', () => {
 
   it('Google routes are used on a Google map when the budget allows', async () => {
     const { service, maps } = setup({ google: true, googleRoutes: 10 });
-    const g = maps.openSession('in-dl-ncr', [], false, '1.1.1.1');
+    const g = maps.openSession('in-dl-delhi', [], false, '1.1.1.1');
     const res = await service.routes(g?.sessionId ?? '', req());
     expect(res).toMatchObject({ profile: 'G', trafficAware: true });
     expect(maps.snapshot().budgets.find((x) => x.metric === 'routes')?.used).toBe(1);

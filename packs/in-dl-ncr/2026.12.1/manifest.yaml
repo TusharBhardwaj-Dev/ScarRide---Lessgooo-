@@ -1,0 +1,21 @@
+id: in-dl-ncr
+name: { en: 'Delhi and nearby cities', hi: 'दिल्ली और आसपास के शहर' }
+version: 2026.12.1
+kind: real
+bbox: [76.80, 28.05, 77.90, 29.10]
+timezone: Asia/Kolkata
+sources:
+  - id: protomaps-basemap
+    publisher: 'Protomaps basemap build of OpenStreetMap and Natural Earth'
+    url: https://build.protomaps.com/20261216.pmtiles
+    licence: 'ODbL 1.0 (OpenStreetMap data); Natural Earth is public domain'
+    licenceCheckedOn: 2026-12-17
+    checkedBy: tech lead (pending legal review)
+    fetchedOn: 2026-12-19
+    osmReplicationTime: 2026-12-16T04:00:00Z
+    basemapVersion: 4.15.2
+    attribution: '© OpenStreetMap contributors'
+    covers: [basemap]
+files:
+  basemap.pmtiles:
+    { bytes: 56581530, extractedWith: 'pmtiles 1.31.2 extract --bbox=76.80,28.05,77.90,29.10' }

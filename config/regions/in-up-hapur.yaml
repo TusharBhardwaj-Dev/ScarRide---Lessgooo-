@@ -1,0 +1,10 @@
+id: in-up-hapur
+name: { en: 'Hapur', hi: 'हापुड़' }
+state: { en: 'Uttar Pradesh', hi: 'उत्तर प्रदेश' }
+center: [77.7755, 28.73]
+zoom: 13
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { km: 6 }
+maps:
+  order: [G, O]

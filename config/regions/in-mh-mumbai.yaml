@@ -1,5 +1,6 @@
 id: in-mh-mumbai
 name: { en: 'Mumbai', hi: 'मुंबई' }
+state: { en: 'Maharashtra', hi: 'महाराष्ट्र' }
 center: [72.8777, 19.076]
 zoom: 11
 minZoom: 9

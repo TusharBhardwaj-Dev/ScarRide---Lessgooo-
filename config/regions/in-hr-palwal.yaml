@@ -1,0 +1,10 @@
+id: in-hr-palwal
+name: { en: 'Palwal', hi: 'पलवल' }
+state: { en: 'Haryana', hi: 'हरियाणा' }
+center: [77.326, 28.1406]
+zoom: 13
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['6:Palwal'] }
+maps:
+  order: [G, O]

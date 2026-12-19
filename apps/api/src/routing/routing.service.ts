@@ -138,7 +138,7 @@ export class RoutingService {
     if (!s) throw new RoutingError('session-expired', 'Unknown or expired map session');
     const box = this.padded(s.region);
     if (!req.stops.every((p) => inBBox(p, box))) {
-      throw new RoutingError('outside-region', `Every stop must be inside ${s.region.name.en}`);
+      throw new RoutingError('outside-region', `Every stop must be in or near ${s.region.name.en}`);
     }
     const router = this.deps.routers[s.profile];
     if (!router)

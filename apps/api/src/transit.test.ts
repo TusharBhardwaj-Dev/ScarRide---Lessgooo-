@@ -28,7 +28,7 @@ function must<T>(v: T | null | undefined, what = 'value'): T {
 const root = findRepoRoot();
 const { regions } = loadRegions(root);
 const flags = loadFlags(root);
-const delhi = must(regions.find((r) => r.id === 'in-dl-ncr'));
+const delhi = must(regions.find((r) => r.id === 'in-dl-delhi'));
 const hyd = must(regions.find((r) => r.id === 'in-tg-hyderabad'));
 
 const budgets: Budgets = {
@@ -79,12 +79,12 @@ const manifest: TransitManifest = {
 function setup(appMode: AppMode, opts: { live?: TransitProvider; f?: Flags } = {}) {
   const packsDir = mkdtempSync(join(tmpdir(), 'sr-packs-'));
   for (const r of regions) {
-    mkdirSync(join(packsDir, r.id, '2026.12.0'), { recursive: true });
-    writeFileSync(join(packsDir, r.id, '2026.12.0', 'basemap.pmtiles'), 'PMTiles');
+    mkdirSync(join(packsDir, r.area, r.pack.version), { recursive: true });
+    writeFileSync(join(packsDir, r.area, r.pack.version, 'basemap.pmtiles'), 'PMTiles');
   }
   const maps = new MapPlatformService({
     regions,
-    defaultRegionId: 'in-dl-ncr',
+    defaultRegionId: 'in-dl-delhi',
     flags: opts.f ?? flags,
     budgets,
     packsDir,
@@ -194,7 +194,7 @@ describe('demo transit network', () => {
 describe('transit service', () => {
   it('Live mode: a region without built timetables says so, never demo data', async () => {
     const { service, session } = setup('live');
-    const r = await service.plan(session('in-dl-ncr'), {
+    const r = await service.plan(session('in-dl-delhi'), {
       from: W,
       to: E,
       time: { type: 'now' },
@@ -218,7 +218,7 @@ describe('transit service', () => {
 
   it('Demo mode: the labelled demo network fills in where timetables are missing', async () => {
     const { service, session } = setup('demo');
-    const r = await service.plan(session('in-dl-ncr'), {
+    const r = await service.plan(session('in-dl-delhi'), {
       from: W,
       to: E,
       time: { type: 'now' },
@@ -261,7 +261,7 @@ describe('transit service', () => {
   it('refuses points outside the region', async () => {
     const { service, session } = setup('demo');
     await expect(
-      service.plan(session('in-dl-ncr'), {
+      service.plan(session('in-dl-delhi'), {
         from: W,
         to: [72.8, 19.0],
         time: { type: 'now' },

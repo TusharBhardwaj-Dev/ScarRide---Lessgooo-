@@ -1,0 +1,160 @@
+region: in-dl-ncr
+version: 2026.12.1
+builtOn: 2026-12-19
+engine: ghcr.io/motis-project/motis:2.11.4
+feeds:
+  - id: dmrc
+    mode: metro
+    publisher: Delhi Metro Rail Corporation (DMRC), via Delhi Transport Stack
+    url: https://delhi.transportstack.in/data-services/datadetails/2
+    licence: Delhi Transport Stack licence 1.0 (free; derivatives allowed; data not
+      redistributed on its own)
+    licenceCheckedOn: 2026-12-18
+    attribution: 'Delhi Metro data: Delhi Transport Stack (delhi.transportstack.in),
+      from DMRC. Changed by ScarRide: see Coverage.'
+    file: dmrc_static_gtfs_v1.zip
+    fetchedOn: 2026-12-18
+    sha256: bd184a7e13907a223032b3b7886babe52ac16b6149f8404f508712b87492fc1b
+    bytes: 1134673
+    agencies:
+      - Delhi Metro Rail Corporation
+    routes: 36
+    stops: 262
+    cities:
+      in-dl-delhi: 187
+      in-hr-bahadurgarh: 3
+      in-hr-faridabad: 11
+      in-hr-gurugram: 16
+      in-hr-palwal: 0
+      in-hr-sonipat: 0
+      in-up-bulandshahr: 0
+      in-up-ghaziabad: 11
+      in-up-greater-noida: 6
+      in-up-hapur: 0
+      in-up-meerut: 0
+      in-up-noida: 28
+    serviceFrom: 2019-01-01
+    serviceTo: 2025-12-31
+    feedDate: 2024-12-02
+    fares: not in feed
+    validator:
+      errors: 558
+      warnings: 6586
+      codes:
+        - decreasing_or_equal_stop_time_distance
+    quality: poor
+    status: expired
+    changes:
+      - Removed 5 files that are not GTFS (macOS system files).
+      - 'Line names tidied ("PINK_Shiv Vihar to Majlis Park" → "Pink Line: Shiv
+        Vihar to Majlis Park") and line colours added from the colour named in
+        each line (36 of 36 routes).'
+    notes:
+      - The file has no fares.
+  - id: dtc
+    mode: bus
+    publisher: Delhi Transport Corporation and DIMTS (cluster buses), via Delhi
+      Transport Stack
+    url: https://delhi.transportstack.in/data-services/datadetails/1
+    licence: Delhi Transport Stack licence 1.0 (free; derivatives allowed; data not
+      redistributed on its own)
+    licenceCheckedOn: 2026-12-18
+    attribution: 'Delhi bus data: Delhi Transport Stack (delhi.transportstack.in),
+      from DTC / Transport Department, Delhi.'
+    file: delhi_buses_static_gtfs_v1.zip
+    fetchedOn: 2026-12-18
+    sha256: 8eb05d9c21e7a6b42d7b49de45cb095b70ddee5b8f7716859330c9784c322f05
+    bytes: 30058932
+    agencies:
+      - Delhi Transport Corporation
+      - Delhi Integrated Multi-Modal Transit System Ltd.
+    routes: 2574
+    stops: 6862
+    cities:
+      in-dl-delhi: 6433
+      in-hr-bahadurgarh: 7
+      in-hr-faridabad: 0
+      in-hr-gurugram: 83
+      in-hr-palwal: 0
+      in-hr-sonipat: 28
+      in-up-bulandshahr: 0
+      in-up-ghaziabad: 38
+      in-up-greater-noida: 0
+      in-up-hapur: 0
+      in-up-meerut: 0
+      in-up-noida: 186
+    serviceFrom: 2025-01-01
+    serviceTo: 2040-01-01
+    feedDate: 2026-11-13
+    fares: not in feed
+    validator:
+      errors: 0
+      warnings: 114231
+      codes: []
+    quality: fair
+    status: in use
+    changes:
+      - Removed 8 files that are not GTFS (macOS system files).
+    notes:
+      - The dataset page says it includes fares, but the downloaded file has no
+        fare files, so bus fares are shown as not available.
+  - id: ncrtc
+    mode: rail
+    publisher: National Capital Region Transport Corporation (NCRTC), via Delhi
+      Transport Stack
+    url: https://delhi.transportstack.in/data-services/datadetails/5
+    licence: Delhi Transport Stack licence 1.0 (free; derivatives allowed; data not
+      redistributed on its own)
+    licenceCheckedOn: 2026-12-18
+    attribution: 'Namo Bharat data: Delhi Transport Stack (delhi.transportstack.in),
+      from NCRTC; line shapes © OpenStreetMap contributors. Changed by ScarRide:
+      see Coverage.'
+    file: ncrtc_static_gtfs_v1.zip
+    fetchedOn: 2026-12-18
+    sha256: b5947d408ea8aadaadd3fa264f24c6973b361505f24c50988db219f705f2543d
+    bytes: 19614
+    agencies:
+      - National Capital Region Transport Corporation (NCRTC)
+    routes: 2
+    stops: 16
+    cities:
+      in-dl-delhi: 0
+      in-hr-bahadurgarh: 0
+      in-hr-faridabad: 0
+      in-hr-gurugram: 0
+      in-hr-palwal: 0
+      in-hr-sonipat: 0
+      in-up-bulandshahr: 0
+      in-up-ghaziabad: 7
+      in-up-greater-noida: 0
+      in-up-hapur: 0
+      in-up-meerut: 0
+      in-up-noida: 0
+    serviceFrom: 2024-01-01
+    serviceTo: 2029-01-01
+    feedDate: 2024-12-02
+    fares: operator table
+    validator:
+      errors: 0
+      warnings: 154
+      codes: []
+    quality: fair
+    status: in use
+    changes:
+      - Removed 9 files that are not GTFS (macOS system files).
+      - Moved the GTFS files out of the folder ncrtc_w_shapes_v1.
+      - Filled in the missing empty columns in attributions.txt so every row
+        matches its header.
+      - 'Route type changed from 3 (bus) to 2 (rail) for 2 routes: the service
+        is a train.'
+    notes:
+      - The file has trains for only 7 of its 16 stations (Sahibabad to
+        Modinagar North). The operator lists 23 stations, Sarai Kale Khan to
+        Modipuram (namobharat.ncrtc.in, checked 2026-12-18), so other Namo
+        Bharat stations are not offered.
+      - The file has no fares. Fares shown are for Standard class, from the
+        operator's fare calculator.
+      - The timetable is from December 2024. Its rides take up to 5.5 minutes
+        longer than the operator's own calculator shows today (12 of 21 station
+        pairs differ by more than 2 minutes), so departure times may have
+        changed too.

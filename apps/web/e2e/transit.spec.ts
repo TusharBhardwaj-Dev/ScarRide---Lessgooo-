@@ -114,7 +114,13 @@ test.describe('coverage and trust (R19)', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Coverage' })).toBeVisible();
     const list = page.getByTestId('coverage-list');
     for (const id of [
-      'in-dl-ncr',
+      'in-dl-delhi',
+      'in-hr-faridabad',
+      'in-hr-gurugram',
+      'in-up-ghaziabad',
+      'in-up-greater-noida',
+      'in-up-meerut',
+      'in-up-noida',
       'in-ka-bengaluru',
       'in-mh-mumbai',
       'in-tg-hyderabad',
@@ -128,7 +134,7 @@ test.describe('coverage and trust (R19)', () => {
     );
     if (appMode === 'live') {
       // Delhi Metro's timetable has ended: listed as not used, and buses are in use.
-      const delhi = list.locator('[data-region="in-dl-ncr"]');
+      const delhi = list.locator('[data-region="in-dl-delhi"]');
       await expect(delhi.locator('[data-status="expired"]')).toHaveCount(1);
       await expect(delhi.getByTestId('feed-notes').first()).toBeVisible();
     }

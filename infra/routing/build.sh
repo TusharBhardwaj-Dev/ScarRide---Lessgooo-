@@ -14,7 +14,7 @@ INFRA="$(cygpath -m "$ROOT/infra/routing" 2>/dev/null || echo "$ROOT/infra/routi
 CITIES="in-dl-ncr in-mh-mumbai in-ka-bengaluru in-tn-chennai in-tg-hyderabad"
 
 echo "== 1-2. osmium: city extracts and toll booths"
-mkdir -p "$DATA/osm/cities" "$DATA/tolls"
+mkdir -p "$DATA/osm/cities" "$DATA/osm/admin" "$DATA/tolls"
 # Reading the 1.7 GB file through Docker Desktop's Windows file share fails ("Read failed:
 # Cannot allocate memory"), so osmium works on a copy in a Docker volume (scarride-osm).
 MSYS_NO_PATHCONV=1 docker run --rm -v "$MOUNT:/data" -v scarride-osm:/work -v "$INFRA:/infra:ro" ubuntu:24.04 bash -c '
@@ -33,6 +33,9 @@ MSYS_NO_PATHCONV=1 docker run --rm -v "$MOUNT:/data" -v scarride-osm:/work -v "$
     cp /work/cities/$c.osm.pbf /data/osm/cities/
     osmium tags-filter --overwrite /work/cities/$c.osm.pbf n/barrier=toll_booth -o /tmp/$c-tolls.osm.pbf
     osmium export --overwrite /tmp/$c-tolls.osm.pbf -f geojson -o /data/tolls/$c-booths.geojson
+    # City and district boundaries, to count stops per city (infra/transit/cities.mjs).
+    osmium tags-filter --overwrite /work/cities/$c.osm.pbf r/boundary=administrative -o /tmp/$c-admin.osm.pbf
+    osmium export --overwrite /tmp/$c-admin.osm.pbf --geometry-types=polygon -f geojson -o /data/osm/admin/$c.geojson
   done
   osmium merge --overwrite /work/cities/*.osm.pbf -o /work/cities-merged.osm.pbf
   cp /work/cities-merged.osm.pbf /data/osm/

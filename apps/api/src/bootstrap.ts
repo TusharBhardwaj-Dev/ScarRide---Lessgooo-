@@ -30,12 +30,12 @@ import { DemoTransitProvider } from './transit/demo-transit.js';
 import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
 import { StationBook } from './transit/stations.js';
-import { sourcesFrom, TransitService } from './transit/transit.service.js';
+import { feedsFor, sourcesFrom, TransitService } from './transit/transit.service.js';
 
 /** File types the map needs from a pack. Everything else under packs/ is never served. */
 export const PACK_FILE = /\.(pmtiles|pbf|json|png)$/i;
 
-/** Engine addresses per region, e.g. OTP_URLS="in-tg-hyderabad=http://localhost:8081". */
+/** Engine addresses per area (packs/<area>), e.g. OTP_URLS="in-tg-hyderabad=http://localhost:8081". */
 export function parseEngineUrls(raw: string | undefined): Map<string, string> {
   const out = new Map<string, string>();
   for (const part of (raw ?? '').split(',')) {
@@ -99,25 +99,32 @@ export async function createApp(
       ([id, url]) => ({ id, url, Engine: MotisTransitProvider }) as const,
     ),
   ];
-  for (const { id, url, Engine } of engines) {
-    if (live.has(id)) throw new Error(`${id} is in both OTP_URLS and MOTIS_URLS: keep one engine`);
-    const m = manifests.get(id);
-    if (!m?.feeds.some((f) => f.status === 'in use')) continue;
-    live.set(
-      id,
-      new Engine({
-        url,
-        sources: sourcesFrom(m),
-        faresInFeed: Object.fromEntries(m.feeds.map((f) => [f.id, f.fares === 'in feed'])),
-        fareGaps: Object.fromEntries(
-          m.feeds
-            .filter((f) => f.fares === 'out of date')
-            .map((f) => [f.id, "The operator file's fares are out of date"]),
-        ),
-        fareTables: fareTables.get(id) ?? [],
-        ...(books.has(id) ? { stations: books.get(id) } : {}),
-      }),
+  const seen = new Set<string>();
+  for (const { id: area, url, Engine } of engines) {
+    if (seen.has(area))
+      throw new Error(`${area} is in both OTP_URLS and MOTIS_URLS: keep one engine`);
+    seen.add(area);
+    // Neighbouring cities share the area's engine. A city no timetable in use reaches has none.
+    const cities = regions.filter(
+      (r) =>
+        r.area === area && feedsFor(manifests.get(r.id), r.id).some((f) => f.status === 'in use'),
     );
+    const id = cities[0]?.id;
+    const m = id && manifests.get(id);
+    if (!m) continue;
+    const engine = new Engine({
+      url,
+      sources: sourcesFrom(m),
+      faresInFeed: Object.fromEntries(m.feeds.map((f) => [f.id, f.fares === 'in feed'])),
+      fareGaps: Object.fromEntries(
+        m.feeds
+          .filter((f) => f.fares === 'out of date')
+          .map((f) => [f.id, "The operator file's fares are out of date"]),
+      ),
+      fareTables: fareTables.get(id) ?? [],
+      ...(books.has(id) ? { stations: books.get(id) } : {}),
+    });
+    for (const c of cities) live.set(c.id, engine);
   }
   const transit = new TransitService({
     maps,

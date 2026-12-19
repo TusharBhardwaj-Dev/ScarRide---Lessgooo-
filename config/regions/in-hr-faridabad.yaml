@@ -1,0 +1,10 @@
+id: in-hr-faridabad
+name: { en: 'Faridabad', hi: 'फ़रीदाबाद' }
+state: { en: 'Haryana', hi: 'हरियाणा' }
+center: [77.3106, 28.4031]
+zoom: 12
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['5:Faridabad'] }
+maps:
+  order: [G, O]

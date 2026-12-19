@@ -27,11 +27,13 @@ import {
   readdirSync,
   rmSync,
   writeFileSync,
+  statSync,
 } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unzipSync, zipSync, strFromU8 } from 'fflate';
+import { countStops, loadCityFinder } from './cities.mjs';
 import { buildFareTable } from './fares.mjs';
 import { buildLines, buildStationGuides, guideFacts } from './stations.mjs';
 
@@ -383,6 +385,19 @@ function buildMotis(region, feeds, osm) {
   return volume;
 }
 
+/** Stop ids used by any trip. Reads one column, because bus files have millions of rows. */
+function servedStops(data) {
+  const lines = strFromU8(data).split(/\r?\n/);
+  const col = (lines[0] ?? '')
+    .replace(/^\uFEFF/, '')
+    .split(',')
+    .indexOf('stop_id');
+  if (col < 0) throw new Error('stop_times.txt has no stop_id column');
+  return new Set(
+    lines.slice(1).flatMap((l) => (l ? [l.split(',')[col]?.replaceAll('"', '')] : [])),
+  );
+}
+
 function main() {
   const arg = process.argv[2];
   if (!arg) {
@@ -411,7 +426,15 @@ function main() {
   const config = parse(readFileSync(join(root, 'infra/transit/feeds.yaml'), 'utf8'));
   const region = config.regions[arg];
   if (!region) throw new Error(`No feeds configured for ${arg}`);
-  const regionCfg = parse(readFileSync(join(root, 'config/regions', `${arg}.yaml`), 'utf8'));
+  // Neighbouring cities share an area file; a city on its own keeps these settings itself.
+  const areaFile = join(root, 'config/areas', `${arg}.yaml`);
+  const regionCfg = parse(
+    readFileSync(
+      existsSync(areaFile) ? areaFile : join(root, 'config/regions', `${arg}.yaml`),
+      'utf8',
+    ),
+  );
+  const finder = loadCityFinder(root, arg, parse);
   const packDir = join(root, 'packs', arg, regionCfg.pack.version);
   const downloads = join(root, region.downloads);
   const zips = existsSync(downloads) ? readdirSync(downloads).filter((n) => /\.zip$/i.test(n)) : [];
@@ -440,8 +463,19 @@ function main() {
     const described = { ...d, feedDate: ymd(feed.feedDate) };
     const expired = !!d.serviceTo && d.serviceTo < today;
     const status = expired && !feed.useExpired ? 'expired' : 'in use';
+    const files = finder ? unzipSync(new Uint8Array(zip)) : {};
     feeds.push({
       ...feed,
+      ...(finder
+        ? {
+            cities: countStops(
+              finder,
+              csv(strFromU8(files['stops.txt'])),
+              servedStops(files['stop_times.txt']),
+            ),
+          }
+        : {}),
+      fetchedOn: statSync(src).mtime.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }),
       path: dest,
       sha256: sha256(buf),
       bytes: buf.length,
@@ -472,12 +506,13 @@ function main() {
       licenceCheckedOn: f.licenceCheckedOn,
       attribution: f.attribution,
       file: f.file,
-      fetchedOn: today,
+      fetchedOn: f.fetchedOn,
       sha256: f.sha256,
       bytes: f.bytes,
       agencies: f.described.agencies,
       routes: f.described.routes,
       stops: f.described.stops,
+      ...(f.cities ? { cities: f.cities } : {}),
       serviceFrom: f.described.serviceFrom,
       serviceTo: f.described.serviceTo,
       feedDate: f.described.feedDate,

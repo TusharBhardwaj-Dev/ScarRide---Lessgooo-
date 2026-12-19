@@ -10,6 +10,19 @@ const BBox = z
 export const RegionSchema = z.object({
   id: z.string().regex(/^in-[a-z]{2}-[a-z0-9-]+$/),
   name: z.object({ en: z.string(), hi: z.string() }),
+  /** State or union territory; the city list is grouped by it. */
+  state: z.object({ en: z.string().min(1), hi: z.string().min(1) }),
+  /** Folder of the map and timetable files (packs/<area>). Neighbouring cities share one. */
+  area: z.string(),
+  /** Where the city's stops are counted, for an area with several cities. */
+  within: z
+    .union([
+      /** OpenStreetMap boundaries as "admin level:name". */
+      z.strictObject({ admin: z.array(z.string()).min(1), except: z.array(z.string()).optional() }),
+      /** Distance from the centre, where the map has no boundary. */
+      z.strictObject({ km: z.number().positive() }),
+    ])
+    .optional(),
   center: LngLat,
   zoom: z.number().min(0).max(22),
   /** Keeps the open map inside the pack so it never shows areas or borders the pack does not cover. */
@@ -21,6 +34,16 @@ export const RegionSchema = z.object({
   pack: z.object({ version: z.string(), basemap: z.string() }),
 });
 export type Region = z.infer<typeof RegionSchema>;
+
+/** Files shared by neighbouring cities, so that trips can cross from one to the next. */
+export const AreaSchema = RegionSchema.pick({ bbox: true, minZoom: true, pack: true }).extend({
+  id: z.string(),
+});
+/** A city file names its area, or has its own bbox and pack. */
+export const CityFileSchema = z.union([
+  RegionSchema.omit({ bbox: true, minZoom: true, pack: true }).strict(),
+  RegionSchema.omit({ area: true }).strict(),
+]);
 
 export const RegionIndexSchema = z.object({ default: z.string() });
 
@@ -105,6 +128,8 @@ export const TransitFeedSchema = z.object({
   status: z.enum(['in use', 'expired']).default('in use'),
   /** What ScarRide changed in the feed (licence integrity clause), shown on /coverage. */
   changes: z.array(z.string()).default([]),
+  /** Stops with service per city, for an area with several cities. */
+  cities: z.record(z.string(), z.number().int().min(0)).optional(),
   /** Known gaps in the operator's data, in plain words, shown on /coverage. */
   notes: z.array(z.string()).default([]),
 });

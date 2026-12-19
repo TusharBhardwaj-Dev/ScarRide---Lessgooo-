@@ -4,9 +4,14 @@ import type { MapSession, OpenConfig } from './types';
  * Offline region packs (R9, brief §3.3): the whole PMTiles base map is stored in
  * Cache Storage on request, then read locally, so the map works with no network.
  * Fonts and icons are cached by the service worker as they are used.
+ * Cities that share a map file (Delhi and its neighbours) share the saved copy too.
  */
 const CACHE = 'sr-packs-v1';
-const metaKey = (regionId: string) => `/__sr-offline/${regionId}.json`;
+type Saved = MapSession & { savedAt: string };
+const urlOf = (s: MapSession) => (s.config as OpenConfig).basemapUrl;
+/** ".../packs/in-dl-ncr/2026.12.1/basemap.pmtiles" -> one saved copy for "in-dl-ncr". */
+const metaKey = (basemapUrl: string) =>
+  `/__sr-offline/${/\/packs\/([^/]+)\//.exec(basemapUrl)?.[1] ?? 'map'}.json`;
 
 export function offlineSupported(): boolean {
   return typeof window !== 'undefined' && 'caches' in window;
@@ -27,34 +32,37 @@ export async function savePack(session: MapSession): Promise<void> {
   const cache = await caches.open(CACHE);
   const res = await fetch(config.basemapUrl);
   if (!res.ok) throw new Error(`download failed: ${res.status}`);
+  await removePack(config.basemapUrl);
   await cache.put(config.basemapUrl, res);
   const meta = { ...session, sessionId: null, alternate: false, savedAt: new Date().toISOString() };
   await cache.put(
-    metaKey(session.region.id),
+    metaKey(config.basemapUrl),
     new Response(JSON.stringify(meta), { headers: { 'Content-Type': 'application/json' } }),
   );
 }
 
-export async function removePack(regionId: string): Promise<void> {
+/** Takes the saved copy off the device, older versions of the same map included. */
+export async function removePack(basemapUrl: string): Promise<void> {
   const cache = await caches.open(CACHE);
-  const meta = await savedSession(regionId);
-  if (meta?.config) await cache.delete((meta.config as OpenConfig).basemapUrl);
-  await cache.delete(metaKey(regionId));
+  const meta = await cache.match(metaKey(basemapUrl));
+  if (meta) await cache.delete(urlOf((await meta.json()) as Saved));
+  await cache.delete(basemapUrl);
+  await cache.delete(metaKey(basemapUrl));
 }
 
-export async function savedSession(
-  regionId?: string,
-): Promise<(MapSession & { savedAt: string }) | null> {
+/** The saved session for a map file (an older version does not count), or any saved one. */
+export async function savedSession(basemapUrl?: string): Promise<Saved | null> {
   if (!offlineSupported()) return null;
   const cache = await caches.open(CACHE);
-  if (regionId) {
-    const res = await cache.match(metaKey(regionId));
-    return res ? ((await res.json()) as MapSession & { savedAt: string }) : null;
+  if (basemapUrl) {
+    const res = await cache.match(metaKey(basemapUrl));
+    const saved = res ? ((await res.json()) as Saved) : null;
+    return saved && urlOf(saved) === basemapUrl ? saved : null;
   }
   for (const req of await cache.keys()) {
     if (new URL(req.url).pathname.startsWith('/__sr-offline/')) {
       const res = await cache.match(req);
-      if (res) return (await res.json()) as MapSession & { savedAt: string };
+      if (res) return (await res.json()) as Saved;
     }
   }
   return null;

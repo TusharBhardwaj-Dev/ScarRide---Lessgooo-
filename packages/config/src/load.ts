@@ -8,7 +8,8 @@ import {
   BudgetsSchema,
   listRegionFiles,
   RegionIndexSchema,
-  RegionSchema,
+  AreaSchema,
+  CityFileSchema,
   type Budgets,
   type Region,
   TollTableSchema,
@@ -65,10 +66,20 @@ export function loadLimits(lang: ContentLang, root = findRepoRoot()): LimitsCont
   );
 }
 
+/** Every city, each its own entry. Cities of one area get the bbox and files they share. */
 export function loadRegions(root = findRepoRoot()): { defaultId: string; regions: Region[] } {
-  const regions = listRegionFiles(root).map((f) =>
-    readYaml(join(/* turbopackIgnore: true */ root, 'config', 'regions', f), RegionSchema),
-  );
+  const regions = listRegionFiles(root).map((f): Region => {
+    const city = readYaml(
+      join(/* turbopackIgnore: true */ root, 'config', 'regions', f),
+      CityFileSchema,
+    );
+    if (`${city.id}.yaml` !== f)
+      throw new Error(`config/regions/${f}: id must match the file name`);
+    if (!('area' in city)) return { ...city, area: city.id };
+    const file = join(/* turbopackIgnore: true */ root, 'config', 'areas', `${city.area}.yaml`);
+    const { bbox, minZoom, pack } = readYaml(file, AreaSchema);
+    return { ...city, bbox, minZoom, pack };
+  });
   const index = readYaml(
     join(/* turbopackIgnore: true */ root, 'config', 'regions', '_index.yaml'),
     RegionIndexSchema,
@@ -119,11 +130,11 @@ export function loadTransitManifests(
 ): Map<string, TransitManifest> {
   const out = new Map<string, TransitManifest>();
   for (const r of regions) {
-    const file = join(/* turbopackIgnore: true */ packsDir, r.id, r.pack.version, 'transit.yaml');
+    const file = join(/* turbopackIgnore: true */ packsDir, r.area, r.pack.version, 'transit.yaml');
     if (!existsSync(/* turbopackIgnore: true */ file)) continue;
     const m = readYaml(file, TransitManifestSchema);
-    if (m.region !== r.id || m.version !== r.pack.version)
-      throw new Error(`${file} is for ${m.region} ${m.version}, not ${r.id} ${r.pack.version}`);
+    if (m.region !== r.area || m.version !== r.pack.version)
+      throw new Error(`${file} is for ${m.region} ${m.version}, not ${r.area} ${r.pack.version}`);
     out.set(r.id, m);
   }
   return out;
@@ -136,11 +147,11 @@ export function loadFareTables(
 ): Map<string, FareTable[]> {
   const out = new Map<string, FareTable[]>();
   for (const r of regions) {
-    const file = join(/* turbopackIgnore: true */ packsDir, r.id, r.pack.version, 'fares.yaml');
+    const file = join(/* turbopackIgnore: true */ packsDir, r.area, r.pack.version, 'fares.yaml');
     if (!existsSync(/* turbopackIgnore: true */ file)) continue;
     const f = readYaml(file, PackFaresSchema);
-    if (f.region !== r.id || f.version !== r.pack.version)
-      throw new Error(`${file} is for ${f.region} ${f.version}, not ${r.id} ${r.pack.version}`);
+    if (f.region !== r.area || f.version !== r.pack.version)
+      throw new Error(`${file} is for ${f.region} ${f.version}, not ${r.area} ${r.pack.version}`);
     out.set(r.id, f.tables);
   }
   return out;
@@ -153,11 +164,16 @@ export function loadStationGuides(
 ): Map<string, PackStations> {
   const out = new Map<string, PackStations>();
   for (const r of regions) {
-    const file = join(/* turbopackIgnore: true */ packsDir, r.id, r.pack.version, 'stations.yaml');
+    const file = join(
+      /* turbopackIgnore: true */ packsDir,
+      r.area,
+      r.pack.version,
+      'stations.yaml',
+    );
     if (!existsSync(/* turbopackIgnore: true */ file)) continue;
     const g = readYaml(file, PackStationsSchema);
-    if (g.region !== r.id || g.version !== r.pack.version)
-      throw new Error(`${file} is for ${g.region} ${g.version}, not ${r.id} ${r.pack.version}`);
+    if (g.region !== r.area || g.version !== r.pack.version)
+      throw new Error(`${file} is for ${g.region} ${g.version}, not ${r.area} ${r.pack.version}`);
     out.set(r.id, g);
   }
   return out;
@@ -170,7 +186,7 @@ export function loadTicketRules(
 ): Map<string, TicketRules[]> {
   const out = new Map<string, TicketRules[]>();
   for (const r of regions) {
-    const dir = join(/* turbopackIgnore: true */ packsDir, r.id, 'tickets');
+    const dir = join(/* turbopackIgnore: true */ packsDir, r.area, 'tickets');
     if (!existsSync(/* turbopackIgnore: true */ dir)) continue;
     out.set(
       r.id,

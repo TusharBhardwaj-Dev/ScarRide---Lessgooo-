@@ -1,0 +1,10 @@
+id: in-up-meerut
+name: { en: 'Meerut', hi: 'मेरठ' }
+state: { en: 'Uttar Pradesh', hi: 'उत्तर प्रदेश' }
+center: [77.7062, 28.9963]
+zoom: 12
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['6:Meerut'] }
+maps:
+  order: [G, O]

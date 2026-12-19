@@ -34,7 +34,7 @@ test.describe('map', () => {
     await page.getByRole('button', { name: /View in Hindi/ }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
     await expect(map(page)).toHaveAttribute('data-map-state', 'ready', { timeout: 30_000 });
-    await expect(page.getByRole('region', { name: 'दिल्ली एनसीआर का नक्शा' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'दिल्ली का नक्शा' })).toBeVisible();
   });
 
   test('with Data Saver on, the map waits for a tap', async ({ page, appMode }) => {

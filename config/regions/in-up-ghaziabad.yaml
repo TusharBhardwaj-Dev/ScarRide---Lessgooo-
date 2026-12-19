@@ -1,0 +1,10 @@
+id: in-up-ghaziabad
+name: { en: 'Ghaziabad', hi: 'ग़ाज़ियाबाद' }
+state: { en: 'Uttar Pradesh', hi: 'उत्तर प्रदेश' }
+center: [77.412, 28.6712]
+zoom: 12
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['5:Ghaziabad'] }
+maps:
+  order: [G, O]

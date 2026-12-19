@@ -72,7 +72,8 @@ async function session() {
   const r = await fetch(`${api}/v1/map/session`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ region }),
+    // An area shared by several cities names the one to ask from.
+    body: JSON.stringify({ region: ref.city ?? region }),
   });
   if (!r.ok) throw new Error(`map session: ${r.status}`);
   return (await r.json()).sessionId;

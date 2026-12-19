@@ -1,5 +1,6 @@
 id: in-tg-hyderabad
 name: { en: 'Hyderabad', hi: 'हैदराबाद' }
+state: { en: 'Telangana', hi: 'तेलंगाना' }
 center: [78.4867, 17.385]
 zoom: 11
 minZoom: 9

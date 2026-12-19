@@ -16,7 +16,7 @@ const env = {
     process.env.WEB_ORIGINS ?? 'http://localhost:3000,http://localhost:3100,http://localhost:3101',
   ADMIN_TOKEN: process.env.ADMIN_TOKEN ?? 'local-admin-token',
   // Local public transport engines (docs/maps/region-packs.md), like Valhalla and Photon
-  // for roads. Live only: the Demo server shows the labelled demo network instead. A region
+  // for roads, named by their data folder (packs/<area>). Live only: the Demo server shows the labelled demo network instead. A region
   // uses its engine only if its timetable pack is built.
   ...(mode === 'live'
     ? {

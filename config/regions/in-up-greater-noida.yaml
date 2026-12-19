@@ -1,0 +1,10 @@
+id: in-up-greater-noida
+name: { en: 'Greater Noida', hi: 'ग्रेटर नोएडा' }
+state: { en: 'Uttar Pradesh', hi: 'उत्तर प्रदेश' }
+center: [77.5138, 28.4671]
+zoom: 12
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { admin: ['5:Gautam Buddha Nagar'], except: ['8:Noida'] }
+maps:
+  order: [G, O]

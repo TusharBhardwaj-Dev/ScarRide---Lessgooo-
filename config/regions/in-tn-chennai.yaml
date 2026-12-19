@@ -1,5 +1,6 @@
 id: in-tn-chennai
 name: { en: 'Chennai', hi: 'चेन्नई' }
+state: { en: 'Tamil Nadu', hi: 'तमिलनाडु' }
 center: [80.2707, 13.0827]
 zoom: 11
 minZoom: 9

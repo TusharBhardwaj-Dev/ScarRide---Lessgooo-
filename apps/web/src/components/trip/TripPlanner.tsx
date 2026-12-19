@@ -28,10 +28,13 @@ import { PlaceInput, type ChosenPlace } from './PlaceInput';
 import { CostTimeSlider, RouteResults } from './RouteResults';
 import { TransitResults } from './TransitResults';
 import { TripPreview } from './TripPreview';
+import { byState } from '@/lib/cities';
 
 export interface RegionOption {
   id: string;
   name: { en: string; hi: string };
+  /** State or union territory; the list is grouped by it. */
+  state: { en: string; hi: string };
   center: LngLat;
   bbox: [number, number, number, number];
 }
@@ -287,10 +290,14 @@ export function TripPlanner({
               className="mt-1 block h-11 w-full rounded-md border border-line bg-bg px-3"
               data-testid="region-select"
             >
-              {regions.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.name[lang]}
-                </option>
+              {byState(regions).map(([state, cities]) => (
+                <optgroup key={state} label={cities[0]?.state[lang] ?? state}>
+                  {cities.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name[lang]}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>

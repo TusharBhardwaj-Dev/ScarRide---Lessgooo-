@@ -111,6 +111,46 @@ describe('regions and budgets', () => {
       expect(r.center[1]).toBeLessThan(n);
     }
   });
+  it('every city stands on its own, and neighbours share only their files', async () => {
+    const { loadRegions } = await import('./load.js');
+    const { regions } = loadRegions(root);
+    const delhi = regions.filter((r) => r.area === 'in-dl-ncr');
+    expect(delhi.map((r) => r.name.en).sort()).toEqual([
+      'Bahadurgarh',
+      'Bulandshahr',
+      'Delhi',
+      'Faridabad',
+      'Ghaziabad',
+      'Greater Noida',
+      'Gurugram',
+      'Hapur',
+      'Meerut',
+      'Noida',
+      'Palwal',
+      'Sonipat',
+    ]);
+    // No entry stands for the whole region.
+    expect(regions.some((r) => /ncr/i.test(`${r.id} ${r.name.en}`))).toBe(false);
+    const code: Record<string, string> = { dl: 'Delhi', hr: 'Haryana', up: 'Uttar Pradesh' };
+    for (const r of delhi) {
+      expect(r.state.en).toBe(code[r.id.slice(3, 5)]);
+      expect(r.within).toBeDefined();
+      expect([r.bbox, r.pack]).toEqual([delhi[0]?.bbox, delhi[0]?.pack]);
+    }
+    expect(new Set(regions.map((r) => r.center.join())).size).toBe(regions.length);
+  });
+  it('a city is live for public transport only where a timetable in use has stops', async () => {
+    const { loadFlags, loadRegions, loadTransitManifests } = await import('./load.js');
+    const { regions } = loadRegions(root);
+    const manifests = loadTransitManifests(regions, join(root, 'packs'));
+    const flags = loadFlags(root);
+    for (const r of regions) {
+      const reached = !!manifests
+        .get(r.id)
+        ?.feeds.some((f) => f.status === 'in use' && (!f.cities || (f.cities[r.id] ?? 0) > 0));
+      expect([r.id, flags.regions[r.id]?.transitRouting === 'live']).toEqual([r.id, reached]);
+    }
+  });
   it('Google is not allowed until the owner sets a cap', async () => {
     const { loadBudgets } = await import('./load.js');
     expect(loadBudgets(root).caps.google?.dynamicMapLoads).toBe(0);

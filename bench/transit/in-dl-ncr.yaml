@@ -1,5 +1,7 @@
-# Phase 4 acceptance references for Delhi NCR (docs/plan-phase4.md §5).
+# Phase 4 acceptance references for Delhi and nearby cities (docs/plan-phase4.md §5).
 region: in-dl-ncr
+# The files cover several cities; trips are asked from this one.
+city: in-dl-delhi
 # The speed sample uses the bus feed's stops (the largest feed in use).
 feed: dtc
 checkedOn: 2026-12-18

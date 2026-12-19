@@ -13,7 +13,7 @@ import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { RoutingError, TRANSIT_MODES, type LngLat } from '@scarride/geo-core';
 import type { Region } from '@scarride/config';
-import { TransitService } from './transit.service.js';
+import { feedsFor, TransitService } from './transit.service.js';
 
 export const TRANSIT = Symbol('TRANSIT');
 export const REGIONS = Symbol('REGIONS');
@@ -106,9 +106,10 @@ export class TransitController {
         return {
           id: r.id,
           name: r.name,
+          state: r.state,
           mode: s.mode,
           coverage: s.coverage,
-          feeds: (s.manifest?.feeds ?? []).map((f) => ({
+          feeds: feedsFor(s.manifest, r.id).map((f) => ({
             id: f.id,
             mode: f.mode,
             publisher: f.publisher,
@@ -120,6 +121,8 @@ export class TransitController {
             serviceTo: f.serviceTo,
             routes: f.routes,
             stops: f.stops,
+            /** Stops in this city, when the timetable covers several. */
+            ...(f.cities ? { stopsHere: f.cities[r.id] ?? 0 } : {}),
             fares: f.fares,
             quality: f.quality,
             validator: { errors: f.validator.errors, warnings: f.validator.warnings },

@@ -1,0 +1,10 @@
+id: in-up-bulandshahr
+name: { en: 'Bulandshahr', hi: 'बुलंदशहर' }
+state: { en: 'Uttar Pradesh', hi: 'उत्तर प्रदेश' }
+center: [77.8543, 28.4057]
+zoom: 13
+area: in-dl-ncr
+# Where its stops are counted: OpenStreetMap boundaries (admin level:name), or km from the centre.
+within: { km: 6 }
+maps:
+  order: [G, O]

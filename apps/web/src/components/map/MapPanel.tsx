@@ -414,9 +414,9 @@ function OfflineControls({
 
   useEffect(() => {
     if (!offlineSupported()) return;
-    savedSession(session.region.id).then((s) => setSaved(s ? { savedAt: s.savedAt } : null));
+    savedSession(config.basemapUrl).then((s) => setSaved(s ? { savedAt: s.savedAt } : null));
     if (!offline) packSize(config.basemapUrl).then(setSize);
-  }, [session.region.id, config.basemapUrl, offline]);
+  }, [config.basemapUrl, offline]);
 
   if (!offlineSupported()) return null;
   const mb = size ? format.number(size / 1_000_000, { maximumFractionDigits: 0 }) : null;
@@ -440,7 +440,7 @@ function OfflineControls({
               disabled={busy !== null}
               onClick={async () => {
                 setBusy('removing');
-                await removePack(session.region.id);
+                await removePack(config.basemapUrl);
                 setSaved(null);
                 setBusy(null);
               }}
