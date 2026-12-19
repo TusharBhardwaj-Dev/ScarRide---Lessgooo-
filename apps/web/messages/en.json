@@ -127,7 +127,7 @@
   "privacy": {
     "title": "Privacy",
     "nowTitle": "What we collect today",
-    "now": "We keep no account or location data about you. Your theme and language choice, your last city and any trips you save stay in your browser, and you can remove saved trips at any time. To plan a trip, the places you choose are sent to our server to work out routes. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking.",
+    "now": "We keep no account or location data about you. Your theme and language choice, your last city, your travel choices (such as needing a lift) and any trips you save stay in your browser, and you can remove saved trips at any time. To plan a trip, the places you choose are sent to our server to work out routes. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking. If you use voice search, your browser turns your speech into text and may send the recording to its maker. We get only the text.",
     "laterTitle": "Your location",
     "later": "Your location is used only after you allow it, to fill in where you start. It is sent to our server once to find the name of the place, and isn't stored. You can see and delete what is saved on your phone at any time, as the Digital Personal Data Protection Act, 2023 requires.",
     "grievanceTitle": "Questions and grievances",
@@ -297,7 +297,10 @@
     "fastagNote": "Toll fees are for a car, one way, paid by FASTag. Paying without a valid FASTag costs more. Fees change; check signs at the plaza.",
     "stopsIgnored": "Stops on the way are used for road trips only.",
     "errTransitDown": "Public transport planning isn't available right now. Road options still work.",
-    "valueOfTimeHelpTransit": "“Best for you” is the lowest of fare plus your time at this rate. Options without a known fare are not ranked."
+    "valueOfTimeHelpTransit": "“Best for you” is the lowest of fare plus your time at this rate. Options without a known fare are not ranked.",
+    "needLift": "I need a lift",
+    "needLiftHelp": "Uses metro entrances with a lift, avoids steps that are on the map, and allows a slower walking pace.",
+    "noPlacesHindi": "No places found. This search knows names in English letters only, such as Begumpet."
   },
   "transit": {
     "resultsTitle": "{count, plural, one {# public transport option} other {# public transport options}}",
@@ -356,7 +359,8 @@
     "missingOperator": "Not included: {operator}. Its published timetable ended on {date}, so a faster trip may exist.",
     "stepPlatform": "Platform {platform}",
     "stationGuide": "{stop} station guide",
-    "playTrip": "Play trip"
+    "playTrip": "Play trip",
+    "noLiftData": "ScarRide has no lift information for {region} yet. These options may include stairs, and it can't tell which buses are easy to board."
   },
   "coverage": {
     "title": "Coverage",
@@ -431,6 +435,14 @@
       "title": "Saved trips without internet",
       "body": "Saving a trip keeps it on your phone with its steps. For Hyderabad Metro, the operator's whole timetable is saved too, so your phone can find the next trains by itself. It keeps the same stations and changes as your saved trip and allows the same time to walk, buy a ticket and change trains as our online planner. Times are labelled Scheduled, with no live delays. The timetable is checked again whenever you open Saved trips with internet, and you are told if it hasn't been checked for 30 days or has run out. For other services only the trip itself is saved."
     },
+    "lifts": {
+      "title": "Lifts",
+      "body": "With \"I need a lift\" on, ScarRide sends you to a Hyderabad Metro entrance that the operator's file lists with a lift. It leaves out lifts whose position in the file looks wrong, and avoids steps that are marked on the open map. It can't see kerbs, rough paths, steps missing from the map, or whether a lift is working. The file doesn't say whether a lift reaches the platform, so we never call a trip step-free. Other cities have no lift information yet."
+    },
+    "voice": {
+      "title": "Voice",
+      "body": "Trip steps are read aloud only by voices stored on your phone, so your trip isn't sent anywhere to be spoken. If your phone has no voice for your language, the steps stay as text. Station names are in English in the operator's file, so a Hindi voice may say them oddly. Voice search uses your browser's speech recognition. Where that can't run on the phone, we ask before listening, because your browser may send the recording to its maker. Voice search listens for Indian English, since the place search has no names in Hindi letters."
+    },
     "demo-mode": {
       "title": "Demo mode",
       "body": "Demo mode shows how ScarRide works with simulated data. Every simulated value is labelled Demo. Demo public transport lines are laid out for each trip and do not exist. Demo mode is never switched on for real use."
@@ -441,6 +453,7 @@
     },
     "changes": {
       "title": "Change log",
+      "2026-12-19-lifts-voice": "You can ask for metro entrances with a lift, have trip steps read aloud in English or Hindi, and search for places by voice where your browser allows it.",
       "2026-12-19-saved": "You can save a public transport trip on your phone and open it without internet. Hyderabad Metro trips also show the next trains from a saved timetable.",
       "2026-12-19-cities": "Delhi, Gurugram, Faridabad, Noida, Greater Noida and Ghaziabad are now separate cities, each with its own timetable coverage. Meerut, Sonipat, Bahadurgarh, Hapur, Palwal and Bulandshahr were added. Trips can still cross from one of these cities to another.",
       "2026-12-19-preview": "Play trip added: a preview that moves along a public transport trip on the map, part by part. It is marked as a preview and isn't a live position. It doesn't move by itself on devices that ask for less motion.",
@@ -473,7 +486,9 @@
     },
     "doubt": "position not certain",
     "otherCities": "Other cities have no station guide yet.",
-    "coverageLink": "See what each city has"
+    "coverageLink": "See what each city has",
+    "liftOnly": "Only entrances with a lift",
+    "entrancesLift": "Entrances and exits with a lift"
   },
   "testRide": {
     "title": "Test ride recorder",
@@ -599,7 +614,20 @@
     "rulesFrom": "Ticket rules: {publisher}. Checked on {date}.",
     "rulesLink": "Read the rules",
     "trainLeaves": "Your train leaves at {time}",
-    "summaryStation": "You arrive at {time}"
+    "summaryStation": "You arrive at {time}",
+    "walkSteps": "This walk has steps. No way around them was found on the map.",
+    "changeLift": "Follow the lift signs. The operator's file doesn't say where the lifts between platforms are.",
+    "readAll": "Read the steps aloud",
+    "readStep": "Read step {n} aloud",
+    "stopReading": "Stop reading",
+    "noVoice": "This phone has no English voice of its own, so the steps can't be read aloud.",
+    "noSpeech": "This browser can't read the steps aloud.",
+    "readFailed": "The phone's voice didn't start. Check its text-to-speech settings.",
+    "say": {
+      "fare": "{rupees, plural, one {The fare is # rupee for one person.} other {The fare is # rupees for one person.}}",
+      "demo": "Demo trip. This is not a real service.",
+      "stop": "."
+    }
   },
   "preview": {
     "title": "Trip preview",
@@ -673,5 +701,32 @@
     "removeTable": "Remove timetable",
     "removeTableAsk": "Remove this timetable from your phone? Saved trips stay, but won't show next trains.",
     "privacy": "Saved trips stay in this browser and aren't sent to us. Clearing your browser data removes them."
+  },
+  "lift": {
+    "in": "Go in by the lift at {station}, arm {arm}.",
+    "out": "Come out by the lift at {station}, arm {arm}.",
+    "listed": "The operator's file lists lifts at {station}: {arms}.",
+    "arm": "arm {arm}",
+    "armDoubt": "arm {arm} (position not certain)",
+    "askStaff": "Follow the signs or ask the staff.",
+    "none": "The operator's file lists no lift at {station}.",
+    "steps": "This walk has steps. No way around them was found on the map.",
+    "note": "ScarRide can't tell whether a lift is working. Waiting for a lift isn't included in the time."
+  },
+  "voice": {
+    "speak": "Speak a place for \"{field}\"",
+    "stop": "Stop listening",
+    "askTitle": "Use your voice?",
+    "ask": "Your browser turns your speech into text. To do this it may send the recording to its own maker, such as Google or Apple. ScarRide gets only the text.",
+    "agree": "Start listening",
+    "notNow": "Not now",
+    "listening": "Listening. Say the name of a place.",
+    "problem": {
+      "blocked": "The microphone is blocked. Allow it in your browser settings, or type the place.",
+      "noMic": "No microphone was found. Type the place instead.",
+      "offline": "Voice search needs internet on this phone. Type the place instead.",
+      "nothing": "Nothing was heard. Try again, or type the place.",
+      "failed": "Voice search isn't working in this browser. Type the place instead."
+    }
   }
 }

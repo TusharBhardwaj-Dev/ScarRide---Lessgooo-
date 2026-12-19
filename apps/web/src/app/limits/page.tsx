@@ -25,7 +25,7 @@ export default async function LimitsPage() {
             <li
               key={item.id}
               id={item.id}
-              className={`scroll-mt-20 rounded-lg border p-4 ${highlighted ? 'border-chip-demo bg-chip-demo-bg' : 'border-line'}`}
+              className={`rounded-lg border p-4 ${highlighted ? 'border-chip-demo bg-chip-demo-bg' : 'border-line'}`}
               data-highlighted={highlighted || undefined}
             >
               <h2 className="font-semibold">

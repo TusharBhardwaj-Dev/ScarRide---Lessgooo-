@@ -111,11 +111,20 @@ export interface TransitResult {
   missing?: { operator: string; endedOn: string }[];
   /** The operators' ticket rules, for the trip guide. */
   tickets?: TicketRules[];
+  /** Only when lifts were asked for: whether this city has any lift information. */
+  lifts?: 'entrances' | 'no-data';
 }
 
 export const planTransit = (
   apiUrl: string,
-  b: { sessionId: string; from: LngLat; to: LngLat; time: TripTime; modes: TransitMode[] },
+  b: {
+    sessionId: string;
+    from: LngLat;
+    to: LngLat;
+    time: TripTime;
+    modes: TransitMode[];
+    lift: boolean;
+  },
 ) => post<TransitResult>(apiUrl, '/v1/transit/plan', b);
 
 /** "2026-12-18T09:00" typed in a date-time field, read as India time. */

@@ -43,6 +43,13 @@
     color: var(--sr-text);
     font-family: var(--sr-font-sans);
     -webkit-text-size-adjust: 100%;
+    /* Nothing scrolled to, or focused by keyboard, ends up behind the header or the dock. */
+    scroll-padding-block: 5rem 7rem;
+  }
+  @media (width >= 64rem) {
+    html {
+      scroll-padding-bottom: 1rem;
+    }
   }
 
   body {

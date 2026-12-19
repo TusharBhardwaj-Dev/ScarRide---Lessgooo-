@@ -15,12 +15,15 @@ const SECTIONS = [
   'fares',
   'door-to-door',
   'saved-trips',
+  'lifts',
+  'voice',
   'demo-mode',
   'known-limits',
 ] as const;
 
 /** Dated changes to methods and sources (newest first). */
 const CHANGES = [
+  '2026-12-19-lifts-voice',
   '2026-12-19-saved',
   '2026-12-19-cities',
   '2026-12-19-preview',
@@ -40,17 +43,13 @@ export default async function TrustPage() {
   return (
     <Page title={t('title')} note={t('intro')}>
       {SECTIONS.map((id) => (
-        <section key={id} id={id} className="scroll-mt-20" data-testid={`trust-${id}`}>
+        <section key={id} id={id} data-testid={`trust-${id}`}>
           <h2>{t(`${id}.title`)}</h2>
           <p>{t(`${id}.body`)}</p>
           {id === 'door-to-door' && (
             <ul>
-              <li id="door-to-door-in-station" className="scroll-mt-20">
-                {t('door-to-door.inStation')}
-              </li>
-              <li id="door-to-door-ticketing" className="scroll-mt-20">
-                {t('door-to-door.ticketing')}
-              </li>
+              <li id="door-to-door-in-station">{t('door-to-door.inStation')}</li>
+              <li id="door-to-door-ticketing">{t('door-to-door.ticketing')}</li>
               <li>{t('door-to-door.timetable')}</li>
             </ul>
           )}
@@ -61,7 +60,7 @@ export default async function TrustPage() {
           )}
         </section>
       ))}
-      <section id="changes" className="scroll-mt-20" data-testid="trust-changes">
+      <section id="changes" data-testid="trust-changes">
         <h2>{t('changes.title')}</h2>
         <ul>
           {CHANGES.map((c) => (

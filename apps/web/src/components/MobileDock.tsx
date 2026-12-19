@@ -55,7 +55,7 @@ export function MobileDock({
       </button>
       <nav
         aria-label={t('menu')}
-        className="flex h-14 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)]"
+        className="flex min-h-14 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)]"
         style={{ height: 'calc(56px + env(safe-area-inset-bottom))' }}
       >
         <Link href="/" className={tab} aria-current={pathname === '/' ? 'page' : undefined}>

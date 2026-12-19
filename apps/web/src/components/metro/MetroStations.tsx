@@ -12,6 +12,7 @@ export function MetroStations({ stations }: { stations: GuideStation[] }) {
   const t = useTranslations('metro');
   const [q, setQ] = useState('');
   const [open, setOpen] = useState<string | null>(null);
+  const [liftOnly, setLiftOnly] = useState(false);
   const sorted = useMemo(
     () => [...stations].sort((a, b) => a.name.localeCompare(b.name)),
     [stations],
@@ -43,12 +44,22 @@ export function MetroStations({ stations }: { stations: GuideStation[] }) {
           data-testid="station-filter"
         />
       </label>
+      <label className="my-2 flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
+        <input
+          type="checkbox"
+          checked={liftOnly}
+          onChange={(e) => setLiftOnly(e.target.checked)}
+          className="size-5"
+          data-testid="lift-only"
+        />
+        {t('liftOnly')}
+      </label>
       <p className="text-sm text-ink-muted" aria-live="polite">
         {t('count', { count: shown.length })}
       </p>
       <ul className="list-none space-y-2 pl-0" data-testid="station-list">
         {shown.map((s) => (
-          <li key={s.id} id={s.id} className="scroll-mt-20">
+          <li key={s.id} id={s.id}>
             <details
               open={open === s.id}
               onToggle={(e) => {
@@ -75,7 +86,7 @@ export function MetroStations({ stations }: { stations: GuideStation[] }) {
                   </span>
                 ))}
               </summary>
-              <Station s={s} />
+              <Station s={s} liftOnly={liftOnly} />
             </details>
           </li>
         ))}
@@ -84,9 +95,11 @@ export function MetroStations({ stations }: { stations: GuideStation[] }) {
   );
 }
 
-function Station({ s }: { s: GuideStation }) {
+function Station({ s, liftOnly }: { s: GuideStation; liftOnly: boolean }) {
   const t = useTranslations('metro');
-  const arms = [...new Set(s.entrances.map((e) => e.arm))].sort();
+  const arms = [
+    ...new Set(s.entrances.filter((e) => !liftOnly || e.kinds.includes('lift')).map((e) => e.arm)),
+  ].sort();
   return (
     <div className="border-t border-line px-3 pb-3 text-sm">
       <h3 className="text-sm">{t('platforms')}</h3>
@@ -103,7 +116,7 @@ function Station({ s }: { s: GuideStation }) {
           )),
         )}
       </ul>
-      <h3 className="text-sm">{t('entrances')}</h3>
+      <h3 className="text-sm">{t(liftOnly ? 'entrancesLift' : 'entrances')}</h3>
       <ul className="list-none space-y-1 pl-0" data-testid="entrances">
         {arms.map((arm) => {
           const here = s.entrances.filter((e) => e.arm === arm);
@@ -112,7 +125,9 @@ function Station({ s }: { s: GuideStation }) {
             <li key={arm} data-arm={arm}>
               <span className="font-medium">{t('arm', { arm })}</span>:{' '}
               {kinds.map((k) => t(`kind.${k}`)).join(', ')}
-              {here.some((e) => e.doubt) && (
+              {(liftOnly
+                ? here.filter((e) => e.kinds.includes('lift')).every((e) => e.doubt)
+                : here.some((e) => e.doubt)) && (
                 <span className="ml-1 inline-flex items-center gap-1 text-ink-muted">
                   <TriangleAlert aria-hidden size={13} />
                   {t('doubt')}

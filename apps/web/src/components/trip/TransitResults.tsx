@@ -24,6 +24,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import type { TransitResult } from '@/lib/trip/api';
 import { GuideButton } from '../guide/GuideButton';
 import { SourceChip } from '../SourceChip';
+import { LiftInfo } from './LiftInfo';
 import { useDuration } from './RouteResults';
 
 export const MODE_ICON: Record<TransitMode, typeof Bus> = {
@@ -179,6 +180,14 @@ export function TransitResults({
         </fieldset>
       )}
 
+      {result.lifts === 'no-data' && (
+        <p
+          className="rounded-md border border-line bg-surface p-3 text-sm"
+          data-testid="lift-no-data"
+        >
+          {t('noLiftData', { region: regionName })}
+        </p>
+      )}
       {result.missing?.map((m) => (
         <p
           key={m.operator}
@@ -309,6 +318,7 @@ function ItineraryCard({
       </p>
 
       <LegStrip it={it} />
+      <LiftInfo it={it} />
       {firstRide && (
         <p className="mt-2 text-sm">
           {t('leaveAt', { time: clock(it.departAt) })}{' '}

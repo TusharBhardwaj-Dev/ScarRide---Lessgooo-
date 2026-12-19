@@ -56,89 +56,96 @@ export default async function CoveragePage() {
                               : t('roadsOnly')}
                       </p>
                       {r.feeds.length > 0 && (
-                        <table className="mt-3 w-full text-left text-sm">
-                          <caption className="sr-only">
-                            {t('feedsCaption', { region: r.name[lang] })}
-                          </caption>
-                          <thead className="text-xs text-ink-muted">
-                            <tr>
-                              <th scope="col" className="py-1 pr-2 font-medium">
-                                {t('colOperator')}
-                              </th>
-                              <th scope="col" className="py-1 pr-2 font-medium">
-                                {t('colTimetable')}
-                              </th>
-                              <th scope="col" className="py-1 pr-2 font-medium">
-                                {t('colFares')}
-                              </th>
-                              <th scope="col" className="py-1 font-medium">
-                                {t('colQuality')}
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {r.feeds.map((feed) => (
-                              <tr
-                                key={feed.id}
-                                className="border-t border-line align-top"
-                                data-feed={feed.id}
-                              >
-                                <td className="py-2 pr-2">
-                                  <a
-                                    href={feed.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="text-link underline"
-                                  >
-                                    {feed.publisher}
-                                  </a>
-                                  <span className="block text-xs text-ink-muted">
-                                    {t(`mode.${feed.mode}`)}
-                                  </span>
-                                  {feed.stopsHere !== undefined && (
-                                    <span className="block text-xs" data-testid="stops-here">
-                                      {t('stopsHere', {
-                                        count: feed.stopsHere,
-                                        city: r.name[lang],
-                                      })}
-                                    </span>
-                                  )}
-                                </td>
-                                <td className="py-2 pr-2 tabular-nums">
-                                  {feed.feedDate
-                                    ? t('dated', { date: date(feed.feedDate) })
-                                    : t('downloaded', { date: date(feed.fetchedOn) })}
-                                  <span
-                                    className={`block text-xs ${feed.status === 'expired' ? 'font-semibold text-danger' : 'text-ink-muted'}`}
-                                    data-status={feed.status}
-                                  >
-                                    {feed.status === 'expired'
-                                      ? t('expired', { date: date(feed.serviceTo) })
-                                      : t('validUntil', { date: date(feed.serviceTo) })}
-                                  </span>
-                                </td>
-                                <td className="py-2 pr-2">
-                                  {t(
-                                    {
-                                      'in feed': 'faresOfficial',
-                                      'operator table': 'faresTable',
-                                      'out of date': 'faresOutOfDate',
-                                      'not in feed': 'faresMissing',
-                                    }[feed.fares],
-                                  )}
-                                </td>
-                                <td className="py-2">
-                                  <span
-                                    className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${QUALITY_CLASS[feed.quality]}`}
-                                    data-quality={feed.quality}
-                                  >
-                                    {t(`quality.${feed.quality}`)}
-                                  </span>
-                                </td>
+                        <div
+                          className="mt-3 overflow-x-auto"
+                          role="region"
+                          tabIndex={0}
+                          aria-label={t('feedsCaption', { region: r.name[lang] })}
+                        >
+                          <table className="w-full text-left text-sm">
+                            <caption className="sr-only">
+                              {t('feedsCaption', { region: r.name[lang] })}
+                            </caption>
+                            <thead className="text-xs text-ink-muted">
+                              <tr>
+                                <th scope="col" className="py-1 pr-2 font-medium">
+                                  {t('colOperator')}
+                                </th>
+                                <th scope="col" className="py-1 pr-2 font-medium">
+                                  {t('colTimetable')}
+                                </th>
+                                <th scope="col" className="py-1 pr-2 font-medium">
+                                  {t('colFares')}
+                                </th>
+                                <th scope="col" className="py-1 font-medium">
+                                  {t('colQuality')}
+                                </th>
                               </tr>
-                            ))}
-                          </tbody>
-                        </table>
+                            </thead>
+                            <tbody>
+                              {r.feeds.map((feed) => (
+                                <tr
+                                  key={feed.id}
+                                  className="border-t border-line align-top"
+                                  data-feed={feed.id}
+                                >
+                                  <td className="py-2 pr-2">
+                                    <a
+                                      href={feed.url}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="text-link underline"
+                                    >
+                                      {feed.publisher}
+                                    </a>
+                                    <span className="block text-xs text-ink-muted">
+                                      {t(`mode.${feed.mode}`)}
+                                    </span>
+                                    {feed.stopsHere !== undefined && (
+                                      <span className="block text-xs" data-testid="stops-here">
+                                        {t('stopsHere', {
+                                          count: feed.stopsHere,
+                                          city: r.name[lang],
+                                        })}
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td className="py-2 pr-2 tabular-nums">
+                                    {feed.feedDate
+                                      ? t('dated', { date: date(feed.feedDate) })
+                                      : t('downloaded', { date: date(feed.fetchedOn) })}
+                                    <span
+                                      className={`block text-xs ${feed.status === 'expired' ? 'font-semibold text-danger' : 'text-ink-muted'}`}
+                                      data-status={feed.status}
+                                    >
+                                      {feed.status === 'expired'
+                                        ? t('expired', { date: date(feed.serviceTo) })
+                                        : t('validUntil', { date: date(feed.serviceTo) })}
+                                    </span>
+                                  </td>
+                                  <td className="py-2 pr-2">
+                                    {t(
+                                      {
+                                        'in feed': 'faresOfficial',
+                                        'operator table': 'faresTable',
+                                        'out of date': 'faresOutOfDate',
+                                        'not in feed': 'faresMissing',
+                                      }[feed.fares],
+                                    )}
+                                  </td>
+                                  <td className="py-2">
+                                    <span
+                                      className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${QUALITY_CLASS[feed.quality]}`}
+                                      data-quality={feed.quality}
+                                    >
+                                      {t(`quality.${feed.quality}`)}
+                                    </span>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
                       )}
                       {r.feeds.map((feed) => (
                         <div key={feed.id} className="mt-2 text-xs text-ink-muted">

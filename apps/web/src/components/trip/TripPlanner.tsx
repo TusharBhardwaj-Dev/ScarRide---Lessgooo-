@@ -105,6 +105,7 @@ export function TripPlanner({
   const [locError, setLocError] = useState<string | null>(null);
   const [valueOfHour, setValueOfHour] = useState(300);
   const [runningCost, setRunningCost] = useState<number | null>(null);
+  const [lift, setLift] = useState(false);
 
   // Device-only preferences (no personal data leaves the browser).
   useEffect(() => {
@@ -113,10 +114,12 @@ export function TripPlanner({
         region?: string;
         valueOfHour?: number;
         runningCost?: number | null;
+        lift?: boolean;
       };
       if (p.region && regions.some((r) => r.id === p.region)) setRegionId(p.region);
       if (typeof p.valueOfHour === 'number') setValueOfHour(p.valueOfHour);
       if (p.runningCost !== undefined) setRunningCost(p.runningCost);
+      setLift(p.lift === true);
     } catch {
       /* ignore broken prefs */
     }
@@ -129,14 +132,18 @@ export function TripPlanner({
         setFrom(again.from);
         setTo(again.to);
         setMode('transit');
+        if (again.lift) setLift(true);
       }
     } catch {
       /* start with an empty form */
     }
   }, [regions]);
   useEffect(() => {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ region: regionId, valueOfHour, runningCost }));
-  }, [regionId, valueOfHour, runningCost]);
+    localStorage.setItem(
+      PREFS_KEY,
+      JSON.stringify({ region: regionId, valueOfHour, runningCost, lift }),
+    );
+  }, [regionId, valueOfHour, runningCost, lift]);
 
   const getSession = useCallback(async () => (await map.current?.ensureSession()) ?? null, []);
   const onSessionError = useCallback((code: string) => {
@@ -201,6 +208,7 @@ export function TripPlanner({
             to: to.location,
             time,
             modes: [...TRANSIT_MODES],
+            lift,
           });
           setTransit(res);
           setPlanned({ from, to });
@@ -297,7 +305,7 @@ export function TripPlanner({
       : null;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(340px,420px)_1fr] lg:grid-rows-[auto_1fr] lg:items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(340px,420px)_1fr] lg:grid-rows-[auto_1fr] lg:items-start">
       <div className="lg:col-start-1 lg:row-start-1">
         <form
           onSubmit={plan}
@@ -410,14 +418,14 @@ export function TripPlanner({
 
           <fieldset>
             <legend className="mb-1 text-sm font-medium">{t('travelBy')}</legend>
-            <div className="grid grid-cols-2 gap-1 rounded-md border border-line p-1 sm:grid-cols-4">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-1 rounded-md border border-line p-1 sm:grid-cols-4">
               {PLAN_MODES.map((m) => {
                 const Icon = MODE_ICON[m];
                 return (
                   <label
                     key={m}
                     data-testid={`mode-${m}`}
-                    className={`flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus ${mode === m ? 'bg-primary text-on-primary' : 'hover:bg-surface-2'}`}
+                    className={`flex min-h-9 cursor-pointer items-center justify-center gap-1.5 rounded text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus ${mode === m ? 'bg-primary text-on-primary' : 'hover:bg-surface-2'}`}
                   >
                     <input
                       type="radio"
@@ -436,9 +444,24 @@ export function TripPlanner({
             {mode === 'transit' && stops.some(Boolean) && (
               <p className="mt-1 text-xs text-ink-muted">{t('stopsIgnored')}</p>
             )}
+            {mode === 'transit' && (
+              <label className="mt-2 flex min-h-11 cursor-pointer items-start gap-3 py-1 text-sm">
+                <input
+                  type="checkbox"
+                  checked={lift}
+                  onChange={(e) => setLift(e.target.checked)}
+                  className="mt-0.5 size-5 shrink-0"
+                  data-testid="need-lift"
+                />
+                <span>
+                  <span className="block font-medium">{t('needLift')}</span>
+                  <span className="block text-ink-muted">{t('needLiftHelp')}</span>
+                </span>
+              </label>
+            )}
           </fieldset>
 
-          <fieldset className="flex flex-wrap items-end gap-2">
+          <fieldset className="flex min-w-0 flex-wrap items-end gap-2">
             <legend className="mb-1 text-sm font-medium">{t('when')}</legend>
             <select
               value={timeType}
@@ -456,7 +479,7 @@ export function TripPlanner({
                 type="datetime-local"
                 value={timeValue}
                 onChange={(e) => setTimeValue(e.target.value)}
-                className="h-10 rounded-md border border-line bg-bg px-2 text-sm"
+                className="h-10 max-w-full min-w-0 rounded-md border border-line bg-bg px-2 text-sm"
                 aria-label={t('timeIst')}
                 data-testid="time-value"
               />
@@ -481,7 +504,7 @@ export function TripPlanner({
         </form>
       </div>
       {/* Phones: form, map, results. Desktop: form and results on the left, map on the right. */}
-      <div className="scroll-mt-16 scroll-mb-28 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <MapPanel ref={map} apiUrl={apiUrl} regionId={regionId} onSession={setSession} />
         {previewed && (
           <TripPreview

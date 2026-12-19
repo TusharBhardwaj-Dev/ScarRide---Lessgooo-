@@ -10,13 +10,25 @@ import {
   type TransitLine,
   type TransitSource,
 } from '@scarride/geo-core';
-import { ArrowUpDown, Footprints, LogIn, LogOut, Ticket, TramFront } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import {
+  ArrowUpDown,
+  Footprints,
+  LogIn,
+  LogOut,
+  Square,
+  Ticket,
+  TramFront,
+  Volume2,
+} from 'lucide-react';
+import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useSpeaker } from '@/lib/speech';
 import { SourceChip } from '../SourceChip';
+import { useLiftList } from '../trip/LiftInfo';
 import { useDuration } from '../trip/RouteResults';
 import { useClock, useDistance, useMoney } from '../trip/TransitResults';
+import { useStepSpeech } from './useStepSpeech';
 
 const PREF = 'sr-first-timer';
 
@@ -42,19 +54,40 @@ export function TripGuide({
   const dur = useDuration();
   const [firstTimer, setFirstTimer] = useState(true);
   useEffect(() => setFirstTimer(localStorage.getItem(PREF) !== '0'), []);
+  const speaker = useSpeaker(useLocale() === 'hi' ? 'hi' : 'en');
+  const say = useStepSpeech();
+  const list = useRef<HTMLOListElement>(null);
+  // Keeps the step being read in view.
+  useEffect(() => {
+    if (speaker.at !== null)
+      list.current?.children[speaker.at]?.scrollIntoView({ block: 'nearest' });
+  }, [speaker.at]);
   const all = guideSteps(it);
   if (!all) return null;
   const steps = atStation ? all.filter((s) => s.kind !== 'enter') : all;
   const train = it.legs.find((l) => l.kind === 'ride')?.departAt.value ?? it.departAt;
   const rules = tickets?.[0];
   const day = (iso: string) => f.dateTime(new Date(iso), { dateStyle: 'medium' });
+  const leave = atStation
+    ? t('trainLeaves', { time: clock(train) })
+    : t('leave', { time: clock(it.departAt) });
+  // Made-up trips say so out loud too, every time.
+  const demo = it.doorToDoor.totalSec.provenance === 'demo' ? `${t('say.demo')} ` : '';
+  const read = (from: number, to: number) =>
+    speaker.speak(
+      steps
+        .slice(from, to)
+        .map(
+          (s, i) =>
+            `${i ? '' : demo}${i || from ? '' : `${leave}${t('say.stop')} `}${say(s, rules)}`,
+        ),
+      from,
+    );
 
   return (
     <div data-testid="trip-guide" data-first-timer={firstTimer}>
       <p className="text-lg font-semibold" data-testid="guide-leave">
-        {atStation
-          ? t('trainLeaves', { time: clock(train) })
-          : t('leave', { time: clock(it.departAt) })}
+        {leave}
       </p>
       <p className="text-sm text-ink-muted">
         {atStation
@@ -83,14 +116,58 @@ export function TripGuide({
         </span>
       </label>
 
-      <ol className="list-none space-y-3 pl-0" data-testid="guide-steps">
+      <div className="mb-4 text-sm" data-testid="read-aloud" data-voice={speaker.state}>
+        {speaker.state === 'ready' && (
+          <button
+            type="button"
+            onClick={() => (speaker.at === null ? read(0, steps.length) : speaker.stop())}
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line bg-surface px-4 font-medium hover:bg-surface-2"
+            data-testid="read-all"
+          >
+            {speaker.at === null ? (
+              <Volume2 aria-hidden size={18} />
+            ) : (
+              <Square aria-hidden size={16} fill="currentColor" />
+            )}
+            {speaker.at === null ? t('readAll') : t('stopReading')}
+          </button>
+        )}
+        {(speaker.state === 'no-voice' || speaker.state === 'unsupported') && (
+          <p className="m-0 text-ink-muted">
+            {t(speaker.state === 'no-voice' ? 'noVoice' : 'noSpeech')}
+          </p>
+        )}
+        <p role="status" className="mt-1 mb-0 empty:hidden">
+          {speaker.failed && t('readFailed')}
+        </p>
+      </div>
+
+      <ol ref={list} className="list-none space-y-3 pl-0 wrap-anywhere" data-testid="guide-steps">
         {steps.map((s, i) => (
           <li
             key={i}
             data-step={s.kind}
-            className={`rounded-lg border border-line bg-surface ${firstTimer ? 'p-4' : 'p-3'}`}
+            data-reading={speaker.at === i || undefined}
+            className={`flex scroll-mt-16 items-start gap-1 rounded-lg border bg-surface ${firstTimer ? 'p-4' : 'p-3'} ${speaker.at === i ? 'border-link ring-2 ring-link' : 'border-line'}`}
           >
-            <StepView s={s} n={i + 1} firstTimer={firstTimer} rules={rules} />
+            <div className="min-w-0 flex-1">
+              <StepView s={s} n={i + 1} firstTimer={firstTimer} rules={rules} />
+            </div>
+            {speaker.state === 'ready' && (
+              <button
+                type="button"
+                onClick={() => (speaker.at === i ? speaker.stop() : read(i, i + 1))}
+                className="-mt-1.5 -mr-2 grid size-[44px] shrink-0 place-items-center rounded-md text-link hover:bg-surface-2"
+                aria-label={speaker.at === i ? t('stopReading') : t('readStep', { n: i + 1 })}
+                data-testid="read-step"
+              >
+                {speaker.at === i ? (
+                  <Square aria-hidden size={16} fill="currentColor" />
+                ) : (
+                  <Volume2 aria-hidden size={18} />
+                )}
+              </button>
+            )}
           </li>
         ))}
       </ol>
@@ -145,6 +222,7 @@ function StepView({
   const dist = useDistance();
   const dur = useDuration();
   const money = useMoney();
+  const liftList = useLiftList();
   const title = (text: string) => (
     <p className={`m-0 font-semibold ${firstTimer ? 'text-lg' : ''}`}>
       <span className="text-ink-muted tabular-nums">{n}.</span> {text}
@@ -167,9 +245,16 @@ function StepView({
               : t('goInto', { station: s.station }),
           )}
           <p className="my-1">
-            {s.entrance ? <EntranceText e={s.entrance} way="in" /> : t('anyEntrance')}
+            {s.entrance ? (
+              <EntranceText e={s.entrance} way="in" />
+            ) : s.lifts ? (
+              liftList(s.station, s.lifts)
+            ) : (
+              t('anyEntrance')
+            )}
             {s.walk && ` ${t('about', { duration: dur(s.walk.sec) })}`}
           </p>
+          {s.walk?.steps && <p className="my-1 font-medium">{t('walkSteps')}</p>}
           {guideLink(s.stationId, s.station)}
         </Row>
       );
@@ -242,6 +327,7 @@ function StepView({
             {t('changeMinutes', { count: s.minutes })}
             {firstTimer && ` ${t('changeSigns', { line: s.board.line.name })}`}
           </p>
+          {s.lift && <p className="my-1">{t('changeLift')}</p>}
         </Row>
       );
     case 'ride': {
@@ -273,7 +359,13 @@ function StepView({
         <Row drawing={firstTimer && <EntranceSign e={s.entrance} way="out" />}>
           {title(t('exit', { station: s.station }))}
           <p className="my-1">
-            {s.entrance ? <EntranceText e={s.entrance} way="out" /> : t('anyExit')}
+            {s.entrance ? (
+              <EntranceText e={s.entrance} way="out" />
+            ) : s.lifts ? (
+              liftList(s.station, s.lifts)
+            ) : (
+              t('anyExit')
+            )}
           </p>
           {guideLink(s.stationId, s.station)}
         </Row>
@@ -291,6 +383,7 @@ function StepView({
         >
           {title(t('walkOn', { distance: dist(s.walk.distanceM) }))}
           <p className="my-1">{t('about', { duration: dur(s.walk.sec) })}</p>
+          {s.walk.steps && <p className="my-1 font-medium">{t('walkSteps')}</p>}
         </Row>
       );
   }
@@ -376,9 +469,10 @@ function Help({
 
 function Row({ drawing, children }: { drawing: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex items-start gap-4">
+    // The drawing goes above the text where there is no room beside it, as with large text.
+    <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
       {drawing}
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="min-w-[min(100%,8.5rem)] flex-1">{children}</div>
     </div>
   );
 }

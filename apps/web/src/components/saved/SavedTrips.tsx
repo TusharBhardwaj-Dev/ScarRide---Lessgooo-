@@ -30,6 +30,7 @@ import {
 } from '@/lib/saved/store';
 import { GuideDialog, openGuide } from '../guide/GuideButton';
 import { SourceChip } from '../SourceChip';
+import { LiftInfo } from '../trip/LiftInfo';
 import { LegStrip, Steps, useClock, useMoney } from '../trip/TransitResults';
 
 /** After this long without a check, train times may have changed. */
@@ -214,6 +215,7 @@ function TripCard({
         })}
       </p>
       <LegStrip it={trip.it} />
+      <LiftInfo it={trip.it} />
 
       {current ? (
         <div className="mt-3" data-testid="current-trip">
@@ -266,7 +268,12 @@ function TripCard({
           href="/"
           className={`${button} no-underline`}
           onClick={() => {
-            const again: PlanAgain = { regionId: trip.regionId, from: trip.from, to: trip.to };
+            const again: PlanAgain = {
+              regionId: trip.regionId,
+              from: trip.from,
+              to: trip.to,
+              lift: !!trip.it.lift,
+            };
             sessionStorage.setItem(PLAN_AGAIN, JSON.stringify(again));
           }}
           data-testid="plan-again"

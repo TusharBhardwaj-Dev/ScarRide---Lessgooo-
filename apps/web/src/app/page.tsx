@@ -43,7 +43,7 @@ export default async function HomePage() {
           {t('modesTitle')}
         </h2>
         <p className="mt-1 max-w-prose text-ink-muted">{t('modesBody')}</p>
-        <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-2 sm:grid-cols-4">
           {MODES.map(({ key, icon: Icon }) => (
             <li
               key={key}
