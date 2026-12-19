@@ -8,24 +8,24 @@ A region pack is the open-map data for one area, served by the API at `/packs/` 
 |---|---|---|
 | `packs/<region>/<version>/manifest.yaml` | yes | Sources, licence, fetch date, bbox, size |
 | `packs/<region>/<version>/basemap.pmtiles.sha256` | yes | Checksum of the pack file |
-| `packs/<region>/<version>/basemap.pmtiles` | **no** (49 MB) | Base map tiles. Rebuild with the steps below, or copy from object storage once it exists |
+| `packs/<region>/<version>/basemap.pmtiles` | **no** (57 MB for the Delhi area) | Base map tiles. Rebuild with the steps below, or copy from object storage once it exists |
 | `packs/_assets/fonts`, `packs/_assets/sprites` | **no** (19 MB) | Map fonts (Noto Sans, OFL) and icons from `protomaps/basemaps-assets` |
 | `.tools/pmtiles/pmtiles.exe` | **no** | go-pmtiles CLI |
 
-## Rebuild the Delhi NCR pack (Windows, from the repo root)
+## Rebuild the pack for Delhi and nearby cities (Windows, from the repo root)
 
 1. Get the `pmtiles` CLI (v1.31.2 used): download the Windows x86_64 zip from https://github.com/protomaps/go-pmtiles/releases, check its sha256 against the release page, unzip `pmtiles.exe` to `.tools/pmtiles/`.
-2. Pick a daily build from https://maps.protomaps.com/builds/ (2026.12.0 used `20261216.pmtiles`).
-3. Extract only the region (range requests, about 49 MB downloaded, not the whole planet):
+2. Pick a daily build from https://maps.protomaps.com/builds/ (2026.12.1 used `20261216.pmtiles`).
+3. Extract only the region (range requests, about 59 MB downloaded, not the whole planet):
    ```powershell
-   .tools\pmtiles\pmtiles.exe extract https://build.protomaps.com/20261216.pmtiles packs\in-dl-ncr\2026.12.0\basemap.pmtiles --bbox=76.80,28.20,77.75,28.95
+   .tools\pmtiles\pmtiles.exe extract https://build.protomaps.com/20261216.pmtiles packs\in-dl-ncr\2026.12.1\basemap.pmtiles --bbox=76.80,28.05,77.90,29.10
    ```
 4. Check it:
    ```powershell
-   .tools\pmtiles\pmtiles.exe show packs\in-dl-ncr\2026.12.0\basemap.pmtiles
+   .tools\pmtiles\pmtiles.exe show packs\in-dl-ncr\2026.12.1\basemap.pmtiles
    ```
    ```powershell
-   (Get-FileHash packs\in-dl-ncr\2026.12.0\basemap.pmtiles -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash packs\in-dl-ncr\2026.12.1\basemap.pmtiles -Algorithm SHA256).Hash.ToLower()
    ```
    The hash must match `basemap.pmtiles.sha256` when rebuilding the same version.
 5. Fonts and icons: download https://github.com/protomaps/basemaps-assets/archive/refs/heads/main.zip, then copy `fonts/Noto Sans Regular`, `fonts/Noto Sans Medium`, `fonts/Noto Sans Italic`, `fonts/Noto Sans Devanagari Regular v1`, the font licence, and `sprites/v4` into `packs/_assets/`.
@@ -34,12 +34,14 @@ A region pack is the open-map data for one area, served by the API at `/packs/` 
 
 1. Use a new version folder (`YYYY.MM.N`), never overwrite a published one: phones that saved the old pack keep working, and the URL is cache-safe.
 2. Update `manifest.yaml` (build URL, `fetchedOn`, `osmReplicationTime`, `basemapVersion`, bytes) and the `.sha256` file.
-3. Point `pack.version` in `config/regions/<region>.yaml` at the new folder.
+3. Point `pack.version` in `config/regions/<region>.yaml`, or `config/areas/<area>.yaml` for cities that share a pack, at the new folder.
 4. Re-run the boundary check (`docs/maps/india-boundary-checklist.md`) and the e2e suite.
 
 ## Add a region
 
-Copy `config/regions/in-dl-ncr.yaml`, set `id`, names (en/hi), `center`, `zoom`, `minZoom`, `bbox` and `maps.order`, build its pack as above, and add it to the boundary sign-off table.
+Copy `config/regions/in-tg-hyderabad.yaml`, set `id`, names and state (en/hi), `center`, `zoom`, `minZoom`, `bbox` and `maps.order`, build its pack as above, and add it to the boundary sign-off table.
+
+For a city close to one ScarRide already has, so that people travel between them, copy `config/regions/in-up-noida.yaml` instead. It names the shared `area` and, in `within`, the city limits used to count its stops. Then widen the area if needed, re-run the timetable build, and set the city's flag (ADR-009).
 
 ## Serving
 

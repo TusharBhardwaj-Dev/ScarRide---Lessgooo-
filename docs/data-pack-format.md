@@ -19,7 +19,7 @@ packs/<region-id>/<version>/
   demo/                    only in demo packs: synthetic supply, delay scenarios
 ```
 
-`region-id` is a lowercase slug, e.g. `in-dl-ncr`, `in-ka-blr`, `in-kl-kochi`. Prefix `in-` + state code keeps it unique across India.
+`region-id` is a lowercase slug, e.g. `in-dl-ncr` (an area shared by several cities, ADR-009), `in-ka-blr`, `in-kl-kochi`. Prefix `in-` + state code keeps it unique across India.
 
 ## manifest.yaml
 

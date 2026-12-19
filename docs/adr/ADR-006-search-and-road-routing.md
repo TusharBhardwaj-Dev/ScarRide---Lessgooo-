@@ -21,7 +21,7 @@ ADR-003 chose Valhalla for Profile O road routing. Phase 3 had to put search and
 5. **Toll-free alternative:** when the fastest route uses a toll road, a second request asks the same engine to avoid tolls. The planner shows "adds N min, saves ₹X". The saving is shown only when the toll fee is known.
 6. **R7 ranking:** cost to you = money + minutes × your value of an hour. Money means tolls, plus running cost per km if the rider enters one. An option whose money is unknown is shown but never ranked, so an unknown fee can't make a route look free. The default value of an hour (₹300) is shown on the slider and kept only on the device.
 7. **Times typed by the rider are India time (IST).**
-8. **Coverage:** Delhi NCR, Mumbai, Bengaluru, Chennai. Stops outside the chosen city's area (padded by about 2 km) are refused with a clear message.
+8. **Coverage:** Delhi and nearby cities (each its own entry since [ADR-009](ADR-009-cities-and-areas.md)), Mumbai, Bengaluru, Chennai. Stops outside the chosen city's area (padded by about 2 km) are refused with a clear message.
 
 ## Consequences
 

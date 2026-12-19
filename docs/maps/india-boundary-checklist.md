@@ -8,7 +8,7 @@ Maps shown to the public in India must depict India's external boundaries as the
 
 | Map | Boundary exposure | Control in code | Status |
 |---|---|---|---|
-| Profile O, city pack `in-dl-ncr` (Delhi NCR) | Pack is cut to bbox 76.80,28.20 → 77.75,28.95. No international border lies inside it. | `maxBounds` (pack bbox + 10%) and `minZoom: 9` in `config/regions/in-dl-ncr.yaml`, applied in `open-renderer.ts`; the user cannot pan or zoom out to see anything else | Checked by eye at min zoom in light and dark (evidence in `docs/evidence/phase2/`). **Legal sign-off pending.** |
+| Profile O, city pack `in-dl-ncr` (Delhi and nearby cities) | Pack is cut to bbox 76.80,28.05 → 77.90,29.10. No international border lies inside it. | `maxBounds` (pack bbox + 10%) and `minZoom: 9` in `config/areas/in-dl-ncr.yaml`, applied in `open-renderer.ts`; the user cannot pan or zoom out to see anything else | Checked by eye at min zoom in light and dark (evidence in `docs/evidence/phase2/`). **Legal sign-off pending.** |
 | Profile O, state/district lines inside the pack | Protomaps basemap draws OSM admin boundaries (state lines, e.g. Delhi/Haryana/UP) | Same pack | Internal lines only. Confirm the style does not label disputed areas (none inside this bbox). |
 | Profile G (Google) | Google serves its India-specific rendering when the map is requested with `region=IN` | `google-renderer.ts` always loads with `region=IN`; `restriction` bounds also limit panning to the region | Not live: no key yet. Re-check when the owner adds a key. |
 | Profile I (India-native) | Providers such as Mappls render India per Government of India rules | Not built (ADR-002: evaluation only) | n/a |
@@ -29,4 +29,5 @@ Maps shown to the public in India must depict India's external boundaries as the
 | Date | Pack / profile | Checked by | Result |
 |---|---|---|---|
 | 2026-12-17 | `in-dl-ncr` 2026.12.0 (Profile O) | Claude (engineering check only) | No international border in bbox; pan and zoom limits hold. Needs legal sign-off. |
+| 2026-12-19 | `in-dl-ncr` 2026.12.1 (Profile O) | Claude (engineering check only) | Bbox widened to [76.80, 28.05, 77.90, 29.10]: inside Delhi, Haryana, Uttar Pradesh and Rajasthan, with no international border. Needs legal sign-off. |
 | 2026-12-18 | `in-tg-hyderabad` 2026.12.0 (Profile O) | Claude (engineering check only) | Bbox [78.20, 17.20, 78.75, 17.65] lies inside Telangana, with no international border. Visual check at min zoom not yet done. Needs legal sign-off. |

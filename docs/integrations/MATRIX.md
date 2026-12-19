@@ -78,7 +78,7 @@ No city is assumed. Each region pack lists its own sources (see `docs/data-pack-
 | BMTC / BMRCL (Bengaluru) | Bus and metro schedules | GTFS (verify availability) | No official open GTFS found (Dec 2026) | `not available` |
 | Other operators (Mumbai, Chennai, Kolkata, Pune, Ahmedabad, Lucknow, …) | Varies | GTFS where published; otherwise OSM relations | Per operator. Mumbai and Chennai: no official open GTFS found (Dec 2026); Chennai community feeds are partly taken from operator apps, so they are ruled out | `candidate` |
 | OpenTripPlanner 2.10 | Public transport routing engine (self-hosted), Hyderabad | Software | LGPL-3.0 | `chosen` (ADR-007) |
-| MOTIS 2.11.4 | Public transport routing engine (self-hosted), Delhi NCR | Software | MIT | `chosen` (ADR-007) |
+| MOTIS 2.11.4 | Public transport routing engine (self-hosted), Delhi and nearby cities | Software | MIT | `chosen` (ADR-007) |
 | MobilityData GTFS validator | Feed checks for the quality badge | Software | Apache-2.0 | `chosen` (ADR-007) |
 | data.gov.in | Some transport datasets | CSV/JSON | Government Open Data Licence – India (verify per dataset) | `candidate` |
 | OpenStreetMap | Metro lines, stations, entrances (`railway=subway_entrance`), indoor where mapped | OSM | ODbL | `candidate` |

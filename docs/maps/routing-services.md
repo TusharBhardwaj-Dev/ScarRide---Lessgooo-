@@ -53,7 +53,7 @@ Check: `curl "localhost:8002/status"`, `curl "localhost:2322/api?q=india%20gate&
 - **Places are labelled with their source**, "OpenStreetMap (Photon)".
 - **Cars and two-wheelers never use passenger ferries** (`use_ferry: 0`, and stops don't snap to ferry lines). Without this, a stop at the Gateway of India jetty became a 22 km ferry ride.
 - **Toll use** comes from the router (`has_toll`). Fees come only from `config/tolls/*.yaml`, entered by hand from official notices with link and date. Without one: "Toll road: fee not available".
-- **Coverage:** Delhi NCR, Mumbai, Bengaluru, Chennai. A stop outside the chosen city is refused with a clear message.
+- **Coverage:** Delhi and nearby cities, Mumbai, Bengaluru, Chennai, Hyderabad. A stop outside the chosen city's area is refused with a clear message.
 
 ## Updating
 
