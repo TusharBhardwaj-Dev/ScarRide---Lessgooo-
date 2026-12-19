@@ -31,6 +31,8 @@ Phase 5 guides a first-time rider through a Hyderabad Metro trip, using GPS and 
 13. **Turn-back help is looked up, not written.** After a missed stop or a train the wrong way, the guide names the next station and the platform back, from the line order and platform list in `stations.yaml`. If either is missing, it says nothing.
 14. **Ticket and station rules are typed in from the operator's page** (`packs/<region>/tickets/<feed>.yaml`), with its link and the date checked. Hyderabad's come from L&T's FAQ and need checking again once HMRL publishes its own.
 15. **Drawings show only facts from the files:** the arm letter, stairs, escalator or lift, the platform number and the stops in order. They never show which way to walk.
+16. **The trip preview never claims a position.** "Play trip" moves a marker along the trip's own lines, part by part (`previewScenes` in geo-core). Its speed is for show, so it gives each part's timetable times and never a time for where the marker is. It says it is a preview. It can always be paused, and with reduced motion on it only steps from part to part. A missing line is not made up.
+17. **Real public transport is drawn on the open map only.** If the map switches to Google, live results are dropped (ADR-002). The demo network is our own invention and may be drawn on either map. The preview's marker on Google's map has only been tested on our simulated one.
 
 ## Decided after the first outing
 
