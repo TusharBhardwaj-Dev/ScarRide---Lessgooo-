@@ -13,6 +13,7 @@ export const PAGES = [
   '/attributions',
   '/sign-in',
   '/offline',
+  '/trips',
   '/no-such-page',
 ] as const;
 

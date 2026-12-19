@@ -23,7 +23,8 @@
     "adminMaps": "Map status",
     "coverage": "Coverage",
     "trust": "Trust center",
-    "metro": "Metro guide"
+    "metro": "Metro guide",
+    "trips": "Saved trips"
   },
   "theme": {
     "toDark": "Switch to dark theme",
@@ -97,14 +98,14 @@
     "modeLive": "Live. Only real information from operators and providers, or clearly labelled estimates.",
     "modeDemo": "Demo. Prices, availability, tickets and delays are simulated for demonstration.",
     "yourData": "Your data",
-    "yourDataBody": "ScarRide stores your theme and language choice in this browser. No account data or location is stored yet."
+    "yourDataBody": "ScarRide stores your theme, language, last city and saved trips in this browser only. Remove saved trips on the Saved trips page."
   },
   "help": {
     "title": "Help",
     "intro": "Questions, problems or ideas? Reach us directly.",
     "faqTitle": "Common questions",
-    "q1": "Can I plan a trip yet?",
-    "a1": "Not yet. ScarRide is being built in stages. Maps and route planning are next. This site already shows how information will be labelled and how to reach us.",
+    "q1": "What can I plan today?",
+    "a1": "Road routes in every city on the list, and public transport where the operator publishes a timetable we may use. The Coverage page shows what each city has.",
     "q2": "Why do some prices say Estimated?",
     "a2": "Many operators and ride apps do not share live prices. When we work a price out from published rates, we say so and explain how.",
     "q3": "How do I add ScarRide to my home screen?",
@@ -126,9 +127,9 @@
   "privacy": {
     "title": "Privacy",
     "nowTitle": "What we collect today",
-    "now": "Nothing that identifies you. Your theme and language choice are saved in your browser. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking.",
-    "laterTitle": "When trip planning opens",
-    "later": "Location will be used only after you allow it, only to guide your trip, and kept for the shortest time needed. You will be able to see and delete your data at any time, as the Digital Personal Data Protection Act, 2023 requires.",
+    "now": "We keep no account or location data about you. Your theme and language choice, your last city and any trips you save stay in your browser, and you can remove saved trips at any time. To plan a trip, the places you choose are sent to our server to work out routes. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking.",
+    "laterTitle": "Your location",
+    "later": "Your location is used only after you allow it, to fill in where you start. It is sent to our server once to find the name of the place, and isn't stored. You can see and delete what is saved on your phone at any time, as the Digital Personal Data Protection Act, 2023 requires.",
     "grievanceTitle": "Questions and grievances",
     "grievance": "Write to us using the contact details below."
   },
@@ -426,6 +427,10 @@
       "ticketing": "Ticket: 2 minutes once per trip that uses metro or rail, for a token machine or card top-up. Labelled Estimated.",
       "timetable": "Waiting and riding come from the timetable and are labelled Scheduled. Walking times are worked out on OpenStreetMap paths and are labelled Estimated. The total is exactly the time between leaving and arriving, with the weakest label of its parts."
     },
+    "saved-trips": {
+      "title": "Saved trips without internet",
+      "body": "Saving a trip keeps it on your phone with its steps. For Hyderabad Metro, the operator's whole timetable is saved too, so your phone can find the next trains by itself. It keeps the same stations and changes as your saved trip and allows the same time to walk, buy a ticket and change trains as our online planner. Times are labelled Scheduled, with no live delays. The timetable is checked again whenever you open Saved trips with internet, and you are told if it hasn't been checked for 30 days or has run out. For other services only the trip itself is saved."
+    },
     "demo-mode": {
       "title": "Demo mode",
       "body": "Demo mode shows how ScarRide works with simulated data. Every simulated value is labelled Demo. Demo public transport lines are laid out for each trip and do not exist. Demo mode is never switched on for real use."
@@ -436,6 +441,7 @@
     },
     "changes": {
       "title": "Change log",
+      "2026-12-19-saved": "You can save a public transport trip on your phone and open it without internet. Hyderabad Metro trips also show the next trains from a saved timetable.",
       "2026-12-19-cities": "Delhi, Gurugram, Faridabad, Noida, Greater Noida and Ghaziabad are now separate cities, each with its own timetable coverage. Meerut, Sonipat, Bahadurgarh, Hapur, Palwal and Bulandshahr were added. Trips can still cross from one of these cities to another.",
       "2026-12-19-preview": "Play trip added: a preview that moves along a public transport trip on the map, part by part. It is marked as a preview and isn't a live position. It doesn't move by itself on devices that ask for less motion.",
       "2026-12-18-steps": "Step-by-step guide added for Hyderabad Metro trips, with a first-timer mode. Trips now end and start at a real station entrance where its position is certain. \"Leave at\" now allows time to buy a ticket and reach the platform, and walking times are labelled Estimated instead of Scheduled.",
@@ -591,7 +597,9 @@
     "liftsOperator": "The operator says its stations have lifts to all levels. ScarRide hasn't checked this and can't tell whether a lift is working.",
     "liftsUnknown": "A lift listed at an entrance may not reach the platform, and ScarRide can't tell whether it is working.",
     "rulesFrom": "Ticket rules: {publisher}. Checked on {date}.",
-    "rulesLink": "Read the rules"
+    "rulesLink": "Read the rules",
+    "trainLeaves": "Your train leaves at {time}",
+    "summaryStation": "You arrive at {time}"
   },
   "preview": {
     "title": "Trip preview",
@@ -610,5 +618,60 @@
     "towards": "Towards {place}",
     "ride": "Ride {line} to {stop}",
     "arrive": "Arrive at {time}"
+  },
+  "saved": {
+    "title": "Saved trips",
+    "intro": "Trips you saved on this phone. They open without internet.",
+    "save": "Save trip",
+    "saving": "Saving…",
+    "see": "See saved trips",
+    "state": {
+      "saved": "Saved on this phone.",
+      "not-offline": "Saved, but it won't open without internet yet. Open Saved trips once while you're connected.",
+      "no-timetable": "Saved, but the timetable couldn't be downloaded. You can get it from Saved trips.",
+      "failed": "Couldn't save. Your browser may be in private mode or out of space."
+    },
+    "open": "{count, plural, one {Open your saved trip} other {Open your # saved trips}}",
+    "loading": "Loading your trips…",
+    "broken": "Your browser isn't letting ScarRide read what it saved. This can happen in private mode.",
+    "none": "You haven't saved any trips yet. Find a public transport trip and tap Save trip.",
+    "planOne": "Plan a trip",
+    "fromTo": "{from} to {to}",
+    "savedOn": "{city} · saved {date}",
+    "leaveAt": "Leave at {time}",
+    "trainAt": "Train at {time}",
+    "arriveAt": "arrive {time}",
+    "platform": "platform {platform}",
+    "dayTime": "{day}, {time}",
+    "openSteps": "Open the steps",
+    "steps": "Steps",
+    "stepsFor": "Steps for the {time} train",
+    "wasFor": "The trip you saved was for {time}.",
+    "nextTrains": "Next trains",
+    "whereNow": "Where are you now?",
+    "atStart": "From {place}",
+    "atStation": "I'm at {station} station",
+    "basisStart": "From the saved timetable, with time to walk to the station, buy a ticket and reach the platform.",
+    "basisStation": "From the saved timetable. Allow time for the ticket and reaching the platform.",
+    "noTrains": "The saved timetable has no more trains for this trip in the next two days.",
+    "cannotEnded": "The saved timetable has run out, so next trains can't be shown.",
+    "cannotMatch": "This trip doesn't match the saved timetable any more. Plan it again.",
+    "noTimetable": "The timetable isn't saved, so next trains can't be shown without internet.",
+    "getTimetable": "Save timetable ({size} KB)",
+    "getFailed": "Couldn't download it. Try again.",
+    "onlyThis": "Only this trip is saved. Open this page with internet to see if its timetable can be saved too.",
+    "onlyThisLicence": "Only this trip is saved. ScarRide can't save the whole timetable for these services, so plan again for other times.",
+    "onlyDemo": "A demo trip on a made-up network. It has no timetable to save.",
+    "fareThen": "Fare when you saved it: {amount}",
+    "planAgain": "Plan again",
+    "remove": "Remove",
+    "removeTripAsk": "Remove this trip from your phone?",
+    "timetables": "Saved timetables",
+    "tableFacts": "{size} KB · saved {saved} · operator file dated {dated} · last checked {checked}",
+    "old": "Not checked since {date}. Train times may have changed. Open this page with internet to check.",
+    "ended": "This timetable ended on {date}, so it isn't used. Open this page with internet to get a new one.",
+    "removeTable": "Remove timetable",
+    "removeTableAsk": "Remove this timetable from your phone? Saved trips stay, but won't show next trains.",
+    "privacy": "Saved trips stay in this browser and aren't sent to us. Clearing your browser data removes them."
   }
 }

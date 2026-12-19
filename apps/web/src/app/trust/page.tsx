@@ -14,12 +14,14 @@ const SECTIONS = [
   'transit',
   'fares',
   'door-to-door',
+  'saved-trips',
   'demo-mode',
   'known-limits',
 ] as const;
 
 /** Dated changes to methods and sources (newest first). */
 const CHANGES = [
+  '2026-12-19-saved',
   '2026-12-19-cities',
   '2026-12-19-preview',
   '2026-12-18-steps',

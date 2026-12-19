@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Bookmark,
   Gauge,
   Handshake,
   House,
@@ -23,6 +24,7 @@ interface Item {
   href: string;
   key:
     | 'home'
+    | 'trips'
     | 'metro'
     | 'coverage'
     | 'trust'
@@ -36,6 +38,7 @@ interface Item {
 
 const MAIN: Item[] = [
   { href: '/', key: 'home', icon: House },
+  { href: '/trips', key: 'trips', icon: Bookmark },
   { href: '/metro', key: 'metro', icon: TramFront },
   { href: '/coverage', key: 'coverage', icon: MapIcon },
   { href: '/trust', key: 'trust', icon: ShieldCheck },

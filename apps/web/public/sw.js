@@ -1,12 +1,15 @@
 /* ScarRide service worker: app shell, offline page and map assets.
- * Navigations: network first, fall back to cache, then /offline.
+ * Navigations: network first, then a page kept with saved trips, then cache, then /offline.
  * Brand assets, Next static files and the MapLibre worker (/vendor/): cache first.
  * Map fonts and icons (/packs/_assets/, served by the API) are cached as they are
  * used, so a map saved for offline use still has its labels. The base map itself
- * is saved on request by the page (Cache Storage 'sr-packs-v1'). */
-const VERSION = 'v2';
+ * is saved on request by the page (Cache Storage 'sr-packs-v1'), and so are the pages
+ * for saved trips ('sr-packs-pages'). */
+const VERSION = 'v3';
 const ASSETS = `sr-map-assets-${VERSION}`;
 const SHELL = `sr-shell-${VERSION}`;
+/** Pages kept with saved trips (src/lib/saved/pages.ts), in the rider's current language. */
+const PAGES = 'sr-packs-pages';
 const PRECACHE = [
   '/offline',
   '/brand/logo.svg',
@@ -70,7 +73,10 @@ self.addEventListener('fetch', (event) => {
           if (res.ok) caches.open(SHELL).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('/offline'))),
+        .catch(async () => {
+          const kept = await (await caches.open(PAGES)).match(req);
+          return kept || (await caches.match(req)) || caches.match('/offline');
+        }),
     );
     return;
   }

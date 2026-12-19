@@ -70,6 +70,7 @@ export function TransitResults({
   selectedId,
   onSelect,
   onPlay,
+  save,
   valueOfHour,
 }: {
   result: TransitResult;
@@ -78,6 +79,8 @@ export function TransitResults({
   onSelect: (id: string) => void;
   /** Plays the trip on the map; absent when no map can show it. */
   onPlay?: ((id: string, opener: HTMLElement) => void) | undefined;
+  /** The button that keeps an option on this phone; absent when it may not be kept. */
+  save?: ((it: TransitItinerary) => ReactNode) | undefined;
   valueOfHour: number;
 }) {
   const t = useTranslations('transit');
@@ -208,6 +211,7 @@ export function TransitResults({
               onSelect={() => onSelect(it.id)}
               onPlay={onPlay && ((opener) => onPlay(it.id, opener))}
               guide={<GuideButton it={it} sources={result.sources} tickets={result.tickets} />}
+              save={save?.(it)}
             />
           ))}
         </ol>
@@ -240,6 +244,7 @@ function ItineraryCard({
   onSelect,
   onPlay,
   guide,
+  save,
 }: {
   it: TransitItinerary;
   rank: Ranked | undefined;
@@ -248,6 +253,7 @@ function ItineraryCard({
   onSelect: () => void;
   onPlay: ((opener: HTMLElement) => void) | undefined;
   guide: ReactNode;
+  save: ReactNode;
 }) {
   const t = useTranslations('transit');
   const f = useFormatter();
@@ -348,6 +354,7 @@ function ItineraryCard({
             {t('playTrip')}
           </button>
         )}
+        {save}
         <details className="group w-full">
           <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm text-link">
             <ChevronDown aria-hidden size={15} className="transition group-open:rotate-180" />
@@ -361,7 +368,7 @@ function ItineraryCard({
 }
 
 /** Mode icons and line badges in order; colour always comes with the line's name. */
-function LegStrip({ it }: { it: TransitItinerary }) {
+export function LegStrip({ it }: { it: TransitItinerary }) {
   const t = useTranslations('transit');
   const dur = useDuration();
   return (
@@ -452,7 +459,7 @@ function Breakdown({ d }: { d: DoorToDoor }) {
   );
 }
 
-function Steps({ it }: { it: TransitItinerary }) {
+export function Steps({ it }: { it: TransitItinerary }) {
   const t = useTranslations('transit');
   const guide = useTranslations('guide');
   const f = useFormatter();

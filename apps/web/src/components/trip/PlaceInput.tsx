@@ -1,6 +1,6 @@
 'use client';
 
-import type { LngLat, Place } from '@scarride/geo-core';
+import type { LngLat, MapProfile, Place } from '@scarride/geo-core';
 import { Building2, LocateFixed, MapPin, Plane, TrainFrontTunnel, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -11,6 +11,8 @@ export interface ChosenPlace {
   name: string;
   secondary?: string;
   location: LngLat;
+  /** The map service it came from. Google's places may not be kept (ADR-002). */
+  profile?: MapProfile;
 }
 
 const KIND_ICON = { station: TrainFrontTunnel, airport: Plane, locality: Building2 } as const;
@@ -54,6 +56,7 @@ export function PlaceInput({
   const [active, setActive] = useState(-1);
   const [status, setStatus] = useState<'idle' | 'searching' | 'none' | 'error'>('idle');
   const [source, setSource] = useState('');
+  const profile = useRef<MapProfile>(undefined);
   const token = useRef<string>('');
   const abort = useRef<AbortController | null>(null);
 
@@ -79,6 +82,7 @@ export function PlaceInput({
         );
         setItems(res.value ?? []);
         setSource(res.source);
+        profile.current = res.profile;
         setActive(-1);
         setStatus((res.value ?? []).length ? 'idle' : 'none');
       } catch (err) {
@@ -116,6 +120,7 @@ export function PlaceInput({
         name: p.name,
         ...(p.secondary ? { secondary: p.secondary } : {}),
         location,
+        ...(profile.current ? { profile: profile.current } : {}),
       });
   }
 

@@ -28,6 +28,9 @@ import { PlaceInput, type ChosenPlace } from './PlaceInput';
 import { CostTimeSlider, RouteResults } from './RouteResults';
 import { TransitResults } from './TransitResults';
 import { TripPreview } from './TripPreview';
+import { SavedTripsLink } from '../saved/SavedTripsLink';
+import { SaveTripButton } from '../saved/SaveTripButton';
+import { PLAN_AGAIN, type PlanAgain } from '@/lib/saved/store';
 import { byState } from '@/lib/cities';
 
 export interface RegionOption {
@@ -92,6 +95,8 @@ export function TripPlanner({
   const [timeValue, setTimeValue] = useState(() => istNowInput(30));
   const [result, setResult] = useState<RoutesResult | null>(null);
   const [transit, setTransit] = useState<TransitResult | null>(null);
+  /** The places the shown options are for; the form may have changed since. */
+  const [planned, setPlanned] = useState<{ from: ChosenPlace; to: ChosenPlace } | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [preview, setPreview] = useState<{ id: string; opener: HTMLElement; n: number } | null>(
     null,
@@ -114,6 +119,19 @@ export function TripPlanner({
       if (p.runningCost !== undefined) setRunningCost(p.runningCost);
     } catch {
       /* ignore broken prefs */
+    }
+    // "Plan again" on the Saved trips page fills in the form.
+    try {
+      const again = JSON.parse(sessionStorage.getItem(PLAN_AGAIN) ?? 'null') as PlanAgain | null;
+      sessionStorage.removeItem(PLAN_AGAIN);
+      if (again && regions.some((r) => r.id === again.regionId)) {
+        setRegionId(again.regionId);
+        setFrom(again.from);
+        setTo(again.to);
+        setMode('transit');
+      }
+    } catch {
+      /* start with an empty form */
     }
   }, [regions]);
   useEffect(() => {
@@ -152,7 +170,7 @@ export function TripPlanner({
           );
           if (r?.place?.name) name = t('nearPlace', { place: r.place.name });
         }
-        setFrom({ id: 'me', name, location: at });
+        setFrom({ id: 'me', name, location: at, ...(s ? { profile: s.profile } : {}) });
       },
       (err) =>
         setLocError(err.code === err.PERMISSION_DENIED ? t('locationDenied') : t('locationFailed')),
@@ -185,6 +203,7 @@ export function TripPlanner({
             modes: [...TRANSIT_MODES],
           });
           setTransit(res);
+          setPlanned({ from, to });
           setSelectedId(res.itineraries[0]?.id ?? null);
           setStatus({ kind: 'idle' });
           return;
@@ -245,6 +264,10 @@ export function TripPlanner({
     if (transit?.itineraries.length && session && session.profile !== transitProfile)
       setTransit(null);
   }, [session, result, transit, transitProfile]);
+
+  // Places from Google may not be kept on the phone, so a real trip with one can't be saved.
+  const mayKeep =
+    transit?.mode === 'demo' || (planned?.from.profile !== 'G' && planned?.to.profile !== 'G');
 
   const canPreview = !!session?.mapShown && session.profile === transitProfile;
   const previewed =
@@ -454,6 +477,7 @@ export function TripPlanner({
           <p className="min-h-5 text-sm" aria-live="polite" data-testid="planner-status">
             {errorText && <span className="text-danger">{errorText}</span>}
           </p>
+          <SavedTripsLink />
         </form>
       </div>
       {/* Phones: form, map, results. Desktop: form and results on the left, map on the right. */}
@@ -496,6 +520,24 @@ export function TripPlanner({
                       setSelectedId(id);
                       setPreview((p) => ({ id, opener, n: (p?.n ?? 0) + 1 }));
                     }
+                  : undefined
+              }
+              save={
+                mayKeep && region && planned
+                  ? (it) => (
+                      <SaveTripButton
+                        apiUrl={apiUrl}
+                        trip={{
+                          regionId: region.id,
+                          regionName: region.name,
+                          mode: transit.mode === 'demo' ? 'demo' : 'live',
+                          ...planned,
+                          it,
+                          sources: transit.sources,
+                          tickets: transit.tickets,
+                        }}
+                      />
+                    )
                   : undefined
               }
               valueOfHour={valueOfHour}

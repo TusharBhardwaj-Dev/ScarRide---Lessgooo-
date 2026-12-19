@@ -28,10 +28,13 @@ export function TripGuide({
   it,
   sources,
   tickets,
+  atStation = false,
 }: {
   it: TransitItinerary;
   sources: TransitSource[];
   tickets?: TicketRules[] | undefined;
+  /** Already at the first station: no walk there, and the train's time instead of a leaving time. */
+  atStation?: boolean;
 }) {
   const t = useTranslations('guide');
   const f = useFormatter();
@@ -39,21 +42,27 @@ export function TripGuide({
   const dur = useDuration();
   const [firstTimer, setFirstTimer] = useState(true);
   useEffect(() => setFirstTimer(localStorage.getItem(PREF) !== '0'), []);
-  const steps = guideSteps(it);
-  if (!steps) return null;
+  const all = guideSteps(it);
+  if (!all) return null;
+  const steps = atStation ? all.filter((s) => s.kind !== 'enter') : all;
+  const train = it.legs.find((l) => l.kind === 'ride')?.departAt.value ?? it.departAt;
   const rules = tickets?.[0];
   const day = (iso: string) => f.dateTime(new Date(iso), { dateStyle: 'medium' });
 
   return (
     <div data-testid="trip-guide" data-first-timer={firstTimer}>
       <p className="text-lg font-semibold" data-testid="guide-leave">
-        {t('leave', { time: clock(it.departAt) })}
+        {atStation
+          ? t('trainLeaves', { time: clock(train) })
+          : t('leave', { time: clock(it.departAt) })}
       </p>
       <p className="text-sm text-ink-muted">
-        {t('summary', {
-          duration: dur(it.doorToDoor.totalSec.value ?? 0),
-          time: clock(it.arriveAt),
-        })}{' '}
+        {atStation
+          ? t('summaryStation', { time: clock(it.arriveAt) })
+          : t('summary', {
+              duration: dur(it.doorToDoor.totalSec.value ?? 0),
+              time: clock(it.arriveAt),
+            })}{' '}
         <SourceChip provenance={it.doorToDoor.totalSec.provenance} withLimitsLink={false} />
       </p>
       <label className="my-4 flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-line bg-surface px-3 py-2">
