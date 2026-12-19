@@ -1,3 +1,4 @@
+import type { LngLat } from '@scarride/geo-core';
 import {
   LOAD_TIMEOUT_MS,
   MapLoadError,
@@ -10,11 +11,21 @@ import {
 interface GooglePolylineLike {
   setMap(map: GoogleMapLike | null): void;
 }
+interface GoogleOverlayLike {
+  setMap(map: GoogleMapLike | null): void;
+  getPanes(): { overlayLayer: HTMLElement } | null;
+  getProjection():
+    | {
+        fromLatLngToDivPixel(p: { lat: number; lng: number }): { x: number; y: number } | null;
+      }
+    | undefined;
+}
 interface GoogleMapsGlobal {
   maps: {
     importLibrary(name: string): Promise<{
       Map: new (el: HTMLElement, opts: Record<string, unknown>) => GoogleMapLike;
       Polyline: new (opts: Record<string, unknown>) => GooglePolylineLike;
+      OverlayView: new () => GoogleOverlayLike;
     }>;
   };
 }
@@ -78,6 +89,9 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
   private holder: HTMLElement | null = null;
   private map: GoogleMapLike | null = null;
   private lines: GooglePolylineLike[] = [];
+  private OverlayView: (new () => GoogleOverlayLike) | null = null;
+  private marker: { el: HTMLElement; at: LngLat; overlay: GoogleOverlayLike; draw(): void } | null =
+    null;
   private Polyline: (new (opts: Record<string, unknown>) => GooglePolylineLike) | null = null;
 
   constructor(private readonly config: GoogleConfig) {}
@@ -91,8 +105,9 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
       loadScript(this.config, opts.lang, () => authFailed?.()),
       authFailure,
     ]);
-    const { Map, Polyline } = await google.maps.importLibrary('maps');
+    const { Map, Polyline, OverlayView } = await google.maps.importLibrary('maps');
     this.Polyline = Polyline;
+    this.OverlayView = OverlayView;
     const holder = document.createElement('div');
     holder.style.cssText = 'position:absolute;inset:0';
     container.appendChild(holder);
@@ -119,6 +134,33 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
 
   setTheme(): void {
     // Applied on the next load (see class comment).
+  }
+
+  showMarker(el: HTMLElement, at: LngLat | null): void {
+    if (this.marker && (!at || this.marker.el !== el)) {
+      this.marker.overlay.setMap(null);
+      this.marker = null;
+    }
+    const OverlayView = this.OverlayView;
+    if (!at || !this.map || !OverlayView) return;
+    if (this.marker) {
+      this.marker.at = at;
+      this.marker.draw();
+      return;
+    }
+    const draw = () => {
+      const m = this.marker;
+      const p = m?.overlay.getProjection()?.fromLatLngToDivPixel({ lat: m.at[1], lng: m.at[0] });
+      if (p) el.style.transform = `translate(-50%, -50%) translate(${p.x}px, ${p.y}px)`;
+    };
+    el.style.position = 'absolute';
+    const overlay = Object.assign(new OverlayView(), {
+      onAdd: () => overlay.getPanes()?.overlayLayer.appendChild(el),
+      onRemove: () => el.remove(),
+      draw,
+    });
+    this.marker = { el, at, overlay, draw };
+    overlay.setMap(this.map);
   }
 
   showRoutes(routes: DrawnRoute[]): void {
@@ -160,6 +202,8 @@ export class GoogleMapRenderer implements BrowserMapRenderer {
   }
 
   destroy(): void {
+    this.marker?.overlay.setMap(null);
+    this.marker = null;
     for (const l of this.lines) l.setMap(null);
     this.lines = [];
     this.map = null;

@@ -27,6 +27,7 @@ import {
 import { PlaceInput, type ChosenPlace } from './PlaceInput';
 import { CostTimeSlider, RouteResults } from './RouteResults';
 import { TransitResults } from './TransitResults';
+import { TripPreview } from './TripPreview';
 
 export interface RegionOption {
   id: string;
@@ -89,6 +90,9 @@ export function TripPlanner({
   const [result, setResult] = useState<RoutesResult | null>(null);
   const [transit, setTransit] = useState<TransitResult | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [preview, setPreview] = useState<{ id: string; opener: HTMLElement; n: number } | null>(
+    null,
+  );
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [locError, setLocError] = useState<string | null>(null);
   const [valueOfHour, setValueOfHour] = useState(300);
@@ -163,6 +167,7 @@ export function TripPlanner({
     setStatus({ kind: 'loading' });
     setResult(null);
     setTransit(null);
+    setPreview(null);
     let s = await getSession();
     for (let attempt = 0; attempt < 2; attempt++) {
       if (!s) return setStatus({ kind: 'error', code: 'no-session' });
@@ -211,13 +216,14 @@ export function TripPlanner({
     }
   }
 
+  // Real public transport comes from open data, so it goes on the open map only (ADR-002).
+  // The demo network is our own invention and may go on either.
+  const transitProfile = transit?.mode === 'demo' ? (session?.profile ?? 'O') : 'O';
+
   // Draw the routes on the map of the same profile; the selected one on top.
   useEffect(() => {
-    if (transit && session) {
-      return map.current?.showRoutes(
-        session.profile,
-        transitLines(transit.itineraries, selectedId),
-      );
+    if (transit) {
+      return map.current?.showRoutes(transitProfile, transitLines(transit.itineraries, selectedId));
     }
     if (!result) return map.current?.showRoutes(session?.profile ?? 'O', []);
     map.current?.showRoutes(
@@ -228,12 +234,24 @@ export function TripPlanner({
         selected: o.id === selectedId,
       })),
     );
-  }, [result, transit, selectedId, session]);
+  }, [result, transit, transitProfile, selectedId, session]);
 
   // A new map (failover or region) can't show the old profile's routes: drop them.
   useEffect(() => {
     if (result && session && session.profile !== result.profile) setResult(null);
-  }, [session, result]);
+    if (transit?.itineraries.length && session && session.profile !== transitProfile)
+      setTransit(null);
+  }, [session, result, transit, transitProfile]);
+
+  const canPreview = !!session?.mapShown && session.profile === transitProfile;
+  const previewed =
+    canPreview && preview?.id === selectedId
+      ? transit?.itineraries.find((it) => it.id === preview.id)
+      : undefined;
+  const onMarker = useCallback(
+    (el: HTMLElement, at: LngLat | null) => map.current?.showMarker(transitProfile, el, at),
+    [transitProfile],
+  );
 
   const near = region?.center;
   const errorText =
@@ -432,8 +450,19 @@ export function TripPlanner({
         </form>
       </div>
       {/* Phones: form, map, results. Desktop: form and results on the left, map on the right. */}
-      <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <div className="scroll-mt-16 scroll-mb-28 lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <MapPanel ref={map} apiUrl={apiUrl} regionId={regionId} onSession={setSession} />
+        {previewed && (
+          <TripPreview
+            key={preview?.n}
+            it={previewed}
+            onMarker={onMarker}
+            onClose={() => {
+              preview?.opener.focus();
+              setPreview(null);
+            }}
+          />
+        )}
       </div>
       <div className="space-y-4 lg:col-start-1 lg:row-start-2">
         {transit && (
@@ -450,7 +479,18 @@ export function TripPlanner({
               result={transit}
               regionName={region?.name[lang] ?? ''}
               selectedId={selectedId}
-              onSelect={setSelectedId}
+              onSelect={(id) => {
+                setSelectedId(id);
+                setPreview(null);
+              }}
+              onPlay={
+                canPreview
+                  ? (id, opener) => {
+                      setSelectedId(id);
+                      setPreview((p) => ({ id, opener, n: (p?.n ?? 0) + 1 }));
+                    }
+                  : undefined
+              }
               valueOfHour={valueOfHour}
             />
           </>

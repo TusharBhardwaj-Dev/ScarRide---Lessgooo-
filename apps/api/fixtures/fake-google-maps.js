@@ -30,7 +30,9 @@
     return { remove: function () {} };
   };
   FakeMap.prototype.setOptions = function () {};
-  FakeMap.prototype.fitBounds = function () {};
+  FakeMap.prototype.fitBounds = function (b) {
+    this.bounds = b;
+  };
   function FakePolyline(opts) {
     this.map = null;
     this.setMap(opts.map || null);
@@ -43,10 +45,48 @@
       map.el.setAttribute('data-fake-lines', String(map.lines));
     }
   };
+  /* Places an element by stretching the last fitted bounds over the box. */
+  function FakeOverlayView() {}
+  FakeOverlayView.prototype.setMap = function (map) {
+    if (this.map && !map) this.onRemove();
+    this.map = map;
+    if (!map) return;
+    var self = this;
+    setTimeout(function () {
+      if (!self.map) return;
+      self.ready = true;
+      self.onAdd();
+      self.draw();
+    }, 0);
+  };
+  FakeOverlayView.prototype.getPanes = function () {
+    return this.ready ? { overlayLayer: this.map.el } : null;
+  };
+  FakeOverlayView.prototype.getProjection = function () {
+    var map = this.map;
+    if (!this.ready || !map || !map.bounds) return undefined;
+    return {
+      fromLatLngToDivPixel: function (p) {
+        var b = map.bounds;
+        var pad = 48;
+        var w = map.el.clientWidth - 2 * pad;
+        var h = map.el.clientHeight - 2 * pad;
+        return {
+          x: pad + (w * (p.lng - b.west)) / (b.east - b.west || 1),
+          y: pad + (h * (b.north - p.lat)) / (b.north - b.south || 1),
+        };
+      },
+    };
+  };
   window.google = window.google || {};
   window.google.maps = {
     importLibrary: function (name) {
-      if (name === 'maps') return Promise.resolve({ Map: FakeMap, Polyline: FakePolyline });
+      if (name === 'maps')
+        return Promise.resolve({
+          Map: FakeMap,
+          Polyline: FakePolyline,
+          OverlayView: FakeOverlayView,
+        });
       return Promise.resolve({});
     },
     ColorScheme: { LIGHT: 'LIGHT', DARK: 'DARK' },

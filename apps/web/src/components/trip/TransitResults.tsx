@@ -13,6 +13,7 @@ import {
   Bus,
   ChevronDown,
   Footprints,
+  Play,
   Route as RouteIcon,
   TrainFront,
   TramFront,
@@ -25,7 +26,7 @@ import { GuideButton } from '../guide/GuideButton';
 import { SourceChip } from '../SourceChip';
 import { useDuration } from './RouteResults';
 
-const MODE_ICON: Record<TransitMode, typeof Bus> = {
+export const MODE_ICON: Record<TransitMode, typeof Bus> = {
   metro: TramFront,
   bus: Bus,
   rail: TrainFront,
@@ -68,12 +69,15 @@ export function TransitResults({
   regionName,
   selectedId,
   onSelect,
+  onPlay,
   valueOfHour,
 }: {
   result: TransitResult;
   regionName: string;
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Plays the trip on the map; absent when no map can show it. */
+  onPlay?: ((id: string, opener: HTMLElement) => void) | undefined;
   valueOfHour: number;
 }) {
   const t = useTranslations('transit');
@@ -202,6 +206,7 @@ export function TransitResults({
               count={shown.length}
               selected={it.id === selectedId}
               onSelect={() => onSelect(it.id)}
+              onPlay={onPlay && ((opener) => onPlay(it.id, opener))}
               guide={<GuideButton it={it} sources={result.sources} tickets={result.tickets} />}
             />
           ))}
@@ -233,6 +238,7 @@ function ItineraryCard({
   count,
   selected,
   onSelect,
+  onPlay,
   guide,
 }: {
   it: TransitItinerary;
@@ -240,6 +246,7 @@ function ItineraryCard({
   count: number;
   selected: boolean;
   onSelect: () => void;
+  onPlay: ((opener: HTMLElement) => void) | undefined;
   guide: ReactNode;
 }) {
   const t = useTranslations('transit');
@@ -330,6 +337,17 @@ function ItineraryCard({
           <RouteIcon aria-hidden size={15} />
           {selected ? t('onMap') : t('showOnMap')}
         </button>
+        {onPlay && (
+          <button
+            type="button"
+            onClick={(e) => onPlay(e.currentTarget)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-3 text-sm font-medium hover:bg-surface-2"
+            data-testid="play-trip"
+          >
+            <Play aria-hidden size={15} />
+            {t('playTrip')}
+          </button>
+        )}
         <details className="group w-full">
           <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm text-link">
             <ChevronDown aria-hidden size={15} className="transition group-open:rotate-180" />
@@ -436,6 +454,7 @@ function Breakdown({ d }: { d: DoorToDoor }) {
 
 function Steps({ it }: { it: TransitItinerary }) {
   const t = useTranslations('transit');
+  const guide = useTranslations('guide');
   const f = useFormatter();
   const clock = useClock();
   const dist = useDistance();
@@ -444,7 +463,11 @@ function Steps({ it }: { it: TransitItinerary }) {
       {it.legs.map((l, i) =>
         l.kind === 'walk' ? (
           l.distanceM < 30 ? null : (
-            <li key={i}>{t('stepWalk', { distance: dist(l.distanceM), to: l.to.name })}</li>
+            <li key={i}>
+              {i === it.legs.length - 1
+                ? guide('walkOn', { distance: dist(l.distanceM) })
+                : t('stepWalk', { distance: dist(l.distanceM), to: l.to.name })}
+            </li>
           )
         ) : (
           <li key={i}>

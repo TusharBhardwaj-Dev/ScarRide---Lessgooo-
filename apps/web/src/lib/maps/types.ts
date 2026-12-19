@@ -59,6 +59,8 @@ export interface BrowserMapRenderer {
   setTheme(theme: 'light' | 'dark'): void;
   /** Replaces the drawn routes and fits the view to them (empty list clears). */
   showRoutes(routes: DrawnRoute[]): void;
+  /** Puts an element on the map centred on a point, or takes it off. */
+  showMarker(el: HTMLElement, at: LngLat | null): void;
   destroy(): void;
 }
 

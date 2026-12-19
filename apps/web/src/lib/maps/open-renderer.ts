@@ -2,6 +2,7 @@ import * as maplibregl from 'maplibre-gl';
 import type { StyleSpecification } from 'maplibre-gl';
 import { FileSource, PMTiles, Protocol } from 'pmtiles';
 import { layers, namedFlavor } from '@protomaps/basemaps';
+import type { LngLat } from '@scarride/geo-core';
 import { savedBasemap } from './offline-pack';
 import {
   LOAD_TIMEOUT_MS,
@@ -68,6 +69,7 @@ export class OpenMapRenderer implements BrowserMapRenderer {
   private theme: 'light' | 'dark' = 'light';
   private routes: DrawnRoute[] = [];
   private container: HTMLElement | null = null;
+  private marker: maplibregl.Marker | null = null;
   /** True when tiles come from the copy saved on this device. */
   usingSavedPack = false;
 
@@ -138,6 +140,19 @@ export class OpenMapRenderer implements BrowserMapRenderer {
   showRoutes(routes: DrawnRoute[]): void {
     this.routes = routes;
     this.drawRoutes(true);
+  }
+
+  showMarker(el: HTMLElement, at: LngLat | null): void {
+    if (this.marker && (!at || this.marker.getElement() !== el)) {
+      this.marker.remove();
+      this.marker = null;
+    }
+    if (!at || !this.map) return;
+    if (this.marker) this.marker.setLngLat([at[0], at[1]]);
+    else
+      this.marker = new maplibregl.Marker({ element: el, subpixelPositioning: true })
+        .setLngLat([at[0], at[1]])
+        .addTo(this.map);
   }
 
   private drawRoutes(fit: boolean): void {

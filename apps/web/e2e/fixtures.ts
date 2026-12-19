@@ -77,3 +77,18 @@ export async function departTomorrowMorning(page: Page) {
   await page.getByTestId('time-type').selectOption('depart');
   await page.getByTestId('time-value').fill(`${day}T10:00`);
 }
+
+/** Finds public transport options for 10:00 tomorrow, through the form. */
+export async function planTransit(page: Page, from: string, to: string, nth = 0) {
+  await page.getByTestId('mode-transit').click();
+  for (const [id, text, n] of [
+    ['from-input', from, 0],
+    ['to-input', to, nth],
+  ] as const) {
+    await page.getByTestId(id).fill(text);
+    await page.getByTestId('place-option').nth(n).click({ timeout: 15_000 });
+  }
+  await departTomorrowMorning(page);
+  await page.getByTestId('find-routes').click();
+  await expect(page.getByTestId('transit-card').first()).toBeVisible({ timeout: 30_000 });
+}

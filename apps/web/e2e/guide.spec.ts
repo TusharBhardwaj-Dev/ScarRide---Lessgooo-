@@ -1,20 +1,6 @@
-import { departTomorrowMorning, expect, expectNoA11yViolations, test } from './fixtures';
+import { expect, expectNoA11yViolations, planTransit, test } from './fixtures';
 
 /** Phase 5 slice 4: a metro trip as plain steps, with a first-timer mode. */
-
-async function plan(page: import('@playwright/test').Page, from: string, to: string, nth = 0) {
-  await page.getByTestId('mode-transit').click();
-  for (const [id, text, n] of [
-    ['from-input', from, 0],
-    ['to-input', to, nth],
-  ] as const) {
-    await page.getByTestId(id).fill(text);
-    await page.getByTestId('place-option').nth(n).click({ timeout: 15_000 });
-  }
-  await departTomorrowMorning(page);
-  await page.getByTestId('find-routes').click();
-  await expect(page.getByTestId('transit-card').first()).toBeVisible({ timeout: 30_000 });
-}
 
 test.describe('trip guide', () => {
   test.setTimeout(60_000);
@@ -26,7 +12,7 @@ test.describe('trip guide', () => {
     test.skip(appMode !== 'live', 'real stations exist only in Live');
     await page.goto('/');
     await page.getByTestId('region-select').selectOption('in-tg-hyderabad');
-    await plan(page, 'Begumpet railway station', 'Nampally railway station');
+    await planTransit(page, 'Begumpet railway station', 'Nampally railway station');
     const card = page
       .getByTestId('transit-card')
       .filter({ hasText: '1 change' })
@@ -82,7 +68,7 @@ test.describe('trip guide', () => {
     await page.getByRole('button', { name: /View in Hindi/ }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
     await page.getByTestId('region-select').selectOption('in-tg-hyderabad');
-    await plan(page, 'Begumpet railway station', 'Nampally railway station');
+    await planTransit(page, 'Begumpet railway station', 'Nampally railway station');
     await page.getByTestId('open-guide').first().click();
     const guide = page.getByTestId('guide-dialog');
     await expect(guide.locator('[data-step="platform"]')).toContainText('प्लेटफ़ॉर्म 1 पर जाएँ');
@@ -95,7 +81,7 @@ test.describe('trip guide', () => {
   test('Demo: every figure in the guide is labelled Demo', async ({ page, appMode }) => {
     test.skip(appMode !== 'demo', 'demo network');
     await page.goto('/');
-    await plan(page, 'Karol Bagh', 'Connaught Place', 2);
+    await planTransit(page, 'Karol Bagh', 'Connaught Place', 2);
     await page.getByTestId('open-guide').first().click();
     const guide = page.getByTestId('guide-dialog');
     const chips = guide.getByTestId('source-chip');
@@ -109,7 +95,7 @@ test.describe('trip guide', () => {
   test('is not offered for buses, which have no platform numbers', async ({ page, appMode }) => {
     test.skip(appMode !== 'live', 'Delhi buses exist only in Live');
     await page.goto('/');
-    await plan(page, 'Karol Bagh', 'Connaught Place');
+    await planTransit(page, 'Karol Bagh', 'Connaught Place');
     await expect(page.getByTestId('open-guide')).toHaveCount(0);
   });
 });

@@ -5,7 +5,7 @@ import { CloudOff, Download, Info, MapPinned, Trash2 } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import type { MapFailureReason, MapProfile } from '@scarride/geo-core';
+import type { LngLat, MapFailureReason, MapProfile } from '@scarride/geo-core';
 import { reportHealth, requestSession } from '@/lib/maps/api';
 import {
   offlineSupported,
@@ -97,6 +97,8 @@ export interface MapHandle {
   renew(): Promise<PlanSession | null>;
   /** Draws routes; ignored unless they come from the map's own profile (ADR-002). */
   showRoutes(profile: MapProfile, routes: DrawnRoute[]): void;
+  /** The trip preview's marker, under the same rule; null takes it off. */
+  showMarker(profile: MapProfile, el: HTMLElement, at: LngLat | null): void;
 }
 
 export function MapPanel({
@@ -305,6 +307,10 @@ export function MapPanel({
         const r = renderer.current;
         if (!r || r.profile !== profile) return;
         r.showRoutes(routes);
+      },
+      showMarker(profile, el, at) {
+        const r = renderer.current;
+        if (r?.profile === profile) r.showMarker(el, at);
       },
     }),
     [start, waitForSession, regionId],

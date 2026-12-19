@@ -354,7 +354,8 @@
     "fareIncluded": "same ticket",
     "missingOperator": "Not included: {operator}. Its published timetable ended on {date}, so a faster trip may exist.",
     "stepPlatform": "Platform {platform}",
-    "stationGuide": "{stop} station guide"
+    "stationGuide": "{stop} station guide",
+    "playTrip": "Play trip"
   },
   "coverage": {
     "title": "Coverage",
@@ -433,6 +434,7 @@
     },
     "changes": {
       "title": "Change log",
+      "2026-12-18-preview": "Play trip added: a preview that moves along a public transport trip on the map, part by part. It is marked as a preview and isn't a live position. It doesn't move by itself on devices that ask for less motion.",
       "2026-12-18-steps": "Step-by-step guide added for Hyderabad Metro trips, with a first-timer mode. Trips now end and start at a real station entrance where its position is certain. \"Leave at\" now allows time to buy a ticket and reach the platform, and walking times are labelled Estimated instead of Scheduled.",
       "2026-12-18-guides": "Station guides added for Hyderabad Metro: platforms by direction, and entrances with stairs, escalator or lift. Green Line trains after the operator's published last train are no longer offered.",
       "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, Delhi NCR buses and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
@@ -587,5 +589,23 @@
     "liftsUnknown": "A lift listed at an entrance may not reach the platform, and ScarRide can't tell whether it is working.",
     "rulesFrom": "Ticket rules: {publisher}. Checked on {date}.",
     "rulesLink": "Read the rules"
+  },
+  "preview": {
+    "title": "Trip preview",
+    "close": "Close the preview",
+    "play": "Play",
+    "pause": "Pause",
+    "again": "Play again",
+    "previous": "Previous part",
+    "next": "Next part",
+    "part": "Part {part} of {count}",
+    "marker": "Preview position",
+    "note": "This is a preview. The marker isn't you or your train, and its speed is only for show.",
+    "reduced": "Your device asks for less motion, so the preview moves one part at a time.",
+    "board": "Board {line} at {stop}",
+    "change": "Change to {line} at {stop}",
+    "towards": "Towards {place}",
+    "ride": "Ride {line} to {stop}",
+    "arrive": "Arrive at {time}"
   }
 }
