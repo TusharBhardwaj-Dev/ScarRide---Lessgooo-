@@ -15,6 +15,7 @@ packs/<region-id>/<version>/
   tolls/tolls.csv          toll plazas + fees, with source and fetch date
   cab-rates/<city>.yaml    notified auto/taxi fares + published rate cards (for Estimated model)
   basemap.pmtiles          offline base map clipped to the region (Profile O)
+  timetable.json           the timetable phones may save, only where the licence allows it (ADR-008)
   routing/valhalla.tar     prebuilt road graph (built in pipeline, not committed)
   demo/                    only in demo packs: synthetic supply, delay scenarios
 ```
