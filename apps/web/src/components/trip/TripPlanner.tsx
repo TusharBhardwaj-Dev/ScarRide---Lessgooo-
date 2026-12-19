@@ -28,6 +28,7 @@ import { PlaceInput, type ChosenPlace } from './PlaceInput';
 import { CostTimeSlider, RouteResults } from './RouteResults';
 import { TransitResults } from './TransitResults';
 import { TripPreview } from './TripPreview';
+import { DemoRide } from './DemoRide';
 import { SavedTripsLink } from '../saved/SavedTripsLink';
 import { SaveTripButton } from '../saved/SaveTripButton';
 import { PLAN_AGAIN, type PlanAgain } from '@/lib/saved/store';
@@ -64,6 +65,19 @@ function transitLines(its: TransitItinerary[], selectedId: string | null) {
     return it.id === selectedId ? legs : legs.filter((l) => !l.dashed);
   });
 }
+/** A demo ride can leave the planned trip, so the rest of its made-up lines is drawn too. */
+const wholeLines = (it: TransitItinerary) =>
+  it.legs.flatMap((l, i) =>
+    l.kind === 'ride' && l.demoLine
+      ? [
+          {
+            id: `${it.id}-line-${i}`,
+            points: l.demoLine.stops.map((s) => s.location),
+            selected: false,
+          },
+        ]
+      : [],
+  );
 const MAX_STOPS = 3;
 const PREFS_KEY = 'sr-trip-prefs';
 
@@ -98,9 +112,12 @@ export function TripPlanner({
   /** The places the shown options are for; the form may have changed since. */
   const [planned, setPlanned] = useState<{ from: ChosenPlace; to: ChosenPlace } | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [preview, setPreview] = useState<{ id: string; opener: HTMLElement; n: number } | null>(
-    null,
-  );
+  const [preview, setPreview] = useState<{
+    kind: 'preview' | 'demo-ride';
+    id: string;
+    opener: HTMLElement;
+    n: number;
+  } | null>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [locError, setLocError] = useState<string | null>(null);
   const [valueOfHour, setValueOfHour] = useState(300);
@@ -250,10 +267,20 @@ export function TripPlanner({
   // The demo network is our own invention and may go on either.
   const transitProfile = transit?.mode === 'demo' ? (session?.profile ?? 'O') : 'O';
 
+  const canPreview = !!session?.mapShown && session.profile === transitProfile;
+  const previewed =
+    canPreview && preview?.id === selectedId
+      ? transit?.itineraries.find((it) => it.id === preview.id)
+      : undefined;
+  const demoRiding = preview?.kind === 'demo-ride' ? previewed : undefined;
+
   // Draw the routes on the map of the same profile; the selected one on top.
   useEffect(() => {
     if (transit) {
-      return map.current?.showRoutes(transitProfile, transitLines(transit.itineraries, selectedId));
+      return map.current?.showRoutes(transitProfile, [
+        ...transitLines(transit.itineraries, selectedId),
+        ...(demoRiding ? wholeLines(demoRiding) : []),
+      ]);
     }
     if (!result) return map.current?.showRoutes(session?.profile ?? 'O', []);
     map.current?.showRoutes(
@@ -264,7 +291,7 @@ export function TripPlanner({
         selected: o.id === selectedId,
       })),
     );
-  }, [result, transit, transitProfile, selectedId, session]);
+  }, [result, transit, transitProfile, selectedId, session, demoRiding]);
 
   // A new map (failover or region) can't show the old profile's routes: drop them.
   useEffect(() => {
@@ -277,15 +304,20 @@ export function TripPlanner({
   const mayKeep =
     transit?.mode === 'demo' || (planned?.from.profile !== 'G' && planned?.to.profile !== 'G');
 
-  const canPreview = !!session?.mapShown && session.profile === transitProfile;
-  const previewed =
-    canPreview && preview?.id === selectedId
-      ? transit?.itineraries.find((it) => it.id === preview.id)
-      : undefined;
   const onMarker = useCallback(
     (el: HTMLElement, at: LngLat | null) => map.current?.showMarker(transitProfile, el, at),
     [transitProfile],
   );
+
+  const play = (kind: 'preview' | 'demo-ride', id: string, opener: HTMLElement) => {
+    setSelectedId(id);
+    setPreview((p) => ({ kind, id, opener, n: (p?.n ?? 0) + 1 }));
+  };
+  const stop = () => {
+    preview?.opener.focus();
+    setPreview(null);
+  };
+  const Player = demoRiding ? DemoRide : TripPreview;
 
   const near = region?.center;
   const errorText =
@@ -506,17 +538,7 @@ export function TripPlanner({
       {/* Phones: form, map, results. Desktop: form and results on the left, map on the right. */}
       <div className="lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <MapPanel ref={map} apiUrl={apiUrl} regionId={regionId} onSession={setSession} />
-        {previewed && (
-          <TripPreview
-            key={preview?.n}
-            it={previewed}
-            onMarker={onMarker}
-            onClose={() => {
-              preview?.opener.focus();
-              setPreview(null);
-            }}
-          />
-        )}
+        {previewed && <Player key={preview?.n} it={previewed} onMarker={onMarker} onClose={stop} />}
       </div>
       <div className="space-y-4 lg:col-start-1 lg:row-start-2">
         {transit && (
@@ -537,14 +559,8 @@ export function TripPlanner({
                 setSelectedId(id);
                 setPreview(null);
               }}
-              onPlay={
-                canPreview
-                  ? (id, opener) => {
-                      setSelectedId(id);
-                      setPreview((p) => ({ id, opener, n: (p?.n ?? 0) + 1 }));
-                    }
-                  : undefined
-              }
+              onPlay={canPreview ? (id, opener) => play('preview', id, opener) : undefined}
+              onDemoRide={canPreview ? (id, opener) => play('demo-ride', id, opener) : undefined}
               save={
                 mayKeep && region && planned
                   ? (it) => (

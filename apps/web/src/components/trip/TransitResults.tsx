@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  demoRide,
   rankOptions,
   TRANSIT_MODES,
   type DoorToDoor,
@@ -12,6 +13,7 @@ import {
 import {
   Bus,
   ChevronDown,
+  FlaskConical,
   Footprints,
   Play,
   Route as RouteIcon,
@@ -71,6 +73,7 @@ export function TransitResults({
   selectedId,
   onSelect,
   onPlay,
+  onDemoRide,
   save,
   valueOfHour,
 }: {
@@ -80,6 +83,8 @@ export function TransitResults({
   onSelect: (id: string) => void;
   /** Plays the trip on the map; absent when no map can show it. */
   onPlay?: ((id: string, opener: HTMLElement) => void) | undefined;
+  /** Plays a simulated ride; offered only for metro trips on the Demo network. */
+  onDemoRide?: ((id: string, opener: HTMLElement) => void) | undefined;
   /** The button that keeps an option on this phone; absent when it may not be kept. */
   save?: ((it: TransitItinerary) => ReactNode) | undefined;
   valueOfHour: number;
@@ -219,6 +224,11 @@ export function TransitResults({
               selected={it.id === selectedId}
               onSelect={() => onSelect(it.id)}
               onPlay={onPlay && ((opener) => onPlay(it.id, opener))}
+              onDemoRide={
+                onDemoRide && demoRide(it, 'plan')
+                  ? (opener) => onDemoRide(it.id, opener)
+                  : undefined
+              }
               guide={<GuideButton it={it} sources={result.sources} tickets={result.tickets} />}
               save={save?.(it)}
             />
@@ -252,6 +262,7 @@ function ItineraryCard({
   selected,
   onSelect,
   onPlay,
+  onDemoRide,
   guide,
   save,
 }: {
@@ -261,6 +272,7 @@ function ItineraryCard({
   selected: boolean;
   onSelect: () => void;
   onPlay: ((opener: HTMLElement) => void) | undefined;
+  onDemoRide: ((opener: HTMLElement) => void) | undefined;
   guide: ReactNode;
   save: ReactNode;
 }) {
@@ -362,6 +374,17 @@ function ItineraryCard({
           >
             <Play aria-hidden size={15} />
             {t('playTrip')}
+          </button>
+        )}
+        {onDemoRide && (
+          <button
+            type="button"
+            onClick={(e) => onDemoRide(e.currentTarget)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-dashed border-chip-demo bg-chip-demo-bg px-3 text-sm font-medium text-chip-demo"
+            data-testid="start-demo-ride"
+          >
+            <FlaskConical aria-hidden size={15} />
+            {t('demoRide')}
           </button>
         )}
         {save}

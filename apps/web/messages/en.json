@@ -360,7 +360,8 @@
     "stepPlatform": "Platform {platform}",
     "stationGuide": "{stop} station guide",
     "playTrip": "Play trip",
-    "noLiftData": "ScarRide has no lift information for {region} yet. These options may include stairs, and it can't tell which buses are easy to board."
+    "noLiftData": "ScarRide has no lift information for {region} yet. These options may include stairs, and it can't tell which buses are easy to board.",
+    "demoRide": "Demo ride"
   },
   "coverage": {
     "title": "Coverage",
@@ -445,7 +446,7 @@
     },
     "demo-mode": {
       "title": "Demo mode",
-      "body": "Demo mode shows how ScarRide works with simulated data. Every simulated value is labelled Demo. Demo public transport lines are laid out for each trip and do not exist. Demo mode is never switched on for real use."
+      "body": "Demo mode shows how ScarRide works with simulated data. Every simulated value is labelled Demo. Demo public transport lines are laid out for each trip and do not exist. Demo mode is never switched on for real use. The demo ride follows a made-up rider on those lines, to show the prompts planned for metro trips. Live guidance isn't available for real trips yet."
     },
     "known-limits": {
       "title": "Known limits",
@@ -461,7 +462,8 @@
       "2026-12-18-guides": "Station guides added for Hyderabad Metro: platforms by direction, and entrances with stairs, escalator or lift. Green Line trains after the operator's published last train are no longer offered.",
       "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, buses in and around Delhi and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
       "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
-      "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi and nearby cities, Mumbai, Bengaluru and Chennai."
+      "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi and nearby cities, Mumbai, Bengaluru and Chennai.",
+      "2026-12-19-demo-ride": "Demo mode only: a simulated metro ride shows the prompts for getting on, changing and getting off, and what happens after a missed stop, a lost signal or a wrong train."
     }
   },
   "metro": {
@@ -727,6 +729,42 @@
       "offline": "Voice search needs internet on this phone. Type the place instead.",
       "nothing": "Nothing was heard. Try again, or type the place.",
       "failed": "Voice search isn't working in this browser. Type the place instead."
+    }
+  },
+  "demoRide": {
+    "title": "Demo ride",
+    "close": "Close the demo ride",
+    "what": "What happens on the ride",
+    "scenario": {
+      "plan": "Goes to plan",
+      "missed": "Missed stop",
+      "signal": "Lost signal",
+      "wrong-train": "Wrong train"
+    },
+    "marker": "Simulated rider",
+    "ticketFirst": "First get a ticket to {station}.",
+    "next": "Next stop: {station}",
+    "stopsLeft": "{count, plural, one {# stop until you get off at {station}.} other {# stops until you get off at {station}.}}",
+    "nextStop": "Get off at the next stop",
+    "nextStopIs": "The next stop is {station}.",
+    "getOff": "Get off here: {station}",
+    "changeHere": "You change trains here.",
+    "missed": "You missed {station}",
+    "wrongWay": "This train is going the wrong way",
+    "arrived": "You have arrived",
+    "late": "{count, plural, =0 {On time.} one {# minute later than planned.} other {# minutes later than planned.}}",
+    "lastStop": "Last stop: {station}",
+    "gps": "Simulated GPS",
+    "noSignal": "No GPS signal: position from the timetable.",
+    "signalBack": "The GPS signal is back.",
+    "aloud": "Speak the prompts.",
+    "aloudHelp": "Urgent ones also vibrate on phones that allow it.",
+    "noVoice": "The prompts can't be spoken: this device has no English voice of its own, or it didn't start.",
+    "reduced": "Your device asks for less motion, so the ride moves one part at a time.",
+    "note": "Everything here is simulated: the rider, the line and the times. The speed is only for show. Live guidance isn't available for real trips yet.",
+    "say": {
+      "demo": "Demo ride. This is not a real service.",
+      "stop": "."
     }
   }
 }

@@ -1,33 +1,18 @@
 'use client';
 
 import {
-  alongLine,
   previewScenes,
-  type LngLat,
   type PreviewScene,
   type Provenance,
   type TransitItinerary,
 } from '@scarride/geo-core';
-import { Footprints, MapPin, Pause, Play, RotateCcw, SkipBack, SkipForward, X } from 'lucide-react';
+import { Footprints, MapPin, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { SourceChip } from '../SourceChip';
 import { MODE_ICON, useClock, useDistance } from './TransitResults';
-
-const REDUCE = '(prefers-reduced-motion: reduce)';
-
-function useReducedMotion(): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const q = window.matchMedia(REDUCE);
-      q.addEventListener('change', onChange);
-      return () => q.removeEventListener('change', onChange);
-    },
-    () => window.matchMedia(REDUCE).matches,
-    () => false,
-  );
-}
+import { PlayerControls, usePlayer, useReveal, type OnMarker } from './usePlayer';
 
 /**
  * "Play trip": a marker follows the trip's own lines on the map, part by part. It is a preview,
@@ -40,84 +25,18 @@ export function TripPreview({
   onClose,
 }: {
   it: TransitItinerary;
-  /** Puts the element on the map at a point; null takes it off. */
-  onMarker: (el: HTMLElement, at: LngLat | null) => void;
+  onMarker: OnMarker;
   onClose: () => void;
 }) {
   const t = useTranslations('preview');
-  const reduced = useReducedMotion();
-  const scenes = useMemo(
-    () => previewScenes(it).map((s) => ({ ...s, at: alongLine(s.path) })),
-    [it],
-  );
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  /** Seconds into the current part. */
-  const elapsed = useRef(0);
+  const scenes = useMemo(() => previewScenes(it), [it]);
   const box = useRef<HTMLElement>(null);
-  const [marker] = useState(() => {
-    const el = document.createElement('div');
-    el.className = 'pointer-events-none z-10';
-    el.dataset.testid = 'preview-marker';
-    el.setAttribute('role', 'img');
-    return el;
+  useReveal(box);
+  const player = usePlayer(scenes, {
+    onMarker,
+    marker: { label: t('marker'), testId: 'preview-marker' },
   });
-
-  const running = playing && !reduced;
-  const end = scenes.length - 1;
-  const ended = index === end && !running;
-
-  const place = useCallback(
-    (i: number, fraction: number) => {
-      const s = scenes[i];
-      if (s) onMarker(marker, s.at(fraction));
-    },
-    [scenes, marker, onMarker],
-  );
-
-  // Bring the map and the player into view, and the keyboard with them.
-  useEffect(() => {
-    place(0, 0);
-    box.current?.focus({ preventScroll: true });
-    box.current?.parentElement?.scrollIntoView({ block: 'nearest' });
-    return () => onMarker(marker, null);
-  }, [place, marker, onMarker]);
-
-  useEffect(() => {
-    marker.setAttribute('aria-label', t('marker'));
-  }, [marker, t]);
-
-  useEffect(() => {
-    const scene = scenes[index];
-    if (!running || !scene) return;
-    let last: number | undefined;
-    let frame = 0;
-    const tick = (now: number) => {
-      // A hidden tab pauses: never jump ahead by the time spent away.
-      elapsed.current += Math.min(now - (last ?? now), 100) / 1000;
-      last = now;
-      if (elapsed.current < scene.showSec) {
-        place(index, elapsed.current / scene.showSec);
-        frame = requestAnimationFrame(tick);
-        return;
-      }
-      place(index, 1);
-      if (index === end) setPlaying(false);
-      else {
-        elapsed.current = 0;
-        setIndex(index + 1);
-      }
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [running, index, scenes, end, place]);
-
-  /** Moving by hand shows where a part ends; while playing, the part plays from its start. */
-  function go(i: number) {
-    elapsed.current = running ? 0 : (scenes[i]?.showSec ?? 0);
-    setIndex(i);
-    place(i, running ? 0 : 1);
-  }
+  const { index, running, ended, reduced, marker } = player;
 
   const scene = scenes[index];
   if (!scene) return null;
@@ -127,7 +46,6 @@ export function TripPreview({
       : scene.kind === 'arrive'
         ? MapPin
         : Footprints;
-  const round = 'grid size-11 place-items-center rounded-full border border-line';
 
   return (
     <section
@@ -171,54 +89,7 @@ export function TripPreview({
       <div className="mt-2 min-h-16" aria-live="polite" data-testid="preview-caption">
         <Caption scene={scene} it={it} />
       </div>
-      <div className="mt-2 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={() => go(index - 1)}
-          disabled={index === 0}
-          className={`${round} hover:bg-surface-2 disabled:opacity-40`}
-          aria-label={t('previous')}
-          data-testid="preview-previous"
-        >
-          <SkipBack aria-hidden size={18} />
-        </button>
-        {!reduced && (
-          <button
-            type="button"
-            onClick={() => {
-              if (ended) {
-                elapsed.current = 0;
-                setIndex(0);
-              }
-              setPlaying(!running);
-            }}
-            className="grid size-11 place-items-center rounded-full bg-primary text-on-primary"
-            aria-label={running ? t('pause') : ended ? t('again') : t('play')}
-            data-testid="preview-toggle"
-          >
-            {running ? (
-              <Pause aria-hidden size={20} />
-            ) : ended ? (
-              <RotateCcw aria-hidden size={20} />
-            ) : (
-              <Play aria-hidden size={20} />
-            )}
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={() => go(index + 1)}
-          disabled={index === end}
-          className={`${round} hover:bg-surface-2 disabled:opacity-40`}
-          aria-label={t('next')}
-          data-testid="preview-next"
-        >
-          <SkipForward aria-hidden size={18} />
-        </button>
-        <span className="ml-auto text-sm text-ink-muted tabular-nums">
-          {t('part', { part: index + 1, count: scenes.length })}
-        </span>
-      </div>
+      <PlayerControls player={player} testId="preview" />
       <p className="mt-2 mb-0 text-xs text-ink-muted" data-testid="preview-note">
         {t('note')} {reduced && t('reduced')}
       </p>

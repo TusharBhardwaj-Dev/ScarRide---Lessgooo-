@@ -23,6 +23,7 @@ const SECTIONS = [
 
 /** Dated changes to methods and sources (newest first). */
 const CHANGES = [
+  '2026-12-19-demo-ride',
   '2026-12-19-lifts-voice',
   '2026-12-19-saved',
   '2026-12-19-cities',
