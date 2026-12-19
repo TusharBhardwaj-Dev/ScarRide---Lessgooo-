@@ -28,8 +28,15 @@ const METHOD = '/trust#demo-mode';
 const WALK_MPS = 4.5 / 3.6;
 /** Straight-line distance understates real walking paths. */
 const WALK_DETOUR = 1.25;
-/** About this far between demo stations; always an odd count so one station sits at the centre. */
+/** About this far between demo stations. */
 const STATION_SPACING_M = 1200;
+/** A metro line goes on past both ends of the ride, so a stop can be missed. */
+const EXTRA_STATIONS = 2;
+const DWELL_SEC = 30;
+/** Getting off and reaching the next platform. */
+const CHANGE_SEC = 2 * 60;
+/** Both lines use this name where they cross: it is one station. */
+const JUNCTION = 'Demo Junction';
 /** A transit option that needs a longer walk at either end is not worth showing. */
 const MAX_WALK_M = 2500;
 /** Below this, walking is the answer. */
@@ -44,6 +51,9 @@ interface DemoLine {
   speedMps: number;
   headwayMin: number;
   stations: { name: string; at: LngLat }[];
+  /** Where the ride gets on and off. */
+  board: number;
+  alight: number;
 }
 
 const demo = <T>(value: T, asOf: string): Sourced<T> => ({
@@ -75,9 +85,18 @@ function line(
   speedKmh: number,
   headwayMin: number,
   path: LngLat[],
+  junction?: 'first' | 'last',
 ): DemoLine {
+  const extra = mode === 'metro' ? EXTRA_STATIONS : 0;
+  /** Stations past an end, going straight on; nearest to the end first. */
+  const beyond = (end: LngLat | undefined, before: LngLat | undefined) =>
+    end && before
+      ? Array.from({ length: extra }, (_, i) =>
+          along(before, end, 1 + ((i + 1) * STATION_SPACING_M) / haversine(before, end)),
+        )
+      : [];
   // Stations about every STATION_SPACING_M along the path, keeping the path's corners.
-  const stations: LngLat[] = [];
+  const stations: LngLat[] = beyond(path[0], path[1]).reverse();
   path.forEach((p, k) => {
     const next = path[k + 1];
     stations.push(p);
@@ -85,6 +104,10 @@ function line(
     const n = Math.max(1, Math.round(haversine(p, next) / STATION_SPACING_M));
     for (let i = 1; i < n; i++) stations.push(along(p, next, i / n));
   });
+  const board = extra;
+  const alight = stations.length - 1;
+  stations.push(...beyond(path.at(-1), path.at(-2)));
+  const shared = junction && (junction === 'first' ? board : alight);
   return {
     id,
     name,
@@ -93,18 +116,22 @@ function line(
     color,
     speedMps: speedKmh / 3.6,
     headwayMin,
-    stations: stations.map((at, i) => ({ name: `Demo ${id}${i + 1}`, at })),
+    stations: stations.map((at, i) => ({
+      name: i === shared ? JUNCTION : `Demo ${id}${i + 1}`,
+      at,
+    })),
+    board,
+    alight,
   };
 }
 
-/** Made-up lines for one trip, as rides (line, board index, alight index). */
-function tripOptions(from: LngLat, to: LngLat): Hop[][] {
+/** Made-up lines for one trip: each option is the lines it rides, in order. */
+function tripOptions(from: LngLat, to: LngLat): DemoLine[][] {
   const d = haversine(from, to);
   // Boarding and alighting stops sit a short walk from each end.
   const walk = Math.min(700, d * 0.15);
   const s = along(from, to, walk / d, 250);
   const e = along(from, to, 1 - walk / d, -250);
-  const ride = (l: DemoLine): Hop[] => [{ line: l, from: 0, to: l.stations.length - 1 }];
   const metroA = line('A', 'Demo Line A', 'metro', '#B45309', 34, 6, [s, e]);
   const busC = line('C', 'Demo Bus C', 'bus', '#047857', 18, 12, [
     along(from, to, walk / d, -300),
@@ -113,16 +140,9 @@ function tripOptions(from: LngLat, to: LngLat): Hop[][] {
   ]);
   // Metro with one change at an interchange off to one side.
   const x = along(from, to, 0.5, Math.min(2500, d * 0.25));
-  const metroB1 = line('B', 'Demo Line B', 'metro', '#1D4ED8', 34, 6, [s, x]);
-  const metroD2 = line('D', 'Demo Line D', 'metro', '#9D174D', 34, 8, [x, e]);
-  return [
-    ride(metroA),
-    ride(busC),
-    [
-      { line: metroB1, from: 0, to: metroB1.stations.length - 1 },
-      { line: metroD2, from: 0, to: metroD2.stations.length - 1 },
-    ],
-  ];
+  const metroB1 = line('B', 'Demo Line B', 'metro', '#1D4ED8', 34, 6, [s, x], 'last');
+  const metroD2 = line('D', 'Demo Line D', 'metro', '#9D174D', 34, 8, [x, e], 'first');
+  return [[metroA], [busC], [metroB1, metroD2]];
 }
 
 function station(l: DemoLine, i: number) {
@@ -164,12 +184,6 @@ const entranceOf = (p: DemoPlace) =>
       }
     : {};
 
-interface Hop {
-  line: DemoLine;
-  from: number;
-  to: number;
-}
-
 export class DemoTransitProvider implements TransitProvider {
   constructor(
     _region: Region,
@@ -182,14 +196,14 @@ export class DemoTransitProvider implements TransitProvider {
     const candidates =
       haversine(req.from, req.to) < MIN_TRIP_M
         ? []
-        : tripOptions(req.from, req.to).filter((hops) =>
-            hops.every((h) => req.modes.includes(h.line.mode)),
+        : tripOptions(req.from, req.to).filter((lines) =>
+            lines.every((l) => req.modes.includes(l.mode)),
           );
 
     const start =
       req.time.type === 'depart' ? Date.parse(req.time.at) : Date.parse(req.time.at) - 2 * 3600_000;
     const itineraries = candidates
-      .map((hops, k) => this.itinerary(`demo-${k}`, hops, req, start, asOf))
+      .map((lines, k) => this.itinerary(`demo-${k}`, lines, req, start, asOf))
       .filter((x): x is TransitItinerary => x !== null)
       .filter((x) => x.legs.every((l) => l.kind !== 'walk' || l.distanceM <= MAX_WALK_M))
       .filter(
@@ -215,7 +229,7 @@ export class DemoTransitProvider implements TransitProvider {
 
   private itinerary(
     id: string,
-    hops: Hop[],
+    lines: DemoLine[],
     req: TransitPlanRequest,
     start: number,
     asOf: string,
@@ -239,45 +253,49 @@ export class DemoTransitProvider implements TransitProvider {
       t += ms;
     };
 
-    const first = hops[0];
-    if (!first) return null;
-    const metro = (h: Hop) => h.line.mode === 'metro';
+    const first = lines[0];
+    const last = lines.at(-1);
+    if (!first || !last) return null;
     walk(
       { name: 'Start', at: req.from },
-      { ...station(first.line, first.from), metro: metro(first) },
+      { ...station(first, first.board), metro: first.mode === 'metro' },
     );
-    if (metro(first)) t += (ALLOWANCES.inStationSecPerStationRide + ALLOWANCES.ticketingSec) * 1000;
-    for (const h of hops) {
-      const dep = nextDeparture(t, h.line.headwayMin);
+    if (first.mode === 'metro')
+      t += (ALLOWANCES.inStationSecPerStationRide + ALLOWANCES.ticketingSec) * 1000;
+    for (const [n, l] of lines.entries()) {
+      if (n) t += CHANGE_SEC * 1000;
+      const dep = nextDeparture(t, l.headwayMin);
       if (dep === null) return null;
-      const step = h.from < h.to ? 1 : -1;
-      const path: { name: string; at: LngLat }[] = [];
-      for (let i = h.from; i !== h.to + step; i += step) path.push(station(h.line, i));
-      let m = 0;
-      path.reduce((prev, cur) => ((m += haversine(prev.at, cur.at)), cur));
-      const board = station(h.line, h.from);
-      const alight = station(h.line, h.to);
-      const ms = Math.round(m / h.line.speedMps) * 1000 + (path.length - 2) * 30_000;
-      const fare = demo(demoFare(m), asOf);
+      const metro = l.mode === 'metro';
+      const path = l.stations.slice(l.board, l.alight + 1);
+      const gaps = l.stations.slice(1).map((s, i) => haversine(station(l, i).at, s.at));
+      const runSec = gaps.map((m) => Math.round(m / l.speedMps));
+      const ridden = gaps.slice(l.board, l.alight).reduce((a, m) => a + m, 0);
+      const sec =
+        runSec.slice(l.board, l.alight).reduce((a, s) => a + s, 0) + (path.length - 2) * DWELL_SEC;
+      const board = station(l, l.board);
+      const alight = station(l, l.alight);
+      const start = station(l, 0);
+      const terminus = station(l, l.stations.length - 1);
+      const fare = demo(demoFare(ridden), asOf);
       fares.push(fare);
-      const terminus = station(h.line, step > 0 ? h.line.stations.length - 1 : 0);
       legs.push({
         kind: 'ride',
-        mode: h.line.mode,
+        mode: l.mode,
         line: {
-          name: h.line.name,
-          shortName: h.line.shortName,
-          color: h.line.color,
+          name: l.name,
+          shortName: l.shortName,
+          color: l.color,
           textColor: '#FFFFFF',
           operator: DEMO_SOURCE,
           headsign: terminus.name,
         },
-        from: { name: board.name, location: board.at, ...(metro(h) ? { platform: '1' } : {}) },
-        to: { name: alight.name, location: alight.at, ...(metro(h) ? { platform: '1' } : {}) },
+        from: { name: board.name, location: board.at, ...(metro ? { platform: '1' } : {}) },
+        to: { name: alight.name, location: alight.at, ...(metro ? { platform: '1' } : {}) },
         departAt: demo(iso(dep), asOf),
-        arriveAt: demo(iso(dep + ms), asOf),
+        arriveAt: demo(iso(dep + sec * 1000), asOf),
         intermediateStops: path.slice(1, -1).map((p) => p.name),
-        distanceM: Math.round(m),
+        distanceM: Math.round(ridden),
         geometry: {
           polyline: encodePolyline(
             path.map((p) => p.at),
@@ -286,23 +304,44 @@ export class DemoTransitProvider implements TransitProvider {
           precision: 6,
         },
         fare,
-        // Demo rides run from one end of a line to the other.
-        ...(metro(h) && path[1]
-          ? { help: { firstStop: path[1].name, lastStation: true as const } }
+        ...(metro
+          ? {
+              // Platform 1 towards the end of the line, 2 the other way, at every demo station.
+              help: {
+                firstStop: station(l, l.board + 1).name,
+                missed: {
+                  stop: station(l, l.alight + 1).name,
+                  towards: start.name,
+                  platforms: ['2'],
+                },
+                wrongWay: {
+                  stop: station(l, l.board - 1).name,
+                  towards: terminus.name,
+                  platforms: ['1'],
+                },
+              },
+              demoLine: {
+                stops: l.stations.map((s) => ({ name: s.name, location: s.at })),
+                board: l.board,
+                alight: l.alight,
+                runSec,
+                dwellSec: DWELL_SEC,
+                everySec: l.headwayMin * 60,
+              },
+            }
           : {}),
       });
-      t = dep + ms;
+      t = dep + sec * 1000;
     }
-    const last = hops[hops.length - 1] ?? first;
     walk(
-      { ...station(last.line, last.to), metro: metro(last) },
+      { ...station(last, last.alight), metro: last.mode === 'metro' },
       { name: 'Destination', at: req.to },
     );
 
     return {
       id,
       ...timeTrip(legs, (_, seconds) => demo(seconds, asOf)),
-      transfers: hops.length - 1,
+      transfers: lines.length - 1,
       fare: totalFare(fares, asOf),
     };
   }

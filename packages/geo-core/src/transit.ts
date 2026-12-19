@@ -69,6 +69,18 @@ export interface RideHelp {
   wrongWay?: TurnBack;
 }
 
+/** The whole made-up line, also past both ends of the ride, so a simulated rider can go wrong. */
+export interface DemoLine {
+  stops: { name: string; location: LngLat }[];
+  /** Where the ride starts and ends in `stops`; it always runs towards the last one. */
+  board: number;
+  alight: number;
+  /** Seconds between each stop and the next, without the time it stands there. */
+  runSec: number[];
+  dwellSec: number;
+  everySec: number;
+}
+
 export interface TransitLine {
   /** "Yellow Line", "534", "Blue Line". */
   name: string;
@@ -111,6 +123,8 @@ export type TransitLeg =
       /** This ride is covered by the ticket bought for an earlier ride (one fare across lines). */
       fareIncluded?: true;
       help?: RideHelp;
+      /** Only on the made-up Demo network, for the simulated rider (demo-ride.ts). */
+      demoLine?: DemoLine;
     };
 
 /** R2: where the minutes go, door to door. Each part keeps its own label. */
