@@ -148,7 +148,7 @@ Fallback: Google's toll price is labelled Estimated; otherwise "Toll road: fee n
 |---|---|---|
 | UI translation | Own message catalogues (ICU MessageFormat), human-reviewed | n/a |
 | Transliteration search | AI4Bharat IndicXlit (open model, run server-side) or Bhashini APIs (registration) | `candidate` |
-| Text-to-speech / voice search | Browser Web Speech API first; Bhashini as optional server path | `candidate` |
+| Text-to-speech / voice search | Browser Web Speech API, in use since Phase 5: on-phone voices only, voice search asks first (ADR-008, decisions 26 to 29); Bhashini as optional server path | `candidate` |
 | Phone OTP | An Indian SMS gateway. **SMS to Indian numbers requires TRAI DLT registration** of the sender ID and templates before launch. | `needs-agreement` |
 | Google sign-in | Google Identity Services (OIDC) | `candidate` |
 

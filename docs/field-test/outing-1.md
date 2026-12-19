@@ -21,7 +21,9 @@ Written 2026-12-18, before any ride was recorded. Plan: [plan-phase5.md](../plan
 6. Press **Check this phone** and allow location. *Location*, *Saved to open without a connection* and *Screen can stay on* must all say **yes**. Write down any that say no. The voices and vibration are only for information.
 7. **Prove it works alone:** unplug the cable, turn on flight mode, close the tab and open `http://localhost:3100/test-ride` again. It must open.
 8. Still unplugged, choose **Another ride**, press **Start recording** near a window, wait for "GPS is working", then stop. Delete this recording.
-9. Turn flight mode off. Turn USB debugging off too if you don't normally use it.
+9. Turn flight mode off.
+10. **Optional, changes nothing about the ride:** connect the cable again and open `http://localhost:3100`. Find a Hyderabad Metro trip, press **Guide me**, then **Read the steps aloud**, once in English and once in Hindi. Then try the microphone in the "From" box. Write down whether you heard each language and whether the place was found.
+11. Turn USB debugging off if you don't normally use it.
 
 **If step 6 or 7 fails, do not travel.** Tell Claude what the page said.
 
