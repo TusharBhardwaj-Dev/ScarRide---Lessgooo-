@@ -168,6 +168,15 @@ Fallback: Google's toll price is labelled Estimated; otherwise "Toll road: fee n
 
 ---
 
+## Partner API
+
+| Item | Approach | Status |
+|---|---|---|
+| ScarRide Partner API v1 (cabs, tickets, trains) | Contract, sandbox and conformance suite in `packages/provider-contract` (ADR-013). A cab company that speaks it needs only configuration. | `verified-sandbox` against our own sandbox; no company has connected |
+| Agreements | `config/agreements.yaml`, shown in the admin console | in use |
+
+---
+
 ## Change log
 
 - 2026-12-17: First version, all rows `candidate`/`researching`/`needs-agreement`. No integration verified.
