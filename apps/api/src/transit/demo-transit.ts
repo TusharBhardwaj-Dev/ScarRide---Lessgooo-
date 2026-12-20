@@ -18,7 +18,8 @@ import type { Region } from '@scarride/config';
 
 /**
  * Demo transit (ADR-004, ADR-007). For each trip it lays out made-up lines near
- * From and To: a direct metro, a bus, and a metro with one change. Timetables are
+ * From and To: a direct metro, a bus, a metro with one change and, on longer trips,
+ * a local train. Timetables are
  * regular (05:30 to 23:30 IST). Every name says "Demo" and every figure is labelled
  * 'demo'. Only used when APP_MODE=demo; it never answers in Live mode.
  */
@@ -39,6 +40,8 @@ const CHANGE_SEC = 2 * 60;
 const JUNCTION = 'Demo Junction';
 /** A transit option that needs a longer walk at either end is not worth showing. */
 const MAX_WALK_M = 2500;
+/** The demo local train runs only on trips longer than this. */
+const LOCAL_TRAIN_FROM_M = 8000;
 /** Below this, walking is the answer. */
 const MIN_TRIP_M = 2000;
 
@@ -142,7 +145,13 @@ function tripOptions(from: LngLat, to: LngLat): DemoLine[][] {
   const x = along(from, to, 0.5, Math.min(2500, d * 0.25));
   const metroB1 = line('B', 'Demo Line B', 'metro', '#1D4ED8', 34, 6, [s, x], 'last');
   const metroD2 = line('D', 'Demo Line D', 'metro', '#9D174D', 34, 8, [x, e], 'first');
-  return [[metroA], [busC], [metroB1, metroD2]];
+  const options = [[metroA], [busC], [metroB1, metroD2]];
+  // A local train only pays off on a longer trip; its stations are further from the ends.
+  if (d > LOCAL_TRAIN_FROM_M) {
+    const ends = [along(from, to, 1100 / d, 500), along(from, to, 1 - 1100 / d, 500)];
+    options.push([line('L', 'Demo Local Train', 'rail', '#4338CA', 46, 15, ends)]);
+  }
+  return options;
 }
 
 function station(l: DemoLine, i: number) {

@@ -39,6 +39,22 @@ if (google === 'google') {
   env.GOOGLE_PLACES_URL = `http://localhost:${port}/test-fixtures/google`;
   env.GOOGLE_GEOCODE_URL = `http://localhost:${port}/test-fixtures/google/geocode/json`;
 }
-const child = spawn(process.execPath, ['dist/main.js'], { env, stdio: 'inherit', cwd: apiDir });
-child.on('exit', (code) => process.exit(code ?? 0));
+/**
+ * Node 24.15.0 on Windows now and then dies in its own native code under load, without a message
+ * (exit code 0xC0000409; similar: nodejs/node#62991). Seen three times on 2026-12-20, never with an
+ * error from our code. Local runs start again and say so; servers rely on their restart policy.
+ */
+const NATIVE_CRASH = 0xc0000409;
+let restarts = 0;
+let child;
+function start() {
+  child = spawn(process.execPath, ['dist/main.js'], { env, stdio: 'inherit', cwd: apiDir });
+  child.on('exit', (code) => {
+    if (code !== NATIVE_CRASH || restarts >= 5) process.exit(code ?? 0);
+    restarts += 1;
+    console.error(`[start] Node crashed natively (0xC0000409). Restart ${restarts} of 5.`);
+    start();
+  });
+}
+start();
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => child.kill(sig));

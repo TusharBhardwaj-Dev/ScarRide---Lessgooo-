@@ -11,6 +11,7 @@ import {
   loadCityLimits,
   loadFareCards,
   loadFlags,
+  loadOsmPlaces,
   loadRegions,
   loadTolls,
   loadFareTables,
@@ -32,6 +33,7 @@ import { RoutingService } from './routing/routing.service.js';
 import { TollService } from './routing/tolls.js';
 import { ValhallaRoutingProvider } from './routing/valhalla.js';
 import { ValhallaWalker } from './routing/walker.js';
+import { RailService } from './rail/rail.service.js';
 import { TicketService } from './tickets/ticket.service.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
 import { MotisTransitProvider } from './transit/motis.js';
@@ -169,8 +171,19 @@ export async function createApp(
     enabled: (id) => resolveCapability(flags, 'ticketing', runtime.appMode, id).mode === 'demo',
   });
 
+  const rail = new RailService({
+    maps,
+    routing,
+    transit,
+    flags,
+    appMode: runtime.appMode,
+    budgets,
+    regions,
+    places: loadOsmPlaces(regions, packsDir),
+  });
+
   const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule.register(runtime, flags, maps, routing, transit, cabs, tickets, regions, env),
+    AppModule.register(runtime, flags, maps, routing, transit, cabs, tickets, rail, regions, env),
     new FastifyAdapter({ trustProxy: env.TRUST_PROXY === '1' }),
     { logger: env.NODE_ENV === 'test' ? false : ['log', 'warn', 'error'] },
   );
