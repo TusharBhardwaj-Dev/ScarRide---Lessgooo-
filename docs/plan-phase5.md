@@ -58,7 +58,9 @@ Prompts with the phone locked in a pocket would need an Android or iPhone app, w
 
 Small slices, each tested and shown on phone and desktop, in both themes, in Live and Demo.
 
-> **Progress, 2026-12-19:** slices 2 to 6, 8 and 9 are built. Slice 1 has its recorder; the first outing has not happened yet. 
+> **Progress, 2026-12-20:** all slices are built. Slice 7 uses simulated GPS, because no rider is available (owner's decision, 2026-12-19). Results: [phase5-report.md](phase5-report.md). The marks in section 6 are **not measured**.
+>
+> **Earlier, 2026-12-19:** slices 2 to 6, 8 and 9 are built. Slice 1 has its recorder; the first outing has not happened yet. 
 >
 > **Owner's decision, 2026-12-19:** no rider is available, so work goes on without the outings. Slice 7 is built and tested with [simulated GPS](field-test/simulated-test.md). The marks in section 6 are unchanged and count as **not measured**. Phases 6 to 10 were approved in the same message.
 

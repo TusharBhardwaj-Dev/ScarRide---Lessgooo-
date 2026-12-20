@@ -94,11 +94,13 @@ Fares: from operator fare tables or GTFS `fare_*` files only. If a region has no
 
 | Item | Approach | Status |
 |---|---|---|
-| Timetables | Open datasets (data.gov.in) if current enough, or a licensed data provider under contract. No scraping of IRCTC/NTES. | `researching` |
-| Live running status | No public official API known. Only via a licensed provider. Otherwise "Live status unavailable". | `needs-agreement` |
-| Reserved tickets | Link out to the official IRCTC website/app. Third-party booking requires an IRCTC agreement we do not have. | deep link only |
-| Unreserved tickets | Explain UTS app / counters / ATVMs and link to the official app listing. No documented public deep-link scheme known; verify before using one. | guidance only |
-| Platform numbers | Only from an official/licensed source. Otherwise omit. | `needs-agreement` |
+| Timetables | None usable found (2026-12-20). Railway material may be copied only with permission asked by mail. The data.gov.in timetable dates from about 2015 and its site refuses automated readers, so its licence is unchecked. Needs a licensed provider; plugs in through `RailProvider`. | `needs-agreement` |
+| Live running status | No public official API known. Only via a licensed provider. We link to the railways' enquiry site (NTES). | `needs-agreement` |
+| Reserved tickets | Link to irctc.co.in. Third-party booking needs an IRCTC agreement we do not have. | deep link only |
+| Unreserved tickets | Counter, ticket machine, or the RailOne app. UTS closed on 1 March 2026 (newsonair.gov.in). RailOne's store link is unchecked, so we name the publisher, CRIS. | guidance only |
+| Platform numbers | Only from a licensed source. Omitted in Live. | `needs-agreement` |
+| Stations | OpenStreetMap, ODbL (`packs/<area>/osm-places.json`). | in use |
+| Links to railway sites | Their terms may ask for written consent to link. | for legal review |
 
 ---
 
@@ -106,7 +108,7 @@ Fares: from operator fare tables or GTFS `fare_*` files only. If a region has no
 
 | Provider | Live approach | What we can do without a partnership | Status |
 |---|---|---|---|
-| Uber | Partner API only if granted | Public universal deep link to open the app with pickup/drop filled; no prices or ETAs | `needs-agreement` |
+| Uber | Partner API only if granted | Public universal deep link to open the app with pickup/drop filled; no prices or ETAs. The link is built but hidden until the owner sets `UBER_CLIENT_ID` (format read 2026-12-20 on developer.uber.com) | `needs-agreement` |
 | Ola | Partner API only if granted | Deep link if officially documented (verify) | `needs-agreement` |
 | Rapido | Partner API only if granted | Verify whether any official deep link exists | `needs-agreement` |
 | Namma Yatri and other ONDC mobility sellers | Beckn/ONDC as a buyer app (BAP) | Requires ONDC network-participant registration and certification | `needs-agreement` |
@@ -158,9 +160,9 @@ Fallback: Google's toll price is labelled Estimated; otherwise "Toll road: fee n
 
 | Item | Approach | Status |
 |---|---|---|
-| Beckn protocol | Open specification; implement BAP client (search, select, init, confirm, status, cancel) | `candidate` |
+| Beckn protocol | Open specification. Buyer client built (`packages/open-mobility`: search, select, init, confirm, status, cancel, signed requests) and tested only with our own mock network (ADR-010) | `candidate` |
 | Mock gateway + mock BPPs | Our own services for demo and contract tests | built in Phase 6 |
-| ONDC mobility network | Real participation needs registration, certification and agreements. Do not claim support until done. | `needs-agreement` |
+| ONDC mobility network | Real participation needs registration, certification and agreements. Do not claim support until done. ondc.org lists metro tickets as live in several cities (read 2026-12-20); ScarRide is not registered. | `needs-agreement` |
 
 ---
 

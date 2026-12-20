@@ -1,0 +1,74 @@
+{
+  "kind": "SIMULATED, not a field test",
+  "seeds": [
+    10001,
+    10100
+  ],
+  "result": {
+    "good": {
+      "rides": 900,
+      "getOffInTimePct": 99.9,
+      "falseGetOffPct": 0.3,
+      "boardingPct": 100,
+      "lastStationPct": 100,
+      "changePct": 100,
+      "missedPct": 99.7,
+      "wrongWayPct": 100,
+      "falseAlarmPct": 0,
+      "finishedPct": 100,
+      "boardingDelaySec": 16
+    },
+    "train": {
+      "rides": 900,
+      "getOffInTimePct": 100,
+      "falseGetOffPct": 0,
+      "boardingPct": 100,
+      "lastStationPct": 100,
+      "changePct": 100,
+      "missedPct": 100,
+      "wrongWayPct": 100,
+      "falseAlarmPct": 0,
+      "finishedPct": 100,
+      "boardingDelaySec": 19
+    },
+    "poor": {
+      "rides": 900,
+      "getOffInTimePct": 99.1,
+      "falseGetOffPct": 1.3,
+      "boardingPct": 73.8,
+      "lastStationPct": 96.8,
+      "changePct": 100,
+      "missedPct": 85.3,
+      "wrongWayPct": 76,
+      "falseAlarmPct": 2.8,
+      "finishedPct": 100,
+      "boardingDelaySec": 27
+    },
+    "tunnel": {
+      "rides": 900,
+      "getOffInTimePct": 0,
+      "falseGetOffPct": 0,
+      "boardingPct": 4.8,
+      "lastStationPct": 20.6,
+      "changePct": 71,
+      "missedPct": 0,
+      "wrongWayPct": 0,
+      "falseAlarmPct": 0,
+      "finishedPct": 100,
+      "boardingDelaySec": 233
+    },
+    "screen-off": {
+      "rides": 900,
+      "getOffInTimePct": 94.1,
+      "falseGetOffPct": 0,
+      "boardingPct": 90,
+      "lastStationPct": 100,
+      "changePct": 100,
+      "missedPct": 88.7,
+      "wrongWayPct": 91.5,
+      "falseAlarmPct": 0,
+      "finishedPct": 100,
+      "boardingDelaySec": 20
+    }
+  }
+}

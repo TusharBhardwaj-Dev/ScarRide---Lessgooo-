@@ -1,6 +1,6 @@
 # ADR-008: Metro guidance and on-phone tracking
 
-- Status: Accepted for the station guides, last-train rule and test recorder. **Open** for live tracking, which waits for the first outing
+- Status: Accepted. Live tracking was decided on simulated data only (decisions 34 to 38), not after an outing as first planned
 - Date: 2026-12-18
 
 ## Context
@@ -48,12 +48,18 @@ Phase 5 guides a first-time rider through a Hyderabad Metro trip, using GPS and 
 29. **Voice search listens for Indian English in both languages.** Photon, our place search, has no Hindi names, so a place written in Hindi script finds nothing. The page says to use English letters. Hindi names need a search index built with them, which is not planned yet.
 30. **Every page must work at twice the text size** on a phone, without sideways scrolling or cut-off steps. A browser test checks this.
 31. **The demo ride is a script, not a tracker.** `demoRide` in geo-core puts a made-up rider on the made-up Demo network and says what guidance would say: to plan, after a missed stop, with a lost signal, and on a wrong train. It knows where the rider is because it put them there. It shows the wording and the screen, and proves nothing about following a real phone. Live guidance (slice 7) may reuse the prompts, but how it finds the rider is still decided after the first outing.
-32. **A demo ride can't be made from a real trip.** It needs the whole line (`demoLine`), which only the Demo network sends, and times labelled Demo. Live never shows the button. The player carries the Demo label, says that live guidance isn't available for real trips yet, and says "Demo ride" first when it speaks.
+32. **A demo ride can't be made from a real trip.** It needs the whole line (`demoLine`), which only the Demo network sends, and times labelled Demo. Live never shows the button. The player carries the Demo label, and says "Demo ride" first when it speaks.
 33. **Demo metro lines go on for two stations past both ends of a ride,** so that a stop can be missed, and lines that cross share one station, "Demo Junction". A change there now takes at least 2 minutes. Trains the other way are as made up as the line.
 
-## Decided after the first outing
+## Live tracking (2026-12-20, without an outing)
 
-How position, speed and timetable are combined to tell walking, waiting, riding and changing apart, and when a position becomes **Estimated**. The marks for going ahead were fixed first, in [outing-1.md](../field-test/outing-1.md).
+The plan was to decide this after a recorded ride. The owner chose on 2026-12-19 to go on without a rider, so it rests on simulated GPS ([simulated-test.md](../field-test/simulated-test.md)). The first real recording may overturn any of it.
+
+34. **A particle filter finds the rider.** `RideTracker` in geo-core keeps 800 guesses of where the rider may be: walking, waiting, on a train of the plan, past the stop, or on a train the other way. Each guess moves by the timetable and is weighed against the phone's positions. Simpler rules (nearest station, distance along the line) fail when the error drifts, as it does under station roofs.
+35. **It speaks only when the guesses agree.** Otherwise the prompt is "check the signs". A wrong "get off" is worse than none, so the tracker leans that way.
+36. **GPS error is modelled as a slow drift,** not fresh noise each second, for walkers and trains alike. Sizes and drift speed are assumptions.
+37. **The rider can correct it** ("I'm at the station", "I'm on the train", "I got off"). The correction wins over the positions.
+38. **Guidance is a trial.** It starts only when the rider asks, explains why it needs the location, says it was tested with simulated positions only, and works only for trips where every ride is a metro ride with known track geometry. Demo mode feeds the same tracker with a made-up rider.
 
 ## Consequences
 
