@@ -13,3 +13,6 @@ export * from './times.js';
 export * from './timetable.js';
 export * from './track.js';
 export * from './gps-sim.js';
+export * from './cabs.js';
+export * from './qr.js';
+export * from './cities.js';

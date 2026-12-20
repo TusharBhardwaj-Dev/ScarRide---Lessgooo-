@@ -6,7 +6,11 @@ import { z } from 'zod';
 import { ContactSchema, LimitsContentSchema, type Contact, type LimitsContent } from './schemas.js';
 import { FlagsSchema, type Flags } from './flags.js';
 import {
+  CityLimitsSchema,
+  type CityLimits,
   BudgetsSchema,
+  FareCardsSchema,
+  type FareCard,
   listRegionFiles,
   RegionIndexSchema,
   AreaSchema,
@@ -93,6 +97,33 @@ export function loadRegions(root = findRepoRoot()): { defaultId: string; regions
   return { defaultId: index.default, regions };
 }
 
+/** City limits per area. Areas that are a single city have none. */
+export function loadCityLimits(regions: Region[], root = findRepoRoot()): Map<string, CityLimits> {
+  const out = new Map<string, CityLimits>();
+  for (const area of new Set(regions.map((r) => r.area))) {
+    const name = `${area}.limits.json`;
+    const file = join(/* turbopackIgnore: true */ root, 'config', 'areas', name);
+    const ids = regions.filter((r) => r.area === area).map((r) => r.id);
+    if (!existsSync(/* turbopackIgnore: true */ file)) {
+      if (ids.length > 1)
+        throw new Error(
+          `config/areas/${name} is missing: node infra/transit/build-city-limits.mjs ${area}`,
+        );
+      continue;
+    }
+    const { cities } = readYaml(file, CityLimitsSchema);
+    if (
+      cities
+        .map((c) => c.id)
+        .sort()
+        .join() !== ids.sort().join()
+    )
+      throw new Error(`config/areas/${name}: must list exactly the cities of ${area}`);
+    out.set(area, cities);
+  }
+  return out;
+}
+
 /** Toll fee tables per region (config/tolls/<region>.yaml). Regions without a file have none. */
 export function loadTolls(root = findRepoRoot()): Map<string, TollTable> {
   const dir = join(/* turbopackIgnore: true */ root, 'config', 'tolls');
@@ -110,6 +141,20 @@ export function loadTolls(root = findRepoRoot()): Map<string, TollTable> {
     out.set(table.region, table);
   }
   return out;
+}
+
+/** Notified auto and taxi fares. A card for an unknown city or a repeated id is a mistake. */
+export function loadFareCards(regions: Region[], root = findRepoRoot()): FareCard[] {
+  const file = join(/* turbopackIgnore: true */ root, 'config', 'cab-fares.yaml');
+  const { cards } = readYaml(file, FareCardsSchema);
+  const seen = new Set<string>();
+  for (const c of cards) {
+    if (seen.has(c.id)) throw new Error(`config/cab-fares.yaml: duplicate id "${c.id}"`);
+    seen.add(c.id);
+    const unknown = c.regions.find((id) => !regions.some((r) => r.id === id));
+    if (unknown) throw new Error(`config/cab-fares.yaml: ${c.id} names unknown city "${unknown}"`);
+  }
+  return cards;
 }
 
 /** Budgets file; SCARRIDE_BUDGETS_FILE overrides it (used by tests with small caps). */

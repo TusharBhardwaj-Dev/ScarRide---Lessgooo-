@@ -39,6 +39,23 @@ export type Region = z.infer<typeof RegionSchema>;
 export const AreaSchema = RegionSchema.pick({ bbox: true, minZoom: true, pack: true }).extend({
   id: z.string(),
 });
+const LimitPolygon = z.array(z.array(LngLat).min(4)).min(1);
+/** Simplified city boundaries (infra/transit/build-city-limits.mjs), in the order to try them. */
+export const CityLimitsSchema = z.strictObject({
+  source: z.string().min(1),
+  cities: z.array(
+    z.union([
+      z.strictObject({
+        id: z.string(),
+        inside: z.array(LimitPolygon).min(1),
+        outside: z.array(LimitPolygon),
+      }),
+      z.strictObject({ id: z.string(), center: LngLat, km: z.number().positive() }),
+    ]),
+  ),
+});
+export type CityLimits = z.infer<typeof CityLimitsSchema>['cities'];
+
 /** A city file names its area, or has its own bbox and pack. */
 export const CityFileSchema = z.union([
   RegionSchema.omit({ bbox: true, minZoom: true, pack: true }).strict(),
@@ -86,6 +103,33 @@ export const TollTableSchema = z.object({
   plazas: z.array(TollPlazaSchema),
 });
 export type TollTable = z.infer<typeof TollTableSchema>;
+
+const Clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+/** Fares a transport authority has notified, typed in from a cited page (ADR-010). */
+export const FareCardSchema = z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  regions: z.array(z.string()).min(1),
+  vehicle: z.enum(['auto', 'taxi', 'cab']),
+  minimum: z.strictObject({ fare: z.number().positive(), km: z.number().positive() }),
+  perKm: z.number().positive(),
+  /** Dearer rate for air-conditioned taxis, where the notice has one. */
+  perKmAc: z.number().positive().optional(),
+  waitingPerMin: z.number().positive().optional(),
+  night: z.strictObject({ from: Clock, to: Clock, times: z.number().min(1).max(2) }).optional(),
+  taxPct: z.number().min(0).max(28).optional(),
+  /** The order does not allow dearer fares at busy times. */
+  noSurge: z.literal(true).optional(),
+  effective: z.iso.date(),
+  authority: z.string().min(1),
+  source: z.strictObject({
+    title: z.string().min(1),
+    url: z.url(),
+    checkedOn: z.iso.date(),
+    note: z.string().optional(),
+  }),
+});
+export const FareCardsSchema = z.object({ cards: z.array(FareCardSchema) });
+export type FareCard = z.infer<typeof FareCardSchema>;
 
 export function listRegionFiles(root: string): string[] {
   const dir = join(/* turbopackIgnore: true */ root, 'config', 'regions');

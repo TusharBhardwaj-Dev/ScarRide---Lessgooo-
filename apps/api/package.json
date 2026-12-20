@@ -20,6 +20,7 @@
     "@scarride/config": "workspace:*",
     "@scarride/geo-core": "workspace:*",
     "@scarride/map-platform": "workspace:*",
+    "@scarride/open-mobility": "workspace:*",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "zod": "^4.6.7"

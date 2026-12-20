@@ -152,7 +152,7 @@ function station(l: DemoLine, i: number) {
 }
 
 /** Fare slabs by ride distance, made up for the demo. */
-function demoFare(m: number) {
+export function demoFare(m: number) {
   return m < 2000 ? 10 : m < 5000 ? 20 : m < 12000 ? 30 : m < 21000 ? 40 : 50;
 }
 

@@ -8,6 +8,9 @@ import {
 } from '@scarride/config';
 import { API_ENV, MAP_PLATFORM, MapsController } from './maps/maps.controller.js';
 import type { MapPlatformService } from './maps/map-platform.service.js';
+import { CABS, CabsController, TICKETS } from './cabs/cabs.controller.js';
+import type { CabService } from './cabs/cab.service.js';
+import type { TicketService } from './tickets/ticket.service.js';
 import { GoogleStandInController } from './routing/google-standin.controller.js';
 import { ROUTING, RoutingController } from './routing/routing.controller.js';
 import type { RoutingService } from './routing/routing.service.js';
@@ -47,6 +50,8 @@ export class AppModule {
     maps: MapPlatformService,
     routing: RoutingService,
     transit: TransitService,
+    cabs: CabService,
+    tickets: TicketService,
     regions: Region[],
     env: Record<string, string | undefined>,
   ): DynamicModule {
@@ -57,6 +62,7 @@ export class AppModule {
         MapsController,
         RoutingController,
         TransitController,
+        CabsController,
         ...(runtime.deployEnv === 'test' ? [GoogleStandInController] : []),
       ],
       providers: [
@@ -65,6 +71,8 @@ export class AppModule {
         { provide: MAP_PLATFORM, useValue: maps },
         { provide: ROUTING, useValue: routing },
         { provide: TRANSIT, useValue: transit },
+        { provide: CABS, useValue: cabs },
+        { provide: TICKETS, useValue: tickets },
         { provide: REGIONS, useValue: regions },
         { provide: API_ENV, useValue: env },
       ],

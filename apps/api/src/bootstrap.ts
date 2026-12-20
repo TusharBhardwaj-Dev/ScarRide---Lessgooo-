@@ -8,6 +8,8 @@ import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fa
 import {
   findRepoRoot,
   loadBudgets,
+  loadCityLimits,
+  loadFareCards,
   loadFlags,
   loadRegions,
   loadTolls,
@@ -16,10 +18,12 @@ import {
   loadTicketRules,
   loadTimetables,
   loadTransitManifests,
+  resolveCapability,
   resolveRuntime,
 } from '@scarride/config';
 import type { OfflineTimetable, TransitProvider } from '@scarride/geo-core';
 import { AppModule } from './app.module.js';
+import { CabService } from './cabs/cab.service.js';
 import { MapPlatformService } from './maps/map-platform.service.js';
 import { googleConfig } from './routing/google.js';
 import { GoogleRoutesProvider } from './routing/google-routes.js';
@@ -28,6 +32,7 @@ import { RoutingService } from './routing/routing.service.js';
 import { TollService } from './routing/tolls.js';
 import { ValhallaRoutingProvider } from './routing/valhalla.js';
 import { ValhallaWalker } from './routing/walker.js';
+import { TicketService } from './tickets/ticket.service.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
 import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
@@ -150,8 +155,22 @@ export async function createApp(
     demo: (region) => new DemoTransitProvider(region),
   });
 
+  const cabs = new CabService({
+    maps,
+    flags,
+    appMode: runtime.appMode,
+    budgets,
+    cards: loadFareCards(regions, root),
+    limits: loadCityLimits(regions, root),
+  });
+  // Tickets can only be bought on the mock network, so only where ticketing is 'demo'.
+  const tickets = new TicketService({
+    cabs,
+    enabled: (id) => resolveCapability(flags, 'ticketing', runtime.appMode, id).mode === 'demo',
+  });
+
   const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule.register(runtime, flags, maps, routing, transit, regions, env),
+    AppModule.register(runtime, flags, maps, routing, transit, cabs, tickets, regions, env),
     new FastifyAdapter({ trustProxy: env.TRUST_PROXY === '1' }),
     { logger: env.NODE_ENV === 'test' ? false : ['log', 'warn', 'error'] },
   );

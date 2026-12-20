@@ -1,0 +1,115 @@
+# Fares that state or city transport authorities have notified for autos and taxis (ADR-010).
+# Every figure is taken from the cited page and only as that page gives it. None of these is the
+# gazette text itself, so the app says "government fare, as reported" and labels prices Estimated.
+# A city without a card shows "No notified fare found", never a guess.
+cards:
+  - id: delhi-auto
+    regions: [in-dl-delhi]
+    vehicle: auto
+    minimum: { fare: 30, km: 1.5 }
+    perKm: 11
+    waitingPerMin: 0.75
+    night: { from: '23:00', to: '05:00', times: 1.25 }
+    effective: '2023-01-09'
+    authority: Delhi Transport Department
+    source:
+      title: 'Delhi auto fare chart 2026 (Technospot, updated 5 November 2026)'
+      url: https://www.technospot.in/new-auto-rickshaw-fare-chart-details-in-delhi/
+      checkedOn: 2026-12-20
+      note: 'Says no newer fare had been notified by early November 2026. Unions asked for one in May 2026.'
+  - id: delhi-taxi
+    regions: [in-dl-delhi]
+    vehicle: taxi
+    minimum: { fare: 40, km: 1 }
+    perKm: 17
+    perKmAc: 20
+    waitingPerMin: 0.75
+    effective: '2023-01-09'
+    authority: Delhi Transport Department
+    source:
+      title: 'Auto and taxi fares hiked in Delhi (Business Today, 11 January 2023)'
+      url: https://www.businesstoday.in/amp/latest/story/auto-and-taxi-fares-hiked-in-delhi-check-new-rates-359828-2023-01-11
+      checkedOn: 2026-12-20
+      note: 'Black-and-yellow taxis. Reports differ on whether the minimum covers 1 km or 1.5 km; 1 km is used. No night charge is stated for taxis, so it is left out.'
+  - id: mumbai-auto
+    regions: [in-mh-mumbai]
+    vehicle: auto
+    minimum: { fare: 27, km: 1.5 }
+    perKm: 18.22
+    effective: '2026-09-01'
+    authority: Mumbai Metropolitan Region Transport Authority (MMRTA)
+    source:
+      title: 'Mumbai taxi, auto fares to rise from September 1 (Free Press Journal, 21 August 2026)'
+      url: https://www.freepressjournal.in/mumbai/mumbai-taxi-auto-fares-to-rise-from-september-1-minimum-fares-to-increase-from-31-to-33-and-26-to-27
+      checkedOn: 2026-12-20
+      note: 'Night and waiting charges are not stated there, so they are left out.'
+  - id: mumbai-taxi
+    regions: [in-mh-mumbai]
+    vehicle: taxi
+    minimum: { fare: 33, km: 1.5 }
+    perKm: 21.9
+    effective: '2026-09-01'
+    authority: Mumbai Metropolitan Region Transport Authority (MMRTA)
+    source:
+      title: 'Mumbai taxi, auto fares to rise from September 1 (Free Press Journal, 21 August 2026)'
+      url: https://www.freepressjournal.in/mumbai/mumbai-taxi-auto-fares-to-rise-from-september-1-minimum-fares-to-increase-from-31-to-33-and-26-to-27
+      checkedOn: 2026-12-20
+      note: 'Black-and-yellow taxis. Night and waiting charges are not stated there, so they are left out.'
+  - id: hyderabad-auto
+    regions: [in-tg-hyderabad]
+    vehicle: auto
+    minimum: { fare: 30, km: 1.6 }
+    perKm: 14
+    waitingPerMin: 0.75
+    night: { from: '23:00', to: '05:00', times: 1.5 }
+    effective: '2026-10-02'
+    authority: Government of Telangana
+    source:
+      title: 'Telangana hikes auto fares for first time in 12 years (Siasat, 2 October 2026)'
+      url: https://www.siasat.com/telangana-hikes-auto-fares-for-first-time-in-12-years-3551675/
+      checkedOn: 2026-12-20
+      note: 'Meters may still show the old fare while they are being reset (three months allowed).'
+  - id: chennai-auto
+    regions: [in-tn-chennai]
+    vehicle: auto
+    minimum: { fare: 50, km: 1.8 }
+    perKm: 25
+    waitingPerMin: 1
+    night: { from: '22:00', to: '05:00', times: 1.5 }
+    effective: '2026-10-27'
+    authority: Government of Tamil Nadu, G.O. (Ms.) No. 366, Home (Transport-I)
+    source:
+      title: 'Tamil Nadu autorickshaw fares revised after 13 years (ANI, 28 October 2026)'
+      url: https://www.newkerala.com/news/a/tamil-nadu-autorickshaw-fares-revised-after-13-years-264.htm
+      checkedOn: 2026-12-20
+  - id: bengaluru-auto
+    regions: [in-ka-bengaluru]
+    vehicle: auto
+    minimum: { fare: 36, km: 2 }
+    perKm: 18
+    waitingPerMin: 0.67
+    night: { from: '22:00', to: '05:00', times: 1.5 }
+    effective: '2025-08-01'
+    authority: Regional Transport Authority, Bengaluru Urban
+    source:
+      title: 'Bengaluru auto fares hiked (Oneindia, 15 July 2025)'
+      url: https://www.oneindia.com/bengaluru/bengaluru-auto-fares-hiked-new-rates-effective-from-august-1-night-surcharge-increased-7801449.html
+      checkedOn: 2026-12-20
+      note: 'Waiting: first 5 minutes free, then ₹10 for 15 minutes.'
+  - id: bengaluru-cab
+    regions: [in-ka-bengaluru]
+    vehicle: cab
+    minimum: { fare: 100, km: 4 }
+    perKm: 24
+    waitingPerMin: 1
+    night: { from: '00:00', to: '06:00', times: 1.1 }
+    # App companies may add 5 % GST to the fare.
+    taxPct: 5
+    noSurge: true
+    effective: '2024-02-03'
+    authority: Karnataka Transport Department
+    source:
+      title: 'Karnataka cab fares to go up as govt revises rates (The News Minute, 5 February 2024)'
+      url: https://www.thenewsminute.com/karnataka/karnataka-cab-fares-to-go-up-as-govt-revises-rates-disallows-surge-pricing
+      checkedOn: 2026-12-20
+      note: 'Cabs costing under ₹10 lakh, app and city taxis. Dearer cars have higher fares. The order does not allow surge pricing.'
