@@ -3,7 +3,7 @@
 import type { LngLat, MapProfile, Place } from '@scarride/geo-core';
 import { Building2, LocateFixed, MapPin, Plane, TrainFrontTunnel, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { placeDetails, searchPlaces, TripApiError } from '@/lib/trip/api';
 import { useVoiceSearch, VoiceButton, VoiceNote } from './VoiceSearch';
 
@@ -63,12 +63,30 @@ export function PlaceInput({
   const token = useRef<string>('');
   const abort = useRef<AbortController | null>(null);
 
-  useEffect(() => setText(value?.name ?? ''), [value]);
-
   const input = useRef<HTMLInputElement>(null);
+  /** The text was typed here, so the place that goes with it must not overwrite it. */
+  const typed = useRef(false);
+  useEffect(() => {
+    if (typed.current) typed.current = false;
+    else setText(value?.name ?? '');
+  }, [value]);
+  // On a slow phone people type before this code runs. What they typed stands. Runs once.
+  useLayoutEffect(() => {
+    const early = input.current?.value;
+    if (!early || early === text) return;
+    typed.current = true;
+    setText(early);
+    if (document.activeElement === input.current) setOpen(true);
+  }, []);
+
+  function forget() {
+    if (!value) return;
+    typed.current = true;
+    onChange(null);
+  }
   const voice = useVoiceSearch((heard, done) => {
     setText(heard);
-    if (value) onChange(null);
+    forget();
     if (!done) return;
     // Opens the list as if it had been typed.
     input.current?.focus();
@@ -175,7 +193,7 @@ export function PlaceInput({
             onChange={(e) => {
               setText(e.target.value);
               setOpen(true);
-              if (value) onChange(null);
+              forget();
             }}
             onFocus={() => setOpen(true)}
             onBlur={() => setTimeout(() => setOpen(false), 150)}

@@ -25,7 +25,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { MapPanel, type MapHandle, type PlanSession } from '../map/MapPanel';
 import { demoNow, useReplay } from '@/lib/demo/replay';
 import {
@@ -192,6 +192,19 @@ export function TripPlanner({
   /** What a demo scenario has done to the trip that was picked. */
   const [change, setChange] = useState<{ was: TransitItinerary; change: TripChange } | null>(null);
 
+  // On a slow phone people choose before this code runs. Their choice stands, also against the
+  // last one kept on the phone.
+  const form = useRef<HTMLFormElement>(null);
+  const early = useRef<{ city?: string | undefined; mode?: PlanMode | undefined }>({});
+  useLayoutEffect(() => {
+    if (!form.current) return;
+    const entered = new FormData(form.current);
+    const city = regions.find((r) => r.id === entered.get('city'))?.id;
+    const way = PLAN_MODES.find((m) => m === entered.get('mode'));
+    if (city !== defaultRegionId) early.current.city = city;
+    if (way) setMode(way);
+  }, [regions, defaultRegionId]);
+
   // Device-only preferences (no personal data leaves the browser).
   useEffect(() => {
     try {
@@ -208,6 +221,7 @@ export function TripPlanner({
     } catch {
       /* ignore broken prefs */
     }
+    if (early.current.city) setRegionId(early.current.city);
     // "Plan again" on the Saved trips page fills in the form.
     try {
       const again = JSON.parse(sessionStorage.getItem(PLAN_AGAIN) ?? 'null') as PlanAgain | null;
@@ -582,6 +596,7 @@ export function TripPlanner({
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(340px,420px)_1fr] lg:grid-rows-[auto_1fr] lg:items-start">
       <div className="lg:col-start-1 lg:row-start-1">
         <form
+          ref={form}
           onSubmit={plan}
           className="space-y-3 rounded-lg border border-line bg-surface p-4 shadow-1"
           data-testid="trip-form"
@@ -590,6 +605,7 @@ export function TripPlanner({
           <label className="block text-sm font-medium">
             {t('city')}
             <select
+              name="city"
               value={regionId}
               onChange={(e) => changeRegion(e.target.value)}
               className="mt-1 block h-11 w-full rounded-md border border-line bg-bg px-3"

@@ -149,12 +149,13 @@ test.describe('meeting points', () => {
     await page.goto('/meet');
     await page.getByTestId('meet-find').click();
     await expect(page.getByText('Choose at least two')).toBeVisible();
+    // Tomorrow morning: at night there are no trains, in the simulated network either.
+    const day = new Date(Date.now() + 86_400_000).toLocaleDateString('en-CA', {
+      timeZone: 'Asia/Kolkata',
+    });
+    await page.locator('input[type="datetime-local"]').fill(`${day}T10:00`);
     if (appMode === 'live') {
       await page.getByTestId('meet-region').selectOption('in-tg-hyderabad');
-      const day = new Date(Date.now() + 86_400_000).toLocaleDateString('en-CA', {
-        timeZone: 'Asia/Kolkata',
-      });
-      await page.locator('input[type="datetime-local"]').fill(`${day}T10:00`);
       await fill(page, 'meet-0', 'Miyapur');
       await fill(page, 'meet-1', 'Uppal');
     } else {

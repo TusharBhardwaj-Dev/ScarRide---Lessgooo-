@@ -2,7 +2,7 @@
 
 import { UserPlus, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useCallback, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { byState } from '@/lib/cities';
 import { demoNow, readReplay } from '@/lib/demo/replay';
 import { requestSession } from '@/lib/maps/api';
@@ -39,6 +39,11 @@ export function MeetForm({
   const [regionId, setRegionId] = useState(defaultRegionId);
   const [people, setPeople] = useState<(ChosenPlace | null)[]>([null, null]);
   const [when, setWhen] = useState(() => istNowInput(30));
+  // A city chosen before this code runs stands.
+  const city = useRef<HTMLSelectElement>(null);
+  useLayoutEffect(() => {
+    if (city.current) setRegionId(city.current.value);
+  }, []);
   const [found, setFound] = useState<MeetResult | null>(null);
   const [state, setState] = useState<
     '' | 'finding' | 'missing' | 'outside' | 'too-many' | 'failed'
@@ -117,6 +122,7 @@ export function MeetForm({
         <label className="block text-sm font-medium">
           {trip('city')}
           <select
+            ref={city}
             value={regionId}
             onChange={(e) => {
               setRegionId(e.target.value);

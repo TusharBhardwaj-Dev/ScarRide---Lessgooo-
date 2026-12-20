@@ -76,6 +76,34 @@ test('a place typed before the map has answered is still searched', async ({ pag
   await expect(page.getByTestId('place-option').first()).toBeVisible({ timeout: 15_000 });
 });
 
+test('what a rider enters before the page has finished loading is kept', async ({ page }) => {
+  // A slow phone: the form is there, its script comes two seconds later.
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    await new Promise((r) => setTimeout(r, 2000));
+    await route.continue();
+  });
+  await page.goto('/', { waitUntil: 'commit' });
+  await page.getByTestId('region-select').selectOption('in-tg-hyderabad');
+  await page.getByTestId('mode-walk').click();
+  await page.getByTestId('from-input').fill('Nampally');
+  await expect(page.getByTestId('place-option').first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByTestId('from-input')).toHaveValue('Nampally');
+  await expect(page.getByTestId('region-select')).toHaveValue('in-tg-hyderabad');
+  await expect(page.getByRole('region', { name: 'Map of Hyderabad' })).toHaveCount(1);
+  await expect(page.getByRole('radio', { name: 'Walk' })).toBeChecked();
+});
+
+test('correcting a chosen place keeps the rest of its name', async ({ page }) => {
+  await page.goto('/');
+  const from = page.getByTestId('from-input');
+  await from.fill('Karol Bagh');
+  await page.getByTestId('place-option').first().click({ timeout: 15_000 });
+  const name = await from.inputValue();
+  await from.press('End');
+  await from.press('Backspace');
+  await expect(from).toHaveValue(name.slice(0, -1));
+});
+
 test('search works with the map far below the screen', async ({ page, appMode }) => {
   if (appMode === 'demo') await page.route(/fixture|google/i, (r) => r.abort());
   await page.setViewportSize({ width: 320, height: 420 });
