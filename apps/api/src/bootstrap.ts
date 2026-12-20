@@ -260,11 +260,15 @@ export async function createApp(
       orgs,
       usage,
       popular: new PopularRoutes(loadPopularRoutes(regions, root), regions, transit),
-      health: new EngineHealth([
-        { name: 'Roads (Valhalla)', url: `${valhallaUrl}/status` },
-        { name: 'Places (Photon)', url: `${photonUrl}/status` },
-        ...engines.map(({ id, url }) => ({ name: `Timetables ${id}`, url: `${url}/` })),
-      ]),
+      health: new EngineHealth(
+        [
+          { name: 'Roads (Valhalla)', url: `${valhallaUrl}/status` },
+          { name: 'Places (Photon)', url: `${photonUrl}/status` },
+          ...engines.map(({ id, url }) => ({ name: `Timetables ${id}`, url: `${url}/` })),
+        ],
+        fetch,
+        regions.map((r) => `${photonUrl}/api?limit=8&q=${encodeURIComponent(r.name.en)}`),
+      ),
       accuracy: loadAccuracy(root),
     }),
     new FastifyAdapter({

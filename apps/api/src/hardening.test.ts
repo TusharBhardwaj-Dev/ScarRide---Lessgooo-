@@ -234,4 +234,20 @@ describe('browser errors and engines', () => {
       ['gone', false],
     ]);
   });
+
+  it('wakes the place search with real questions, and a silent engine stops nothing', async () => {
+    const asked: string[] = [];
+    const health = new EngineHealth(
+      [],
+      ((url: string) => {
+        asked.push(url);
+        return url === 'b'
+          ? Promise.reject(new Error('gone'))
+          : Promise.resolve(new Response('{}'));
+      }) as typeof fetch,
+      ['a', 'b', 'c'],
+    );
+    expect(await health.wake()).toBe(2);
+    expect(asked).toEqual(['a', 'b', 'c']);
+  });
 });
