@@ -62,9 +62,7 @@ test.describe('demo ride', () => {
     const ride = page.getByTestId('demo-ride');
     await expect(player(page)).toHaveAttribute('data-state', 'playing');
     await expect(ride.getByTestId('source-chip')).toHaveAttribute('data-provenance', 'demo');
-    await expect(page.getByTestId('demo-ride-note')).toContainText(
-      "Live guidance isn't available for real trips yet",
-    );
+    await expect(page.getByTestId('demo-ride-note')).toContainText('Everything here is simulated');
     await expect(page.getByTestId('map').getByTestId('demo-ride-marker')).toBeVisible();
     await expect(player(page)).toHaveAttribute('data-prompt', 'wait', { timeout: 15_000 });
     await expect(banner(page)).toContainText('Go to platform 1');

@@ -8,9 +8,10 @@ import { Header } from '@/components/Header';
 import { MobileDock } from '@/components/MobileDock';
 import { NavMenu } from '@/components/NavMenu';
 import { Providers } from '@/components/Providers';
+import { Reminders } from '@/components/reminders/Reminders';
 import { RegisterServiceWorker } from '@/components/RegisterServiceWorker';
 import { footerLinks, SiteFooter } from '@/components/SiteFooter';
-import { getContact, getRuntime, getSession, isAdmin } from '@/lib/server';
+import { getContact, getRuntime, getSession, isAdmin, publicApiUrl } from '@/lib/server';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                   data-testid="content-column"
                 >
                   <main id="main" className="pb-dock flex-1" tabIndex={-1}>
+                    <Reminders apiUrl={publicApiUrl()} />
                     {children}
                   </main>
                   <SiteFooter contact={contact} />

@@ -35,7 +35,12 @@ export default async function HomePage() {
       <h1 className="text-2xl font-bold tracking-tight lg:text-3xl">{t('title')}</h1>
 
       <div className="mt-4">
-        <TripPlanner apiUrl={publicApiUrl()} regions={regions} defaultRegionId={defaultId} />
+        <TripPlanner
+          apiUrl={publicApiUrl()}
+          regions={regions}
+          defaultRegionId={defaultId}
+          uberClientId={process.env.UBER_CLIENT_ID || undefined}
+        />
       </div>
 
       <section className="mt-10" aria-labelledby="modes-title">

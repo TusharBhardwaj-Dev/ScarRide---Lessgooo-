@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  canTrack,
   demoRide,
   rankOptions,
   TRANSIT_MODES,
@@ -15,6 +16,7 @@ import {
   ChevronDown,
   FlaskConical,
   Footprints,
+  Navigation,
   Play,
   Route as RouteIcon,
   TrainFront,
@@ -74,7 +76,9 @@ export function TransitResults({
   onSelect,
   onPlay,
   onDemoRide,
+  onLiveRide,
   save,
+  buy,
   valueOfHour,
 }: {
   result: TransitResult;
@@ -85,8 +89,12 @@ export function TransitResults({
   onPlay?: ((id: string, opener: HTMLElement) => void) | undefined;
   /** Plays a simulated ride; offered only for metro trips on the Demo network. */
   onDemoRide?: ((id: string, opener: HTMLElement) => void) | undefined;
+  /** Guides the rider along a metro trip; works without a map too. */
+  onLiveRide: (id: string, opener: HTMLElement) => void;
   /** The button that keeps an option on this phone; absent when it may not be kept. */
   save?: ((it: TransitItinerary) => ReactNode) | undefined;
+  /** Buys a ticket on the mock network; Demo mode only. */
+  buy?: ((it: TransitItinerary) => ReactNode) | undefined;
   valueOfHour: number;
 }) {
   const t = useTranslations('transit');
@@ -229,8 +237,14 @@ export function TransitResults({
                   ? (opener) => onDemoRide(it.id, opener)
                   : undefined
               }
+              onLiveRide={canTrack(it) ? (opener) => onLiveRide(it.id, opener) : undefined}
               guide={<GuideButton it={it} sources={result.sources} tickets={result.tickets} />}
-              save={save?.(it)}
+              save={
+                <>
+                  {save?.(it)}
+                  {buy?.(it)}
+                </>
+              }
             />
           ))}
         </ol>
@@ -263,6 +277,7 @@ function ItineraryCard({
   onSelect,
   onPlay,
   onDemoRide,
+  onLiveRide,
   guide,
   save,
 }: {
@@ -273,6 +288,7 @@ function ItineraryCard({
   onSelect: () => void;
   onPlay: ((opener: HTMLElement) => void) | undefined;
   onDemoRide: ((opener: HTMLElement) => void) | undefined;
+  onLiveRide: ((opener: HTMLElement) => void) | undefined;
   guide: ReactNode;
   save: ReactNode;
 }) {
@@ -374,6 +390,17 @@ function ItineraryCard({
           >
             <Play aria-hidden size={15} />
             {t('playTrip')}
+          </button>
+        )}
+        {onLiveRide && (
+          <button
+            type="button"
+            onClick={(e) => onLiveRide(e.currentTarget)}
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-line px-3 text-sm font-medium hover:bg-surface-2"
+            data-testid="start-live-ride"
+          >
+            <Navigation aria-hidden size={15} />
+            {t('startGuidance')}
           </button>
         )}
         {onDemoRide && (

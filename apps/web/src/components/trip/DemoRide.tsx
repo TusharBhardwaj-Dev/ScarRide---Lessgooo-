@@ -6,39 +6,17 @@ import {
   RIDE_SCENARIOS,
   type RideMoment,
   type RideScenario,
-  type StationEntrance,
   type TransitItinerary,
-  type TurnBack,
 } from '@scarride/geo-core';
-import {
-  BellRing,
-  Footprints,
-  MapPin,
-  Satellite,
-  TramFront,
-  TriangleAlert,
-  X,
-  type LucideIcon,
-} from 'lucide-react';
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { Footprints, MapPin, Satellite, TramFront, TriangleAlert, X } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useSpeaker } from '@/lib/speech';
 import { SourceChip } from '../SourceChip';
-import { useClock, useDistance } from './TransitResults';
+import { RideBanner, StopStrip, useWords } from './RideBanner';
+import { useClock } from './TransitResults';
 import { PlayerControls, usePlayer, useReveal, type OnMarker } from './usePlayer';
-
-const ICON: Record<RideMoment['prompt']['kind'], LucideIcon> = {
-  walk: Footprints,
-  wait: TramFront,
-  ride: TramFront,
-  'next-stop': BellRing,
-  'get-off': BellRing,
-  missed: TriangleAlert,
-  'wrong-way': TriangleAlert,
-  exit: Footprints,
-  arrive: MapPin,
-};
 
 /**
  * A made-up rider on the Demo network, with the prompts live guidance is meant to give, also
@@ -163,7 +141,7 @@ function Playing({
   const introduced = useRef(false);
   useEffect(() => {
     if (!aloud || state !== 'ready' || !now) return;
-    const { title, detail } = words(now, 'voice');
+    const { title, detail } = words(now.prompt, 'voice');
     const text = [
       // Made-up trips say so out loud too.
       !introduced.current && t('say.demo'),
@@ -186,9 +164,8 @@ function Playing({
   }, [aloud, stop]);
 
   if (!now) return null;
-  const { title, detail } = words(now, 'screen');
+  const { title, detail } = words(now.prompt, 'screen');
   const { prompt, ride } = now;
-  const Icon = ICON[prompt.kind];
   const Who = prompt.kind === 'walk' || prompt.kind === 'exit' ? Footprints : TramFront;
 
   return (
@@ -210,18 +187,7 @@ function Playing({
         </span>,
         marker,
       )}
-      <div
-        className={`mt-3 flex min-h-24 items-start gap-3 rounded-lg p-3 ${urgent ? 'bg-danger text-bg' : 'bg-primary text-on-primary'}`}
-        aria-live="polite"
-        data-testid="demo-ride-banner"
-        data-urgent={urgent}
-      >
-        <Icon aria-hidden size={26} className="mt-0.5 shrink-0" />
-        <div className="min-w-0 wrap-anywhere">
-          <p className="m-0 text-xl leading-tight font-bold">{title}</p>
-          {detail && <p className="m-0 mt-1 text-sm">{detail}</p>}
-        </div>
-      </div>
+      <RideBanner prompt={prompt} title={title} detail={detail} testId="demo-ride-banner" />
       {/* Always two lines, so the buttons below stay where they are. */}
       <div className="mt-2 text-sm" data-testid="demo-ride-status">
         <p className="m-0">
@@ -237,16 +203,7 @@ function Playing({
           {signal ?? t('gps')}
         </p>
       </div>
-      {/* The stops of this ride: the ones behind filled, the one to get off at larger. */}
-      <div className="mt-2 flex h-4 items-center gap-1" aria-hidden>
-        {ride?.stops.map((s, i) => (
-          <span
-            key={s}
-            className={`rounded-full border border-ink-muted ${i === ride.stops.length - 1 ? 'size-4' : 'h-2 grow'}`}
-            style={i <= ride.at ? { backgroundColor: ride.line.color ?? 'var(--sr-primary)' } : {}}
-          />
-        ))}
-      </div>
+      <StopStrip ride={ride} />
       <PlayerControls
         player={{
           ...player,
@@ -279,76 +236,4 @@ function Playing({
       {reduced && <p className="mt-2 mb-0 text-xs text-ink-muted">{t('reduced')}</p>}
     </div>
   );
-}
-
-/** The prompt in words. A voice gets its units written out. */
-function useWords() {
-  const t = useTranslations('demoRide');
-  const guide = useTranslations('guide');
-  const f = useFormatter();
-  const clock = useClock();
-  const short = useDistance();
-
-  return (m: RideMoment, how: 'screen' | 'voice'): { title: string; detail: string } => {
-    const far = (metres: number) =>
-      how === 'screen'
-        ? short(metres)
-        : f.number(metres < 1000 ? Math.round(metres / 10) * 10 : metres / 1000, {
-            style: 'unit',
-            unit: metres < 1000 ? 'meter' : 'kilometer',
-            unitDisplay: 'long',
-            maximumFractionDigits: 1,
-          });
-    const door = (e: StationEntrance | undefined, way: 'useEntrance' | 'useExit') =>
-      e ? guide(way, { arm: e.arm, kinds: f.list(e.kinds.map((k) => guide(`kind.${k}`))) }) : '';
-    const back = (b: TurnBack) =>
-      guide('turnBack', {
-        stop: b.stop,
-        platform: f.list(b.platforms, { type: 'disjunction' }),
-        towards: b.towards,
-      });
-    const p = m.prompt;
-    switch (p.kind) {
-      case 'walk':
-        return {
-          title: guide('walkTo', { distance: far(p.distanceM), station: p.station }),
-          detail: door(p.entrance, 'useEntrance'),
-        };
-      case 'wait': {
-        const { platform, line, departAt } = p.board;
-        const take = guide('takeTowards', {
-          line: line.name,
-          towards: line.headsign ?? '',
-          time: clock(departAt.value ?? ''),
-        });
-        return {
-          title: guide('platform', { platform }),
-          detail: p.ticketTo ? `${t('ticketFirst', { station: p.ticketTo })} ${take}` : take,
-        };
-      }
-      case 'ride':
-        return {
-          title: t('next', { station: p.next }),
-          detail: t('stopsLeft', { count: p.left, station: p.alight }),
-        };
-      case 'next-stop':
-        return { title: t('nextStop'), detail: t('nextStopIs', { station: p.station }) };
-      case 'get-off':
-        return {
-          title: t('getOff', { station: p.station }),
-          detail: p.change ? t('changeHere') : '',
-        };
-      case 'missed':
-        return { title: t('missed', { station: p.station }), detail: back(p.back) };
-      case 'wrong-way':
-        return { title: t('wrongWay'), detail: back(p.back) };
-      case 'exit':
-        return {
-          title: guide('walkOn', { distance: far(p.distanceM) }),
-          detail: door(p.entrance, 'useExit'),
-        };
-      case 'arrive':
-        return { title: t('arrived'), detail: t('late', { count: Math.round(p.lateSec / 60) }) };
-    }
-  };
 }

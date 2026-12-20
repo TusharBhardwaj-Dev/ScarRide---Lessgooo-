@@ -136,6 +136,8 @@ export function MapPanel({
   const stateRef = useRef(state);
   stateRef.current = state;
   const excluded = useRef<MapProfile[]>([]);
+  /** Starts a map that is waiting to be scrolled into view. */
+  const hurry = useRef<(() => void) | null>(null);
 
   const publish = useCallback((s: PlanSession | null) => {
     plan.current = s;
@@ -150,7 +152,23 @@ export function MapPanel({
       setState({ kind: 'loading', session });
       renderer.current?.destroy();
       renderer.current = null;
-      await whenVisibleAndIdle(container.current);
+      if (session.profile === 'O' && session.sessionId) {
+        // Open places may be listed without a map, so a search needn't wait for the drawing.
+        const listOnly: PlanSession = {
+          sessionId: session.sessionId,
+          profile: 'O',
+          region: session.region,
+          mapShown: false,
+        };
+        plan.current = listOnly;
+        for (const resolve of pending.current.splice(0)) resolve(listOnly);
+      }
+      // On a phone the map is below the form: a waiting search must not wait for a scroll.
+      if (!pending.current.length)
+        await Promise.race([
+          whenVisibleAndIdle(container.current),
+          new Promise<void>((resolve) => (hurry.current = resolve)),
+        ]);
       if (mine !== generation.current || !container.current) return 'stale';
       try {
         const r = await createRenderer(session);
@@ -258,8 +276,15 @@ export function MapPanel({
       if (!preview.profile) {
         setState({ kind: 'unavailable', offline: false });
         publish(null);
-      } else if (preview.profile === 'G' || preferTapToLoad()) {
-        setState({ kind: 'preview', session: preview });
+      } else if (
+        // Someone already typed a place: they need a session, not a tap-to-load picture.
+        !pending.current.length &&
+        (preview.profile === 'G' || preferTapToLoad())
+      ) {
+        const shown: State = { kind: 'preview', session: preview };
+        // Set at once, so that a search in the moment before the next render doesn't wait forever.
+        stateRef.current = shown;
+        setState(shown);
         publish(null);
       } else await start(preview.region.id);
     })();
@@ -270,7 +295,11 @@ export function MapPanel({
   }, [mounted, apiUrl, regionId, start, startOffline, publish]);
 
   const waitForSession = useCallback(
-    () => new Promise<PlanSession | null>((resolve) => pending.current.push(resolve)),
+    () =>
+      new Promise<PlanSession | null>((resolve) => {
+        pending.current.push(resolve);
+        hurry.current?.();
+      }),
     [],
   );
 

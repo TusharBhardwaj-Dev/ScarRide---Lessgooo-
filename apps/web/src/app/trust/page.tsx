@@ -1,6 +1,7 @@
-import { getTranslations } from 'next-intl/server';
+import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Page } from '@/components/Page';
+import { getFareCards, getRegions } from '@/lib/server';
 
 export async function generateMetadata() {
   return { title: (await getTranslations('trust'))('title') };
@@ -13,16 +14,23 @@ const SECTIONS = [
   'tolls',
   'transit',
   'fares',
+  'cabs',
+  'tickets',
+  'trains',
   'door-to-door',
   'saved-trips',
   'lifts',
   'voice',
+  'live-guidance',
   'demo-mode',
   'known-limits',
 ] as const;
 
 /** Dated changes to methods and sources (newest first). */
 const CHANGES = [
+  '2026-12-20-trains',
+  '2026-12-20-cabs',
+  '2026-12-20-live-guidance',
   '2026-12-19-demo-ride',
   '2026-12-19-lifts-voice',
   '2026-12-19-saved',
@@ -54,6 +62,7 @@ export default async function TrustPage() {
               <li>{t('door-to-door.timetable')}</li>
             </ul>
           )}
+          {id === 'cabs' && <FareCards />}
           {id === 'transit' && (
             <p>
               <Link href="/coverage">{t('transit.coverageLink')}</Link>
@@ -72,5 +81,41 @@ export default async function TrustPage() {
         </ul>
       </section>
     </Page>
+  );
+}
+
+/** Every notified fare in use, with the page it was read from. */
+async function FareCards() {
+  const t = await getTranslations('trust.cabs');
+  const kind = await getTranslations('cabs.kind');
+  const f = await getFormatter();
+  const lang = (await getLocale()) === 'hi' ? 'hi' : 'en';
+  const { regions } = getRegions();
+  const money = (n: number) =>
+    f.number(n, { style: 'currency', currency: 'INR', maximumFractionDigits: 2 });
+  return (
+    <>
+      <h3>{t('listTitle')}</h3>
+      <ul data-testid="fare-cards">
+        {getFareCards().map((c) => (
+          <li key={c.id}>
+            {t('row', {
+              vehicle: kind(c.vehicle),
+              city: c.regions
+                .map((id) => regions.find((r) => r.id === id)?.name[lang] ?? id)
+                .join(', '),
+              min: money(c.minimum.fare),
+              km: c.minimum.km,
+              perKm: money(c.perKm),
+              date: f.dateTime(new Date(c.effective), { dateStyle: 'medium' }),
+            })}
+            {' · '}
+            <a href={c.source.url} target="_blank" rel="noopener noreferrer">
+              {c.source.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

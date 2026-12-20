@@ -24,7 +24,9 @@
     "coverage": "Coverage",
     "trust": "Trust center",
     "metro": "Metro guide",
-    "trips": "Saved trips"
+    "trips": "Saved trips",
+    "tickets": "Tickets",
+    "trains": "Trains"
   },
   "theme": {
     "toDark": "Switch to dark theme",
@@ -127,7 +129,7 @@
   "privacy": {
     "title": "Privacy",
     "nowTitle": "What we collect today",
-    "now": "We keep no account or location data about you. Your theme and language choice, your last city, your travel choices (such as needing a lift) and any trips you save stay in your browser, and you can remove saved trips at any time. To plan a trip, the places you choose are sent to our server to work out routes. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking. If you use voice search, your browser turns your speech into text and may send the recording to its maker. We get only the text.",
+    "now": "We keep no account or location data about you. Your theme and language choice, your last city, your travel choices (such as needing a lift) and any trips, reminders and demo tickets you save stay in your browser, and you can remove them at any time. To plan a trip, the places you choose are sent to our server to work out routes. A leave-by reminder sends them again to check the time. Finding the nearest railway station happens on your phone. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking. If you use voice search, your browser turns your speech into text and may send the recording to its maker. We get only the text.",
     "laterTitle": "Your location",
     "later": "Your location is used only after you allow it, to fill in where you start. It is sent to our server once to find the name of the place, and isn't stored. You can see and delete what is saved on your phone at any time, as the Digital Personal Data Protection Act, 2023 requires.",
     "grievanceTitle": "Questions and grievances",
@@ -244,7 +246,9 @@
       "car": "Car",
       "two-wheeler": "Two-wheeler",
       "walk": "Walk",
-      "transit": "Transit"
+      "transit": "Transit",
+      "all": "Compare all",
+      "cab": "Auto or cab"
     },
     "when": "When",
     "leaveNow": "Leave now",
@@ -300,7 +304,8 @@
     "valueOfTimeHelpTransit": "“Best for you” is the lowest of fare plus your time at this rate. Options without a known fare are not ranked.",
     "needLift": "I need a lift",
     "needLiftHelp": "Uses metro entrances with a lift, avoids steps that are on the map, and allows a slower walking pace.",
-    "noPlacesHindi": "No places found. This search knows names in English letters only, such as Begumpet."
+    "noPlacesHindi": "No places found. This search knows names in English letters only, such as Begumpet.",
+    "valueOfTimeHelpAll": "“Best for you” is the lowest of money spent plus your time at this rate. Ways without a known price are listed but not ranked."
   },
   "transit": {
     "resultsTitle": "{count, plural, one {# public transport option} other {# public transport options}}",
@@ -361,7 +366,8 @@
     "stationGuide": "{stop} station guide",
     "playTrip": "Play trip",
     "noLiftData": "ScarRide has no lift information for {region} yet. These options may include stairs, and it can't tell which buses are easy to board.",
-    "demoRide": "Demo ride"
+    "demoRide": "Demo ride",
+    "startGuidance": "Live guidance"
   },
   "coverage": {
     "title": "Coverage",
@@ -444,9 +450,13 @@
       "title": "Voice",
       "body": "Trip steps are read aloud only by voices stored on your phone, so your trip isn't sent anywhere to be spoken. If your phone has no voice for your language, the steps stay as text. Station names are in English in the operator's file, so a Hindi voice may say them oddly. Voice search uses your browser's speech recognition. Where that can't run on the phone, we ask before listening, because your browser may send the recording to its maker. Voice search listens for Indian English, since the place search has no names in Hindi letters."
     },
+    "live-guidance": {
+      "title": "Live guidance for metro trips",
+      "body": "Live guidance is a trial. Your phone compares its GPS positions with the line and the timetable, and works out by itself where you probably are. Positions are not saved or sent. Without a signal it goes by the timetable, and when it isn't sure it tells you to check the signs instead of guessing. It has been tested only with simulated riders on the real lines of Hyderabad Metro, with errors we had to assume. In 1,800 simulated rides with a usable signal it called the right stop in time in more than 99 of 100 cases; with the screen off or a poor signal it did worse, and with no signal at all it can't call a stop. Nobody has tested it on a real train yet, so real results may be worse."
+    },
     "demo-mode": {
       "title": "Demo mode",
-      "body": "Demo mode shows how ScarRide works with simulated data. Every simulated value is labelled Demo. Demo public transport lines are laid out for each trip and do not exist. Demo mode is never switched on for real use. The demo ride follows a made-up rider on those lines, to show the prompts planned for metro trips. Live guidance isn't available for real trips yet."
+      "body": "Demo mode shows how ScarRide works with simulated data. Every simulated value is labelled Demo. Demo public transport lines are laid out for each trip and do not exist. Demo mode is never switched on for real use. The demo ride follows a made-up rider on those lines, to show the prompts planned for metro trips."
     },
     "known-limits": {
       "title": "Known limits",
@@ -463,7 +473,24 @@
       "2026-12-18-transit": "Public transport options added from official operator timetables, with the door-to-door breakdown: Hyderabad Metro, buses in and around Delhi and part of Namo Bharat. Official fares for Hyderabad Metro and Namo Bharat. Coverage page added.",
       "2026-12-18-hyderabad": "Hyderabad added for road routes and maps.",
       "2026-12-17-roads": "Road routes, place search and official toll fees added for Delhi and nearby cities, Mumbai, Bengaluru and Chennai.",
-      "2026-12-19-demo-ride": "Demo mode only: a simulated metro ride shows the prompts for getting on, changing and getting off, and what happens after a missed stop, a lost signal or a wrong train."
+      "2026-12-19-demo-ride": "Demo mode only: a simulated metro ride shows the prompts for getting on, changing and getting off, and what happens after a missed stop, a lost signal or a wrong train.",
+      "2026-12-20-live-guidance": "Trial: live guidance for Hyderabad Metro trips, worked out on your phone. Tested only with simulated positions so far.",
+      "2026-12-20-cabs": "Auto, taxi and cab price ranges from notified fares in five cities, one list that compares every way to go, and demo tickets in Demo mode.",
+      "2026-12-20-trains": "Railway stations near you, where to buy train tickets, leave-by reminders, park and ride, and a calculator for passes."
+    },
+    "cabs": {
+      "title": "Auto, taxi and cab prices",
+      "body": "For some cities we know the fare that the transport authority has set for autos or taxis. From it and the road route we work out a range and label it Estimated. The low end is the meter for the planned distance with no waiting. The high end assumes a tenth more distance and a quarter of the ride standing still, plus the air-conditioned rate, night rate and tax where the order has them. We took the fares from news reports and fare guides, not from the official gazette, and link to each one. Drivers may not use the meter, so agree on the fare first. Ride apps don't share their prices or driver numbers with us, so we show none. Pick-up times and availability appear only in Demo mode, where they are simulated.",
+      "listTitle": "Fares in use",
+      "row": "{vehicle} in {city}: {min} for the first {km} km, then {perKm} a km, from {date}"
+    },
+    "tickets": {
+      "title": "Tickets and open networks",
+      "body": "ScarRide has a buyer app for open mobility networks such as ONDC, which are built on the Beckn protocol. It has been tested only with our own mock network, which is what Demo mode uses. It is not connected to ONDC or any operator, so nothing real can be bought here."
+    },
+    "trains": {
+      "title": "Trains, reminders and parking",
+      "body": "Railway stations and station car parks come from OpenStreetMap. We have no licensed timetable for Indian Railways, so Live mode shows no train times. For park and ride we add the drive, 6 minutes to park and walk, and public transport from there. A parking fee we don't know stays unknown, and that way isn't ranked. We can't see free spaces. A leave-by reminder is kept on your phone and the trip is checked again only while ScarRide is open. Pass advice uses the fare you type and published pass prices."
     }
   },
   "metro": {
@@ -702,7 +729,8 @@
     "ended": "This timetable ended on {date}, so it isn't used. Open this page with internet to get a new one.",
     "removeTable": "Remove timetable",
     "removeTableAsk": "Remove this timetable from your phone? Saved trips stay, but won't show next trains.",
-    "privacy": "Saved trips stay in this browser and aren't sent to us. Clearing your browser data removes them."
+    "privacy": "Saved trips stay in this browser and aren't sent to us. Clearing your browser data removes them.",
+    "guidance": "Live guidance"
   },
   "lift": {
     "in": "Go in by the lift at {station}, arm {arm}.",
@@ -761,10 +789,309 @@
     "aloudHelp": "Urgent ones also vibrate on phones that allow it.",
     "noVoice": "The prompts can't be spoken: this device has no English voice of its own, or it didn't start.",
     "reduced": "Your device asks for less motion, so the ride moves one part at a time.",
-    "note": "Everything here is simulated: the rider, the line and the times. The speed is only for show. Live guidance isn't available for real trips yet.",
+    "note": "Everything here is simulated: the rider, the line and the times. The speed is only for show.",
     "say": {
       "demo": "Demo ride. This is not a real service.",
       "stop": "."
-    }
+    },
+    "turnBackAnywhere": "Get off at {stop} and take a train towards {towards}.",
+    "takeNext": "Take the next {line} train towards {towards}.",
+    "waitHere": "Wait for your train",
+    "offLine": "You seem to be away from the {line}",
+    "offLineHelp": "Check the signs around you. You planned to get off at {station}.",
+    "checkSigns": "Check the station signs",
+    "checkSignsAbout": "Your position isn't clear right now. Get off at {station}, planned at {time}.",
+    "checkSignsFor": "Your position isn't clear right now. Get off at {station}."
+  },
+  "liveRide": {
+    "title": "Live guidance",
+    "trial": "Trial",
+    "close": "Close live guidance",
+    "start": "Start guidance",
+    "stop": "Stop guidance",
+    "trialNotice": "This is a trial. It has only been tested with simulated positions, never on a real train. It can be wrong: always follow the station signs and announcements.",
+    "demoNotice": "Simulated: the rider, the line and the GPS positions are made up. Time runs {speed} times faster.",
+    "location": "It needs your location while it runs. Your position is used only on this phone. It isn't saved or sent.",
+    "keepOpen": "Keep this page open and the screen on. With the screen off, the phone stops giving positions. It uses more battery than usual.",
+    "what": "What happens on the ride",
+    "signal": "GPS signal",
+    "scenario": {
+      "plan": "Goes to plan",
+      "missed": "Missed stop",
+      "wrong-train": "Wrong train"
+    },
+    "signals": {
+      "train": "As in a train",
+      "poor": "Poor",
+      "tunnel": "None underground"
+    },
+    "early": "This trip starts at {time}. You can start guidance half an hour before that.",
+    "over": "This trip is over. Plan it again to use guidance.",
+    "howTested": "How it works and how it was tested",
+    "problem": {
+      "denied": "ScarRide isn't allowed to use your location, so it can't guide you.",
+      "unsupported": "This browser can't give a location, so ScarRide can't guide you.",
+      "instead": "You can allow location in the browser's settings, or use the trip steps instead."
+    },
+    "looking": "Looking for your position…",
+    "marker": "Where you probably are",
+    "lastStop": "Last stop: {station}",
+    "gps": "Position from GPS",
+    "simGps": "Simulated GPS",
+    "noSignal": "No GPS signal: position from the timetable.",
+    "slept": "{count, plural, one {The screen was off for # minute. Looking for your position again.} other {The screen was off for # minutes. Looking for your position again.}}",
+    "late": "Your train should have left by now. Check the display on the platform.",
+    "correct": "Not right?",
+    "say": {
+      "at-station": "I'm at the station",
+      "on-train": "I'm on the train",
+      "off-train": "I got off"
+    },
+    "aloud": "Speak what to do next",
+    "noVoice": "This can't be spoken: your device has no English voice of its own, or it didn't start.",
+    "checkSignsToo": "Trial, tested only with simulated positions. Always follow the station signs and announcements.",
+    "sayDemo": "Simulated ride. This is not a real service.",
+    "sayStop": "."
+  },
+  "cabs": {
+    "title": "Auto, taxi and cab",
+    "ride": "{km} km, about {duration} on the road",
+    "range": "{low} to {high}",
+    "unavailable": "Not available",
+    "sortLabel": "Sort rides",
+    "sort": {
+      "cheapest": "Cheapest",
+      "soonest": "Soonest pick-up"
+    },
+    "byMeter": {
+      "auto": "Auto, by the meter",
+      "taxi": "Taxi, by the meter",
+      "cab": "Cab, by the notified fare",
+      "bike": "Bike taxi"
+    },
+    "kind": {
+      "auto": "Auto",
+      "taxi": "Taxi",
+      "cab": "Cab",
+      "bike": "Bike taxi"
+    },
+    "noFares": "We haven't found a fare set by the transport authority for {region}, so there is no price to show. Ask for the fare before you start.",
+    "night": "Night fare.",
+    "busy": "Busy now: {times} times the usual fare, already included.",
+    "pickup": "Pick-up in about {m} min",
+    "noPickup": "Pick-up time and availability: not available. No company shares them with us.",
+    "availability": {
+      "good": "Easy to get",
+      "moderate": "May take a while",
+      "low": "Hard to get"
+    },
+    "how": "How this is worked out",
+    "basis": "Fare set by {authority}, in force from {date}.",
+    "method": "The low end is the meter for this distance with no waiting. The high end adds a tenth more distance, a quarter of the ride standing still, and any dearer air-conditioned rate or tax. Tolls and parking are extra.",
+    "noteLabel": "Note: {note}",
+    "checked": "checked {date}.",
+    "more": "More about cab prices",
+    "tollsExtra": "This route has tolls. They are paid on top of the fare.",
+    "tollsUnknown": "This route has a toll road whose fee we don't know. It is paid on top of the fare.",
+    "apps": "Uber, Ola, Rapido and other apps don't share prices or the number of drivers with ScarRide. Check their apps for the final price.",
+    "openUber": "Open in Uber",
+    "openUberNote": "Opens Uber with this trip filled in, so Uber gets your From and To.",
+    "leavesCity": "This ride ends outside the city where it starts. A driver may refuse to go or ask for more than the meter.",
+    "noCity": "This ride starts outside the cities we have fares for, so there is no price to show. Ask for the fare before you start."
+  },
+  "compare": {
+    "title": "{count, plural, =0 {No way found} one {# way to go} other {# ways to go}}",
+    "sortLabel": "Sort ways to go",
+    "sort": {
+      "best": "Best for you",
+      "cheapest": "Cheapest",
+      "fastest": "Fastest",
+      "changes": "Fewest changes",
+      "walking": "Least walking"
+    },
+    "kind": {
+      "car": "Your own car",
+      "transit": "Public transport",
+      "autoFirst": "Auto to the first stop, then public transport",
+      "autoLast": "Public transport, then an auto",
+      "autoBoth": "Public transport with an auto at both ends",
+      "park": "Park at {station}, then public transport"
+    },
+    "cheapest": "Cheapest",
+    "addRunning": "Add a running cost per km to compare",
+    "noFare": "Price not known",
+    "walk": "{distance} walk",
+    "feederSaves": "saves {minutes} min of walking",
+    "withPickup": "Pick-up wait included",
+    "plusWait": "Plus the wait for a vehicle",
+    "parking": "Plus parking",
+    "missing": {
+      "road": "Road options aren't available right now.",
+      "transit": "No public transport option was found, or this city has no timetable yet.",
+      "cabs": "No auto or cab fare is known for this city."
+    },
+    "note": "A price range counts as its middle when ways are ranked. For an auto to or from a stop we assume 5 minutes of waiting and 15 km/h. Payments never change the order.",
+    "parkNoFare": "Parking or fare not known"
+  },
+  "tickets": {
+    "title": "Tickets",
+    "introLive": "ScarRide doesn't sell tickets. This page shows where to buy real ones.",
+    "introDemo": "Demo tickets you bought on this phone. None of them is valid for travel.",
+    "buy": "Buy demo ticket",
+    "book": "Book demo ride",
+    "buyTitle": "Buy a demo ticket",
+    "bookTitle": "Book a demo ride",
+    "done": "Your demo ticket",
+    "close": "Close",
+    "simulated": "This is a simulation. No money is taken and you can't travel with this ticket.",
+    "route": "{from} to {to}",
+    "howMany": "How many people?",
+    "count": "{count, plural, one {# ticket} other {# tickets}}",
+    "oneRide": "One ride",
+    "total": "Total",
+    "asking": "Asking the demo network for a price…",
+    "pay": "Pay with test payment",
+    "paying": "Getting the ticket…",
+    "payNote": "We don't ask for your name, phone number or any payment details.",
+    "planAgain": "This search is too old. Plan the trip again.",
+    "offerGone": "This price is no longer offered. Ask for a new one.",
+    "failed": "That didn't work. Nothing was bought.",
+    "gone": "The demo network no longer keeps this ticket. You can remove it.",
+    "tryAgain": "Try again",
+    "seeAll": "See all demo tickets",
+    "ticketLabel": "Demo ticket from {from} to {to}",
+    "notValid": "DEMO TICKET, NOT VALID FOR TRAVEL",
+    "payment": {
+      "paid": "test payment",
+      "refunded": "test payment returned",
+      "not-paid": "not paid"
+    },
+    "status": {
+      "active": "Active",
+      "cancelled": "Cancelled",
+      "complete": "Finished",
+      "ended": "Ended"
+    },
+    "until": "until {time}",
+    "cancel": "Cancel ticket",
+    "cancelling": "Cancelling…",
+    "remove": "Remove",
+    "qrLabel": "Demo QR code. It says that the ticket is not valid for travel.",
+    "qrCaption": "Not valid for travel",
+    "none": "No demo tickets yet. Plan a trip by public transport, then choose “Buy demo ticket”.",
+    "planOne": "Plan a trip",
+    "loading": "Loading your tickets…",
+    "broken": "This browser can't keep tickets. Private windows often don't allow it.",
+    "whereTitle": "Where to buy real tickets",
+    "metroAt": "Metro in {city}",
+    "buyWith": "Sold as: {list}.",
+    "payWith": "Pay by: {list}.",
+    "rulesFrom": "From {publisher}, checked {date}.",
+    "officialSite": "Operator's page",
+    "noPartner": "Booking inside ScarRide needs an agreement with the operator. There is none yet."
+  },
+  "trains": {
+    "title": "Trains",
+    "timesTitle": "Long-distance train times",
+    "noTimes": "Not available yet. We have no licensed timetable for Indian Railways, so we don't show train times, platforms, fares or seats.",
+    "checkOfficial": "Check them on <a>the railways’ own enquiry site (NTES)</a>.",
+    "demoNote": "Demo: these stations, trains, fares and seats are made up.",
+    "from": "From",
+    "to": "To",
+    "date": "Date",
+    "find": "Find trains",
+    "none": "No demo train runs between these stations on this day.",
+    "stops": "{count, plural, =0 {no stops on the way} one {# stop on the way} other {# stops on the way}}",
+    "platform": "platform {n}",
+    "class": {
+      "GEN": "Unreserved",
+      "SL": "Sleeper",
+      "3A": "AC 3 tier",
+      "2A": "AC 2 tier",
+      "CC": "AC chair car"
+    },
+    "seats": "{n, plural, one {# seat free} other {# seats free}}",
+    "waiting": "Waiting list {n}",
+    "noSeats": "No seat numbers",
+    "nearTitle": "Nearest railway stations",
+    "filter": "Station name or code",
+    "useLocation": "Use my location",
+    "noLocation": "Your location isn't available. Search by name instead.",
+    "fromYou": "Distance from you, in a straight line. Your location stays on this phone.",
+    "fromCentre": "Distance from the centre of {city}, in a straight line.",
+    "loading": "Loading stations…",
+    "failed": "This couldn't be loaded. Try again in a moment.",
+    "noMatch": "No station matches.",
+    "halt": "small halt",
+    "stationsNote": "Stations: {source}, {date}. A few may be missing or closed.",
+    "buyTitle": "How to get a ticket",
+    "unreservedTitle": "Local trains and unreserved coaches",
+    "unreserved": "Buy at a station counter or at a ticket machine, where there is one. Buy before you board.",
+    "railone": "On the phone, use the railways' RailOne app. The older UTS app <a>closed on 1 March 2026</a>. Look for the publisher CRIS in your app store.",
+    "reservedTitle": "Reserved seats and berths",
+    "reserved": "Book on <a>irctc.co.in</a>, in RailOne or at a reservation counter.",
+    "noSale": "ScarRide doesn't sell railway tickets and is not linked to Indian Railways or IRCTC.",
+    "nextDay": "{time}, next day"
+  },
+  "remind": {
+    "open": "Remind me to leave",
+    "isSet": "Reminder set",
+    "title": "Leave-by reminder",
+    "close": "Close",
+    "leaveAt": "Leave at {time} for {place}",
+    "lead": "Tell me",
+    "minutes": "{m} minutes before",
+    "calendar": "Add to my calendar",
+    "calendarNote": "The sure way: your calendar reminds you even when ScarRide is closed. It keeps today’s time if the trip changes.",
+    "notify": "Notify me while ScarRide is open",
+    "notifyNote": "We check the trip again every 5 minutes in the last 90 minutes and tell you if the time moves. This doesn't work when ScarRide is closed. The reminder is kept only on this phone.",
+    "off": "Turn the reminder off",
+    "note": {
+      "calendar": "Calendar file saved. Open it to add the reminder.",
+      "on": "Reminder set. Keep ScarRide open.",
+      "on-page": "Reminder set. Notices are blocked for this site, so it will only show on ScarRide's own page.",
+      "failed": "This browser didn't let us keep the reminder. Use your calendar."
+    },
+    "eventTitle": "Leave for {place}",
+    "eventBody": "{from} to {to}. You arrive at about {time}.",
+    "eventCatch": "Catch {line} at {stop} at {time}.",
+    "eventCheck": "Planned with ScarRide. Check the trip again before you leave.",
+    "demoEvent": "DEMO: made-up times, not a real trip.",
+    "demoMark": "[DEMO]",
+    "moved": "The time moved. It was {time}.",
+    "timeToGo": "Time to get ready.",
+    "dismiss": "Remove this reminder"
+  },
+  "park": {
+    "title": "Park at {station} and ride",
+    "drive": "Drive {km} km, {time}",
+    "tolls": "This drive has tolls.",
+    "unnamed": "Car park near {station}",
+    "walk": "{distance} from the station.",
+    "allow": "We allow {m} minutes to park and walk.",
+    "free": "Free parking",
+    "fee": "Parking {amount}",
+    "charged": "There is a parking fee. The amount is not known.",
+    "feeUnknown": "Parking fee not known.",
+    "capacity": "Room for {n} vehicles. We can’t see how many places are free.",
+    "spacesUnknown": "We can’t see how many places are free.",
+    "nearby": "This car park isn't marked as the station's own. Check that you may leave your car there.",
+    "train": "Public transport, {from} to {to}",
+    "source": "Car parks: {source}."
+  },
+  "passes": {
+    "title": "Is a pass worth it?",
+    "city": "City",
+    "fare": "Your usual fare, one way (₹)",
+    "trips": "Trips in a week",
+    "fill": "Enter your usual fare to see if a pass saves money.",
+    "buy": "{pass} saves you about {saves} in four weeks.",
+    "dontBuy": "Paying per trip is cheaper: about {amount} in four weeks.",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "from": "Cheaper from {count, plural, one {# trip} other {# trips}} per pass.",
+    "fourWeeks": "Four weeks: {pass} with the pass, {trips} paying per trip.",
+    "news": "news report",
+    "checked": "checked {date}",
+    "note": "For day passes we assume two trips on each day you travel. Deposits and card fees aren't counted. Check that the pass covers your bus or train before you buy. We can't see your card balance."
   }
 }

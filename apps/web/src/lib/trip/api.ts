@@ -1,6 +1,14 @@
 import type { TicketRules } from '@scarride/config';
 import type {
+  CabKind,
+  CabQuote,
+  CabTrip,
+  FareRule,
   LngLat,
+  LongTrain,
+  ParkRide,
+  RailStation,
+  TrainSearch,
   MapProfile,
   Place,
   RoadMode,
@@ -8,6 +16,7 @@ import type {
   Sourced,
   TransitItinerary,
   TransitMode,
+  Provenance,
   TransitSource,
   TripTime,
 } from '@scarride/geo-core';
@@ -126,6 +135,95 @@ export const planTransit = (
     lift: boolean;
   },
 ) => post<TransitResult>(apiUrl, '/v1/transit/plan', b);
+
+/** Mirrors apps/api cab.service.ts. */
+export interface CabResult {
+  regionId: string;
+  /** The city the ride starts in, whose fares apply; null when outside every city we know. */
+  cityId: string | null;
+  leavesCity: boolean;
+  quotes: 'live' | 'demo' | 'off';
+  notifiedFares: boolean;
+  trip: CabTrip;
+  options: CabQuote[];
+  /** Auto fare for reaching a station, where one is known. */
+  feeder?: { rule: FareRule; provenance: Provenance };
+}
+export const quoteCabs = (apiUrl: string, b: { sessionId: string } & CabTrip) =>
+  post<CabResult>(apiUrl, '/v1/cabs/quotes', b);
+
+export interface TicketOffer {
+  offerId: string;
+  seller: string;
+  lines: { title: string; price: number }[];
+  total: Sourced<number>;
+}
+export interface Ticket {
+  id: string;
+  kind: 'metro' | 'cab';
+  seller: string;
+  from: string;
+  to: string;
+  count: number;
+  total: Sourced<number>;
+  status: 'active' | 'cancelled' | 'complete';
+  payment: 'paid' | 'refunded' | 'not-paid';
+  code?: string;
+  validTo?: string;
+  vehicle?: CabKind;
+  note: string;
+}
+export interface TicketWanted {
+  kind: 'metro' | 'cab';
+  from: { name: string; at: LngLat };
+  to: { name: string; at: LngLat };
+  ridesM: number[];
+  durationSec?: number;
+  at: string;
+  companyId?: string;
+}
+export const offerTicket = (
+  apiUrl: string,
+  b: TicketWanted & { sessionId: string; count: number },
+) => post<TicketOffer>(apiUrl, '/v1/tickets/offer', b);
+export const confirmTicket = (apiUrl: string, offerId: string) =>
+  post<Ticket>(apiUrl, '/v1/tickets/confirm', { offerId });
+export const followTicket = (apiUrl: string, id: string, action: 'status' | 'cancel') =>
+  post<Ticket>(apiUrl, `/v1/tickets/${id}/${action}`, {});
+
+async function get<T>(apiUrl: string, path: string): Promise<T> {
+  const res = await fetch(`${apiUrl}${path}`);
+  if (!res.ok) throw new TripApiError('error', path, res.status);
+  return (await res.json()) as T;
+}
+export interface RailStations {
+  source: string;
+  asOf: string;
+  stations: RailStation[];
+}
+export const railStations = (apiUrl: string, region: string) =>
+  get<RailStations>(apiUrl, `/v1/rail/stations?region=${encodeURIComponent(region)}`);
+
+/** Mirrors apps/api rail.service.ts. */
+export interface TrainsResult {
+  mode: 'live' | 'demo' | 'off';
+  stations: { code: string; name: string }[];
+  trains: LongTrain[];
+}
+export const trainStations = (apiUrl: string) => get<TrainsResult>(apiUrl, '/v1/rail/trains');
+export const findTrains = (apiUrl: string, q: TrainSearch) =>
+  post<TrainsResult>(apiUrl, '/v1/rail/trains', q);
+
+export interface ParkRideResult {
+  regionId: string;
+  mode: 'live' | 'demo' | 'off';
+  options: ParkRide[];
+  source?: string;
+}
+export const parkAndRide = (
+  apiUrl: string,
+  b: { sessionId: string; from: LngLat; to: LngLat; at: string },
+) => post<ParkRideResult>(apiUrl, '/v1/transit/park-ride', b);
 
 /** "2026-12-18T09:00" typed in a date-time field, read as India time. */
 export function istInputToIso(v: string): string {

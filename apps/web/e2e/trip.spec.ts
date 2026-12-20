@@ -56,3 +56,30 @@ test.describe('trip planner', () => {
     await expect(page.getByTestId('best-for-you')).toHaveCount(1);
   });
 });
+
+test('a place typed before the map has answered is still searched', async ({ page }) => {
+  // A slow network: the first answer about the map takes two seconds.
+  let first = true;
+  await page.route('**/v1/map/session', async (route) => {
+    if (first) {
+      first = false;
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    await route.continue();
+  });
+  await page.goto('/');
+  await page.getByTestId('from-input').fill('India Gate');
+  await expect(page.getByTestId('place-option').first()).toBeVisible({ timeout: 15_000 });
+});
+
+test('search works with the map far below the screen', async ({ page, appMode }) => {
+  if (appMode === 'demo') await page.route(/fixture|google/i, (r) => r.abort());
+  await page.setViewportSize({ width: 320, height: 420 });
+  await page.goto('/');
+  // Typed without scrolling, the way a rider does it.
+  await page.getByTestId('from-input').evaluate((el: HTMLInputElement) => {
+    el.focus({ preventScroll: true });
+  });
+  await page.keyboard.type('India Gate');
+  await expect(page.getByTestId('place-option').first()).toBeVisible({ timeout: 15_000 });
+});

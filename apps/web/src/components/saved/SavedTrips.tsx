@@ -1,16 +1,17 @@
 'use client';
 
 import {
+  canTrack,
   guideSteps,
   istDate,
   nextTrips,
   timetableEnded,
   type TransitItinerary,
 } from '@scarride/geo-core';
-import { ListOrdered, RotateCcw, Trash2, TriangleAlert } from 'lucide-react';
+import { ListOrdered, Navigation, RotateCcw, Trash2, TriangleAlert } from 'lucide-react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { savePages } from '@/lib/saved/pages';
 import {
   deleteTimetable,
@@ -31,6 +32,7 @@ import {
 import { GuideDialog, openGuide } from '../guide/GuideButton';
 import { SourceChip } from '../SourceChip';
 import { LiftInfo } from '../trip/LiftInfo';
+import { LiveRide } from '../trip/LiveRide';
 import { LegStrip, Steps, useClock, useMoney } from '../trip/TransitResults';
 
 /** After this long without a check, train times may have changed. */
@@ -174,6 +176,8 @@ function TripCard({
   const clock = useClock();
   const money = useMoney();
   const [open, setOpen] = useState<Choice | null>(null);
+  const [live, setLive] = useState<TransitItinerary | null>(null);
+  const liveButton = useRef<HTMLButtonElement>(null);
 
   const running = (it: TransitItinerary) => Date.parse(it.arriveAt) + OVER_MS > now;
   const current: Choice | null =
@@ -244,11 +248,34 @@ function TripCard({
           ) : (
             <Steps it={current.it} />
           )}
+          {canTrack(current.it) && !live && (
+            <button
+              ref={liveButton}
+              type="button"
+              className={`mt-2 ml-2 ${button}`}
+              onClick={() => setLive(current.it)}
+              data-testid="start-live-ride"
+            >
+              <Navigation aria-hidden size={15} />
+              {t('guidance')}
+            </button>
+          )}
         </div>
       ) : (
         <p className="mt-3 mb-0" data-testid="trip-over">
           {t('wasFor', { time: when(trip.it.departAt) })}
         </p>
+      )}
+
+      {live && (
+        <LiveRide
+          it={live}
+          demo={trip.mode === 'demo'}
+          onClose={() => {
+            setLive(null);
+            requestAnimationFrame(() => liveButton.current?.focus());
+          }}
+        />
       )}
 
       {table ? (

@@ -11,6 +11,7 @@ import { Check, Circle, Download, Square, Trash2, X } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { savePageOffline } from '@/lib/ride/offline';
+import { keepScreenOn } from '@/lib/ride/wakeLock';
 import { deleteRide, listRides, saveRide } from '@/lib/ride/store';
 
 /** First outing (docs/field-test/outing-1.md): one loop through all three change stations. */
@@ -29,14 +30,6 @@ const STALE_SEC = 15;
 
 const buttonClass =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold';
-
-async function keepScreenOn(): Promise<WakeLockSentinel | null> {
-  try {
-    return (await navigator.wakeLock?.request('screen')) ?? null;
-  } catch {
-    return null;
-  }
-}
 
 function currentPosition() {
   return new Promise<GeolocationPosition | null>((resolve) =>

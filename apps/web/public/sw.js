@@ -99,3 +99,14 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+
+// A leave-by notice brings ScarRide to the front.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window' }).then((open) => {
+      const page = open[0];
+      return page ? page.focus() : self.clients.openWindow('/');
+    }),
+  );
+});

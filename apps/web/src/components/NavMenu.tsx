@@ -12,6 +12,8 @@ import {
   Map as MapIcon,
   Settings,
   ShieldCheck,
+  Ticket,
+  TrainFront,
   TramFront,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -25,6 +27,8 @@ interface Item {
   key:
     | 'home'
     | 'trips'
+    | 'tickets'
+    | 'trains'
     | 'metro'
     | 'coverage'
     | 'trust'
@@ -39,6 +43,8 @@ interface Item {
 const MAIN: Item[] = [
   { href: '/', key: 'home', icon: House },
   { href: '/trips', key: 'trips', icon: Bookmark },
+  { href: '/tickets', key: 'tickets', icon: Ticket },
+  { href: '/trains', key: 'trains', icon: TrainFront },
   { href: '/metro', key: 'metro', icon: TramFront },
   { href: '/coverage', key: 'coverage', icon: MapIcon },
   { href: '/trust', key: 'trust', icon: ShieldCheck },

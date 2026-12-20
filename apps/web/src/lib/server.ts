@@ -1,10 +1,15 @@
 import 'server-only';
+import { join } from 'node:path';
 import { cache } from 'react';
 import { cookies } from 'next/headers';
 import {
+  findRepoRoot,
   loadContact,
+  loadFareCards,
   loadLimits,
+  loadPasses,
   loadRegions,
+  loadTicketRules,
   resolveRuntime,
   type ContentLang,
 } from '@scarride/config';
@@ -30,6 +35,18 @@ export const getRegions = cache(() => {
     })),
   };
 });
+
+/** Fares set by transport authorities, with their sources (config/cab-fares.yaml). */
+export const getFareCards = cache(() => loadFareCards(loadRegions().regions));
+/** Travel passes on sale, for the pass calculator. */
+export const getPasses = cache(() => loadPasses(loadRegions().regions));
+/** The operators' ticket rules, by city. */
+export const getTicketRules = cache(() =>
+  loadTicketRules(
+    loadRegions().regions,
+    process.env.SCARRIDE_PACKS_DIR ?? join(/* turbopackIgnore: true */ findRepoRoot(), 'packs'),
+  ),
+);
 
 /** Where browsers reach the API (maps, packs). */
 export function publicApiUrl(): string {
