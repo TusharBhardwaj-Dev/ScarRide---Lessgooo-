@@ -56,6 +56,8 @@ export const CityLimitsSchema = z.strictObject({
 });
 export type CityLimits = z.infer<typeof CityLimitsSchema>['cities'];
 
+const Bilingual = z.strictObject({ en: z.string().min(1), hi: z.string().min(1) });
+
 /** Railway stations and station car parks from OpenStreetMap (infra/osm/build-places.mjs). */
 export const OsmPlacesSchema = z.strictObject({
   source: z.string().min(1),
@@ -84,7 +86,6 @@ export const OsmPlacesSchema = z.strictObject({
 });
 export type OsmPlaces = z.infer<typeof OsmPlacesSchema>;
 
-const Bilingual = z.strictObject({ en: z.string().min(1), hi: z.string().min(1) });
 const PassSource = z.strictObject({
   title: z.string().min(1),
   url: z.url(),

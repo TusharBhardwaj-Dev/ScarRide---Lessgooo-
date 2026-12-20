@@ -16,6 +16,10 @@ defaults:
   trains: demo
   liveDelays: demo
   crowding: demo
+  # Notices and checked rider reports work in Live; scripted alerts exist only in Demo.
+  alerts: live
+  # Hidden until enough rides are known; Demo shows a sample (R3).
+  reliability: demo
 regions:
   # Official operator timetables (docs/plan-phase4.md). Without a built pack these show
   # "timetables not available", never made-up data.

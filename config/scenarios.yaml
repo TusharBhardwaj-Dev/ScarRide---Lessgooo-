@@ -1,0 +1,133 @@
+# Scripts for the realtime replay engine (Demo mode only; packages/geo-core/src/replay.ts).
+# Lines are those of the made-up Demo network: A, B, D (metro), C (bus), L (local train).
+# `from` and `until` are minutes after `startAt`.
+scenarios:
+  - id: late-line
+    title: { en: 'A metro line runs late', hi: 'मेट्रो लाइन देर से चल रही है' }
+    about:
+      en: Line A falls 4, then 9 minutes behind, and recovers. The trip and the leave-by reminder follow.
+      hi: लाइन A पहले 4, फिर 9 मिनट पिछड़ती है और बाद में ठीक हो जाती है। सफ़र और निकलने का रिमाइंडर भी बदलते हैं।
+    startAt: '09:30'
+    events:
+      - { type: delay, line: A, minutes: 4, from: 3, until: 8 }
+      - { type: delay, line: A, minutes: 9, from: 8, until: 25 }
+      - { type: crowd, line: A, level: medium, from: 0, until: 8 }
+      - { type: crowd, line: A, level: high, from: 8, until: 30 }
+      - type: alert
+        id: late
+        kind: service
+        severity: warn
+        title: { en: 'Line A is running late', hi: 'लाइन A देर से चल रही है' }
+        text:
+          {
+            en: 'A train is held at a signal. Trains are up to 9 minutes late.',
+            hi: 'एक ट्रेन सिग्नल पर रुकी है। ट्रेनें 9 मिनट तक देर से हैं।',
+          }
+        lines: [A]
+        from: 8
+        until: 25
+  - id: line-stopped
+    title: { en: 'A metro line stops', hi: 'मेट्रो लाइन बंद हो जाती है' }
+    about:
+      en: Line A stops for 32 minutes. Trips on it are gone, and another way takes their place.
+      hi: लाइन A 32 मिनट के लिए बंद हो जाती है। उसकी यात्राएँ हट जाती हैं और दूसरा रास्ता आता है।
+    startAt: '18:10'
+    events:
+      - { type: cancel, line: A, from: 8, until: 40 }
+      - { type: crowd, line: B, level: high, from: 10, until: 50 }
+      - { type: crowd, line: C, level: high, from: 10, until: 50 }
+      - type: alert
+        id: stopped
+        kind: closure
+        severity: severe
+        title: { en: 'No trains on Line A', hi: 'लाइन A पर ट्रेनें नहीं' }
+        text:
+          {
+            en: 'A power fault has stopped Line A. Use Line B or Bus C.',
+            hi: 'बिजली की खराबी से लाइन A बंद है। लाइन B या बस C लें।',
+          }
+        lines: [A]
+        from: 8
+        until: 40
+  - id: monsoon
+    title: { en: 'Monsoon evening', hi: 'बारिश की शाम' }
+    about:
+      en: Heavy rain, a flooded road on the way, late and then cancelled buses, and a crowded metro.
+      hi: तेज़ बारिश, रास्ते में पानी भरी सड़क, पहले देर से और फिर रद्द बसें, और भीड़ वाली मेट्रो।
+    startAt: '18:30'
+    events:
+      - type: alert
+        id: rain
+        kind: weather
+        severity: warn
+        title: { en: 'Heavy rain', hi: 'तेज़ बारिश' }
+        text:
+          {
+            en: 'Heavy rain until about 9 pm. Allow more time.',
+            hi: 'लगभग रात 9 बजे तक तेज़ बारिश। ज़्यादा समय रखें।',
+          }
+        from: 0
+        until: 150
+      - type: alert
+        id: flood
+        kind: waterlogging
+        severity: severe
+        title: { en: 'Water on the road', hi: 'सड़क पर पानी' }
+        text:
+          {
+            en: 'Knee-deep water on a road along this way. Do not drive or walk through it.',
+            hi: 'इस रास्ते की एक सड़क पर घुटनों तक पानी है। उसमें से न गाड़ी चलाएँ, न पैदल जाएँ।',
+          }
+        place: { along: 0.5, radiusM: 600 }
+        avoid: true
+        from: 5
+        until: 120
+      - { type: delay, line: C, minutes: 15, from: 5, until: 12 }
+      - { type: cancel, line: C, from: 12, until: 90 }
+      - { type: delay, line: A, minutes: 5, from: 10, until: 45 }
+      - { type: crowd, line: A, level: high, from: 5, until: 60 }
+      - { type: crowd, line: B, level: medium, from: 5, until: 60 }
+  - id: match-day
+    title: { en: 'Match day', hi: 'मैच का दिन' }
+    about:
+      en: A match ends near the destination. Trains fill up, and Line D runs late.
+      hi: मंज़िल के पास मैच खत्म होता है। ट्रेनें भर जाती हैं और लाइन D देर से चलती है।
+    startAt: '21:40'
+    events:
+      - type: alert
+        id: match
+        kind: event
+        severity: warn
+        title: { en: 'A match ends at 10 pm', hi: 'मैच रात 10 बजे खत्म होगा' }
+        text:
+          {
+            en: 'Stations near the ground will be very crowded until about 11 pm.',
+            hi: 'मैदान के पास के स्टेशनों पर लगभग रात 11 बजे तक बहुत भीड़ रहेगी।',
+          }
+        place: { along: 1, radiusM: 1500 }
+        from: 0
+        until: 80
+      - { type: crowd, line: A, level: high, from: 15, until: 80 }
+      - { type: crowd, line: D, level: high, from: 15, until: 80 }
+      - { type: delay, line: D, minutes: 6, from: 20, until: 70 }
+  - id: bus-strike
+    title: { en: 'Bus strike', hi: 'बसों की हड़ताल' }
+    about:
+      en: No buses all day. The metro carries everyone.
+      hi: पूरे दिन बसें नहीं। सब मेट्रो से जा रहे हैं।
+    startAt: '08:30'
+    events:
+      - { type: cancel, line: C, from: 0 }
+      - { type: crowd, line: A, level: high, from: 0, until: 120 }
+      - { type: crowd, line: B, level: high, from: 0, until: 120 }
+      - type: alert
+        id: strike
+        kind: strike
+        severity: severe
+        title: { en: 'Bus strike today', hi: 'आज बसों की हड़ताल' }
+        text:
+          {
+            en: 'Demo buses do not run today. Trains run as usual.',
+            hi: 'आज डेमो बसें नहीं चलेंगी। ट्रेनें रोज़ की तरह चलेंगी।',
+          }
+        from: 0

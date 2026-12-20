@@ -56,6 +56,8 @@ export interface RouteRequest {
   time: TripTime;
   avoidTolls: boolean;
   lang: string;
+  /** Roads here are flooded or closed. Only our own road engine can keep away from them. */
+  avoid?: LngLat[];
 }
 
 export interface TollPlazaCrossing {

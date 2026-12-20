@@ -1,3 +1,5 @@
+import type { Reliability } from './community.js';
+import type { CrowdLevel, ServiceState } from './replay.js';
 import type { LngLat } from './maps.js';
 import { combineSourced, type Sourced } from './provenance.js';
 
@@ -18,6 +20,8 @@ export interface TransitPlanRequest {
   modes: TransitMode[];
   /** At most this many options. */
   limit: number;
+  /** Demo only: how the made-up lines run just now (replay.ts). */
+  service?: ServiceState;
 }
 
 export interface TransitStopRef {
@@ -134,6 +138,11 @@ export type TransitLeg =
       /** This ride is covered by the ticket bought for an earlier ride (one fare across lines). */
       fareIncluded?: true;
       help?: RideHelp;
+      /** How late it runs. The times above already include it. Needs live or Demo data. */
+      delayMin?: Sourced<number>;
+      crowd?: Sourced<CrowdLevel>;
+      /** Hidden until enough rides are known (R3). */
+      reliability?: Sourced<Reliability>;
       /** For live guidance, where the operator's file has the whole line. */
       way?: LineWay;
       /** Only on the made-up Demo network, for the simulated rider (demo-ride.ts). */

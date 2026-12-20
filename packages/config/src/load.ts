@@ -46,7 +46,7 @@ export function findRepoRoot(start: string = process.cwd()): string {
   }
 }
 
-function readYaml<S extends z.ZodType>(file: string, schema: S): z.infer<S> {
+export function readYaml<S extends z.ZodType>(file: string, schema: S): z.infer<S> {
   const raw: unknown = parse(readFileSync(/* turbopackIgnore: true */ file, 'utf8'));
   const result = schema.safeParse(raw);
   if (!result.success) {

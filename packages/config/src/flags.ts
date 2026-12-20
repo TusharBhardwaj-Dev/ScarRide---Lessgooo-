@@ -17,6 +17,8 @@ export const CAPABILITIES = [
   'trains',
   'liveDelays',
   'crowding',
+  'alerts',
+  'reliability',
 ] as const;
 export type Capability = (typeof CAPABILITIES)[number];
 

@@ -1,0 +1,16 @@
+# Official notices that a moderator has entered by hand: closures, festivals, matches, strikes.
+# Live mode shows these, so every entry needs the authority's own page as its source.
+# None has been entered yet; the app then says that it has no notices, not that all is well.
+#
+#  - id: hyd-2027-01-example
+#    regions: [in-tg-hyderabad]
+#    kind: event                # weather, waterlogging, event, closure, strike, crowd, service
+#    severity: warn             # info, warn, severe
+#    title: { en: '…', hi: '…' }
+#    text: { en: '…', hi: '…' }
+#    from: 2027-01-14T06:00:00+05:30
+#    until: 2027-01-14T23:00:00+05:30
+#    near: { at: [78.47, 17.40], radiusM: 1500 }   # or lines: [Blue Line], or neither
+#    avoid: true                # roads keep away from this point
+#    source: { name: Hyderabad Traffic Police, url: https://… }
+notices: []

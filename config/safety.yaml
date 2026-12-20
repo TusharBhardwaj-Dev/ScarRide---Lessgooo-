@@ -1,0 +1,22 @@
+# Phone numbers on the Safety page and in the SOS sheet. Wrong ones do harm: every number needs an
+# official page as its source, and `checkedOn` should not be older than about six months.
+numbers:
+  - number: '112'
+    name: { en: 'Emergency: police, fire, ambulance', hi: 'आपातकाल: पुलिस, दमकल, एम्बुलेंस' }
+    main: true
+    source: &ncw
+      title: National Commission for Women, other useful helplines
+      url: https://www.ncw.gov.in/other-useful-helplines/
+    checkedOn: 2026-12-20
+  - number: '181'
+    name: { en: 'National women helpline', hi: 'राष्ट्रीय महिला हेल्पलाइन' }
+    source: *ncw
+    checkedOn: 2026-12-20
+  - number: '14490'
+    name: { en: 'National Commission for Women, 24 hours', hi: 'राष्ट्रीय महिला आयोग, 24 घंटे' }
+    source: *ncw
+    checkedOn: 2026-12-20
+  - number: '1098'
+    name: { en: 'Childline', hi: 'चाइल्डलाइन' }
+    source: *ncw
+    checkedOn: 2026-12-20
