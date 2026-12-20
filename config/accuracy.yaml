@@ -1,0 +1,46 @@
+# How good our answers are, as measured. Shown on the For Partners page and in the admin console.
+# how: official (against an operator's own table), computed (against another open engine),
+#      simulated (made-up rides), none (nobody has measured it; `result` stays empty).
+# A number goes in only with the report it comes from.
+checks:
+  - id: hyd-fares
+    how: official
+    result: 20 of 20
+    mark: all
+    passed: true
+    on: 2026-12-18
+    report: docs/phase4-report.md
+  - id: hyd-first-last
+    how: official
+    result: 22 of 24
+    mark: at least 95 %
+    passed: false
+    on: 2026-12-18
+    report: docs/phase4-report.md
+  - id: namo-ride-times
+    how: official
+    result: 9 of 21
+    mark: at least 95 %
+    passed: false
+    on: 2026-12-18
+    report: docs/phase4-report.md
+  - id: road-distance
+    how: computed
+    result: 77.5 %
+    mark: at least 90 %
+    passed: false
+    on: 2026-12-18
+    report: docs/phase3-report.md
+  - id: get-off-alerts
+    how: simulated
+    result: 99.9 %
+    mark: at least 99 %
+    passed: true
+    on: 2026-12-19
+    report: docs/phase5-report.md
+  - id: real-rides
+    how: none
+  - id: cab-estimates
+    how: none
+  - id: bus-times
+    how: none

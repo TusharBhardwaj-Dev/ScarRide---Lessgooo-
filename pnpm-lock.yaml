@@ -68,6 +68,9 @@ importers:
       '@scarride/open-mobility':
         specifier: workspace:*
         version: link:../../packages/open-mobility
+      '@scarride/provider-contract':
+        specifier: workspace:*
+        version: link:../../packages/provider-contract
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -224,6 +227,22 @@ importers:
         version: 5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/open-mobility:
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.5
+      typescript:
+        specifier: 6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5)(jiti@2.7.0)(yaml@2.9.1))
+
+  packages/provider-contract:
+    dependencies:
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: ^24.0.0

@@ -22,3 +22,4 @@ export * from './passes.js';
 export * from './alerts.js';
 export * from './replay.js';
 export * from './community.js';
+export * from './organizations.js';

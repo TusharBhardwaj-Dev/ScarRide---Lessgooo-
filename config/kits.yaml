@@ -1,0 +1,168 @@
+# Trip kits (R16). A fact goes in only with the official page it comes from. What we could not
+# find is said as such under `unknown`, never filled from memory.
+kits:
+  - id: taj-mahal
+    kind: tourism
+    title: { en: 'Taj Mahal, Agra, from Delhi', hi: 'दिल्ली से ताज महल, आगरा' }
+    from: in-dl-delhi
+    steps:
+      - {
+          mode: rail,
+          en: 'Train from Delhi to Agra. We have no licensed train times, so look them up on the railways’ own site.',
+          hi: 'दिल्ली से आगरा ट्रेन। हमारे पास ट्रेनों का लाइसेंस वाला टाइमटेबल नहीं है, इसलिए समय रेलवे की अपनी साइट पर देखें।',
+        }
+      - {
+          mode: cab,
+          en: 'Auto or cab from the station to the parking area for your gate: Shilpgram for the East Gate, Amrood ka Teela for the West Gate.',
+          hi: 'स्टेशन से अपने गेट की पार्किंग तक ऑटो या कैब: पूर्वी गेट के लिए शिल्पग्राम, पश्चिमी गेट के लिए अमरूद का टीला।',
+        }
+      - {
+          mode: bus,
+          en: 'Battery bus or golf cart to the gate. Polluting vehicles may not come within 500 m.',
+          hi: 'गेट तक बैटरी बस या गोल्फ़ कार्ट। 500 मीटर के अंदर प्रदूषण वाली गाड़ियाँ नहीं जा सकतीं।',
+        }
+    tickets:
+      - { en: 'Train tickets, both ways', hi: 'आने-जाने के ट्रेन टिकट', url: 'https://www.irctc.co.in/' }
+      - {
+          en: 'Monument ticket: ₹50 for Indian visitors, ₹200 more for the main mausoleum, free under 15',
+          hi: 'स्मारक टिकट: भारतीयों के लिए ₹50, मुख्य मकबरे के लिए ₹200 और, 15 साल से छोटे बच्चों के लिए मुफ़्त',
+          url: 'https://asi.paygov.org.in/asi-webapp/#/ticketbooking',
+        }
+    timing:
+      - { en: 'Closed on Fridays.', hi: 'शुक्रवार को बंद।' }
+      - {
+          en: 'Opens 30 minutes before sunrise and closes 30 minutes before sunset. The ticket window closes 45 minutes before sunset.',
+          hi: 'सूर्योदय से 30 मिनट पहले खुलता है और सूर्यास्त से 30 मिनट पहले बंद होता है। टिकट खिड़की सूर्यास्त से 45 मिनट पहले बंद होती है।',
+        }
+      - { en: 'The South Gate is for leaving only.', hi: 'दक्षिणी गेट सिर्फ़ बाहर निकलने के लिए है।' }
+    pack:
+      - { en: 'Government photo ID', hi: 'सरकारी फ़ोटो पहचान पत्र' }
+      - { en: 'A water bottle, which is allowed inside', hi: 'पानी की बोतल, अंदर ले जा सकते हैं' }
+      - {
+          en: 'Leave behind: food, tobacco, knives, headphones, phone chargers, tripods, drones and big bags',
+          hi: 'साथ न लाएँ: खाना, तंबाकू, चाकू, हेडफ़ोन, फ़ोन चार्जर, ट्राइपॉड, ड्रोन और बड़े बैग',
+        }
+    unknown:
+      - {
+          en: 'The official pages disagree on whether the counters sell tickets. Buy online to be sure.',
+          hi: 'काउंटर पर टिकट मिलते हैं या नहीं, इस पर सरकारी पेज एक जैसे नहीं हैं। पक्का करने के लिए ऑनलाइन लें।',
+        }
+    sources:
+      - {
+          title: 'Taj Mahal, visiting hours',
+          url: 'https://www.tajmahal.gov.in/visiting-hours.aspx',
+        }
+      - {
+          title: 'Taj Mahal, do’s and don’ts',
+          url: 'https://www.tajmahal.gov.in/dos-and-donts.aspx',
+        }
+      - { title: 'Taj Mahal, ticketing', url: 'https://www.tajmahal.gov.in/ticketing.aspx' }
+    checkedOn: 2026-12-20
+  - id: tirumala
+    kind: pilgrimage
+    title: { en: 'Tirumala temple, from Chennai', hi: 'चेन्नई से तिरुमला मंदिर' }
+    from: in-tn-chennai
+    steps:
+      - {
+          mode: rail,
+          en: 'Train or bus from Chennai to Tirupati. Tirumala has no station of its own; Tirupati is about 26 km away.',
+          hi: 'चेन्नई से तिरुपति ट्रेन या बस। तिरुमला का अपना स्टेशन नहीं है; तिरुपति लगभग 26 किमी दूर है।',
+        }
+      - {
+          mode: bus,
+          en: 'Bus or taxi up to Tirumala, or climb on foot. The luggage of those who climb is carried up free of charge.',
+          hi: 'तिरुमला तक बस या टैक्सी, या पैदल चढ़ाई। पैदल चढ़ने वालों का सामान मुफ़्त ऊपर पहुँचाया जाता है।',
+        }
+    tickets:
+      - {
+          en: 'Train or bus tickets to Tirupati, both ways',
+          hi: 'तिरुपति के आने-जाने के टिकट',
+          url: 'https://www.irctc.co.in/',
+        }
+      - {
+          en: 'Sarva Darshan is free. Other darshan and rooms are booked on the temple’s own site.',
+          hi: 'सर्व दर्शन मुफ़्त है। दूसरे दर्शन और कमरे मंदिर की अपनी साइट पर बुक होते हैं।',
+          url: 'https://ttdevasthanams.ap.gov.in',
+        }
+    timing:
+      - {
+          en: 'The temple publishes a schedule for each day on its home page. Look at it before you leave.',
+          hi: 'मंदिर हर दिन का कार्यक्रम अपने होम पेज पर देता है। निकलने से पहले देखें।',
+        }
+      - {
+          en: 'Free darshan runs about 18 hours on normal days. The wait can be long.',
+          hi: 'आम दिनों में मुफ़्त दर्शन लगभग 18 घंटे चलता है। इंतज़ार लंबा हो सकता है।',
+        }
+    pack:
+      - {
+          en: 'For the special sevas and the ₹300 darshan: dhoti or pyjama with an upper cloth for men; saree, half-saree or churidar with an upper cloth for women',
+          hi: 'विशेष सेवा और ₹300 दर्शन के लिए: पुरुष धोती या पजामा और ऊपर का वस्त्र; महिलाएँ साड़ी, हाफ़ साड़ी या दुपट्टे के साथ चूड़ीदार',
+        }
+      - {
+          en: 'No footwear around the temple and nothing on the head inside',
+          hi: 'मंदिर के आसपास जूते-चप्पल नहीं और अंदर सिर पर कुछ नहीं',
+        }
+      - { en: 'Leave much jewellery and cash at home', hi: 'ज़्यादा गहने और नकदी घर पर छोड़ें' }
+    unknown:
+      - {
+          en: 'We found no official rule on phones and no page on lockers. Ask at the temple’s information centre.',
+          hi: 'फ़ोन के नियम और लॉकर पर हमें कोई सरकारी पेज नहीं मिला। मंदिर के सूचना केंद्र में पूछें।',
+        }
+    sources:
+      - { title: 'Tirumala Tirupati Devasthanams', url: 'https://www.tirumala.org/' }
+      - {
+          title: 'How to reach',
+          url: 'https://www.tirumala.org/Howtoreach_TirupatiandTirumala.aspx',
+        }
+      - { title: 'Dress code', url: 'https://www.tirumala.org/DressCode.aspx' }
+      - { title: 'Do’s and don’ts', url: 'https://www.tirumala.org/Dos_Donot.aspx' }
+    checkedOn: 2026-12-20
+  - id: delhi-meerut
+    kind: intercity
+    title: { en: 'Delhi to Meerut by Namo Bharat', hi: 'नमो भारत से दिल्ली से मेरठ' }
+    from: in-dl-delhi
+    plan:
+      {
+        from: { name: 'Anand Vihar', at: [77.3153, 28.6469] },
+        to: { name: 'Meerut South', at: [77.6427, 28.9283] },
+      }
+    steps:
+      - {
+          mode: metro,
+          en: 'Metro, bus or auto to a Namo Bharat station in Delhi.',
+          hi: 'दिल्ली के किसी नमो भारत स्टेशन तक मेट्रो, बस या ऑटो।',
+        }
+      - {
+          mode: rail,
+          en: 'Namo Bharat towards Meerut. Our timetable file covers only part of the line, so the app may not show every train or station.',
+          hi: 'मेरठ की ओर नमो भारत। हमारी टाइमटेबल फ़ाइल में लाइन का कुछ हिस्सा ही है, इसलिए ऐप हर ट्रेन या स्टेशन शायद न दिखाए।',
+        }
+      - {
+          mode: cab,
+          en: 'Auto or cab in Meerut. We know no official fares there.',
+          hi: 'मेरठ में ऑटो या कैब। वहाँ के सरकारी किराए हमें नहीं पता।',
+        }
+    tickets:
+      - {
+          en: 'Namo Bharat ticket, on the operator’s site or at the station',
+          hi: 'नमो भारत टिकट, ऑपरेटर की साइट पर या स्टेशन पर',
+          url: 'https://namobharat.ncrtc.in/',
+        }
+    timing:
+      - {
+          en: 'Check the last train back before you leave. The operator’s own site has it.',
+          hi: 'निकलने से पहले वापसी की आख़िरी ट्रेन देख लें। वह ऑपरेटर की अपनी साइट पर है।',
+        }
+    pack:
+      - { en: 'Cash for autos at both ends', hi: 'दोनों तरफ़ ऑटो के लिए नकद' }
+    unknown:
+      - {
+          en: 'We could not read the operator’s pages on luggage, parking and helplines.',
+          hi: 'सामान, पार्किंग और हेल्पलाइन के ऑपरेटर के पेज हम नहीं पढ़ सके।',
+        }
+    sources:
+      - {
+          title: 'NCRTC timetable on the Delhi Transport Stack',
+          url: 'https://delhi.transportstack.in/data-services/datadetails/5',
+        }
+    checkedOn: 2026-12-20

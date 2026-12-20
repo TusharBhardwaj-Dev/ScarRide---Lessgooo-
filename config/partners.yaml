@@ -1,0 +1,15 @@
+# Companies that speak the ScarRide Partner API (docs/partners/api-reference.md).
+# Adding one takes four steps:
+#   1. its sandbox passes the conformance suite (packages/provider-contract);
+#   2. a signed agreement in config/agreements.yaml covers the capability;
+#   3. its address and key are set as environment variables on the server, never in this file;
+#   4. an admin switches the capability to live for the city (audit log).
+# No company has signed yet.
+#
+#  - id: example-cabs
+#    class: cab
+#    regions: [in-dl-delhi]
+#    urlEnv: PARTNER_EXAMPLE_URL
+#    keyEnv: PARTNER_EXAMPLE_KEY
+#    agreement: example-cabs-2027
+partners: []

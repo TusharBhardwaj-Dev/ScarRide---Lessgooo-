@@ -1,0 +1,81 @@
+# Every source of data, what allows us to use it, and what is still missing.
+# status: open-licence (published terms allow it), signed (a contract), needed (nothing yet), ended.
+# `capabilities` is what it may feed. An admin can only switch a partner capability to live when
+# a signed or open entry here covers it and has not expired.
+agreements:
+  - id: osm
+    provider: OpenStreetMap contributors
+    use: Maps, place search, roads, railway stations and car parks
+    status: open-licence
+    terms: ODbL 1.0. Credit on the map. Databases made from it are shared alike.
+    url: https://www.openstreetmap.org/copyright
+    checkedOn: 2026-12-17
+    capabilities: [maps, geocoding, roadRouting]
+    owner: Product owner
+  - id: delhi-transport-stack
+    provider: Delhi Transport Stack (DTC, DIMTS, NCRTC, DMRC files)
+    use: Bus and Namo Bharat timetables. The metro file has expired and is not used.
+    status: open-licence
+    terms: Licence 1.0. Derived works allowed, raw data may not be passed on by itself.
+    url: https://delhi.transportstack.in/
+    checkedOn: 2026-12-18
+    capabilities: [transitRouting]
+    owner: Product owner
+  - id: hmrl-open-data
+    provider: Hyderabad Metro Rail Ltd.
+    use: Metro timetable, stations and fares
+    status: open-licence
+    terms: Use, adaptation and copying allowed with the credit line.
+    url: https://hmrl.co.in/open-data/
+    checkedOn: 2026-12-18
+    capabilities: [transitRouting]
+    owner: Product owner
+  - id: google-maps
+    provider: Google Maps Platform
+    use: Map, places and traffic-aware routes (profile G)
+    status: needed
+    terms: Paid, per use. Google content only on a Google map. The owner sets keys and budget.
+    url: https://cloud.google.com/maps-platform/terms
+    checkedOn: 2026-12-17
+    capabilities: [maps, geocoding, roadRouting, traffic]
+    quotas: Budget caps are 0, so nothing can be billed
+    owner: Product owner
+  - id: cab-companies
+    provider: Uber, Ola, Rapido and others
+    use: Prices, pickup times and booking
+    status: needed
+    terms: A partner agreement with each company.
+    capabilities: [cabQuotes, cabAvailability]
+    owner: Product owner
+  - id: ondc
+    provider: ONDC mobility network
+    use: Metro tickets, autos and cabs
+    status: needed
+    terms: Registration as a buyer app, and certification.
+    url: https://ondc.org/
+    checkedOn: 2026-12-20
+    capabilities: [ticketing, cabQuotes]
+    owner: Product owner
+  - id: indian-railways
+    provider: Indian Railways, CRIS and IRCTC
+    use: Train timetables, running status, platforms and tickets
+    status: needed
+    terms: Written permission or a licensed provider.
+    capabilities: [trains, liveDelays, ticketing]
+    owner: Product owner
+  - id: transit-realtime
+    provider: Metro and bus operators (GTFS-Realtime)
+    use: Live delays and crowding
+    status: needed
+    terms: A feed with terms that allow display.
+    capabilities: [liveDelays, crowding]
+    owner: Product owner
+  - id: weather-warnings
+    provider: IMD and NDMA SACHET (CAP feeds)
+    use: Rain and flood warnings
+    status: needed
+    terms: Reuse terms not found. The reader is built and switched off.
+    url: https://sachet.ndma.gov.in/CapFeed
+    checkedOn: 2026-12-20
+    capabilities: [alerts]
+    owner: Product owner
