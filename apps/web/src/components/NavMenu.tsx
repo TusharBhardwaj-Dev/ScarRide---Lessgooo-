@@ -11,10 +11,13 @@ import {
   LogOut,
   Map as MapIcon,
   Settings,
+  ShieldAlert,
   ShieldCheck,
   Ticket,
   TrainFront,
   TramFront,
+  TriangleAlert,
+  UsersRound,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -30,6 +33,9 @@ interface Item {
     | 'tickets'
     | 'trains'
     | 'metro'
+    | 'alerts'
+    | 'meet'
+    | 'safety'
     | 'coverage'
     | 'trust'
     | 'settings'
@@ -46,6 +52,9 @@ const MAIN: Item[] = [
   { href: '/tickets', key: 'tickets', icon: Ticket },
   { href: '/trains', key: 'trains', icon: TrainFront },
   { href: '/metro', key: 'metro', icon: TramFront },
+  { href: '/alerts', key: 'alerts', icon: TriangleAlert },
+  { href: '/meet', key: 'meet', icon: UsersRound },
+  { href: '/safety', key: 'safety', icon: ShieldAlert },
   { href: '/coverage', key: 'coverage', icon: MapIcon },
   { href: '/trust', key: 'trust', icon: ShieldCheck },
 ];

@@ -17,6 +17,7 @@ const SECTIONS = [
   'cabs',
   'tickets',
   'trains',
+  'alerts',
   'door-to-door',
   'saved-trips',
   'lifts',
@@ -28,6 +29,7 @@ const SECTIONS = [
 
 /** Dated changes to methods and sources (newest first). */
 const CHANGES = [
+  '2026-12-20-alerts',
   '2026-12-20-trains',
   '2026-12-20-cabs',
   '2026-12-20-live-guidance',

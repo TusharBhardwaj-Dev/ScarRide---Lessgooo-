@@ -9,6 +9,7 @@ import {
   loadLimits,
   loadPasses,
   loadRegions,
+  loadSafety,
   loadTicketRules,
   resolveRuntime,
   type ContentLang,
@@ -38,6 +39,8 @@ export const getRegions = cache(() => {
 
 /** Fares set by transport authorities, with their sources (config/cab-fares.yaml). */
 export const getFareCards = cache(() => loadFareCards(loadRegions().regions));
+/** Emergency numbers, each with its official source (config/safety.yaml). */
+export const getSafety = cache(() => loadSafety());
 /** Travel passes on sale, for the pass calculator. */
 export const getPasses = cache(() => loadPasses(loadRegions().regions));
 /** The operators' ticket rules, by city. */

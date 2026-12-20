@@ -5,9 +5,10 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import type { Contact } from '@scarride/config';
+import type { Contact, SafetyNumber } from '@scarride/config';
 import { ContactDetails, FooterLinks, type FooterLink } from './ContactDetails';
 import { NavMenu } from './NavMenu';
+import { SosButton } from './safety/Safety';
 import { Sheet } from './Sheet';
 
 /**
@@ -20,12 +21,16 @@ export function MobileDock({
   signedIn,
   admin = false,
   accountLabel,
+  sos,
+  demo,
 }: {
   contact: Contact;
   links: FooterLink[];
   signedIn: boolean;
   admin?: boolean;
   accountLabel: string;
+  sos: SafetyNumber;
+  demo: boolean;
 }) {
   const t = useTranslations('common');
   const tc = useTranslations('contact');
@@ -66,6 +71,11 @@ export function MobileDock({
           <LifeBuoy aria-hidden size={22} />
           {t('help')}
         </Link>
+        <SosButton
+          number={sos}
+          demo={demo}
+          className="flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-bold text-danger"
+        />
         <button
           type="button"
           className={tab}

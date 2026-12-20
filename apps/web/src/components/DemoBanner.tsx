@@ -1,6 +1,8 @@
 import { TriangleAlert } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
+import { publicApiUrl } from '@/lib/server';
+import { Presenter } from './demo/Presenter';
 
 /** Persistent banner whenever APP_MODE=demo (ADR-004 §3). Not dismissible. */
 export async function DemoBanner() {
@@ -14,6 +16,7 @@ export async function DemoBanner() {
           {t('learnMore')}
         </Link>
       </p>
+      <Presenter apiUrl={publicApiUrl()} />
     </div>
   );
 }

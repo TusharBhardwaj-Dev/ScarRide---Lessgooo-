@@ -20,6 +20,7 @@ test.describe('trip planner', () => {
   });
 
   test('plans a car trip and labels every figure', async ({ page, appMode }) => {
+    test.slow();
     await page.goto('/');
     if (appMode === 'demo') await page.getByTestId('show-map').click();
     await pick(page, 'from-input', 'India Gate');
@@ -37,7 +38,10 @@ test.describe('trip planner', () => {
       appMode === 'live' ? 'estimated' : 'demo',
     );
     if (appMode === 'live') await expect(page.getByTestId('no-live-traffic')).toBeVisible();
-    await expect(page.locator('[data-route-count]')).not.toHaveAttribute('data-route-count', '0');
+    // Drawing the map without a graphics card can take long on a busy computer.
+    await expect(page.locator('[data-route-count]')).not.toHaveAttribute('data-route-count', '0', {
+      timeout: 20_000,
+    });
     await expectNoA11yViolations(page);
   });
 

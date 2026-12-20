@@ -11,6 +11,7 @@ import {
   REMINDERS_CHANGED,
   type Reminder,
 } from '@/lib/reminders/store';
+import { demoNow } from '@/lib/demo/replay';
 import { useClock } from '../trip/TransitResults';
 
 const LEAD = [5, 10, 15, 30];
@@ -42,7 +43,7 @@ export function RemindButton({ trip }: { trip: NewReminder }) {
     if (open) dialog.current?.showModal();
   }, [open]);
 
-  if (Date.parse(trip.leaveAt) < Date.now()) return null;
+  if (Date.parse(trip.leaveAt) < (trip.demo ? demoNow() : Date.now())) return null;
   const heading = t('eventTitle', { place: trip.to });
 
   function calendar() {

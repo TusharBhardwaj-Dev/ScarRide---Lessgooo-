@@ -6,10 +6,12 @@ import type {
   FareRule,
   LngLat,
   LongTrain,
+  Bilingual,
   ParkRide,
   RailStation,
   TrainSearch,
   MapProfile,
+  MeetPoint,
   Place,
   RoadMode,
   RoadRoute,
@@ -18,8 +20,10 @@ import type {
   TransitMode,
   Provenance,
   TransitSource,
+  TravelAlert,
   TripTime,
 } from '@scarride/geo-core';
+import { demoNow, readReplay, replayBody } from '../demo/replay';
 
 export interface RouteOption extends RoadRoute {
   fastest: boolean;
@@ -31,6 +35,8 @@ export interface RoutesResult {
   regionId: string;
   trafficAware: boolean;
   options: RouteOption[];
+  /** How many flooded or closed points these routes keep away from. */
+  avoided?: number;
   tollFreeComparison?:
     | { tollFreeId: string; extraMinutes: number; saves: Sourced<number> }
     | { tollFreeId: null; reason: 'no-toll-free-route' };
@@ -106,7 +112,13 @@ export const planRoutes = (
     avoidTolls: boolean;
     lang: string;
   },
-) => post<RoutesResult>(apiUrl, '/v1/routes', b);
+) => post<RoutesResult>(apiUrl, '/v1/routes', { ...b, time: atDemoTime(b.time), ...replayBody() });
+
+/** While a demo scenario runs, "now" is the scenario's time. */
+export const atDemoTime = (time: TripTime): TripTime =>
+  time.type === 'now' && readReplay()
+    ? { type: 'depart', at: new Date(demoNow()).toISOString() }
+    : time;
 
 export interface TransitResult {
   regionId: string;
@@ -134,7 +146,12 @@ export const planTransit = (
     modes: TransitMode[];
     lift: boolean;
   },
-) => post<TransitResult>(apiUrl, '/v1/transit/plan', b);
+) =>
+  post<TransitResult>(apiUrl, '/v1/transit/plan', {
+    ...b,
+    time: atDemoTime(b.time),
+    ...replayBody(),
+  });
 
 /** Mirrors apps/api cab.service.ts. */
 export interface CabResult {
@@ -223,7 +240,47 @@ export interface ParkRideResult {
 export const parkAndRide = (
   apiUrl: string,
   b: { sessionId: string; from: LngLat; to: LngLat; at: string },
-) => post<ParkRideResult>(apiUrl, '/v1/transit/park-ride', b);
+) => post<ParkRideResult>(apiUrl, '/v1/transit/park-ride', { ...b, ...replayBody() });
+
+/** Mirrors apps/api alerts.service.ts. */
+export interface AlertsResult {
+  mode: 'live' | 'demo' | 'off';
+  alerts: TravelAlert[];
+  checked: { notices: boolean; feed: string | null; reports: boolean };
+}
+export const listAlerts = (
+  apiUrl: string,
+  b: { region: string; at: string; from?: LngLat; to?: LngLat },
+) => post<AlertsResult>(apiUrl, '/v1/alerts', { ...b, ...replayBody() });
+
+export type HazardKind = 'waterlogging' | 'closure' | 'crowd';
+export const reportHazard = (apiUrl: string, b: { region: string; kind: HazardKind; at: LngLat }) =>
+  post<{ state: 'waiting' }>(apiUrl, '/v1/hazards', b);
+
+export interface DemoScenario {
+  id: string;
+  title: Bilingual;
+  about: Bilingual;
+  startAt: string;
+  /** Minutes at which something changes. */
+  changes: number[];
+}
+export const demoScenarios = (apiUrl: string) => get<DemoScenario[]>(apiUrl, '/v1/demo/scenarios');
+
+export interface MeetOption {
+  point: MeetPoint;
+  trips: TransitItinerary[];
+  longestMin: number;
+  shortestMin: number;
+}
+export interface MeetResult {
+  mode: 'live' | 'demo' | 'off';
+  options: MeetOption[];
+}
+export const findMeeting = (
+  apiUrl: string,
+  b: { sessionId: string; origins: LngLat[]; at: string },
+) => post<MeetResult>(apiUrl, '/v1/meet', { ...b, ...replayBody() });
 
 /** "2026-12-18T09:00" typed in a date-time field, read as India time. */
 export function istInputToIso(v: string): string {

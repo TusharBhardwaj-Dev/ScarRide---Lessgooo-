@@ -11,7 +11,7 @@ import { Providers } from '@/components/Providers';
 import { Reminders } from '@/components/reminders/Reminders';
 import { RegisterServiceWorker } from '@/components/RegisterServiceWorker';
 import { footerLinks, SiteFooter } from '@/components/SiteFooter';
-import { getContact, getRuntime, getSession, isAdmin, publicApiUrl } from '@/lib/server';
+import { getContact, getRuntime, getSafety, getSession, isAdmin, publicApiUrl } from '@/lib/server';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -61,6 +61,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const t = await getTranslations('common');
   const ta = await getTranslations('account');
   const ts = await getTranslations('signIn');
+  const sos = getSafety().find((n) => n.main) ?? getSafety()[0];
+  if (!sos) throw new Error('config/safety.yaml has no number');
   const links = await footerLinks(contact);
   const accountLabel = session ? ta('signedInAs', { name: ts('testName') }) : ta('visitor');
 
@@ -79,7 +81,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 map in Phase 2). Phones: normal page scroll with the dock fixed at the bottom. */}
             <div className="lg:flex lg:h-dvh lg:flex-col">
               {runtime.appMode === 'demo' && <DemoBanner />}
-              <Header />
+              <Header sos={sos} demo={runtime.appMode === 'demo'} />
               <div className="lg:flex lg:min-h-0 lg:flex-1">
                 <aside
                   className="hidden w-64 shrink-0 flex-col overflow-y-auto border-r border-line bg-bg p-3 lg:flex"
@@ -107,6 +109,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               links={links}
               signedIn={!!session}
               accountLabel={accountLabel}
+              sos={sos}
+              demo={runtime.appMode === 'demo'}
             />
             <RegisterServiceWorker />
           </Providers>

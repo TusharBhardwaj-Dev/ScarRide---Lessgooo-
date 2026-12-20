@@ -1,13 +1,16 @@
 'use client';
 
 import {
+  alertsForTrip,
   decodePolyline,
   inBBox,
   ROAD_MODES,
+  tripChange,
   TRANSIT_MODES,
   type LngLat,
   type RoadMode,
   type TransitItinerary,
+  type TripChange,
   type TripTime,
 } from '@scarride/geo-core';
 import {
@@ -24,7 +27,9 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MapPanel, type MapHandle, type PlanSession } from '../map/MapPanel';
+import { demoNow, useReplay } from '@/lib/demo/replay';
 import {
+  atDemoTime,
   istInputToIso,
   istNowInput,
   parkAndRide,
@@ -40,6 +45,10 @@ import {
 } from '@/lib/trip/api';
 import { PlaceInput, type ChosenPlace } from './PlaceInput';
 import type { Way } from '@/lib/trip/ways';
+import { AlertList, useAlerts } from '../alerts/AlertList';
+import { ShareButton } from '../share/ShareButton';
+import { ChangeNote } from './ChangeNote';
+import { NightNote } from './NightNote';
 import { BuyTicket } from '../tickets/BuyTicket';
 import { CabResults } from './CabResults';
 import { CompareResults } from './CompareResults';
@@ -180,6 +189,8 @@ export function TripPlanner({
   const [valueOfHour, setValueOfHour] = useState(300);
   const [runningCost, setRunningCost] = useState<number | null>(null);
   const [lift, setLift] = useState(false);
+  /** What a demo scenario has done to the trip that was picked. */
+  const [change, setChange] = useState<{ was: TransitItinerary; change: TripChange } | null>(null);
 
   // Device-only preferences (no personal data leaves the browser).
   useEffect(() => {
@@ -242,6 +253,7 @@ export function TripPlanner({
     setAsked(null);
     setWay(null);
     setPreview(null);
+    setChange(null);
   }
 
   function locate() {
@@ -268,11 +280,13 @@ export function TripPlanner({
     );
   }
 
-  const time: TripTime =
+  const wanted: TripTime =
     timeType === 'now' ? { type: 'now' } : { type: timeType, at: istInputToIso(timeValue) };
 
   async function plan(e?: React.FormEvent) {
     e?.preventDefault();
+    // While a demo scenario runs, "now" is its time, and later checks ask about the same time.
+    const time = atDemoTime(wanted);
     if (!from || !to) return setStatus({ kind: 'error', code: 'missing' });
     const points = [from, ...stops.filter((s): s is ChosenPlace => !!s), to].map((p) => p.location);
     setStatus({ kind: 'loading' });
@@ -301,10 +315,10 @@ export function TripPlanner({
           to: to.location,
           distanceM: Math.round(r.distanceM),
           durationSec: Math.round(r.duration.value),
-          at: r.leaveAt ?? (time.type === 'now' ? new Date().toISOString() : time.at),
+          at: r.leaveAt ?? (time.type === 'now' ? new Date(demoNow()).toISOString() : time.at),
         });
       };
-      const at = time.type === 'now' ? Date.now() : Date.parse(time.at);
+      const at = time.type === 'now' ? demoNow() : Date.parse(time.at);
       try {
         if (mode === 'transit') {
           // Public transport goes From → To; stops on the way are for road trips.
@@ -383,6 +397,85 @@ export function TripPlanner({
       }
     }
   }
+
+  // A demo scenario moved on: ask again about the same trip and say what has changed.
+  const replay = useReplay();
+  const seen = useRef(replay);
+  useEffect(() => {
+    if (seen.current === replay) return;
+    const same = seen.current?.scenario === replay?.scenario;
+    seen.current = replay;
+    if (!asked || !planned || !session) return;
+    if (!same) return clear();
+    let gone = false;
+    void (async () => {
+      const { sessionId } = session;
+      const ends = { from: planned.from.location, to: planned.to.location };
+      const [rides, roads] = await Promise.all([
+        transit &&
+          planTransit(apiUrl, {
+            sessionId,
+            ...ends,
+            time: asked.time,
+            modes: [...TRANSIT_MODES],
+            lift: asked.lift,
+          }).catch(() => null),
+        result &&
+          planRoutes(apiUrl, {
+            sessionId,
+            stops: [ends.from, ends.to],
+            mode: asked.mode === 'all' || asked.mode === 'cab' ? 'car' : (asked.mode as RoadMode),
+            time: asked.time,
+            avoidTolls: false,
+            lang,
+          }).catch(() => null),
+      ]);
+      if (gone) return;
+      if (roads) setResult(roads);
+      if (!rides) return;
+      const chosen = transit?.itineraries.find((it) => it.id === selectedId);
+      const news = chosen && tripChange(change?.was ?? chosen, rides.itineraries);
+      setTransit(rides);
+      setPreview(null);
+      setChange(chosen && news ? { was: change?.was ?? chosen, change: news } : null);
+      const keep = news?.kind === 'gone' ? news.instead : news?.now;
+      if (chosen) setSelectedId(keep?.id ?? rides.itineraries[0]?.id ?? null);
+    })();
+    return () => {
+      gone = true;
+    };
+    // Only the scenario's clock starts this.
+  }, [replay]);
+
+  const found = useAlerts(
+    apiUrl,
+    regionId,
+    planned ? { from: planned.from.location, to: planned.to.location } : undefined,
+  );
+  const picked = transit?.itineraries.find((it) => it.id === selectedId);
+  const road = result?.options.find((o) => o.id === selectedId) ?? result?.options[0];
+  const tripPath = picked
+    ? picked.legs.flatMap((l) => decodePolyline(l.geometry.polyline, l.geometry.precision))
+    : road
+      ? decodePolyline(road.geometry.polyline, road.geometry.precision)
+      : [];
+  const allAlerts = found && found !== 'failed' ? found.alerts : [];
+  const alerts =
+    asked && planned
+      ? alertsForTrip(allAlerts, {
+          // With the straight way too, so a flooded road we went around is still mentioned.
+          path: [...tripPath, planned.to.location, planned.from.location],
+          // And the lines of the trip that was replaced: their alert says why.
+          lines: [picked, change?.was].flatMap(
+            (it) =>
+              it?.legs.flatMap((l) =>
+                l.kind === 'ride' ? [l.line.shortName ?? l.line.name] : [],
+              ) ?? [],
+          ),
+          from: asked.at,
+          until: picked ? Date.parse(picked.arriveAt) : asked.at + 2 * 3_600_000,
+        })
+      : allAlerts.filter((a) => !a.near && a.severity !== 'info');
 
   // Which list is on screen: the planned one, or what was opened in the comparison.
   const comparing = asked?.mode === 'all';
@@ -701,6 +794,16 @@ export function TripPlanner({
           ))}
       </div>
       <div className="space-y-4 lg:col-start-1 lg:row-start-2">
+        <div aria-live="polite" className="space-y-3 empty:hidden">
+          {change && <ChangeNote {...change} onPick={setSelectedId} />}
+          <AlertList alerts={alerts} testId="trip-alerts" />
+          {!!result?.avoided && (showRoads || showCabs || comparing) && (
+            <p className="text-sm font-medium" data-testid="avoided">
+              {t('avoided', { count: result.avoided })}
+            </p>
+          )}
+        </div>
+        {asked && <NightNote at={asked.at} />}
         {comparing && (
           <>
             <CostTimeSlider
@@ -759,6 +862,18 @@ export function TripPlanner({
               onPlay={canPreview ? (id, opener) => play('preview', id, opener) : undefined}
               onDemoRide={canPreview ? (id, opener) => play('demo-ride', id, opener) : undefined}
               onLiveRide={(id, opener) => play('live-ride', id, opener)}
+              share={
+                mayKeep && planned
+                  ? (it) => (
+                      <ShareButton
+                        it={it}
+                        from={planned.from.name}
+                        to={planned.to.name}
+                        demo={transit.mode === 'demo'}
+                      />
+                    )
+                  : undefined
+              }
               save={
                 mayKeep && region && planned
                   ? (it) => (
@@ -845,7 +960,7 @@ export function TripPlanner({
               onSelect={setSelectedId}
               valueOfHour={valueOfHour}
               runningCost={runningCost}
-              time={time}
+              time={asked?.time ?? wanted}
             />
           </>
         )}

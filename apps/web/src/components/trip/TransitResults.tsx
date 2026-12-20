@@ -78,6 +78,7 @@ export function TransitResults({
   onDemoRide,
   onLiveRide,
   save,
+  share,
   buy,
   valueOfHour,
 }: {
@@ -93,6 +94,8 @@ export function TransitResults({
   onLiveRide: (id: string, opener: HTMLElement) => void;
   /** The button that keeps an option on this phone; absent when it may not be kept. */
   save?: ((it: TransitItinerary) => ReactNode) | undefined;
+  /** Sends the trip to someone; under the same rule. */
+  share?: ((it: TransitItinerary) => ReactNode) | undefined;
   /** Buys a ticket on the mock network; Demo mode only. */
   buy?: ((it: TransitItinerary) => ReactNode) | undefined;
   valueOfHour: number;
@@ -242,6 +245,7 @@ export function TransitResults({
               save={
                 <>
                   {save?.(it)}
+                  {share?.(it)}
                   {buy?.(it)}
                 </>
               }
@@ -346,6 +350,7 @@ function ItineraryCard({
       </p>
 
       <LegStrip it={it} />
+      <ServiceInfo it={it} />
       <LiftInfo it={it} />
       {firstRide && (
         <p className="mt-2 text-sm">
@@ -424,6 +429,67 @@ function ItineraryCard({
         </details>
       </div>
     </li>
+  );
+}
+
+/** Delay, crowd and the reliability score of each ride, where they are known (R3). */
+function ServiceInfo({ it }: { it: TransitItinerary }) {
+  const t = useTranslations('transit');
+  const f = useFormatter();
+  const rows = rides(it).flatMap((l) => {
+    const line = l.line.shortName ?? l.line.name;
+    const r = l.reliability?.value;
+    return [
+      ...(l.delayMin?.value
+        ? [
+            {
+              key: 'delay',
+              strong: true,
+              text: t('late', { line, min: l.delayMin.value }),
+              from: l.delayMin.provenance,
+            },
+          ]
+        : []),
+      ...(l.crowd?.value
+        ? [
+            {
+              key: 'crowd',
+              strong: l.crowd.value === 'high',
+              text: t(`crowd.${l.crowd.value}`, { line }),
+              from: l.crowd.provenance,
+            },
+          ]
+        : []),
+      ...(r
+        ? [
+            {
+              key: 'reliability',
+              strong: false,
+              text: t(`reliability.${r.verdict}`, {
+                line,
+                share: f.number(r.onTime, { style: 'percent' }),
+                min: r.typicalLateMin,
+              }),
+              from: l.reliability?.provenance ?? ('demo' as const),
+            },
+          ]
+        : []),
+    ].map((x) => ({ ...x, key: `${line}-${l.from.name}-${x.key}`, kind: x.key }));
+  });
+  if (!rows.length) return null;
+  return (
+    <ul className="mt-2 list-none space-y-1 p-0 text-sm" data-testid="service-info">
+      {rows.map((r) => (
+        <li
+          key={r.key}
+          data-kind={r.kind}
+          className={`flex flex-wrap items-center gap-x-2 ${r.strong ? 'font-semibold' : 'text-ink-muted'}`}
+        >
+          {r.text}
+          <SourceChip provenance={r.from} withLimitsLink={false} />
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { LngLat, RoadMode, TransitItinerary, TransitMode, TripTime } from '@scarride/geo-core';
 import { planRoutes, planTransit } from '../trip/api';
+import { demoNow } from '../demo/replay';
 import { database } from '../idb';
 import { requestSession } from '../maps/api';
 
@@ -66,7 +67,7 @@ export function firstCatch(it: TransitItinerary): Reminder['catch'] {
 export async function recheck(apiUrl: string, r: Reminder): Promise<Reminder | null> {
   const { sessionId } = await requestSession(apiUrl, { region: r.ask.regionId, exclude: ['G'] });
   if (!sessionId) return null;
-  const now = Date.now();
+  const now = r.demo ? demoNow() : Date.now();
   const move = (leaveAt: string, arriveAt: string, next?: Reminder['catch']): Reminder => ({
     ...r,
     checkedAt: now,

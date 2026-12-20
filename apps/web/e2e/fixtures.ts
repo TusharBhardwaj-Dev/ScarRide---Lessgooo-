@@ -16,6 +16,10 @@ export const PAGES = [
   '/trips',
   '/tickets',
   '/trains',
+  '/alerts',
+  '/safety',
+  '/meet',
+  '/shared',
   '/no-such-page',
 ] as const;
 
