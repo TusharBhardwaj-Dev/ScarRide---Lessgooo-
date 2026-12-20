@@ -69,15 +69,26 @@ export interface RideHelp {
   wrongWay?: TurnBack;
 }
 
-/** The whole made-up line, also past both ends of the ride, so a simulated rider can go wrong. */
-export interface DemoLine {
-  stops: { name: string; location: LngLat }[];
+/** The whole line of a ride, also past both ends, so guidance can follow a rider who goes wrong. */
+export interface LineWay {
+  stops: {
+    name: string;
+    location: LngLat;
+    /** Platforms towards the end of `stops` ("ahead") and the other way. */
+    platforms?: { ahead?: string[]; back?: string[] };
+  }[];
   /** Where the ride starts and ends in `stops`; it always runs towards the last one. */
   board: number;
   alight: number;
   /** Seconds between each stop and the next, without the time it stands there. */
   runSec: number[];
   dwellSec: number;
+  /** The last station either way. */
+  towards: { ahead: string; back: string };
+}
+
+/** A made-up line: its trains run at a fixed interval. */
+export interface DemoLine extends LineWay {
   everySec: number;
 }
 
@@ -123,6 +134,8 @@ export type TransitLeg =
       /** This ride is covered by the ticket bought for an earlier ride (one fare across lines). */
       fareIncluded?: true;
       help?: RideHelp;
+      /** For live guidance, where the operator's file has the whole line. */
+      way?: LineWay;
       /** Only on the made-up Demo network, for the simulated rider (demo-ride.ts). */
       demoLine?: DemoLine;
     };

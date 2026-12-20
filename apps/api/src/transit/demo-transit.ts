@@ -321,7 +321,12 @@ export class DemoTransitProvider implements TransitProvider {
                 },
               },
               demoLine: {
-                stops: l.stations.map((s) => ({ name: s.name, location: s.at })),
+                stops: l.stations.map((s) => ({
+                  name: s.name,
+                  location: s.at,
+                  platforms: { ahead: ['1'], back: ['2'] },
+                })),
+                towards: { ahead: terminus.name, back: start.name },
                 board: l.board,
                 alight: l.alight,
                 runSec,

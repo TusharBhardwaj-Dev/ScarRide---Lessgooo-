@@ -1,0 +1,1770 @@
+{
+  "attribution": "Contains data provided by Hyderabad Metro Rail Ltd.",
+  "trips": [
+    {
+      "name": "Miyapur to HITEC City",
+      "it": {
+        "id": "otp-1-1797831227000",
+        "legs": [
+          {
+            "kind": "walk",
+            "from": { "name": "Start", "location": [78.37523, 17.49835] },
+            "to": {
+              "name": "Miyapur",
+              "location": [78.3730262, 17.4965452],
+              "id": "hmrl:MYP1",
+              "platform": "1",
+              "station": "MYP",
+              "entrance": {
+                "arm": "C",
+                "kinds": ["lift", "escalator", "stairs"],
+                "location": [78.37241, 17.4967171]
+              }
+            },
+            "departAt": "2026-12-21T11:07:34+05:30",
+            "arriveAt": "2026-12-21T11:11:56+05:30",
+            "distanceM": 371,
+            "geometry": {
+              "polyline": "{n}j`@yatntCfB`N~FrVzEhVzAdGdG`I~BtFZpFMjCQ~Cs@tMQlB?rBp@n_@AzEIvDM`CWlL`IbHBcF",
+              "precision": 6
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Red Line",
+              "shortName": "Red Line",
+              "color": "#E31E24",
+              "textColor": "#FFFFFF",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "L. B. Nagar"
+            },
+            "from": {
+              "name": "Miyapur",
+              "location": [78.3730262, 17.4965452],
+              "id": "hmrl:MYP1",
+              "platform": "1",
+              "station": "MYP"
+            },
+            "to": {
+              "name": "Ameerpet",
+              "location": [78.4447834, 17.4352864],
+              "id": "hmrl:AME1",
+              "platform": "1",
+              "station": "AME"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:17:56+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T11:35:37+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": [
+              "JNTU College",
+              "KPHB Colony",
+              "Kukatpally",
+              "Balanagar",
+              "Moosapet",
+              "Bharat Nagar",
+              "Erragadda",
+              "ESI Hospital",
+              "S. R. Nagar"
+            ],
+            "distanceM": 11369,
+            "geometry": {
+              "polyline": "mhxiBkfj}M?cC@s@AWAYCWGYEUo@qCG]Kk@Ik@]gDGe@Ga@I[I]Qk@Oa@]{@cCmGu@mBUi@Sm@Oc@Oo@k@sBS}@Ke@Iw@Ek@Ai@Ae@@e@Bk@ZiEj@}H^mF^sFP_C?APcCRuCHcADc@Fg@Je@Jg@L]Pg@Na@Vg@pCwEP[P[L[N_@L_@J]H]tBeMPeARcANm@Pq@Nc@fA_DdFuNx@{BBKp@iB~C}IpEyLZu@LWPYNUTYVWbAy@|FkEfE_Dd@]RMTO`@WvAw@lF{C`Aq@p@c@`BeAv@g@z@m@pA}@RQNKJKZYNSX]l@y@Tc@dDuG~AcDTa@R]T]V[\\_@tCmC`@_@`@c@jAoAbAgAr@}@\\c@rAqBrCmExA_CfAkBpA_CDEv@wA^o@Zg@NSPU\\_@RQNOTOXQ\\SnKoGdC}AdCyAJGbAo@hC}AdCyA~B}Af@[`@STKZOd@SxFsBb@O`@Kf@Kn@Mf@Ib@GlASd@Kf@MbBm@lAe@vBw@tBs@pAe@j@UjBo@tAg@|@[nFoBn@Ul@Yj@[fAq@h@]f@[d@Wn@Yl@WjAa@bCy@TIvAe@j@S~@[hBm@bBk@|CgAd@Qn@UrB}@nBy@v@]l@Yb@Q|D}AtAm@z@a@f@Sh@Sb@O|Bu@b@OLGZOb@Sv@a@~@a@xDcBn@YnB{@pAo@jCqAb@Wb@W^WXQTO\\Q\\Q^Ox@[p@YB?b@SxN_HhBk@zJ}CzAe@jAc@b@S|DqBfCsA",
+              "precision": 5
+            },
+            "fare": {
+              "value": 61,
+              "provenance": "official",
+              "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+              "asOf": "2026-12-18"
+            },
+            "help": {
+              "firstStop": "JNTU College",
+              "missed": { "stop": "Panjagutta", "towards": "Miyapur", "platforms": ["2"] }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "Miyapur",
+                  "location": [78.3730262, 17.4965452],
+                  "platforms": { "ahead": ["1"] }
+                },
+                {
+                  "name": "JNTU College",
+                  "location": [78.3888668, 17.4987037],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "KPHB Colony",
+                  "location": [78.4018258, 17.4937602],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Kukatpally",
+                  "location": [78.4117896, 17.4849033],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Balanagar",
+                  "location": [78.4221082, 17.4767464],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Moosapet",
+                  "location": [78.4261182, 17.4718855],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Bharat Nagar",
+                  "location": [78.4305364, 17.4629092],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Erragadda",
+                  "location": [78.4335811, 17.4570487],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "ESI Hospital",
+                  "location": [78.4376283, 17.4486969],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "S. R. Nagar",
+                  "location": [78.4407241, 17.4431205],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Ameerpet",
+                  "location": [78.4447933, 17.4357214],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Panjagutta",
+                  "location": [78.450955, 17.4289362],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Erra Manzil",
+                  "location": [78.4563489, 17.4202292],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Khairatabad",
+                  "location": [78.4608678, 17.4116323],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Lakdi-ka-pul",
+                  "location": [78.4649442, 17.4040433],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Assembly",
+                  "location": [78.4708797, 17.3979907],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Nampally",
+                  "location": [78.4701612, 17.392222],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Gandhi Bhavan",
+                  "location": [78.4733347, 17.3858253],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Osmania Medical College",
+                  "location": [78.4817011, 17.3820769],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Mahatma Gandhi Bus Station",
+                  "location": [78.4861571, 17.3797886],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Malakpet",
+                  "location": [78.4939356, 17.3771888],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "New Market",
+                  "location": [78.5031791, 17.3734454],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Musarambagh",
+                  "location": [78.5119545, 17.3710873],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Dilsukh Nagar",
+                  "location": [78.5253873, 17.3685493],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Chaitanyapuri",
+                  "location": [78.5381335, 17.3681501],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Victoria Memorial",
+                  "location": [78.5439622, 17.3618565],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "L. B. Nagar",
+                  "location": [78.5479412, 17.349846],
+                  "platforms": { "back": ["2"] }
+                }
+              ],
+              "board": 0,
+              "alight": 10,
+              "runSec": [
+                139, 120, 122, 123, 85, 96, 91, 108, 87, 120, 106, 103, 127, 136, 123, 85, 90, 99,
+                102, 97, 124, 101, 122, 99, 109, 136
+              ],
+              "dwellSec": 0,
+              "towards": { "ahead": "L. B. Nagar", "back": "Miyapur" }
+            }
+          },
+          {
+            "kind": "walk",
+            "from": {
+              "name": "Ameerpet",
+              "location": [78.4447834, 17.4352864],
+              "id": "hmrl:AME1",
+              "platform": "1",
+              "station": "AME"
+            },
+            "to": {
+              "name": "Ameerpet",
+              "location": [78.4447933, 17.4357214],
+              "id": "hmrl:AME3",
+              "platform": "3",
+              "station": "AME"
+            },
+            "departAt": "2026-12-21T11:35:37+05:30",
+            "arriveAt": "2026-12-21T11:42:50+05:30",
+            "distanceM": 244,
+            "geometry": {
+              "polyline": "oiliB{fx}M@Dg@Xo@ZULw@b@EBEDWa@SLLYjBaAJGAA",
+              "precision": 5
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Blue Line",
+              "shortName": "Blue Line",
+              "color": "#007ABB",
+              "textColor": "#000000",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "Raidurg"
+            },
+            "from": {
+              "name": "Ameerpet",
+              "location": [78.4447933, 17.4357214],
+              "id": "hmrl:AME3",
+              "platform": "3",
+              "station": "AME"
+            },
+            "to": {
+              "name": "HITEC City",
+              "location": [78.3831376, 17.4490055],
+              "id": "hmrl:HTC1",
+              "platform": "1",
+              "station": "HTC"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:48:50+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T12:05:26+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": [
+              "Madhura Nagar",
+              "Yusufguda",
+              "Road No 5 Jubilee Hills",
+              "Jubilee Hills Checkpost",
+              "Peddamma Gudi",
+              "Madhapur",
+              "Durgam Cheruvu"
+            ],
+            "distanceM": 8455,
+            "geometry": {
+              "polyline": "yiliBwex}MuC~AqAv@a@XSV]h@Od@w@rE]tBe@tCGZCX?B@^@ZBLBPHVNXjA`B\\d@`BzBPVT\\Nb@HTD\\B^?`@EdAK~A]`EIbAGz@Cf@KhFIlCAn@B^D\\J\\LZf@v@P\\L\\F\\D\\?b@CZCXQx@wAnGIb@AX@^Dd@H^N`@NVRVVR^Pp@TfA\\l@RtQnFvL~DNb@Pj@Fn@@l@Q|@_@fBOv@}B`KOdAMp@Q|@Cx@@f@\\t@n@r@`QrPn@l@V\\P\\L\\H`@D\\?^A^G`@I\\MXOTUXc@b@qApAo@l@cCdC_A|@_@^}@|@WZSXM^IVE^AZ?^BZFX\\lADRDZBd@A\\Gb@IVKZ]n@sAhC]p@sAfCU^ORURUP]N[H_@FeAJUD[L_@TYXUX]p@eDdHUl@Sn@c@bBOf@Ul@]v@S^[j@g@v@U^]v@a@|@Q\\QRUV[T_@TuC|A]Pu@`@}C~Au@b@UNUTOVOZK^G\\A^?^@VLp@Jt@@^A\\Gd@e@lBOh@Sb@Wb@e@l@mAvAW^S`@KVADK^Mf@g@lCSv@WbAUx@Q~@Mv@Gp@EfAIpAIr@i@fECf@Cb@AzD?^CVI`@KXITQVQRSPSLSJw@VkA^u@TyBn@i@R_@N]R_@VoK|Iq@f@c@^e@^e@X_@PiAh@s@\\u@b@k@`@EDoAbA",
+              "precision": 5
+            },
+            "fareIncluded": true,
+            "help": {
+              "firstStop": "Madhura Nagar",
+              "missed": { "stop": "Raidurg", "towards": "Nagole", "platforms": ["1", "2"] },
+              "wrongWay": { "stop": "Begumpet", "towards": "Raidurg", "platforms": ["1"] }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "Nagole",
+                  "location": [78.5588222, 17.3907683],
+                  "platforms": { "ahead": ["1"] }
+                },
+                {
+                  "name": "Uppal",
+                  "location": [78.5601868, 17.4000665],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Stadium",
+                  "location": [78.5542531, 17.4074002],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "NGRI",
+                  "location": [78.5463345, 17.4148264],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Habsiguda",
+                  "location": [78.540548, 17.42018],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Tarnaka",
+                  "location": [78.5300079, 17.4274418],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Mettuguda",
+                  "location": [78.5195754, 17.4355207],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Secunderabad East",
+                  "location": [78.5054623, 17.4357184],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Parade Ground",
+                  "location": [78.4974687, 17.4431943],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Paradise",
+                  "location": [78.4862436, 17.4434668],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Rasoolpura",
+                  "location": [78.4764053, 17.443612],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Prakash Nagar",
+                  "location": [78.4658749, 17.4448889],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Begumpet",
+                  "location": [78.4569341, 17.4375661],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Ameerpet",
+                  "location": [78.4447933, 17.4357214],
+                  "platforms": { "ahead": ["3"], "back": ["4"] }
+                },
+                {
+                  "name": "Madhura Nagar",
+                  "location": [78.4390993, 17.4369652],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Yusufguda",
+                  "location": [78.4273216, 17.4351132],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Road No 5 Jubilee Hills",
+                  "location": [78.4232069, 17.4300489],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Jubilee Hills Checkpost",
+                  "location": [78.4137145, 17.4281969],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Peddamma Gudi",
+                  "location": [78.4083721, 17.4306512],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Madhapur",
+                  "location": [78.4004257, 17.4372637],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Durgam Cheruvu",
+                  "location": [78.3875721, 17.4429466],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "HITEC City",
+                  "location": [78.3831376, 17.4490055],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Raidurg",
+                  "location": [78.3772038, 17.442],
+                  "platforms": { "back": ["1", "2"] }
+                }
+              ],
+              "board": 13,
+              "alight": 21,
+              "runSec": [
+                105, 112, 100, 92, 136, 112, 178, 165, 105, 98, 123, 138, 206, 101, 162, 103, 148,
+                94, 136, 160, 107, 272
+              ],
+              "dwellSec": 0,
+              "towards": { "ahead": "Raidurg", "back": "Nagole" }
+            }
+          },
+          {
+            "kind": "walk",
+            "from": {
+              "name": "HITEC City",
+              "location": [78.3831376, 17.4490055],
+              "id": "hmrl:HTC1",
+              "platform": "1",
+              "station": "HTC",
+              "entrance": {
+                "arm": "D",
+                "kinds": ["lift", "escalator", "stairs"],
+                "location": [78.3825917, 17.4495302]
+              }
+            },
+            "to": { "name": "Destination", "location": [78.38134, 17.45121] },
+            "departAt": "2026-12-21T12:05:26+05:30",
+            "arriveAt": "2026-12-21T12:08:09+05:30",
+            "distanceM": 230,
+            "geometry": {
+              "polyline": "sd`h`@sabotC_BlAyMdJwIlF{H|EuF|CcDhBmJhF{E`D{CbCkDjDkMtMwGbG",
+              "precision": 6
+            }
+          }
+        ],
+        "departAt": "2026-12-21T11:07:34+05:30",
+        "arriveAt": "2026-12-21T12:08:09+05:30",
+        "walkDistanceM": 845,
+        "doorToDoor": {
+          "walkSec": {
+            "value": 858,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap",
+            "asOf": "2026-12-01"
+          },
+          "inStationSec": {
+            "value": 480,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.086Z",
+            "method": "/trust#door-to-door-in-station"
+          },
+          "ticketingSec": {
+            "value": 120,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.086Z",
+            "method": "/trust#door-to-door-ticketing"
+          },
+          "waitSec": {
+            "value": 120,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "rideSec": {
+            "value": 2057,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "totalSec": {
+            "value": 3635,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap + ScarRide door-to-door allowance + Operator timetables",
+            "asOf": "2026-12-01"
+          }
+        },
+        "transfers": 1,
+        "fare": {
+          "value": 61,
+          "provenance": "official",
+          "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+          "asOf": "2026-12-18"
+        }
+      }
+    },
+    {
+      "name": "Nagole to Musheerabad",
+      "it": {
+        "id": "otp-3-1797832006000",
+        "legs": [
+          {
+            "kind": "walk",
+            "from": { "name": "Start", "location": [78.56102, 17.39257] },
+            "to": {
+              "name": "Nagole",
+              "location": [78.5588222, 17.3907683],
+              "id": "hmrl:NAG1",
+              "platform": "1",
+              "station": "NAG",
+              "entrance": {
+                "arm": "A",
+                "kinds": ["escalator", "stairs"],
+                "location": [78.5589785, 17.3913978]
+              }
+            },
+            "departAt": "2026-12-21T11:14:07+05:30",
+            "arriveAt": "2026-12-21T11:19:15+05:30",
+            "distanceM": 434,
+            "geometry": {
+              "polyline": "_~pd`@oy~ytC_PxDeDnx@_E~|@rUj@J`Gz\\nA~Sp@pKLdMZ`CH",
+              "precision": 6
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Blue Line",
+              "shortName": "Blue Line",
+              "color": "#007ABB",
+              "textColor": "#000000",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "Raidurg"
+            },
+            "from": {
+              "name": "Nagole",
+              "location": [78.5588222, 17.3907683],
+              "id": "hmrl:NAG1",
+              "platform": "1",
+              "station": "NAG"
+            },
+            "to": {
+              "name": "Parade Ground",
+              "location": [78.4974687, 17.4431943],
+              "id": "hmrl:PRG1",
+              "platform": "1",
+              "station": "PRG"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:25:15+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T11:42:00+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": [
+              "Uppal",
+              "Stadium",
+              "NGRI",
+              "Habsiguda",
+              "Tarnaka",
+              "Mettuguda",
+              "Secunderabad East"
+            ],
+            "distanceM": 10403,
+            "geometry": {
+              "polyline": "gsciBoon~Mo@AaBE{SgA{AIoAM{MyBkB]yAK{@CaCGIAqBCcA@iAJMBo@No@`@_@XYZY`@S`@Od@w@pB]l@UZo@n@gXtUMJoE|Dc@b@wAzAgEzE_KhL}KbMgAhAcAjAMN_PjR}E|FgAlAeAnAoClBSNeDlBaApAeEnGwGpFkCjCm@bA]dAoA~K[rAs@lB{AjDcAxAcC|Cu@dAgA~AU`@_BlEoBrF_@p@k@v@yEhFu@x@eGhH{IvK_JnKWXsDrE}AhCMnCNt@dEbHt@jA|BpG|@lEzC|HlAfDXvENdGBd@BpA@ZATEXCRIVIRIPKPSTOLMHMFQHoAXgAReAPeB\\c@H_Cd@sAVq@T_Bj@i@Jg@Dc@Ae@GuM}BkAQi@Ae@Dc@HYFa@Ne@\\_@d@_@p@_@t@Qn@If@Gl@Cn@CbHAbAG`AYdCIp@Ev@WrN",
+              "precision": 5
+            },
+            "fare": {
+              "value": 51,
+              "provenance": "official",
+              "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+              "asOf": "2026-12-18"
+            },
+            "help": {
+              "firstStop": "Uppal",
+              "missed": { "stop": "Paradise", "towards": "Nagole", "platforms": ["2"] }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "Nagole",
+                  "location": [78.5588222, 17.3907683],
+                  "platforms": { "ahead": ["1"] }
+                },
+                {
+                  "name": "Uppal",
+                  "location": [78.5601868, 17.4000665],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Stadium",
+                  "location": [78.5542531, 17.4074002],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "NGRI",
+                  "location": [78.5463345, 17.4148264],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Habsiguda",
+                  "location": [78.540548, 17.42018],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Tarnaka",
+                  "location": [78.5300079, 17.4274418],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Mettuguda",
+                  "location": [78.5195754, 17.4355207],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Secunderabad East",
+                  "location": [78.5054623, 17.4357184],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Parade Ground",
+                  "location": [78.4974687, 17.4431943],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Paradise",
+                  "location": [78.4862436, 17.4434668],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Rasoolpura",
+                  "location": [78.4764053, 17.443612],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Prakash Nagar",
+                  "location": [78.4658749, 17.4448889],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Begumpet",
+                  "location": [78.4569341, 17.4375661],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Ameerpet",
+                  "location": [78.4447933, 17.4357214],
+                  "platforms": { "ahead": ["3"], "back": ["4"] }
+                },
+                {
+                  "name": "Madhura Nagar",
+                  "location": [78.4390993, 17.4369652],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Yusufguda",
+                  "location": [78.4273216, 17.4351132],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Road No 5 Jubilee Hills",
+                  "location": [78.4232069, 17.4300489],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Jubilee Hills Checkpost",
+                  "location": [78.4137145, 17.4281969],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Peddamma Gudi",
+                  "location": [78.4083721, 17.4306512],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Madhapur",
+                  "location": [78.4004257, 17.4372637],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Durgam Cheruvu",
+                  "location": [78.3875721, 17.4429466],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "HITEC City",
+                  "location": [78.3831376, 17.4490055],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Raidurg",
+                  "location": [78.3772038, 17.442],
+                  "platforms": { "back": ["1", "2"] }
+                }
+              ],
+              "board": 0,
+              "alight": 8,
+              "runSec": [
+                105, 112, 100, 92, 136, 112, 178, 165, 105, 98, 123, 138, 206, 101, 162, 103, 148,
+                94, 136, 160, 107, 272
+              ],
+              "dwellSec": 0,
+              "towards": { "ahead": "Raidurg", "back": "Nagole" }
+            }
+          },
+          {
+            "kind": "walk",
+            "from": {
+              "name": "Parade Ground",
+              "location": [78.4974687, 17.4431943],
+              "id": "hmrl:PRG1",
+              "platform": "1",
+              "station": "PRG"
+            },
+            "to": {
+              "name": "JBS Parade Ground",
+              "location": [78.497584, 17.4444775],
+              "id": "hmrl:PRG4",
+              "platform": "4",
+              "station": "JBS"
+            },
+            "departAt": "2026-12-21T11:42:00+05:30",
+            "arriveAt": "2026-12-21T11:50:25+05:30",
+            "distanceM": 340,
+            "geometry": {
+              "polyline": "}zmiBcpb~MJ?@w@YCIII_@Gg@CMGCGANG\\IFAB?BCBG?GAGGEA?E?MBKBWNa@RcBlAs@p@MLDD",
+              "precision": 5
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Green Line",
+              "shortName": "Green Line",
+              "color": "#009846",
+              "textColor": "#000000",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "Mahatma Gandhi Bus Station"
+            },
+            "from": {
+              "name": "JBS Parade Ground",
+              "location": [78.497584, 17.4444775],
+              "id": "hmrl:PRG4",
+              "platform": "4",
+              "station": "JBS"
+            },
+            "to": {
+              "name": "Musheerabad",
+              "location": [78.4995051, 17.4178744],
+              "id": "hmrl:MSH2",
+              "platform": "2",
+              "station": "MSH"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:53:32+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T11:59:30+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": ["Secunderabad West", "Gandhi Hospital"],
+            "distanceM": 3469,
+            "geometry": {
+              "polyline": "gcniB_qb~M@AFGnBgB`Bw@zCMdDi@~B_@zCArDYbJkCtKgDt@Qp@El@Bn@LbAj@d@l@dAnBFJnAvDHNJPJLLJLLNJPJPDNFRBRBP@N?N?NAPCRENERIPINKPOLOHKHOHOnBcEHSDMFUBQ@Q@OBw@@WBSBKFUFUHOHOLQPSlBiCLKJINKLGNELEPGJALARCN?P@R@PBPBXDl@JPBZFZDTDVBT@P@lBHP@V@`@@h@?jB@T@`C@v@@b@@pAFlBJ~@FdAFp@FbCb@FBlE`ChE~AdDlA|DfA",
+              "precision": 5
+            },
+            "fareIncluded": true,
+            "help": {
+              "firstStop": "Secunderabad West",
+              "missed": {
+                "stop": "RTC Cross Roads",
+                "towards": "JBS Parade Ground",
+                "platforms": ["1"]
+              }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "JBS Parade Ground",
+                  "location": [78.497584, 17.4444775],
+                  "platforms": { "ahead": ["4"] }
+                },
+                {
+                  "name": "Secunderabad West",
+                  "location": [78.4995181, 17.4338034],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Gandhi Hospital",
+                  "location": [78.501956, 17.4255155],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Musheerabad",
+                  "location": [78.4995051, 17.4178744],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "RTC Cross Roads",
+                  "location": [78.4968023, 17.4070321],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Chikkadpally",
+                  "location": [78.4948964, 17.4003634],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Narayanaguda",
+                  "location": [78.4899578, 17.3943658],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Sultan Bazar",
+                  "location": [78.4840241, 17.3844473],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Mahatma Gandhi Bus Station",
+                  "location": [78.4861571, 17.3797886],
+                  "platforms": { "back": ["3"] }
+                }
+              ],
+              "board": 0,
+              "alight": 3,
+              "runSec": [128, 139, 96, 110, 90, 102, 120, 101],
+              "dwellSec": 0,
+              "towards": { "ahead": "Mahatma Gandhi Bus Station", "back": "JBS Parade Ground" }
+            }
+          },
+          {
+            "kind": "walk",
+            "from": {
+              "name": "Musheerabad",
+              "location": [78.4995051, 17.4178744],
+              "id": "hmrl:MSH2",
+              "platform": "2",
+              "station": "MSH",
+              "entrance": {
+                "arm": "C",
+                "kinds": ["escalator", "stairs"],
+                "location": [78.4995512, 17.4185193]
+              }
+            },
+            "to": { "name": "Destination", "location": [78.49771, 17.42007] },
+            "departAt": "2026-12-21T11:59:30+05:30",
+            "arriveAt": "2026-12-21T12:04:55+05:30",
+            "distanceM": 460,
+            "geometry": {
+              "polyline": "kpcf`@cmfvtCm^}J}KcDiCu@gOoFiBm@{FkBeKeDsH~nAiAzIqC|Ss@lFiApVpQA\\tF",
+              "precision": 6
+            }
+          }
+        ],
+        "departAt": "2026-12-21T11:14:07+05:30",
+        "arriveAt": "2026-12-21T12:04:55+05:30",
+        "walkDistanceM": 1234,
+        "doorToDoor": {
+          "walkSec": {
+            "value": 1138,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap",
+            "asOf": "2026-12-01"
+          },
+          "inStationSec": {
+            "value": 427,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.157Z",
+            "method": "/trust#door-to-door-in-station"
+          },
+          "ticketingSec": {
+            "value": 120,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.157Z",
+            "method": "/trust#door-to-door-ticketing"
+          },
+          "waitSec": {
+            "value": 0,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "rideSec": {
+            "value": 1363,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "totalSec": {
+            "value": 3048,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap + ScarRide door-to-door allowance + Operator timetables",
+            "asOf": "2026-12-01"
+          }
+        },
+        "transfers": 1,
+        "fare": {
+          "value": 51,
+          "provenance": "official",
+          "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+          "asOf": "2026-12-18"
+        }
+      }
+    },
+    {
+      "name": "Dilsukh Nagar to Chikkadpally",
+      "it": {
+        "id": "otp-1-1797831814000",
+        "legs": [
+          {
+            "kind": "walk",
+            "from": { "name": "Start", "location": [78.52759, 17.37035] },
+            "to": {
+              "name": "Dilsukh Nagar",
+              "location": [78.5253873, 17.3685493],
+              "id": "hmrl:DSN2",
+              "platform": "2",
+              "station": "DSN",
+              "entrance": { "arm": "A", "kinds": ["stairs"], "location": [78.5264142, 17.368404] }
+            },
+            "departAt": "2026-12-21T11:10:57+05:30",
+            "arriveAt": "2026-12-21T11:15:03+05:30",
+            "distanceM": 347,
+            "geometry": {
+              "polyline": "kmec`@wo}wtC`Q\\b]b@rQ\\fLZdKXxPb@MlPvH@A~MQnl@",
+              "precision": 6
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Red Line",
+              "shortName": "Red Line",
+              "color": "#E31E24",
+              "textColor": "#FFFFFF",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "Miyapur"
+            },
+            "from": {
+              "name": "Dilsukh Nagar",
+              "location": [78.5253873, 17.3685493],
+              "id": "hmrl:DSN2",
+              "platform": "2",
+              "station": "DSN"
+            },
+            "to": {
+              "name": "Mahatma Gandhi Bus Station",
+              "location": [78.4861571, 17.3797886],
+              "id": "hmrl:MGB2",
+              "platform": "2",
+              "station": "MGB"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:21:03+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T11:28:10+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": ["Musarambagh", "New Market", "Malakpet"],
+            "distanceM": 4482,
+            "geometry": {
+              "polyline": "gh_iBe_h~MAvAQdREzIAb@AZCf@Gd@Il@Mz@mAlHiAfHQdAIr@Iz@Et@G~@E^Ih@I^Kd@Od@O`@c@`As@xAgA~BEJaApB_@|@[t@Wn@Sr@Md@q@pCg@tBOr@Mn@Q`AKn@Kz@Gp@K`AuAhQQ~B?NSvC[vEGj@If@Kl@Md@Qj@w@pBSd@Yj@]l@[b@]b@c@f@QVYf@MZOh@G`@Ef@GnAEZIXIXMTMPOPUPWPc@Tw@b@QLQPKNSZKXI^ETAXEtAGlBATIdC[bGAn@?p@?h@DtABv@@d@?f@Ad@Ed@G^E\\Md@Od@M\\Sb@u@vAm@|@m@hAg@|@KROTKPOPSRQL_@\\uAhA",
+              "precision": 5
+            },
+            "fare": {
+              "value": 37,
+              "provenance": "official",
+              "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+              "asOf": "2026-12-18"
+            },
+            "help": {
+              "firstStop": "Musarambagh",
+              "missed": {
+                "stop": "Osmania Medical College",
+                "towards": "L. B. Nagar",
+                "platforms": ["1"]
+              },
+              "wrongWay": { "stop": "Chaitanyapuri", "towards": "Miyapur", "platforms": ["2"] }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "L. B. Nagar",
+                  "location": [78.5479412, 17.349846],
+                  "platforms": { "ahead": ["2"] }
+                },
+                {
+                  "name": "Victoria Memorial",
+                  "location": [78.5439622, 17.3618565],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Chaitanyapuri",
+                  "location": [78.5381335, 17.3681501],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Dilsukh Nagar",
+                  "location": [78.5253873, 17.3685493],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Musarambagh",
+                  "location": [78.5119545, 17.3710873],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "New Market",
+                  "location": [78.5031791, 17.3734454],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Malakpet",
+                  "location": [78.4939356, 17.3771888],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Mahatma Gandhi Bus Station",
+                  "location": [78.4861571, 17.3797886],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Osmania Medical College",
+                  "location": [78.4817011, 17.3820769],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Gandhi Bhavan",
+                  "location": [78.4733347, 17.3858253],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Nampally",
+                  "location": [78.4701612, 17.392222],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Assembly",
+                  "location": [78.4708797, 17.3979907],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Lakdi-ka-pul",
+                  "location": [78.4649442, 17.4040433],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Khairatabad",
+                  "location": [78.4608678, 17.4116323],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Erra Manzil",
+                  "location": [78.4563489, 17.4202292],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Panjagutta",
+                  "location": [78.450955, 17.4289362],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Ameerpet",
+                  "location": [78.4447933, 17.4357214],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "S. R. Nagar",
+                  "location": [78.4407241, 17.4431205],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "ESI Hospital",
+                  "location": [78.4376283, 17.4486969],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Erragadda",
+                  "location": [78.4335811, 17.4570487],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Bharat Nagar",
+                  "location": [78.4305364, 17.4629092],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Moosapet",
+                  "location": [78.4261182, 17.4718855],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Balanagar",
+                  "location": [78.4221082, 17.4767464],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Kukatpally",
+                  "location": [78.4117896, 17.4849033],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "KPHB Colony",
+                  "location": [78.4018258, 17.4937602],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "JNTU College",
+                  "location": [78.3888668, 17.4987037],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Miyapur",
+                  "location": [78.3730262, 17.4965452],
+                  "platforms": { "back": ["1"] }
+                }
+              ],
+              "board": 3,
+              "alight": 7,
+              "runSec": [
+                120, 113, 98, 127, 100, 122, 108, 84, 97, 88, 82, 125, 145, 129, 96, 120, 91, 83,
+                110, 104, 97, 85, 120, 124, 125, 151
+              ],
+              "dwellSec": 0,
+              "towards": { "ahead": "Miyapur", "back": "L. B. Nagar" }
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Green Line",
+              "shortName": "Green Line",
+              "color": "#009846",
+              "textColor": "#000000",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "JBS Parade Ground"
+            },
+            "from": {
+              "name": "Mahatma Gandhi Bus Station",
+              "location": [78.4861571, 17.3797886],
+              "id": "hmrl:MGB3",
+              "platform": "3",
+              "station": "MGB"
+            },
+            "to": {
+              "name": "Chikkadpally",
+              "location": [78.4948964, 17.4003634],
+              "id": "hmrl:CDP1",
+              "platform": "1",
+              "station": "CDP"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:36:00+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T11:41:18+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": ["Sultan Bazar", "Narayanaguda"],
+            "distanceM": 2946,
+            "geometry": {
+              "polyline": "omaiBig`~McCdASHOHIFQLMLKLIJIPGNGPENCL_@pBI`@GZMf@Md@GRGNGLEHKLKNOLMJKHOFSHODMBQBO@M@Q?M?OCQCG?OGQEOISK}FaFKKECgB}ASIWMUGMIwAmAeA{@USaDuCqCmCkCsCyGiE_@UaCq@s@SuLwAoE_AKCOC{Be@cAc@cAq@sAuAmF}EaDqEm@c@aFwGaDY",
+              "precision": 5
+            },
+            "fareIncluded": true,
+            "help": {
+              "firstStop": "Sultan Bazar",
+              "missed": {
+                "stop": "RTC Cross Roads",
+                "towards": "Mahatma Gandhi Bus Station",
+                "platforms": ["2"]
+              }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "Mahatma Gandhi Bus Station",
+                  "location": [78.4861571, 17.3797886],
+                  "platforms": { "ahead": ["3"] }
+                },
+                {
+                  "name": "Sultan Bazar",
+                  "location": [78.4840241, 17.3844473],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Narayanaguda",
+                  "location": [78.4899578, 17.3943658],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Chikkadpally",
+                  "location": [78.4948964, 17.4003634],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "RTC Cross Roads",
+                  "location": [78.4968023, 17.4070321],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Musheerabad",
+                  "location": [78.4995051, 17.4178744],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Gandhi Hospital",
+                  "location": [78.501956, 17.4255155],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Secunderabad West",
+                  "location": [78.4995181, 17.4338034],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "JBS Parade Ground",
+                  "location": [78.497584, 17.4444775],
+                  "platforms": { "back": ["4"] }
+                }
+              ],
+              "board": 0,
+              "alight": 3,
+              "runSec": [101, 116, 106, 88, 105, 93, 146, 248],
+              "dwellSec": 0,
+              "towards": { "ahead": "JBS Parade Ground", "back": "Mahatma Gandhi Bus Station" }
+            }
+          },
+          {
+            "kind": "walk",
+            "from": {
+              "name": "Chikkadpally",
+              "location": [78.4948964, 17.4003634],
+              "id": "hmrl:CDP1",
+              "platform": "1",
+              "station": "CDP",
+              "entrance": { "arm": "C", "kinds": ["stairs"], "location": [78.4948296, 17.4007852] }
+            },
+            "to": { "name": "Destination", "location": [78.4931, 17.40256] },
+            "departAt": "2026-12-21T11:41:18+05:30",
+            "arriveAt": "2026-12-21T11:44:35+05:30",
+            "distanceM": 279,
+            "geometry": { "polyline": "c|`e`@sg}utC_KFk]rc@aZt_@}BtCgIlKaMnPcGbI", "precision": 6 }
+          }
+        ],
+        "departAt": "2026-12-21T11:10:57+05:30",
+        "arriveAt": "2026-12-21T11:44:35+05:30",
+        "walkDistanceM": 626,
+        "doorToDoor": {
+          "walkSec": {
+            "value": 443,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap",
+            "asOf": "2026-12-01"
+          },
+          "inStationSec": {
+            "value": 480,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.228Z",
+            "method": "/trust#door-to-door-in-station"
+          },
+          "ticketingSec": {
+            "value": 120,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.228Z",
+            "method": "/trust#door-to-door-ticketing"
+          },
+          "waitSec": {
+            "value": 230,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "rideSec": {
+            "value": 745,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "totalSec": {
+            "value": 2018,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap + ScarRide door-to-door allowance + Operator timetables",
+            "asOf": "2026-12-01"
+          }
+        },
+        "transfers": 1,
+        "fare": {
+          "value": 37,
+          "provenance": "official",
+          "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+          "asOf": "2026-12-18"
+        }
+      }
+    },
+    {
+      "name": "RTC Cross Roads to Tarnaka",
+      "it": {
+        "id": "otp-1-1797831271000",
+        "legs": [
+          {
+            "kind": "walk",
+            "from": { "name": "Start", "location": [78.499, 17.40883] },
+            "to": {
+              "name": "RTC Cross Roads",
+              "location": [78.4968023, 17.4070321],
+              "id": "hmrl:RTC1",
+              "platform": "1",
+              "station": "RTC",
+              "entrance": { "arm": "C", "kinds": ["stairs"], "location": [78.4971955, 17.4083486] }
+            },
+            "departAt": "2026-12-21T11:02:49+05:30",
+            "arriveAt": "2026-12-21T11:13:11+05:30",
+            "distanceM": 881,
+            "geometry": {
+              "polyline": "wgqe`@gzdvtCwDuEgAkDMcCTyGGyBmCwIk@gDY_B_@qAs@uDKaCl@}G?gAa@gB_C}DU_FsUwHe\\eIMbB{AtP_@jCcDpO}EtSu^zyAjVCjNZKjH~AHhNr@pOfBrn@`HhIjAhOhDnKdD|NnFuAbE",
+              "precision": 6
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Green Line",
+              "shortName": "Green Line",
+              "color": "#009846",
+              "textColor": "#000000",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "JBS Parade Ground"
+            },
+            "from": {
+              "name": "RTC Cross Roads",
+              "location": [78.4968023, 17.4070321],
+              "id": "hmrl:RTC1",
+              "platform": "1",
+              "station": "RTC"
+            },
+            "to": {
+              "name": "JBS Parade Ground",
+              "location": [78.497584, 17.4444775],
+              "id": "hmrl:PRG4",
+              "platform": "4",
+              "station": "JBS"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:19:11+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T11:27:40+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": ["Musheerabad", "Gandhi Hospital", "Secunderabad West"],
+            "distanceM": 4724,
+            "geometry": {
+              "polyline": "exfiBmkb~MYKqIgDwDe@mAKwAEaD@qGh@]Dk@@S?i@B}@AeAMwBk@{GcCeEqBiCs@c@M{EqAeDmAiE_BuEeC}Bg@s@GyF[iAGm@Am@AsAAo@AaCAg@?a@AYAQA{BIYCUCSCSESEkAQc@Ia@EQCK?O?Q@O@UDQDOFOFMHKFKLKHiB`CMRMNIPINGNEPEVCREpAAPEXEPERMToBbEKRGJGJIHMLOJMJSHQHQDQDYBU@S?UAUCWGUIQIQKSOOQMQOY_AcCWs@kAyBc@i@_Ak@m@Kk@Co@Bs@PuKfDmJlCuCZmDCgC\\_Dh@}CN_Af@}AtA",
+              "precision": 5
+            },
+            "fare": {
+              "value": 47,
+              "provenance": "official",
+              "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+              "asOf": "2026-12-18"
+            },
+            "help": {
+              "firstStop": "Musheerabad",
+              "lastStation": true,
+              "wrongWay": {
+                "stop": "Chikkadpally",
+                "towards": "JBS Parade Ground",
+                "platforms": ["1"]
+              }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "Mahatma Gandhi Bus Station",
+                  "location": [78.4861571, 17.3797886],
+                  "platforms": { "ahead": ["3"] }
+                },
+                {
+                  "name": "Sultan Bazar",
+                  "location": [78.4840241, 17.3844473],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Narayanaguda",
+                  "location": [78.4899578, 17.3943658],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Chikkadpally",
+                  "location": [78.4948964, 17.4003634],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "RTC Cross Roads",
+                  "location": [78.4968023, 17.4070321],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Musheerabad",
+                  "location": [78.4995051, 17.4178744],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Gandhi Hospital",
+                  "location": [78.501956, 17.4255155],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "Secunderabad West",
+                  "location": [78.4995181, 17.4338034],
+                  "platforms": { "ahead": ["1"], "back": ["2"] }
+                },
+                {
+                  "name": "JBS Parade Ground",
+                  "location": [78.497584, 17.4444775],
+                  "platforms": { "back": ["4"] }
+                }
+              ],
+              "board": 4,
+              "alight": 8,
+              "runSec": [101, 116, 106, 88, 105, 93, 146, 248],
+              "dwellSec": 0,
+              "towards": { "ahead": "JBS Parade Ground", "back": "Mahatma Gandhi Bus Station" }
+            }
+          },
+          {
+            "kind": "walk",
+            "from": {
+              "name": "JBS Parade Ground",
+              "location": [78.497584, 17.4444775],
+              "id": "hmrl:PRG4",
+              "platform": "4",
+              "station": "JBS"
+            },
+            "to": {
+              "name": "Parade Ground",
+              "location": [78.4974687, 17.4431943],
+              "id": "hmrl:PRG2",
+              "platform": "2",
+              "station": "PRG"
+            },
+            "departAt": "2026-12-21T11:27:40+05:30",
+            "arriveAt": "2026-12-21T11:36:05+05:30",
+            "distanceM": 340,
+            "geometry": {
+              "polyline": "}bniB{pb~MEELMr@q@bBmA`@SVOJCLCD?@?FD@F?FCFCBC?G@]HOFF@FBBLFf@H^HHXBAv@K?",
+              "precision": 5
+            }
+          },
+          {
+            "kind": "ride",
+            "mode": "metro",
+            "line": {
+              "name": "Blue Line",
+              "shortName": "Blue Line",
+              "color": "#007ABB",
+              "textColor": "#000000",
+              "operator": "Hyderabad Metro Rail",
+              "headsign": "Nagole"
+            },
+            "from": {
+              "name": "Parade Ground",
+              "location": [78.4974687, 17.4431943],
+              "id": "hmrl:PRG2",
+              "platform": "2",
+              "station": "PRG"
+            },
+            "to": {
+              "name": "Tarnaka",
+              "location": [78.5300079, 17.4274418],
+              "id": "hmrl:TAR2",
+              "platform": "2",
+              "station": "TAR"
+            },
+            "departAt": {
+              "value": "2026-12-21T11:39:49+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "arriveAt": {
+              "value": "2026-12-21T11:47:08+05:30",
+              "provenance": "scheduled",
+              "source": "Hyderabad Metro Rail Ltd., via Open Data Telangana",
+              "asOf": "2026-12-01"
+            },
+            "intermediateStops": ["Secunderabad East", "Mettuguda"],
+            "distanceM": 4847,
+            "geometry": {
+              "polyline": "c{miB{nb~M@i@V_PDw@Fq@ZeCD_ABcABeH@m@Fo@Jg@Pq@^w@`@q@`@g@d@_@b@QXGd@Id@El@BjANtM~Bd@D`@@d@Cf@K~Ak@p@UrAYtAWj@KhCi@dAOdAS~A]RMNKNMLQJSJSHWFUBYB_@?QMmEKuD[sEmAeD{C_I}@mE}BoG{FoJQy@NuC|AmCtCmD^e@vJgLzIyKdGiHt@y@xEiFj@u@\\q@pBsF~AkETa@T]",
+              "precision": 5
+            },
+            "fareIncluded": true,
+            "help": {
+              "firstStop": "Secunderabad East",
+              "missed": { "stop": "Habsiguda", "towards": "Raidurg", "platforms": ["1"] },
+              "wrongWay": { "stop": "Paradise", "towards": "Nagole", "platforms": ["2"] }
+            },
+            "way": {
+              "stops": [
+                {
+                  "name": "Raidurg",
+                  "location": [78.3772038, 17.442],
+                  "platforms": { "ahead": ["1", "2"] }
+                },
+                {
+                  "name": "HITEC City",
+                  "location": [78.3831376, 17.4490055],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Durgam Cheruvu",
+                  "location": [78.3875721, 17.4429466],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Madhapur",
+                  "location": [78.4004257, 17.4372637],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Peddamma Gudi",
+                  "location": [78.4083721, 17.4306512],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Jubilee Hills Checkpost",
+                  "location": [78.4137145, 17.4281969],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Road No 5 Jubilee Hills",
+                  "location": [78.4232069, 17.4300489],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Yusufguda",
+                  "location": [78.4273216, 17.4351132],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Madhura Nagar",
+                  "location": [78.4390993, 17.4369652],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Ameerpet",
+                  "location": [78.4447933, 17.4357214],
+                  "platforms": { "ahead": ["4"], "back": ["3"] }
+                },
+                {
+                  "name": "Begumpet",
+                  "location": [78.4569341, 17.4375661],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Prakash Nagar",
+                  "location": [78.4658749, 17.4448889],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Rasoolpura",
+                  "location": [78.4764053, 17.443612],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Paradise",
+                  "location": [78.4862436, 17.4434668],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Parade Ground",
+                  "location": [78.4974687, 17.4431943],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Secunderabad East",
+                  "location": [78.5054623, 17.4357184],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Mettuguda",
+                  "location": [78.5195754, 17.4355207],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Tarnaka",
+                  "location": [78.5300079, 17.4274418],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Habsiguda",
+                  "location": [78.540548, 17.42018],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "NGRI",
+                  "location": [78.5463345, 17.4148264],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Stadium",
+                  "location": [78.5542531, 17.4074002],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Uppal",
+                  "location": [78.5601868, 17.4000665],
+                  "platforms": { "ahead": ["2"], "back": ["1"] }
+                },
+                {
+                  "name": "Nagole",
+                  "location": [78.5588222, 17.3907683],
+                  "platforms": { "back": ["1"] }
+                }
+              ],
+              "board": 14,
+              "alight": 17,
+              "runSec": [
+                194, 93, 158, 130, 97, 143, 108, 156, 117, 180, 141, 126, 99, 111, 164, 178, 112,
+                130, 97, 107, 111, 134
+              ],
+              "dwellSec": 0,
+              "towards": { "ahead": "Nagole", "back": "Raidurg" }
+            }
+          },
+          {
+            "kind": "walk",
+            "from": {
+              "name": "Tarnaka",
+              "location": [78.5300079, 17.4274418],
+              "id": "hmrl:TAR2",
+              "platform": "2",
+              "station": "TAR",
+              "entrance": {
+                "arm": "A",
+                "kinds": ["escalator"],
+                "location": [78.5285676, 17.4284712]
+              }
+            },
+            "to": { "name": "Destination", "location": [78.52821, 17.42964] },
+            "departAt": "2026-12-21T11:47:08+05:30",
+            "arriveAt": "2026-12-21T11:49:31+05:30",
+            "distanceM": 203,
+            "geometry": { "polyline": "cwvf`@w~~wtCuIzUyBhGo_@{OeFzLcXeIiA]", "precision": 6 }
+          }
+        ],
+        "departAt": "2026-12-21T11:02:49+05:30",
+        "arriveAt": "2026-12-21T11:49:31+05:30",
+        "walkDistanceM": 1424,
+        "doorToDoor": {
+          "walkSec": {
+            "value": 1270,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap",
+            "asOf": "2026-12-01"
+          },
+          "inStationSec": {
+            "value": 464,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.298Z",
+            "method": "/trust#door-to-door-in-station"
+          },
+          "ticketingSec": {
+            "value": 120,
+            "provenance": "estimated",
+            "source": "ScarRide door-to-door allowance",
+            "asOf": "2026-12-19T10:04:56.298Z",
+            "method": "/trust#door-to-door-ticketing"
+          },
+          "waitSec": {
+            "value": 0,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "rideSec": {
+            "value": 948,
+            "provenance": "scheduled",
+            "source": "Operator timetables",
+            "asOf": "2026-12-01"
+          },
+          "totalSec": {
+            "value": 2802,
+            "provenance": "estimated",
+            "source": "Walking paths on OpenStreetMap + ScarRide door-to-door allowance + Operator timetables",
+            "asOf": "2026-12-01"
+          }
+        },
+        "transfers": 1,
+        "fare": {
+          "value": 47,
+          "provenance": "official",
+          "source": "Hyderabad Metro Rail fare chart with 10% discount (notice of 23 May 2025)",
+          "asOf": "2026-12-18"
+        }
+      }
+    }
+  ]
+}

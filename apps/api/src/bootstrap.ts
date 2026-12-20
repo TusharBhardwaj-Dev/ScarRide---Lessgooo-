@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fastifyStatic from '@fastify/static';
@@ -17,7 +18,7 @@ import {
   loadTransitManifests,
   resolveRuntime,
 } from '@scarride/config';
-import type { TransitProvider } from '@scarride/geo-core';
+import type { OfflineTimetable, TransitProvider } from '@scarride/geo-core';
 import { AppModule } from './app.module.js';
 import { MapPlatformService } from './maps/map-platform.service.js';
 import { googleConfig } from './routing/google.js';
@@ -90,7 +91,14 @@ export async function createApp(
   const manifests = loadTransitManifests(regions, packsDir);
   const fareTables = loadFareTables(regions, packsDir);
   const stations = loadStationGuides(regions, packsDir);
-  const books = new Map([...stations].map(([id, g]) => [id, new StationBook(g)]));
+  const timetables = loadTimetables(regions, packsDir);
+  const books = new Map(
+    [...stations].map(([id, g]) => {
+      const file = timetables.get(id)?.path.split('?')[0];
+      const tt = file && JSON.parse(readFileSync(join(packsDir, file), 'utf8'));
+      return [id, new StationBook(g, tt as OfflineTimetable | undefined)];
+    }),
+  );
   const live = new Map<string, TransitProvider>();
   const engines = [
     ...[...parseEngineUrls(env.OTP_URLS)].map(
@@ -138,7 +146,7 @@ export async function createApp(
     books,
     walker: new ValhallaWalker(valhallaUrl),
     tickets: loadTicketRules(regions, packsDir),
-    timetables: loadTimetables(regions, packsDir),
+    timetables,
     demo: (region) => new DemoTransitProvider(region),
   });
 

@@ -164,6 +164,7 @@ export class ItineraryComposer {
       const from = this.place(l.from);
       const to = this.place(l.to);
       const help = this.opts.stations?.help(name, from, to);
+      const way = this.opts.stations?.way(name, from, to);
       legs.push({
         kind: 'ride',
         mode,
@@ -184,6 +185,7 @@ export class ItineraryComposer {
         geometry,
         ...(fare ? { fare } : { fareIncluded: true as const }),
         ...(help ? { help } : {}),
+        ...(way ? { way } : {}),
       });
     }
     if (!legs.some((l) => l.kind === 'ride')) return null;

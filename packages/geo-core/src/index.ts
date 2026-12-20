@@ -11,3 +11,5 @@ export * from './demo-ride.js';
 export * from './allowances.js';
 export * from './times.js';
 export * from './timetable.js';
+export * from './track.js';
+export * from './gps-sim.js';

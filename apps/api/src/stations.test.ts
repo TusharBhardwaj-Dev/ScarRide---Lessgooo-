@@ -1,7 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { findRepoRoot, loadRegions, loadStationGuides, PackStationsSchema } from '@scarride/config';
+import {
+  findRepoRoot,
+  loadRegions,
+  loadStationGuides,
+  loadTimetables,
+  PackStationsSchema,
+} from '@scarride/config';
+import type { OfflineTimetable } from '@scarride/geo-core';
 import { ItineraryComposer, type EngineItinerary, type EngineLeg } from './transit/compose.js';
 import { StationBook } from './transit/stations.js';
 
@@ -142,5 +150,41 @@ describe('platform numbers on a trip', () => {
 
   it('are left out, not guessed, where there is no guide', () => {
     expect(leg()?.from.platform).toBeUndefined();
+  });
+});
+
+describe('the line around a ride, for live guidance', () => {
+  const file = loadTimetables(loadRegions(root).regions, join(root, 'packs')).get(
+    'in-tg-hyderabad',
+  );
+  const timetable = JSON.parse(
+    readFileSync(join(root, 'packs', file?.path.split('?')[0] ?? ''), 'utf8'),
+  ) as OfflineTimetable;
+  if (!hyd) throw new Error('no Hyderabad guides');
+  const full = new StationBook(hyd, timetable);
+  const stop = (id: string) => ({ name: id, station: id }) as never;
+
+  it('has every stop in the direction of travel, with run times and platforms', () => {
+    const way = full.way('Blue Line', stop('AME'), stop('BEG'));
+    expect(way?.stops).toHaveLength(23);
+    expect(way?.towards).toEqual({ ahead: 'Nagole', back: 'Raidurg' });
+    expect(way && way.alight - way.board).toBe(1);
+    expect(way?.runSec).toHaveLength(22);
+    expect(Math.min(...(way?.runSec ?? []))).toBeGreaterThan(40);
+    expect(way?.stops[way.board]).toMatchObject({
+      name: 'Ameerpet',
+      platforms: { ahead: ['4'], back: ['3'] },
+    });
+  });
+
+  it('turns round with the rider', () => {
+    const way = full.way('Blue Line', stop('BEG'), stop('AME'));
+    expect(way?.towards).toEqual({ ahead: 'Raidurg', back: 'Nagole' });
+    expect(way && way.alight - way.board).toBe(1);
+  });
+
+  it('is absent rather than guessed without run times or for another line', () => {
+    expect(book().way('Blue Line', stop('AME'), stop('BEG'))).toBeUndefined();
+    expect(full.way('Green Line', stop('AME'), stop('BEG'))).toBeUndefined();
   });
 });

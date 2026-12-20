@@ -33,13 +33,17 @@ export type RidePrompt =
   | { kind: 'get-off'; station: string; change: boolean }
   | { kind: 'missed'; station: string; back: TurnBack }
   | { kind: 'wrong-way'; back: TurnBack }
+  /** On some other line. Live guidance only. */
+  | { kind: 'off-line'; line: string; station: string }
+  /** No position for too long to say where the train is. Live guidance only. */
+  | { kind: 'check-signs'; station: string; about: string | null }
   | { kind: 'exit'; station: string; distanceM: number; entrance?: StationEntrance }
   /** How much later than planned. */
   | { kind: 'arrive'; lateSec: number };
 
 /** Prompts a rider must act on at once. */
 export const isUrgent = (p: RidePrompt) =>
-  p.kind === 'next-stop' || p.kind === 'get-off' || p.kind === 'missed' || p.kind === 'wrong-way';
+  ['next-stop', 'get-off', 'missed', 'wrong-way', 'off-line'].includes(p.kind);
 
 export interface RideMoment {
   prompt: RidePrompt;

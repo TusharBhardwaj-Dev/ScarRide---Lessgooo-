@@ -1,5 +1,11 @@
 import type { PackStations, StationGuide } from '@scarride/config';
-import type { ListedLift, RideHelp, TransitStopRef } from '@scarride/geo-core';
+import type {
+  LineWay,
+  ListedLift,
+  OfflineTimetable,
+  RideHelp,
+  TransitStopRef,
+} from '@scarride/geo-core';
 
 /** Looks things up in a region's station guides (ADR-008). Says nothing it cannot find. */
 export class StationBook {
@@ -7,7 +13,10 @@ export class StationBook {
   private readonly byStop: Map<string, { platform: string; station: string }>;
   private readonly lines: Map<string, string[]>;
 
-  constructor(guides: PackStations) {
+  /** Seconds from one station to the next, stop included: "Blue Line|AME|BEG". */
+  private readonly runSec = new Map<string, number>();
+
+  constructor(guides: PackStations, timetable?: OfflineTimetable) {
     this.byId = new Map(guides.stations.map((s) => [s.id, s]));
     this.byStop = new Map(
       guides.stations.flatMap((s) =>
@@ -17,6 +26,17 @@ export class StationBook {
       ),
     );
     this.lines = new Map(guides.lines.map((l) => [l.name, l.stations]));
+    for (const run of timetable?.runs ?? []) {
+      const pattern = timetable?.patterns[run.p];
+      pattern?.stops.forEach(([stop], i) => {
+        const next = pattern.stops[i + 1];
+        const from = run.times[i * 2];
+        const to = run.times[(i + 1) * 2];
+        const key = `${pattern.line}|${stop}|${next?.[0]}`;
+        if (next && from !== undefined && to !== undefined && !this.runSec.has(key))
+          this.runSec.set(key, to - from);
+      });
+    }
   }
 
   /** Platform and station for a feed-scoped stop id. */
@@ -57,6 +77,40 @@ export class StationBook {
       ...(missed ? { missed } : {}),
       ...(wrongWay ? { wrongWay } : {}),
     };
+  }
+
+  /** The whole line in the direction of a ride, for live guidance. Absent if any part is unknown. */
+  way(line: string, from: TransitStopRef, to: TransitStopRef): LineWay | undefined {
+    const known = this.lines.get(line) ?? [];
+    const forwards = known.indexOf(from.station ?? '') < known.indexOf(to.station ?? '');
+    const order = forwards ? known : [...known].reverse();
+    const board = order.indexOf(from.station ?? '');
+    const alight = order.indexOf(to.station ?? '');
+    const ahead = this.name(order.at(-1));
+    const back = this.name(order[0]);
+    if (board < 0 || alight <= board || !ahead || !back) return undefined;
+    const stops: LineWay['stops'] = [];
+    const runSec: number[] = [];
+    for (const [i, id] of order.entries()) {
+      const station = this.byId.get(id);
+      if (!station) return undefined;
+      const platforms = (towards: string) =>
+        station.lines.find((l) => l.name === line)?.directions.find((d) => d.towards === towards)
+          ?.platforms;
+      const a = platforms(ahead);
+      const b = platforms(back);
+      stops.push({
+        name: station.name,
+        location: station.location,
+        platforms: { ...(a ? { ahead: a } : {}), ...(b ? { back: b } : {}) },
+      });
+      const next = order[i + 1];
+      if (!next) continue;
+      const sec = this.runSec.get(`${line}|${id}|${next}`);
+      if (!sec) return undefined;
+      runSec.push(sec);
+    }
+    return { stops, board, alight, runSec, dwellSec: 0, towards: { ahead, back } };
   }
 
   private name(id: string | undefined) {
