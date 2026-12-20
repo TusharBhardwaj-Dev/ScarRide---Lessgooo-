@@ -12,6 +12,9 @@ import { CABS, CabsController, TICKETS } from './cabs/cabs.controller.js';
 import type { CabService } from './cabs/cab.service.js';
 import type { TicketService } from './tickets/ticket.service.js';
 import { GoogleStandInController } from './routing/google-standin.controller.js';
+import { ALERTS, AlertsController, MEET } from './alerts/alerts.controller.js';
+import type { AlertService } from './alerts/alerts.service.js';
+import type { MeetService } from './alerts/meet.service.js';
 import { RAIL, RailController } from './rail/rail.controller.js';
 import type { RailService } from './rail/rail.service.js';
 import { ROUTING, RoutingController } from './routing/routing.controller.js';
@@ -44,19 +47,25 @@ export class MetaController {
   }
 }
 
+export interface Services {
+  maps: MapPlatformService;
+  routing: RoutingService;
+  transit: TransitService;
+  cabs: CabService;
+  tickets: TicketService;
+  rail: RailService;
+  alerts: AlertService;
+  meet: MeetService;
+}
+
 @Module({})
 export class AppModule {
   static register(
     runtime: Runtime,
     flags: Flags,
-    maps: MapPlatformService,
-    routing: RoutingService,
-    transit: TransitService,
-    cabs: CabService,
-    tickets: TicketService,
-    rail: RailService,
     regions: Region[],
     env: Record<string, string | undefined>,
+    services: Services,
   ): DynamicModule {
     return {
       module: AppModule,
@@ -67,17 +76,20 @@ export class AppModule {
         TransitController,
         CabsController,
         RailController,
+        AlertsController,
         ...(runtime.deployEnv === 'test' ? [GoogleStandInController] : []),
       ],
       providers: [
         { provide: RUNTIME, useValue: runtime },
         { provide: FLAGS, useValue: flags },
-        { provide: MAP_PLATFORM, useValue: maps },
-        { provide: ROUTING, useValue: routing },
-        { provide: TRANSIT, useValue: transit },
-        { provide: CABS, useValue: cabs },
-        { provide: TICKETS, useValue: tickets },
-        { provide: RAIL, useValue: rail },
+        { provide: MAP_PLATFORM, useValue: services.maps },
+        { provide: ROUTING, useValue: services.routing },
+        { provide: TRANSIT, useValue: services.transit },
+        { provide: CABS, useValue: services.cabs },
+        { provide: TICKETS, useValue: services.tickets },
+        { provide: RAIL, useValue: services.rail },
+        { provide: ALERTS, useValue: services.alerts },
+        { provide: MEET, useValue: services.meet },
         { provide: REGIONS, useValue: regions },
         { provide: API_ENV, useValue: env },
       ],

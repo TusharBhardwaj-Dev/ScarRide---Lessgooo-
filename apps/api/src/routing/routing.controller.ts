@@ -11,6 +11,7 @@ import {
 import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { ROAD_MODES, RoutingError, type LngLat } from '@scarride/geo-core';
+import { Replay } from '../replay.js';
 import { RoutingService } from './routing.service.js';
 
 export const ROUTING = Symbol('ROUTING');
@@ -43,6 +44,7 @@ const RoutesBody = z.object({
   time: Time.default({ type: 'now' }),
   avoidTolls: z.boolean().default(false),
   lang: Lang,
+  replay: Replay,
 });
 
 function parse<S extends z.ZodType>(schema: S, body: unknown): z.infer<S> {

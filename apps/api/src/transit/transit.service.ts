@@ -6,6 +6,8 @@ import {
   type TransitMode,
   type TransitProvider,
   type TransitSource,
+  type ReplayPosition,
+  type ServiceState,
 } from '@scarride/geo-core';
 import { RateLimiter } from '@scarride/map-platform';
 import {
@@ -73,6 +75,8 @@ export interface TransitDeps {
   /** Timetables phones may save, from packs that have a timetable.json. */
   timetables?: Map<string, TimetableFile>;
   demo: (region: Region) => TransitProvider;
+  /** How the Demo lines run at a point of a scenario; nothing in Live mode. */
+  service?: (p: ReplayPosition | undefined) => ServiceState | undefined;
   now?: () => number;
 }
 
@@ -163,6 +167,7 @@ export class TransitService {
       time: { type: 'now' } | { type: 'depart' | 'arrive'; at: string };
       modes: TransitMode[];
       lift?: boolean;
+      replay?: ReplayPosition | undefined;
     },
   ): Promise<TransitResult> {
     const s = this.deps.maps.lookupSession(sessionId);
@@ -195,12 +200,14 @@ export class TransitService {
       req.time.type === 'now'
         ? { type: 'depart' as const, at: new Date(this.now()).toISOString() }
         : req.time;
+    const service = mode === 'demo' ? this.deps.service?.(req.replay) : undefined;
     const plan = await provider.plan({
       from: req.from,
       to: req.to,
       time,
       modes: req.modes,
       limit: mode === 'live' ? ASK : LIMIT,
+      ...(service ? { service } : {}),
     });
     const book = this.deps.books?.get(s.region.id);
     const timed =

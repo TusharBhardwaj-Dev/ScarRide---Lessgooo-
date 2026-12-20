@@ -1,7 +1,11 @@
 import {
   ALLOWANCES,
+  BANDS,
+  bandOf,
   encodePolyline,
   haversine,
+  reliability,
+  type RideRecord,
   type LngLat,
   type Sourced,
   timeTrip,
@@ -176,6 +180,29 @@ function nextDeparture(t: number, headwayMin: number): number | null {
   return at <= last ? at : null;
 }
 
+/** Share of late rides by line and time of day, made up for the sample reliability score. */
+const LATE_SHARE: Record<string, [number, number, number, number]> = {
+  A: [0.08, 0.04, 0.12, 0.03],
+  B: [0.1, 0.06, 0.2, 0.05],
+  C: [0.45, 0.25, 0.6, 0.15],
+  D: [0.12, 0.05, 0.3, 0.05],
+  L: [0.25, 0.15, 0.5, 0.2],
+};
+const samples = new Map<string, RideRecord[]>();
+function sampleRides(line: string): RideRecord[] {
+  let rides = samples.get(line);
+  if (!rides) {
+    rides = BANDS.flatMap((band, b) =>
+      Array.from({ length: 120 }, (_, i): RideRecord => {
+        const late = i < 120 * (LATE_SHARE[line]?.[b] ?? 0);
+        return { line, band, lateMin: late ? 6 + (i % 11) : i % 4 };
+      }),
+    );
+    samples.set(line, rides);
+  }
+  return rides;
+}
+
 interface DemoPlace {
   name: string;
   at: LngLat;
@@ -206,7 +233,9 @@ export class DemoTransitProvider implements TransitProvider {
       haversine(req.from, req.to) < MIN_TRIP_M
         ? []
         : tripOptions(req.from, req.to).filter((lines) =>
-            lines.every((l) => req.modes.includes(l.mode)),
+            lines.every(
+              (l) => req.modes.includes(l.mode) && !req.service?.cancelled.includes(l.shortName),
+            ),
           );
 
     const start =
@@ -273,8 +302,13 @@ export class DemoTransitProvider implements TransitProvider {
       t += (ALLOWANCES.inStationSecPerStationRide + ALLOWANCES.ticketingSec) * 1000;
     for (const [n, l] of lines.entries()) {
       if (n) t += CHANGE_SEC * 1000;
-      const dep = nextDeparture(t, l.headwayMin);
-      if (dep === null) return null;
+      const lateMin = req.service?.delayMin[l.shortName] ?? 0;
+      // Every train runs late by this much, so the next one is an earlier train of the timetable.
+      const planned = nextDeparture(t - lateMin * 60_000, l.headwayMin);
+      if (planned === null) return null;
+      const dep = planned + lateMin * 60_000;
+      const level = req.service?.crowd[l.shortName];
+      const record = reliability(sampleRides(l.shortName), l.shortName, bandOf(dep));
       const metro = l.mode === 'metro';
       const path = l.stations.slice(l.board, l.alight + 1);
       const gaps = l.stations.slice(1).map((s, i) => haversine(station(l, i).at, s.at));
@@ -313,6 +347,9 @@ export class DemoTransitProvider implements TransitProvider {
           precision: 6,
         },
         fare,
+        ...(lateMin ? { delayMin: demo(lateMin, asOf) } : {}),
+        ...(level ? { crowd: demo(level, asOf) } : {}),
+        ...(record ? { reliability: demo(record, asOf) } : {}),
         ...(metro
           ? {
               // Platform 1 towards the end of the line, 2 the other way, at every demo station.

@@ -1,4 +1,3 @@
-import { timingSafeEqual } from 'node:crypto';
 import {
   BadRequestException,
   Body,
@@ -16,6 +15,7 @@ import {
 import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { MAP_PROFILES, type MapProfile } from '@scarride/geo-core';
+import { requireAdmin } from '../admin.js';
 import { MapPlatformService } from './map-platform.service.js';
 
 export const MAP_PLATFORM = Symbol('MAP_PLATFORM');
@@ -118,17 +118,9 @@ export class MapsController {
 
   // --- Admin (token-protected; hidden with 404 when no token is configured) ---
 
-  private requireAdmin(token: string | undefined) {
-    const expected = this.env.ADMIN_TOKEN;
-    if (!expected || !token) throw new NotFoundException();
-    const a = Buffer.from(token);
-    const b = Buffer.from(expected);
-    if (a.length !== b.length || !timingSafeEqual(a, b)) throw new NotFoundException();
-  }
-
   @Get('v1/admin/maps')
   adminMaps(@Headers('x-admin-token') token?: string) {
-    this.requireAdmin(token);
+    requireAdmin(this.env, token);
     return this.maps.snapshot();
   }
 
@@ -139,7 +131,7 @@ export class MapsController {
     @Body() raw: unknown,
     @Headers('x-admin-token') token?: string,
   ) {
-    this.requireAdmin(token);
+    requireAdmin(this.env, token);
     const p = parse(Profile, profile) as MapProfile;
     const { enabled } = parse(ToggleBody, raw);
     this.maps.setEnabled(p, enabled, 'admin');
@@ -149,7 +141,7 @@ export class MapsController {
   @Post('v1/admin/maps/reset')
   @HttpCode(200)
   reset(@Body() raw: unknown, @Headers('x-admin-token') token?: string) {
-    this.requireAdmin(token);
+    requireAdmin(this.env, token);
     if (this.env.DEPLOY_ENV !== 'test' && this.env.DEPLOY_ENV !== 'dev')
       throw new NotFoundException();
     const { caps } = parse(ResetBody, raw ?? {});

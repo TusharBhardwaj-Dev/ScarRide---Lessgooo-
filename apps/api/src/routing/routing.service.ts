@@ -4,6 +4,7 @@ import {
   type LngLat,
   type MapProfile,
   type Place,
+  type ReplayPosition,
   type PlacesProvider,
   type RoadRoute,
   type RouteRequest,
@@ -22,6 +23,13 @@ export interface RoutingDeps {
   budgets: Budgets;
   routers: Partial<Record<MapProfile, RoutingProvider>>;
   places: Partial<Record<MapProfile, PlacesProvider>>;
+  /** Flooded or closed points on the way (alerts). */
+  avoid?: (
+    regionId: string,
+    at: number,
+    replay: ReplayPosition | undefined,
+    trip: { from: LngLat; to: LngLat },
+  ) => Promise<LngLat[]>;
   now?: () => number;
 }
 
@@ -36,6 +44,8 @@ export interface RoutesResult {
   regionId: string;
   trafficAware: boolean;
   options: RouteOption[];
+  /** How many flooded or closed points these routes keep away from. */
+  avoided?: number;
   /** "Toll-free adds 9 min, saves ₹85" (brief §5.3). Present when the fastest route uses tolls. */
   tollFreeComparison?:
     | {
@@ -131,7 +141,11 @@ export class RoutingService {
     return [w - BBOX_MARGIN, s - BBOX_MARGIN, e + BBOX_MARGIN, n + BBOX_MARGIN];
   }
 
-  async routes(sessionId: string, req: RouteRequest): Promise<RoutesResult> {
+  async routes(
+    sessionId: string,
+    asked: RouteRequest & { replay?: ReplayPosition | undefined },
+  ): Promise<RoutesResult> {
+    const { replay, ...req } = asked;
     if (req.stops.length < 2 || req.stops.length > 5)
       throw new RoutingError('too-many-stops', 'Use From, To and up to 3 stops');
     const s = this.deps.maps.lookupSession(sessionId);
@@ -156,7 +170,30 @@ export class RoutingService {
         ? rs.map((r) => this.deps.tolls.apply(r, s.region.id, req.mode, req.lang, asOf))
         : rs;
 
-    const main = withTolls((await router.route(req)).data);
+    // Only our own road engine can keep away from a point.
+    const [first, last] = [req.stops[0], req.stops.at(-1)];
+    const avoid =
+      s.profile === 'O' && first && last && this.deps.avoid
+        ? await this.deps.avoid(
+            s.region.id,
+            req.time.type === 'now' ? this.now() : Date.parse(req.time.at),
+            replay,
+            { from: first, to: last },
+          )
+        : [];
+    let avoided = avoid.length;
+    const find = async (r: RouteRequest) => {
+      if (!avoided) return (await router.route(r)).data;
+      try {
+        return (await router.route({ ...r, avoid })).data;
+      } catch (err) {
+        // No way around it: the ordinary way, and the alert stays on the screen.
+        if (!(err instanceof RoutingError) || err.code !== 'no-route') throw err;
+        avoided = 0;
+        return (await router.route(r)).data;
+      }
+    };
+    const main = withTolls(await find(req));
     let all = main;
     const fastest0 = [...main].sort((a, b) => (a.duration.value ?? 0) - (b.duration.value ?? 0))[0];
     let comparison: RoutesResult['tollFreeComparison'];
@@ -169,9 +206,7 @@ export class RoutingService {
           free = undefined;
         } else {
           try {
-            free = withTolls((await router.route({ ...req, avoidTolls: true })).data).find(
-              (r) => !r.usesTolls,
-            );
+            free = withTolls(await find({ ...req, avoidTolls: true })).find((r) => !r.usesTolls);
             if (free) {
               free = { ...free, id: `${free.id}-tollfree` };
               all = [...main, free];
@@ -208,6 +243,7 @@ export class RoutingService {
       regionId: s.region.id,
       trafficAware: router.hasLiveTraffic && req.mode !== 'walk',
       options: sorted.map((r) => ({ ...r, fastest: r.id === fastestId, tollFree: !r.usesTolls })),
+      ...(avoided ? { avoided } : {}),
       ...(comparison ? { tollFreeComparison: comparison } : {}),
     };
   }

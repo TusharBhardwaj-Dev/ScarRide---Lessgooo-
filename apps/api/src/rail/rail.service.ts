@@ -16,6 +16,7 @@ import {
   type LongTrain,
   type ParkRide,
   type RailProvider,
+  type ReplayPosition,
   type Sourced,
   type StationParking,
   type TrainSearch,
@@ -98,6 +99,7 @@ export class RailService {
       at: string;
       mode: 'car' | 'two-wheeler';
       modes: TransitMode[];
+      replay?: ReplayPosition | undefined;
     },
   ): Promise<ParkRideResult> {
     const s = this.deps.maps.lookupSession(sessionId);
@@ -131,6 +133,7 @@ export class RailService {
       at: string;
       mode: 'car' | 'two-wheeler';
       modes: TransitMode[];
+      replay?: ReplayPosition | undefined;
     },
     lot: StationParking,
     mode: 'live' | 'demo' | 'off',
@@ -141,6 +144,7 @@ export class RailService {
       time: { type: 'depart', at: req.at },
       avoidTolls: false,
       lang: 'en',
+      replay: req.replay,
     });
     const drive = roads.options[0];
     if (!drive || drive.duration.value === null) return null;
@@ -152,6 +156,7 @@ export class RailService {
       to: req.to,
       time: { type: 'depart', at: new Date(parked).toISOString() },
       modes: req.modes,
+      replay: req.replay,
     });
     const itinerary = [...plan.itineraries].sort(
       (a, b) => Date.parse(a.arriveAt) - Date.parse(b.arriveAt),

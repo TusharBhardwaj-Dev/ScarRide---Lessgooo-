@@ -14,6 +14,7 @@ import {
 import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { RoutingError, TRANSIT_MODES, type LngLat } from '@scarride/geo-core';
+import { Replay } from '../replay.js';
 import type { RailService } from './rail.service.js';
 
 export const RAIL = Symbol('RAIL');
@@ -27,6 +28,7 @@ const ParkBody = z.strictObject({
   to: Point,
   at: z.iso.datetime({ offset: true }),
   mode: z.enum(['car', 'two-wheeler']).default('car'),
+  replay: Replay,
   modes: z
     .array(z.enum(TRANSIT_MODES))
     .min(1)

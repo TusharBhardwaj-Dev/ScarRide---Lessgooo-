@@ -96,6 +96,8 @@ export class ValhallaRoutingProvider implements RoutingProvider<'O'> {
       language: LANG[req.lang] ?? 'en-US',
       directions_type: 'instructions',
     };
+    if (req.avoid?.length)
+      body.exclude_locations = req.avoid.slice(0, 50).map(([lon, lat]) => ({ lon, lat }));
     if (req.stops.length === 2) body.alternates = 2;
     if (req.time.type !== 'now')
       body.date_time = { type: req.time.type === 'depart' ? 1 : 2, value: localIst(req.time.at) };

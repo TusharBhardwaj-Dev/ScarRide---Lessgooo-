@@ -11,8 +11,10 @@ import {
   loadCityLimits,
   loadFareCards,
   loadFlags,
+  loadNotices,
   loadOsmPlaces,
   loadRegions,
+  loadScenarios,
   loadTolls,
   loadFareTables,
   loadStationGuides,
@@ -33,6 +35,9 @@ import { RoutingService } from './routing/routing.service.js';
 import { TollService } from './routing/tolls.js';
 import { ValhallaRoutingProvider } from './routing/valhalla.js';
 import { ValhallaWalker } from './routing/walker.js';
+import { AlertService } from './alerts/alerts.service.js';
+import { CapFeed } from './alerts/cap.js';
+import { MeetService } from './alerts/meet.service.js';
 import { RailService } from './rail/rail.service.js';
 import { TicketService } from './tickets/ticket.service.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
@@ -80,7 +85,20 @@ export async function createApp(
   // Profile O engines run on our own servers (docs/maps/routing-services.md).
   const google = googleConfig(env, runtime.deployEnv);
   const valhallaUrl = env.VALHALLA_URL ?? 'http://localhost:8002';
+  const alerts = new AlertService({
+    regions,
+    flags,
+    appMode: runtime.appMode,
+    notices: loadNotices(regions, root),
+    scenarios: loadScenarios(root),
+    // Off until the owner has checked that the feed may be used (ADR-012).
+    ...(env.CAP_FEED_URL
+      ? { feed: new CapFeed(env.CAP_FEED_NAME ?? 'Official warnings', env.CAP_FEED_URL) }
+      : {}),
+  });
+
   const routing = new RoutingService({
+    avoid: (regionId, at, replay, trip) => alerts.avoid(regionId, at, replay, trip),
     maps,
     budgets,
     tolls: new TollService(loadTolls(root)),
@@ -155,6 +173,7 @@ export async function createApp(
     tickets: loadTicketRules(regions, packsDir),
     timetables,
     demo: (region) => new DemoTransitProvider(region),
+    service: (p) => alerts.service(p),
   });
 
   const cabs = new CabService({
@@ -171,6 +190,7 @@ export async function createApp(
     enabled: (id) => resolveCapability(flags, 'ticketing', runtime.appMode, id).mode === 'demo',
   });
 
+  const places = loadOsmPlaces(regions, packsDir);
   const rail = new RailService({
     maps,
     routing,
@@ -179,11 +199,21 @@ export async function createApp(
     appMode: runtime.appMode,
     budgets,
     regions,
-    places: loadOsmPlaces(regions, packsDir),
+    places,
   });
+  const meet = new MeetService({ maps, transit, stations, places });
 
   const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule.register(runtime, flags, maps, routing, transit, cabs, tickets, rail, regions, env),
+    AppModule.register(runtime, flags, regions, env, {
+      maps,
+      routing,
+      transit,
+      cabs,
+      tickets,
+      rail,
+      alerts,
+      meet,
+    }),
     new FastifyAdapter({ trustProxy: env.TRUST_PROXY === '1' }),
     { logger: env.NODE_ENV === 'test' ? false : ['log', 'warn', 'error'] },
   );

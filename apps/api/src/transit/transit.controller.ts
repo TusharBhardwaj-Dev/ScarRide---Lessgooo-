@@ -13,6 +13,7 @@ import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { RoutingError, TRANSIT_MODES, type LngLat } from '@scarride/geo-core';
 import type { Region } from '@scarride/config';
+import { Replay } from '../replay.js';
 import { feedsFor, TransitService } from './transit.service.js';
 
 export const TRANSIT = Symbol('TRANSIT');
@@ -35,6 +36,7 @@ const PlanBody = z.object({
     .default([...TRANSIT_MODES]),
   /** Use station entrances with a lift. */
   lift: z.boolean().default(false),
+  replay: Replay,
 });
 
 const STATUS: Record<RoutingError['code'], number> = {
@@ -71,6 +73,7 @@ export class TransitController {
         time: r.data.time,
         modes: r.data.modes,
         lift: r.data.lift,
+        replay: r.data.replay,
       });
     } catch (err) {
       if (err instanceof RoutingError)
