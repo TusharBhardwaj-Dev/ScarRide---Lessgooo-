@@ -4,6 +4,7 @@ import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { dark, light } from '@scarride/design-tokens';
 import { DemoBanner } from '@/components/DemoBanner';
+import { DemoGate } from '@/components/demo/DemoGate';
 import { Header } from '@/components/Header';
 import { MobileDock } from '@/components/MobileDock';
 import { NavMenu } from '@/components/NavMenu';
@@ -11,7 +12,15 @@ import { Providers } from '@/components/Providers';
 import { Reminders } from '@/components/reminders/Reminders';
 import { RegisterServiceWorker } from '@/components/RegisterServiceWorker';
 import { footerLinks, SiteFooter } from '@/components/SiteFooter';
-import { getContact, getRuntime, getSafety, getSession, isAdmin, publicApiUrl } from '@/lib/server';
+import {
+  getContact,
+  getRuntime,
+  getSafety,
+  getSession,
+  isAdmin,
+  isDemoOpen,
+  publicApiUrl,
+} from '@/lib/server';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -98,7 +107,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 >
                   <main id="main" className="pb-dock flex-1" tabIndex={-1}>
                     <Reminders apiUrl={publicApiUrl()} />
-                    {children}
+                    {runtime.appMode === 'demo' ? (
+                      <DemoGate open={await isDemoOpen()}>{children}</DemoGate>
+                    ) : (
+                      children
+                    )}
                   </main>
                   <SiteFooter contact={contact} />
                 </div>

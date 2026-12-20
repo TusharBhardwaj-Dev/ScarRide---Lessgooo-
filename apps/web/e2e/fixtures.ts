@@ -19,6 +19,11 @@ export const PAGES = [
   '/alerts',
   '/safety',
   '/meet',
+  '/kits',
+  '/commute',
+  '/commute/manage',
+  '/partners/cab-networks',
+  '/partners/api-reference',
   '/shared',
   '/no-such-page',
 ] as const;

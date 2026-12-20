@@ -3,9 +3,10 @@
 import { ChevronRight, Presentation } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { replayNow, setReplay, useReplay } from '@/lib/demo/replay';
-import { demoScenarios, type DemoScenario } from '@/lib/trip/api';
+import { MAP_CHOICES, readMapChoice, saveMapChoice } from '@/lib/demo/map-choice';
+import { demoScenarios, resetDemoServer, type DemoScenario } from '@/lib/trip/api';
 import { LanguageToggle } from '../LanguageToggle';
 import { Sheet } from '../Sheet';
 import { ThemeToggle } from '../ThemeToggle';
@@ -14,8 +15,12 @@ import { useClock } from '../trip/TransitResults';
 const button =
   'inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md border border-line px-3 text-sm font-medium hover:bg-surface-2 disabled:opacity-60';
 
+/** The page loads again after every choice, so there is nothing to listen to. */
+const noChange = () => () => undefined;
+
 /** Everything the demo may have kept in this browser. */
 const DATABASES = ['sr-tickets', 'sr-reminders', 'sr-trips', 'sr-rides', 'sr-contacts'];
+const SETTINGS = ['sr-org', 'sr-kits', 'sr-trip-prefs'];
 
 /** Demo mode only: runs the scripted scenarios and resets the demo (brief §9.1). */
 export function Presenter({ apiUrl }: { apiUrl: string }) {
@@ -27,6 +32,7 @@ export function Presenter({ apiUrl }: { apiUrl: string }) {
   const [open, setOpen] = useState(false);
   const [list, setList] = useState<DemoScenario[]>([]);
   const [problem, setProblem] = useState(false);
+  const map = useSyncExternalStore(noChange, readMapChoice, () => 'auto' as const);
 
   useEffect(() => {
     if ((!open && !replay) || list.length) return;
@@ -40,9 +46,11 @@ export function Presenter({ apiUrl }: { apiUrl: string }) {
     [replay],
   );
 
-  function reset() {
+  async function reset() {
     setReplay(null);
     sessionStorage.clear();
+    for (const key of SETTINGS) localStorage.removeItem(key);
+    await resetDemoServer(apiUrl).catch(() => undefined);
     for (const name of DATABASES) indexedDB.deleteDatabase(name);
     location.assign('/');
   }
@@ -147,11 +155,37 @@ export function Presenter({ apiUrl }: { apiUrl: string }) {
               <ThemeToggle />
             </div>
           </section>
+          <section className="space-y-2">
+            <h3 className="text-base font-semibold">{t('map')}</h3>
+            <div className="flex flex-wrap gap-2">
+              {MAP_CHOICES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={map === c}
+                  onClick={() => {
+                    saveMapChoice(c);
+                    location.assign('/');
+                  }}
+                  className={`${button} ${map === c ? 'border-link ring-2 ring-link' : ''}`}
+                  data-testid={`map-choice-${c}`}
+                >
+                  {t(`mapChoice.${c}`)}
+                </button>
+              ))}
+            </div>
+            <p className="text-ink-muted">{t('mapNote')}</p>
+          </section>
           <section className="flex flex-wrap gap-2">
             <Link href="/demo" className={button} onClick={() => setOpen(false)}>
               {t('journeys')}
             </Link>
-            <button type="button" className={button} onClick={reset} data-testid="demo-reset">
+            <button
+              type="button"
+              className={button}
+              onClick={() => void reset()}
+              data-testid="demo-reset"
+            >
               {t('reset')}
             </button>
           </section>

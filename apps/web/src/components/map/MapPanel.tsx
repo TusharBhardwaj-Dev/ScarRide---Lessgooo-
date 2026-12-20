@@ -22,6 +22,7 @@ import {
   type MapSession,
   type OpenConfig,
 } from '@/lib/maps/types';
+import { readMapChoice } from '@/lib/demo/map-choice';
 import { useMounted } from '../useMounted';
 
 type State =
@@ -171,6 +172,8 @@ export function MapPanel({
         ]);
       if (mine !== generation.current || !container.current) return 'stale';
       try {
+        if (session.profile === 'G' && readMapChoice() === 'fail')
+          throw new MapLoadError('script-load', 'made to fail from the demo controls');
         const r = await createRenderer(session);
         renderer.current = r;
         await r.mount(container.current, {
@@ -199,7 +202,9 @@ export function MapPanel({
         renderer.current?.destroy();
         renderer.current = null;
         setLastFailure(reason);
-        if (!offline) reportHealth(apiUrl, session.sessionId, false, reason);
+        // A failure staged for the demo must not count against the map for everyone else.
+        if (!offline && readMapChoice() !== 'fail')
+          reportHealth(apiUrl, session.sessionId, false, reason);
         // Our own open-map data can still be listed without a map, whatever stopped the map
         // (no WebGL, a slow phone, a failed download); Google's cannot.
         if (session.profile === 'O' && session.sessionId) {
@@ -258,6 +263,7 @@ export function MapPanel({
   // First load: ask which profile would serve (a preview is never billed).
   useEffect(() => {
     if (!mounted) return;
+    if (readMapChoice() === 'open') excluded.current = ['G', 'I'];
     let cancelled = false;
     (async () => {
       let preview: MapSession;

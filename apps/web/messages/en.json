@@ -29,7 +29,10 @@
     "trains": "Trains",
     "alerts": "Alerts",
     "meet": "Meet halfway",
-    "safety": "Safety"
+    "safety": "Safety",
+    "kits": "Trip kits",
+    "commute": "Work and campus",
+    "admin": "Admin console"
   },
   "theme": {
     "toDark": "Switch to dark theme",
@@ -57,7 +60,9 @@
   },
   "demo": {
     "banner": "Demo mode: prices, availability, tickets and delays are simulated.",
-    "learnMore": "What this means"
+    "learnMore": "What this means",
+    "closedTitle": "The demonstration is closed",
+    "closed": "The demonstration has been switched off for now. Please come back later."
   },
   "chips": {
     "live": "Live",
@@ -126,13 +131,102 @@
     "maps": "Map and traffic providers: tiles, places, routing and traffic.",
     "cities": "City authorities: closures, events, parking and accessibility information.",
     "promiseTitle": "What we promise",
-    "promise": "Your data is shown with your name as the source, never mixed with estimates, and used only as your terms allow. Integration guides and a sandbox will be published here as the first integrations open.",
-    "contactTitle": "Talk to us"
+    "promise": "Your data is shown with your name as the source, never mixed with estimates, and used only as your terms allow.",
+    "contactTitle": "Talk to us",
+    "guidesTitle": "Integration guides",
+    "englishOnly": "This guide is available in English only.",
+    "back": "Back to For Partners",
+    "guide": {
+      "transit-operators": "Metro, bus and rail operators",
+      "cab-networks": "Cab, auto and bike taxi networks",
+      "rail-ticketing": "Train times and tickets",
+      "map-providers": "Map and traffic providers",
+      "city-authorities": "City authorities",
+      "api-reference": "Partner API reference"
+    },
+    "stepsTitle": "From first talk to live",
+    "step1": "Write to us. We agree on cities, data and terms.",
+    "step2": "Read the guide for your kind of service and set up a sandbox with made-up data.",
+    "step3": "Run the conformance suite against it until every check passes.",
+    "step4": "Sign the agreement. It sets terms, quotas, support and end date.",
+    "step5": "We connect one city, watch errors and speed, and fix what we find together.",
+    "step6": "An admin switches the feature to live for that city. It can be switched back at once.",
+    "qualityTitle": "What we ask of data",
+    "quality1": "Say when you don’t know. An empty value is fine, a guess is not.",
+    "quality2": "The price shown is the price charged, for as long as you say it is valid.",
+    "quality3": "Timetables pass the GTFS validator without errors and say how long they are valid.",
+    "quality4": "A search is answered within 3 seconds, also with five at once.",
+    "quality5": "No personal data in answers to a search, and none asked of us.",
+    "sandboxTitle": "Sandbox",
+    "sandbox": "This is our own example of a partner’s sandbox, with made-up data. Run the conformance suite on it to see what it checks. To test your own service, use the command in the API reference.",
+    "noSandbox": "The example sandbox runs on our test servers. Write to us for access.",
+    "sandboxUrl": "Address",
+    "sandboxKey": "Key (public, opens made-up data only)",
+    "runClass": {
+      "cab": "Check cabs",
+      "ticketing": "Check tickets",
+      "rail": "Check trains"
+    },
+    "running": "Running the checks…",
+    "runFailed": "The checks could not be run. Try again.",
+    "passed": "all checks passed",
+    "notPassed": "not passed",
+    "result": {
+      "pass": "Passed",
+      "fail": "Failed",
+      "skipped": "Skipped"
+    },
+    "reportsTitle": "Coverage and accuracy",
+    "reports": "What we cover and how good it is, as measured. Once you are connected, you also get counts of searches and errors for your service.",
+    "coverageTitle": "Timetables by city",
+    "city": "City",
+    "timetables": "In use",
+    "noFeeds": "None yet",
+    "feed": "{name}, {stops} stops",
+    "apiDown": "Not available right now.",
+    "accuracyTitle": "Accuracy",
+    "met": "mark met",
+    "notMet": "mark not met",
+    "notMeasured": "not measured yet",
+    "how": {
+      "official": "Compared with the operator’s own tables.",
+      "computed": "Compared with another open route planner.",
+      "simulated": "Simulated rides, not real ones."
+    },
+    "check": {
+      "hyd-fares": "Hyderabad Metro fares",
+      "hyd-first-last": "Hyderabad Metro first and last trains",
+      "namo-ride-times": "Namo Bharat ride times",
+      "road-distance": "Road distances within 10 %",
+      "get-off-alerts": "“Get off” prompts in time",
+      "real-rides": "Prompts on real rides",
+      "cab-estimates": "Auto and taxi estimates against real rides",
+      "bus-times": "Bus times against real buses"
+    },
+    "moneyTitle": "Money and ranking",
+    "money": "ScarRide earns nothing from any option today. Payments never change the order of results. If a partner ever pays for a place, it is marked “Sponsored” and stays out of the ranking.",
+    "kindName": {
+      "transit": "Transit operator",
+      "mobility": "Cab, auto or bike network",
+      "rail": "Rail or ticketing",
+      "maps": "Maps or traffic",
+      "cities": "City authority"
+    },
+    "form": {
+      "organization": "Organization",
+      "kind": "What you run",
+      "cities": "Cities",
+      "message": "What you have in mind",
+      "subject": "ScarRide partnership",
+      "open": "Write the e-mail",
+      "note": "This opens your own mail app. We keep nothing from this form.",
+      "opened": "Your mail app should have opened. If not, use the address below."
+    }
   },
   "privacy": {
     "title": "Privacy",
     "nowTitle": "What we collect today",
-    "now": "We keep no account or location data about you. Your theme and language choice, your last city, your travel choices (such as needing a lift) and any trips, reminders and demo tickets you save stay in your browser, and you can remove them at any time. To plan a trip, the places you choose are sent to our server to work out routes. A leave-by reminder sends them again to check the time. Finding the nearest railway station happens on your phone. If you use test sign-in, a session cookie is set and removed when you log out. There is no analytics and no location tracking. If you use voice search, your browser turns your speech into text and may send the recording to its maker. We get only the text. Trusted contacts, demo data and the trip in a shared link also stay out of our servers. A problem you report is kept for 6 hours with its kind, time and place rounded to about 100 m, and without anything about you.",
+    "now": "We keep no account or location data about you. Your theme and language choice, your last city, your travel choices (such as needing a lift) and any trips, reminders and demo tickets you save stay in your browser, and you can remove them at any time. To plan a trip, the places you choose are sent to our server to work out routes. A leave-by reminder sends them again to check the time. Finding the nearest railway station happens on your phone. If you use test sign-in, a session cookie is set and removed when you log out. We count how often each feature is used per day and city, without addresses, names or identifiers. There is no location tracking. If you use a work or campus code, the code, your hours and your home stay on your phone. Your home is sent only to plan the trip and isn’t stored, and your organization never sees it. If you use voice search, your browser turns your speech into text and may send the recording to its maker. We get only the text. Trusted contacts, demo data and the trip in a shared link also stay out of our servers. A problem you report is kept for 6 hours with its kind, time and place rounded to about 100 m, and without anything about you.",
     "laterTitle": "Your location",
     "later": "Your location is used only after you allow it, to fill in where you start. It is sent to our server once to find the name of the place, and isn't stored. You can see and delete what is saved on your phone at any time, as the Digital Personal Data Protection Act, 2023 requires. SOS looks up your position to put it in your message. It goes only to the people you send it to.",
     "grievanceTitle": "Questions and grievances",
@@ -498,7 +592,8 @@
       "2026-12-20-live-guidance": "Trial: live guidance for Hyderabad Metro trips, worked out on your phone. Tested only with simulated positions so far.",
       "2026-12-20-cabs": "Auto, taxi and cab price ranges from notified fares in five cities, one list that compares every way to go, and demo tickets in Demo mode.",
       "2026-12-20-trains": "Railway stations near you, where to buy train tickets, leave-by reminders, park and ride, and a calculator for passes.",
-      "2026-12-20-alerts": "Alerts, hazard reports checked by a moderator, a safety page with SOS, trip sharing, and meeting points for friends. Demo mode can now run scripted scenarios with delays, closures, rain and crowds."
+      "2026-12-20-alerts": "Alerts, hazard reports checked by a moderator, a safety page with SOS, trip sharing, and meeting points for friends. Demo mode can now run scripted scenarios with delays, closures, rain and crowds.",
+      "2026-12-20-partners": "Employers and campuses can publish shuttles. Trip kits name the official page behind each fact. Partners find guides, a sandbox and our measured accuracy."
     },
     "cabs": {
       "title": "Auto, taxi and cab prices",
@@ -517,6 +612,10 @@
     "alerts": {
       "title": "Alerts, safety and reliability",
       "body": "Official notices are typed in by a person, each with a link to the authority’s page. Rider reports appear only after a moderator has checked them, and vanish after 6 hours. Road routes on the open map keep away from places reported as flooded or closed. A reliability score needs at least 30 rides of the same line at the same time of day, given with consent. We have none yet, so Live mode shows no score. Demo mode shows a made-up sample."
+    },
+    "money": {
+      "title": "Money and ranking",
+      "body": "ScarRide earns nothing from any route, cab or ticket today. Results are ordered by time, cost, changes and walking only. If we ever earn a commission, the page will say so next to the option, and paid places will be marked “Sponsored” and kept out of the ranking."
     }
   },
   "metro": {
@@ -1135,7 +1234,14 @@
     "look": "Language and theme",
     "journeys": "Demo journeys",
     "reset": "Reset the demo",
-    "resetNote": "Reset removes the trips, tickets, reminders, test rides and contacts saved in this browser for the demo."
+    "resetNote": "Reset removes the trips, tickets, reminders, test rides and contacts saved in this browser for the demo.",
+    "map": "Map",
+    "mapChoice": {
+      "auto": "Usual order",
+      "open": "Open map only",
+      "fail": "Make Google fail"
+    },
+    "mapNote": "The Google map here is a simulated stand-in, never real Google content. An India-made map is planned, but no provider has been evaluated yet."
   },
   "alerts": {
     "title": "Alerts",
@@ -1264,5 +1370,294 @@
     "copyRow": "{from}: leave {leave}, arrive {arrive}",
     "demoMark": "DEMO, not a real plan",
     "how": "We put the longest trip first, then the average, then the dearest fare. Nobody should travel much longer than the others."
+  },
+  "journeys": {
+    "title": "Demo journeys",
+    "intro": "Five walkthroughs for a presentation. Each starts the same way every time. Everything in them is simulated.",
+    "start": "Start",
+    "failed": "The scenario could not be started. Try again.",
+    "link": {
+      "tickets": "Tickets",
+      "safety": "Safety",
+      "kits": "Tirumala kit",
+      "manage": "The campus dashboard"
+    },
+    "first-metro": {
+      "title": "First time on the metro",
+      "about": "Someone new to the metro goes from Karol Bagh to India Gate.",
+      "step1": "The trip is filled in. Choose “Find routes”.",
+      "step2": "Open the first option and read the steps: which side, which direction, where to get off.",
+      "step3": "Choose “Play trip” to walk through it before leaving.",
+      "step4": "Start the demo ride to see the “get off” prompt.",
+      "step5": "Buy a demo ticket. It says it is not valid for travel."
+    },
+    "monsoon": {
+      "title": "Monsoon commute",
+      "about": "An evening trip home while it starts to rain hard.",
+      "step1": "Choose “Find routes” to compare every way home.",
+      "step2": "In the demo bar, choose “Next event”: rain arrives, cabs get dearer and slower.",
+      "step3": "Choose “Next event” again: water on the road, and the road route goes around it.",
+      "step4": "Compare again and see which way holds up best."
+    },
+    "night": {
+      "title": "A woman travels home at night",
+      "about": "Late evening, a match is ending nearby, and the last trains are close.",
+      "step1": "Choose “Find routes”. The night note appears with the results.",
+      "step2": "Open the SOS button: 112, the women’s helpline and a message with your place.",
+      "step3": "Add a trusted contact on the Safety page. It stays on this phone.",
+      "step4": "Share the trip with them, and go to the next event to see the crowd warning."
+    },
+    "pilgrimage": {
+      "title": "Pilgrimage to another city",
+      "about": "A family plans a trip by train to a hill town, with local travel at the end. The trains are made up.",
+      "step1": "Search trains from Demo Central to Demo Hill Town and compare classes and waiting lists.",
+      "step2": "Scroll to the nearest railway stations, which are real places on the open map.",
+      "step3": "Open the Tirumala kit: the way there, what to buy, dress rules, and what we could not confirm.",
+      "step4": "Tick off the packing list. It is kept on this phone."
+    },
+    "campus": {
+      "title": "Campus shuttle",
+      "about": "A student plans the way to a made-up campus, then the campus looks at its dashboard.",
+      "step1": "The campus is joined already. Type “Karol Bagh” as home and find the ways there.",
+      "step2": "Compare the shuttle with public transport, then look at the way home.",
+      "step3": "Open the campus dashboard: seats against people, and the advice on staggered hours.",
+      "step4": "Change a shuttle time and publish it. Reset the demo to undo it."
+    }
+  },
+  "kits": {
+    "title": "Trip kits",
+    "intro": "The way there, the tickets to buy, the right time and what to take. Facts come from the official pages named below each kit. Look at them again before you go.",
+    "kind": {
+      "pilgrimage": "pilgrimage",
+      "tourism": "sightseeing",
+      "intercity": "between cities"
+    },
+    "from": "From {city}",
+    "way": "The way there",
+    "timing": "When to go",
+    "tickets": "Tickets to buy",
+    "pack": "What to take",
+    "unknown": "What we could not confirm",
+    "checked": "Read on {date} at:",
+    "plan": "Plan {from} to {to}"
+  },
+  "commute": {
+    "title": "Work and campus",
+    "intro": "If your employer, college or campus publishes its shuttles here, plan your way against its hours.",
+    "code": "Code of your organization",
+    "codeNote": "Your organization gives you the code. There is nothing to sign up for.",
+    "join": "Open",
+    "leave": "Use another code",
+    "direction": "Which way",
+    "to": "To work or class",
+    "from": "Home",
+    "home": "Home or where you start",
+    "shift": "Hours",
+    "date": "Day",
+    "find": "Find ways",
+    "finding": "Looking…",
+    "problem": {
+      "unknown-org": "We don’t know this code. Check it with your organization.",
+      "missing": "Choose a place from the list.",
+      "outside": "This place is outside the city of your organization.",
+      "too-many": "Too many tries. Wait a few minutes.",
+      "failed": "That did not work. Try again."
+    },
+    "none": "We found no way that fits these hours on this day.",
+    "noSchedule": "Your organization has not published its hours yet.",
+    "leaveArrive": "Leave {leave}, arrive {arrive}",
+    "kind": {
+      "shuttle": "Shuttle, with a walk to or from the stop",
+      "transit": "Public transport all the way",
+      "transit-shuttle": "Public transport and shuttle"
+    },
+    "ride": "{name}: from {board} at {leave}, at {alight} at {arrive}.",
+    "walk": "About {min} min on foot.",
+    "fare": "Fare {fare}",
+    "how": "Shuttle times are what the organization published, not where the shuttle is now. Walks are worked out from the straight line. You are at the gate 5 minutes before the start.",
+    "noTimetables": "We have no public transport timetables for this city, so only shuttles are shown.",
+    "demoCode": "In this demonstration, try the code DEMOCAMPUS.",
+    "manage": "For the organization: publish hours and shuttles"
+  },
+  "orgAdmin": {
+    "title": "Organization dashboard",
+    "intro": "For employers and campuses. You see totals only: ScarRide does not know who uses your code, or where they live.",
+    "code": "Code",
+    "key": "Key",
+    "open": "Open",
+    "openDemo": "Open the demo campus",
+    "close": "Close",
+    "problem": {
+      "unknown-org": "Wrong code or key.",
+      "too-many": "Too many tries. Wait a few minutes.",
+      "failed": "That did not work. Try again.",
+      "notSaved": "Not published.",
+      "bad": "Not published. Write times like 07:40, one line for each trip."
+    },
+    "seatsTitle": "Seats and people",
+    "noShifts": "Add your hours below.",
+    "shift": "Hours",
+    "people": "People",
+    "seats": "Seats",
+    "short": "Without a seat",
+    "arrivalsTitle": "Arrivals at the gate",
+    "arrivalsNote": "An estimate from your numbers: a third of the people come 30 to 15 minutes before the start, the rest in the last 15.",
+    "stagger": "If {people} people of “{shift}” start at {start}, the busiest quarter of an hour falls from {now} to {then} people.",
+    "noStagger": "Moving a group by half an hour would not make the gate much quieter.",
+    "editTitle": "Hours and shuttles",
+    "editNote": "Members see the hours and the shuttles, not how many people you have.",
+    "shiftN": "Hours {n}",
+    "shuttleN": "Shuttle {n}",
+    "name": "Name",
+    "start": "Start",
+    "end": "End",
+    "remove": "Remove {name}",
+    "addShift": "Add hours",
+    "addShuttle": "Add a shuttle",
+    "days": "Days",
+    "stops": "Stops, in order on the way to the gate",
+    "addStop": "Add a stop before the gate",
+    "addStopHint": "Search a place",
+    "tripsTo": "Trips to the gate, one line each with {n} times",
+    "tripsFrom": "Trips from the gate, one line each with {n} times, gate first",
+    "publish": "Publish",
+    "published": "Last published {at}",
+    "fault": {
+      "times-count": "every trip needs one time for each stop",
+      "times-order": "the times of a trip must go forwards",
+      "last-stop": "the last stop must be at the gate",
+      "same-id": "something is in the list twice",
+      "outside-city": "this is outside your city"
+    }
+  },
+  "console": {
+    "title": "Admin console",
+    "note": "Every change needs a reason and is written to the audit log.",
+    "apiDown": "The API can’t be reached.",
+    "mapStatus": "Map status",
+    "none": "None.",
+    "notLasting": "This server has no folder for its state (SCARRIDE_STATE_DIR). Changes are forgotten when it restarts.",
+    "ignored": "These earlier changes no longer apply, because nothing allows them any more:",
+    "flags": {
+      "title": "Capabilities",
+      "about": "What each feature uses, for all cities or one. What needs a partner can go live only when an agreement below covers it."
+    },
+    "agreements": {
+      "title": "Data agreements",
+      "about": "What allows us to use each source, and what is missing. Edited in config/agreements.yaml."
+    },
+    "hazards": {
+      "title": "Reported problems",
+      "about": "Riders see a report only after you show it."
+    },
+    "orgs": {
+      "title": "Organizations",
+      "about": "Employers and campuses that publish shuttles. The code is for their members, the key for their own dashboard."
+    },
+    "usage": {
+      "title": "Use in the last 7 days",
+      "about": "Counts of this {mode} server only. They hold no addresses, names or places."
+    },
+    "demo": {
+      "title": "Demo mode"
+    },
+    "audit": {
+      "title": "Audit log"
+    },
+    "demoOpen": "The demonstration is open.",
+    "demoClosed": "The demonstration is closed. Riders see a notice.",
+    "openDemo": "Open the demonstration",
+    "closeDemo": "Close the demonstration",
+    "intact": "The log is complete and unchanged.",
+    "broken": "The log was changed or lines are missing. Find out who can write to the state folder.",
+    "capability": "Feature",
+    "now": "Now",
+    "inCities": "Different in",
+    "needsPartner": "needs a partner",
+    "city": "City",
+    "allCities": "All cities",
+    "newMode": "Change to",
+    "reason": "Reason",
+    "change": "Change",
+    "mode": {
+      "live": "Live",
+      "demo": "Demo",
+      "off": "Off",
+      "file": "As in the file"
+    },
+    "cap": {
+      "maps": "Maps",
+      "geocoding": "Place search",
+      "roadRouting": "Road routes",
+      "transitRouting": "Public transport",
+      "traffic": "Live traffic",
+      "tolls": "Tolls",
+      "cabQuotes": "Cab prices",
+      "cabAvailability": "Cabs nearby",
+      "ticketing": "Tickets",
+      "trains": "Train times",
+      "liveDelays": "Live delays",
+      "crowding": "Crowding",
+      "alerts": "Alerts",
+      "reliability": "Reliability"
+    },
+    "status": {
+      "open-licence": "open licence",
+      "signed": "signed",
+      "needed": "no agreement yet",
+      "ended": "ended"
+    },
+    "warning": {
+      "expired": "Expired.",
+      "soon": "Ends within 60 days."
+    },
+    "owner": "Owner",
+    "expires": "ends",
+    "checkedOn": "checked",
+    "termsLink": "Terms",
+    "hazard": {
+      "waterlogging": "Water on the road",
+      "closure": "Road closed",
+      "crowd": "Big crowd"
+    },
+    "hazardState": {
+      "waiting": "waiting",
+      "shown": "shown to riders"
+    },
+    "reports": "{n, plural, one {# report} other {# reports}}",
+    "show": "Show to riders",
+    "refuse": "Don’t show",
+    "takeDown": "Take down",
+    "code": "Code",
+    "key": "Key",
+    "keyOnce": "Copy the key now and give it to the organization. It is not shown again.",
+    "orgSize": "{shifts} hours, {shuttles} shuttles",
+    "newOrg": "New organization",
+    "orgName": "Name",
+    "gateName": "Name of the gate",
+    "gateAt": "Latitude, longitude",
+    "createOrg": "Create",
+    "removeOrg": "Remove",
+    "removeSure": "Remove {name}? Its schedule is deleted and its members’ code stops working.",
+    "request": "Request",
+    "answered": "Answered",
+    "refusedCount": "Refused",
+    "failedCount": "Failed",
+    "p95": "95 of 100 within",
+    "within": "{ms} ms",
+    "slower": "over 10 s",
+    "citiesOpened": "Maps opened by city:",
+    "done": "Done.",
+    "problem": {
+      "needs-agreement": "No signed or open agreement covers this here.",
+      "demo-only": "Simulated data is only for a Demo server.",
+      "unknown-city": "We don’t know this city.",
+      "outside-region": "The gate is not in this city.",
+      "bad-request": "Something is missing or written wrongly. A reason needs 5 letters or more.",
+      "sign-in": "Sign in again.",
+      "api-down": "The API can’t be reached.",
+      "error": "That did not work."
+    },
+    "insights": "Download the report for partners (groups under 10 left out)"
   }
 }

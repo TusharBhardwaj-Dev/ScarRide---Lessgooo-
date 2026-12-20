@@ -23,12 +23,14 @@ const SECTIONS = [
   'lifts',
   'voice',
   'live-guidance',
+  'money',
   'demo-mode',
   'known-limits',
 ] as const;
 
 /** Dated changes to methods and sources (newest first). */
 const CHANGES = [
+  '2026-12-20-partners',
   '2026-12-20-alerts',
   '2026-12-20-trains',
   '2026-12-20-cabs',

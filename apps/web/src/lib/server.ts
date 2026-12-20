@@ -6,6 +6,7 @@ import {
   findRepoRoot,
   loadContact,
   loadFareCards,
+  loadKits,
   loadLimits,
   loadPasses,
   loadRegions,
@@ -15,6 +16,7 @@ import {
   type ContentLang,
 } from '@scarride/config';
 import type { GuideRegion } from './metro';
+import type { AccuracyCheck } from './partners';
 
 export const SESSION_COOKIE = 'sr_session';
 
@@ -41,6 +43,8 @@ export const getRegions = cache(() => {
 export const getFareCards = cache(() => loadFareCards(loadRegions().regions));
 /** Emergency numbers, each with its official source (config/safety.yaml). */
 export const getSafety = cache(() => loadSafety());
+/** Trip kits, each fact with its official page (config/kits.yaml). */
+export const getKits = cache(() => loadKits(loadRegions().regions));
 /** Travel passes on sale, for the pass calculator. */
 export const getPasses = cache(() => loadPasses(loadRegions().regions));
 /** The operators' ticket rules, by city. */
@@ -136,3 +140,13 @@ export async function getTransitCoverage(): Promise<CoverageRegion[] | null> {
 export async function getStationGuides(): Promise<GuideRegion[] | null> {
   return (await apiGet<{ regions: GuideRegion[] }>('/v1/transit/stations'))?.regions ?? null;
 }
+
+/** What was measured about our answers. Null when the API can't be reached. */
+export async function getAccuracy(): Promise<AccuracyCheck[] | null> {
+  return (await apiGet<{ checks: AccuracyCheck[] }>('/v1/partners/accuracy'))?.checks ?? null;
+}
+
+/** False while an admin has closed the demonstration. */
+export const isDemoOpen = cache(
+  async () => (await apiGet<{ open: boolean }>('/v1/meta'))?.open ?? true,
+);

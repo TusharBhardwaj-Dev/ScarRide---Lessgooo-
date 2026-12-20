@@ -216,7 +216,7 @@ export function TripPlanner({
         setRegionId(again.regionId);
         setFrom(again.from);
         setTo(again.to);
-        setMode('transit');
+        setMode(again.mode ?? 'transit');
         if (again.lift) setLift(true);
       }
     } catch {

@@ -2,6 +2,7 @@
 
 import {
   Bookmark,
+  Building2,
   Gauge,
   Handshake,
   House,
@@ -9,7 +10,9 @@ import {
   LifeBuoy,
   LogIn,
   LogOut,
+  Luggage,
   Map as MapIcon,
+  SlidersHorizontal,
   Settings,
   ShieldAlert,
   ShieldCheck,
@@ -35,6 +38,9 @@ interface Item {
     | 'metro'
     | 'alerts'
     | 'meet'
+    | 'kits'
+    | 'commute'
+    | 'admin'
     | 'safety'
     | 'coverage'
     | 'trust'
@@ -54,11 +60,16 @@ const MAIN: Item[] = [
   { href: '/metro', key: 'metro', icon: TramFront },
   { href: '/alerts', key: 'alerts', icon: TriangleAlert },
   { href: '/meet', key: 'meet', icon: UsersRound },
+  { href: '/kits', key: 'kits', icon: Luggage },
+  { href: '/commute', key: 'commute', icon: Building2 },
   { href: '/safety', key: 'safety', icon: ShieldAlert },
   { href: '/coverage', key: 'coverage', icon: MapIcon },
   { href: '/trust', key: 'trust', icon: ShieldCheck },
 ];
-const ADMIN: Item[] = [{ href: '/admin/maps', key: 'adminMaps', icon: Gauge }];
+const ADMIN: Item[] = [
+  { href: '/admin', key: 'admin', icon: SlidersHorizontal },
+  { href: '/admin/maps', key: 'adminMaps', icon: Gauge },
+];
 
 /**
  * Bottom of the menu, in this exact order (brief §4.4):
@@ -72,7 +83,7 @@ const BOTTOM: Item[] = [
 ];
 
 const rowClass =
-  'flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-[15px] text-ink hover:bg-surface-2 aria-[current=page]:bg-surface-2 aria-[current=page]:font-semibold';
+  'flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left lg:py-[7px] text-[15px] text-ink hover:bg-surface-2 aria-[current=page]:bg-surface-2 aria-[current=page]:font-semibold';
 
 export function NavMenu({
   signedIn,

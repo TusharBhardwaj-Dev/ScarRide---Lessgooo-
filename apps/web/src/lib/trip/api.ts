@@ -267,6 +267,9 @@ export interface DemoScenario {
 }
 export const demoScenarios = (apiUrl: string) => get<DemoScenario[]>(apiUrl, '/v1/demo/scenarios');
 
+/** Puts the shared made-up organization back as it was. */
+export const resetDemoServer = (apiUrl: string) => post(apiUrl, '/v1/demo/reset', {});
+
 export interface MeetOption {
   point: MeetPoint;
   trips: TransitItinerary[];

@@ -96,4 +96,8 @@ export const metroOnly = (it: TransitItinerary) =>
 
 /** Hand-over to the planner on the home page; never in the address bar. */
 export const PLAN_AGAIN = 'sr-plan-again';
-export type PlanAgain = Pick<SavedTrip, 'regionId' | 'from' | 'to'> & { lift?: boolean };
+export type PlanAgain = Pick<SavedTrip, 'regionId' | 'from' | 'to'> & {
+  lift?: boolean;
+  /** Public transport when left out; "all" compares every way. */
+  mode?: 'all' | 'transit';
+};
