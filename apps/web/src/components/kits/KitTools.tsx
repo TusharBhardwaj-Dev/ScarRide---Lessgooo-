@@ -71,7 +71,7 @@ export function KitTools({
         </button>
       )}
       {lists.map((l) => (
-        <fieldset key={l.title} className="mt-4">
+        <fieldset key={l.title} className="mt-4 min-w-0">
           <legend className="font-semibold">{l.title}</legend>
           {l.items.map((x) => (
             <div key={x.id} className="mt-1">
@@ -89,7 +89,7 @@ export function KitTools({
                   href={x.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ml-7 inline-block text-sm"
+                  className="ml-7 block w-fit text-sm break-all"
                 >
                   {new URL(x.url).hostname.replace(/^www\./, '')}
                 </a>

@@ -91,6 +91,13 @@
     color: var(--sr-text);
     max-width: 68ch;
   }
+  /* Web addresses and file names have no spaces to break at. Tables and examples scroll. */
+  .prose-sr {
+    overflow-wrap: break-word;
+  }
+  .prose-sr :is(table, pre) {
+    overflow-wrap: normal;
+  }
   .prose-sr p + p {
     margin-top: 0.75rem;
   }
