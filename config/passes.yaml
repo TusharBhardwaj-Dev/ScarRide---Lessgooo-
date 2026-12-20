@@ -1,0 +1,60 @@
+# Travel passes riders can buy, for the "Is a pass worth it?" calculator (R11).
+# Only passes anyone can buy. Passes with conditions (students, seniors, press) are named in
+# `others`, without advice. Check again about every three months.
+passes:
+  - id: dtc-day
+    regions: [in-dl-delhi]
+    name: { en: 'DTC day pass, non-AC buses', hi: 'डीटीसी दैनिक पास, बिना एसी की बसें' }
+    covers: [bus]
+    price: 40
+    days: 1
+    source: &dtc
+      title: Get a DTC Pass (Delhi Transport Corporation)
+      url: https://dtc.delhi.gov.in/dtc/get-dtc-pass
+      official: true
+      checkedOn: 2026-12-20
+  - id: dtc-day-ac
+    regions: [in-dl-delhi]
+    name: { en: 'DTC day pass, AC buses too', hi: 'डीटीसी दैनिक पास, एसी बसें भी' }
+    covers: [bus]
+    price: 50
+    days: 1
+    source: *dtc
+  - id: dtc-month
+    regions: [in-dl-delhi]
+    name: { en: 'DTC monthly pass, non-AC buses', hi: 'डीटीसी मासिक पास, बिना एसी की बसें' }
+    covers: [bus]
+    price: 800
+    days: 30
+    source: *dtc
+  - id: dtc-month-ac
+    regions: [in-dl-delhi]
+    name: { en: 'DTC monthly pass, AC buses too', hi: 'डीटीसी मासिक पास, एसी बसें भी' }
+    covers: [bus]
+    price: 1000
+    days: 30
+    source: *dtc
+  - id: hyd-common-day
+    regions: [in-tg-hyderabad]
+    name: { en: 'Metro and city bus day pass', hi: 'मेट्रो और सिटी बस का दैनिक पास' }
+    covers: [metro, bus]
+    price: 400
+    days: 1
+    source: &hyd
+      title: TGSRTC launches common Bus-Metro pass (The Hans India, 2 October 2026)
+      url: https://www.thehansindia.com/news/cities/hyderabad/tgsrtc-launches-common-bus-metro-pass-1127872
+      official: false
+      checkedOn: 2026-12-20
+  - id: hyd-common-month
+    regions: [in-tg-hyderabad]
+    name: { en: 'Metro and city bus monthly pass', hi: 'मेट्रो और सिटी बस का मासिक पास' }
+    covers: [metro, bus]
+    price: 8500
+    days: 30
+    source: *hyd
+others:
+  - regions: [in-dl-delhi]
+    text:
+      en: DTC also sells cheaper passes to students and people over 60, and has free passes for some groups. Ask at a DTC pass office.
+      hi: डीटीसी छात्रों और 60 से ज़्यादा उम्र वालों को सस्ते पास भी देता है, और कुछ लोगों के लिए मुफ़्त पास हैं। डीटीसी पास कार्यालय में पूछें।
+    source: *dtc

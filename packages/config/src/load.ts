@@ -6,6 +6,10 @@ import { z } from 'zod';
 import { ContactSchema, LimitsContentSchema, type Contact, type LimitsContent } from './schemas.js';
 import { FlagsSchema, type Flags } from './flags.js';
 import {
+  OsmPlacesSchema,
+  PassesSchema,
+  type OsmPlaces,
+  type Passes,
   CityLimitsSchema,
   type CityLimits,
   BudgetsSchema,
@@ -122,6 +126,32 @@ export function loadCityLimits(regions: Region[], root = findRepoRoot()): Map<st
     out.set(area, cities);
   }
   return out;
+}
+
+/** Railway stations and station car parks, by area (packs/<area>/osm-places.json). */
+export function loadOsmPlaces(
+  regions: readonly Region[],
+  packsDir: string,
+): Map<string, OsmPlaces> {
+  const out = new Map<string, OsmPlaces>();
+  for (const area of new Set(regions.map((r) => r.area))) {
+    const file = join(/* turbopackIgnore: true */ packsDir, area, 'osm-places.json');
+    if (existsSync(/* turbopackIgnore: true */ file))
+      out.set(area, readYaml(file, OsmPlacesSchema));
+  }
+  return out;
+}
+
+/** Travel passes on sale. A pass for an unknown city or a repeated id is a mistake. */
+export function loadPasses(regions: readonly Region[], root = findRepoRoot()): Passes {
+  const file = join(/* turbopackIgnore: true */ root, 'config', 'passes.yaml');
+  const all = readYaml(file, PassesSchema);
+  const ids = all.passes.map((p) => p.id);
+  if (new Set(ids).size !== ids.length) throw new Error('config/passes.yaml: duplicate id');
+  for (const id of [...all.passes, ...all.others].flatMap((p) => p.regions))
+    if (!regions.some((r) => r.id === id))
+      throw new Error(`config/passes.yaml: unknown city "${id}"`);
+  return all;
 }
 
 /** Toll fee tables per region (config/tolls/<region>.yaml). Regions without a file have none. */

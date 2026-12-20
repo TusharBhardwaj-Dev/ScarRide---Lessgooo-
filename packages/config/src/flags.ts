@@ -14,6 +14,7 @@ export const CAPABILITIES = [
   'cabQuotes',
   'cabAvailability',
   'ticketing',
+  'trains',
   'liveDelays',
   'crowding',
 ] as const;

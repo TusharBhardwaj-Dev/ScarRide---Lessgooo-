@@ -16,3 +16,6 @@ export * from './gps-sim.js';
 export * from './cabs.js';
 export * from './qr.js';
 export * from './cities.js';
+export * from './rail.js';
+export * from './reminders.js';
+export * from './passes.js';

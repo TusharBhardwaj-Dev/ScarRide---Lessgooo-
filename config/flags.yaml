@@ -12,6 +12,8 @@ defaults:
   cabQuotes: demo
   cabAvailability: demo
   ticketing: demo
+  # Long-distance trains. No timetable may be used yet (docs/adr/ADR-011).
+  trains: demo
   liveDelays: demo
   crowding: demo
 regions:

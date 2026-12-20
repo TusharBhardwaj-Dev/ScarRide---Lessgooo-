@@ -56,6 +56,61 @@ export const CityLimitsSchema = z.strictObject({
 });
 export type CityLimits = z.infer<typeof CityLimitsSchema>['cities'];
 
+/** Railway stations and station car parks from OpenStreetMap (infra/osm/build-places.mjs). */
+export const OsmPlacesSchema = z.strictObject({
+  source: z.string().min(1),
+  extractedOn: z.iso.date(),
+  railStations: z.array(
+    z.strictObject({
+      id: z.string(),
+      name: z.strictObject({ en: z.string().min(1), hi: z.string().optional() }),
+      code: z.string().optional(),
+      at: LngLat,
+      halt: z.literal(true).optional(),
+    }),
+  ),
+  parking: z.array(
+    z.strictObject({
+      id: z.string(),
+      at: LngLat,
+      station: z.string().min(1),
+      stationM: z.number().int(),
+      name: z.string().optional(),
+      forStation: z.boolean(),
+      fee: z.enum(['free', 'charged', 'unknown']),
+      capacity: z.number().int().positive().optional(),
+    }),
+  ),
+});
+export type OsmPlaces = z.infer<typeof OsmPlacesSchema>;
+
+const Bilingual = z.strictObject({ en: z.string().min(1), hi: z.string().min(1) });
+const PassSource = z.strictObject({
+  title: z.string().min(1),
+  url: z.url(),
+  /** The operator's own page, not a news report. */
+  official: z.boolean(),
+  checkedOn: z.iso.date(),
+});
+/** Passes for the pass calculator (config/passes.yaml). */
+export const PassesSchema = z.strictObject({
+  passes: z.array(
+    z.strictObject({
+      id: z.string(),
+      regions: z.array(z.string()).min(1),
+      name: Bilingual,
+      covers: z.array(z.enum(['metro', 'bus', 'rail'])).min(1),
+      price: z.number().positive(),
+      days: z.number().int().positive(),
+      source: PassSource,
+    }),
+  ),
+  others: z.array(
+    z.strictObject({ regions: z.array(z.string()).min(1), text: Bilingual, source: PassSource }),
+  ),
+});
+export type Passes = z.infer<typeof PassesSchema>;
+
 /** A city file names its area, or has its own bbox and pack. */
 export const CityFileSchema = z.union([
   RegionSchema.omit({ bbox: true, minZoom: true, pack: true }).strict(),
