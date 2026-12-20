@@ -6,6 +6,8 @@ import {
   HttpCode,
   HttpException,
   Inject,
+  NotFoundException,
+  Param,
   Post,
   Req,
 } from '@nestjs/common';
@@ -14,10 +16,12 @@ import { z } from 'zod';
 import { RoutingError, TRANSIT_MODES, type LngLat } from '@scarride/geo-core';
 import type { Region } from '@scarride/config';
 import { Replay } from '../replay.js';
+import { PopularRoutes } from './popular.js';
 import { feedsFor, TransitService } from './transit.service.js';
 
 export const TRANSIT = Symbol('TRANSIT');
 export const REGIONS = Symbol('REGIONS');
+export const POPULAR = Symbol('POPULAR');
 
 const Point = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)]);
 const Time = z.discriminatedUnion('type', [
@@ -52,6 +56,7 @@ const STATUS: Record<RoutingError['code'], number> = {
 export class TransitController {
   constructor(
     @Inject(TRANSIT) private readonly transit: TransitService,
+    @Inject(POPULAR) private readonly popularRoutes: PopularRoutes,
     @Inject(REGIONS) private readonly regions: Region[],
   ) {}
 
@@ -101,6 +106,23 @@ export class TransitController {
         return [{ id: r.id, name: r.name, source, attribution, feedDate, stations: list }];
       }),
     };
+  }
+
+  /** Trips with a page of their own (config/popular-routes.yaml). */
+  @Get('v1/popular-routes')
+  popular() {
+    return {
+      routes: this.popularRoutes
+        .list()
+        .map(({ id, region, from, to }) => ({ id, region, from, to })),
+    };
+  }
+
+  @Get('v1/popular-routes/:region/:id')
+  async popularTrip(@Param('region') region: string, @Param('id') id: string) {
+    const found = await this.popularRoutes.plan(region, id);
+    if (!found) throw new NotFoundException();
+    return found;
   }
 
   /** Timetables a phone may save for use without a connection (R9), where the licence allows it. */

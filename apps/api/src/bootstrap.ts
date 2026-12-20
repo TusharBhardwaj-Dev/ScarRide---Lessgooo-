@@ -16,6 +16,7 @@ import {
   loadNotices,
   loadOsmPlaces,
   loadPartners,
+  loadPopularRoutes,
   loadRegions,
   loadScenarios,
   loadTolls,
@@ -43,6 +44,14 @@ import { ValhallaWalker } from './routing/walker.js';
 import { AlertService } from './alerts/alerts.service.js';
 import { CapFeed } from './alerts/cap.js';
 import { MeetService } from './alerts/meet.service.js';
+import {
+  BODY_LIMIT,
+  checkPublicSettings,
+  harden,
+  REQUEST_TIMEOUT,
+  trustedProxies,
+} from './hardening.js';
+import { EngineHealth } from './health.js';
 import { OrgService } from './orgs/org.service.js';
 import { HttpCabPartner } from './partners/http-cab.js';
 import { UsageMeter } from './usage.js';
@@ -51,6 +60,7 @@ import { TicketService } from './tickets/ticket.service.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
 import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
+import { PopularRoutes } from './transit/popular.js';
 import { StationBook } from './transit/stations.js';
 import { feedsFor, sourcesFrom, TransitService } from './transit/transit.service.js';
 
@@ -77,6 +87,7 @@ export async function createApp(
   env: Record<string, string | undefined> = process.env,
 ): Promise<NestFastifyApplication> {
   const runtime = resolveRuntime(env);
+  checkPublicSettings(env, runtime);
   const root = findRepoRoot();
   const flags = loadFlags(root);
   const { regions, defaultId } = loadRegions(root);
@@ -102,6 +113,7 @@ export async function createApp(
   // Profile O engines run on our own servers (docs/maps/routing-services.md).
   const google = googleConfig(env, runtime.deployEnv);
   const valhallaUrl = env.VALHALLA_URL ?? 'http://localhost:8002';
+  const photonUrl = env.PHOTON_URL ?? 'http://localhost:2322';
   const alerts = new AlertService({
     regions,
     flags,
@@ -124,7 +136,7 @@ export async function createApp(
       ...(google ? { G: new GoogleRoutesProvider(google) } : {}),
     },
     places: {
-      O: new PhotonPlacesProvider(env.PHOTON_URL ?? 'http://localhost:2322'),
+      O: new PhotonPlacesProvider(photonUrl),
       ...(google ? { G: new GooglePlacesProvider(google) } : {}),
     },
   });
@@ -247,11 +259,25 @@ export async function createApp(
       admin,
       orgs,
       usage,
+      popular: new PopularRoutes(loadPopularRoutes(regions, root), regions, transit),
+      health: new EngineHealth([
+        { name: 'Roads (Valhalla)', url: `${valhallaUrl}/status` },
+        { name: 'Places (Photon)', url: `${photonUrl}/status` },
+        ...engines.map(({ id, url }) => ({ name: `Timetables ${id}`, url: `${url}/` })),
+      ]),
       accuracy: loadAccuracy(root),
     }),
-    new FastifyAdapter({ trustProxy: env.TRUST_PROXY === '1' }),
+    new FastifyAdapter({
+      trustProxy: trustedProxies(env),
+      bodyLimit: BODY_LIMIT,
+      requestTimeout: REQUEST_TIMEOUT,
+    }),
     { logger: env.NODE_ENV === 'test' ? false : ['log', 'warn', 'error'] },
   );
+
+  const http = app.getHttpAdapter().getInstance();
+  // Before everything else, so refused requests cost nothing and carry the headers too.
+  harden(http, env, runtime, budgets.rateLimits.writesPerMinutePerIp);
 
   const origins = (env.WEB_ORIGINS ?? 'http://localhost:3000').split(',').map((s) => s.trim());
   app.enableCors({
@@ -262,7 +288,6 @@ export async function createApp(
     maxAge: 600,
   });
 
-  const http = app.getHttpAdapter().getInstance();
   // A closed demonstration answers nothing but its state and its admins.
   http.addHook('onRequest', (req, reply, next) => {
     const path = req.url.split('?')[0] ?? '';

@@ -16,6 +16,7 @@ import { MapPlatformService } from './maps/map-platform.service.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
 import { MotisTransitProvider } from './transit/motis.js';
 import { OtpTransitProvider } from './transit/otp.js';
+import { typicalTime } from './transit/popular.js';
 import { missingFrom, sourcesFrom, TransitService } from './transit/transit.service.js';
 import { parseEngineUrls } from './bootstrap.js';
 
@@ -39,6 +40,7 @@ const budgets: Budgets = {
     mapHealthReportsPerMinutePerIp: 100,
     placeSearchesPerMinutePerIp: 100,
     routesPerMinutePerIp: 100,
+    writesPerMinutePerIp: 1000,
   },
 };
 
@@ -466,5 +468,16 @@ describe('MOTIS adapter', () => {
   it('turns an engine failure into provider-down', async () => {
     answer({ error: 'no timetable' }, 400);
     await expect(motis().plan(FIXTURE_REQ)).rejects.toMatchObject({ code: 'provider-down' });
+  });
+});
+
+describe('pages about well-known trips', () => {
+  it('use the next working day at 10:00 in India', () => {
+    const at = (iso: string) => typicalTime(Date.parse(iso));
+    // Friday evening → Saturday; Saturday → Monday, because Sunday is skipped.
+    expect(at('2026-12-18T14:00:00Z')).toBe('2026-12-19T04:30:00.000Z');
+    expect(at('2026-12-19T06:00:00Z')).toBe('2026-12-21T04:30:00.000Z');
+    // 23:00 UTC on Sunday is already Monday in India.
+    expect(at('2026-12-20T23:00:00Z')).toBe('2026-12-22T04:30:00.000Z');
   });
 });

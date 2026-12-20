@@ -2,6 +2,7 @@ import {
   inBBox,
   RoutingError,
   type LngLat,
+  type MapProfile,
   type TransitItinerary,
   type TransitMode,
   type TransitProvider,
@@ -115,6 +116,15 @@ const ASK = LIMIT + 3;
 /** A minute either way is not worth losing an option for. */
 const SLACK_MS = 60_000;
 
+interface PlanRequest {
+  from: LngLat;
+  to: LngLat;
+  time: { type: 'now' } | { type: 'depart' | 'arrive'; at: string };
+  modes: TransitMode[];
+  lift?: boolean;
+  replay?: ReplayPosition | undefined;
+}
+
 export class TransitService {
   private readonly limiter: RateLimiter;
   private readonly now: () => number;
@@ -159,19 +169,15 @@ export class TransitService {
     };
   }
 
-  async plan(
-    sessionId: string,
-    req: {
-      from: LngLat;
-      to: LngLat;
-      time: { type: 'now' } | { type: 'depart' | 'arrive'; at: string };
-      modes: TransitMode[];
-      lift?: boolean;
-      replay?: ReplayPosition | undefined;
-    },
-  ): Promise<TransitResult> {
+  async plan(sessionId: string, req: PlanRequest): Promise<TransitResult> {
     const s = this.deps.maps.lookupSession(sessionId);
     if (!s) throw new RoutingError('session-expired', 'Unknown or expired map session');
+    return this.planIn(s.region, s.profile, req);
+  }
+
+  /** The same without a map session, for pages our own server makes. */
+  async planIn(region: Region, profile: MapProfile, req: PlanRequest): Promise<TransitResult> {
+    const s = { region, profile };
     const [w, so, e, n] = s.region.bbox;
     const box = [w - BBOX_MARGIN, so - BBOX_MARGIN, e + BBOX_MARGIN, n + BBOX_MARGIN] as const;
     if (!inBBox(req.from, box) || !inBBox(req.to, box))

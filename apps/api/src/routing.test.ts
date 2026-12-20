@@ -119,6 +119,7 @@ const budgets = (googleRoutes = 0): Budgets => ({
     mapHealthReportsPerMinutePerIp: 100,
     placeSearchesPerMinutePerIp: 100,
     routesPerMinutePerIp: 2,
+    writesPerMinutePerIp: 1000,
   },
 });
 

@@ -1,4 +1,6 @@
 import {
+  BadRequestException,
+  Body,
   Controller,
   Get,
   Headers,
@@ -8,6 +10,7 @@ import {
   Param,
   Post,
 } from '@nestjs/common';
+import { z } from 'zod';
 import type { AccuracyCheck, Runtime } from '@scarride/config';
 import { PARTNER_CLASSES, runConformance, type Report } from '@scarride/provider-contract';
 import { requireAdmin } from '../admin.js';
@@ -17,11 +20,14 @@ import { API_ENV } from '../maps/maps.controller.js';
 import { ORGS } from '../orgs/org.controller.js';
 import type { OrgService } from '../orgs/org.service.js';
 import { RUNTIME } from '../runtime.js';
-import type { UsageMeter } from '../usage.js';
+import type { EngineHealth } from '../health.js';
+import { ERROR_KINDS, ERROR_PAGES, type UsageMeter } from '../usage.js';
 import { SANDBOX_KEY } from './sandbox.js';
 
 export const USAGE = Symbol('USAGE');
 export const ACCURACY = Symbol('ACCURACY');
+export const HEALTH = Symbol('HEALTH');
+const ClientErrorSchema = z.object({ kind: z.enum(ERROR_KINDS), page: z.enum(ERROR_PAGES) });
 const KEEP_MS = 60_000;
 
 /**
@@ -39,6 +45,7 @@ export class PartnersController {
     @Inject(ADMIN) private readonly admin: AdminService,
     @Inject(ORGS) private readonly orgs: OrgService,
     @Inject(USAGE) private readonly usage: UsageMeter,
+    @Inject(HEALTH) private readonly health: EngineHealth,
     @Inject(ACCURACY) private readonly accuracy: AccuracyCheck[],
   ) {}
 
@@ -67,6 +74,21 @@ export class PartnersController {
   counts(@Headers('x-admin-token') token?: string) {
     requireAdmin(this.env, token);
     return { appMode: this.runtime.appMode, ...this.usage.report() };
+  }
+
+  @Get('admin/health')
+  async engines(@Headers('x-admin-token') token?: string) {
+    requireAdmin(this.env, token);
+    return { engines: await this.health.check() };
+  }
+
+  /** A page broke in a visitor's browser. Two words from fixed lists, so nothing can slip in. */
+  @Post('client-errors')
+  @HttpCode(204)
+  clientError(@Body() raw: unknown) {
+    const given = ClientErrorSchema.safeParse(raw);
+    if (!given.success) throw new BadRequestException();
+    this.usage.clientError(`${given.data.kind} on ${given.data.page}`);
   }
 
   /** Puts the shared parts of the demonstration back as they were. */

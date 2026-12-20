@@ -113,6 +113,18 @@ export const AccuracySchema = z.strictObject({
 });
 export type AccuracyCheck = z.infer<typeof AccuracySchema>['checks'][number];
 
+const PopularSchema = z.object({
+  routes: z.array(z.object({ region: z.string(), from: z.string(), to: z.string() })),
+});
+/** A trip with a page of its own, named by its stations. */
+export type PopularRoute = z.infer<typeof PopularSchema>['routes'][number] & { id: string };
+
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 const file = (name: string, root: string) => join(/* turbopackIgnore: true */ root, 'config', name);
 const known = (ids: readonly string[] | undefined, regions: readonly Region[], where: string) => {
   for (const id of ids ?? [])
@@ -139,6 +151,14 @@ export function loadPartners(
 }
 export const loadAccuracy = (root = findRepoRoot()): AccuracyCheck[] =>
   readYaml(file('accuracy.yaml', root), AccuracySchema).checks;
+export function loadPopularRoutes(
+  regions: readonly Region[],
+  root = findRepoRoot(),
+): PopularRoute[] {
+  const { routes } = readYaml(file('popular-routes.yaml', root), PopularSchema);
+  for (const r of routes) known([r.region], regions, 'config/popular-routes.yaml');
+  return routes.map((r) => ({ ...r, id: `${slug(r.from)}-to-${slug(r.to)}` }));
+}
 export function loadKits(regions: readonly Region[], root = findRepoRoot()): Kit[] {
   const { kits } = readYaml(file('kits.yaml', root), KitsSchema);
   for (const k of kits) known([k.from], regions, `config/kits.yaml ${k.id}`);

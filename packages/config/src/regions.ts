@@ -130,6 +130,8 @@ export const BudgetsSchema = z.object({
     /** Place search is called while typing (debounced), so this is higher. */
     placeSearchesPerMinutePerIp: z.number().int().min(1).default(120),
     routesPerMinutePerIp: z.number().int().min(1).default(30),
+    /** All requests that aren't plain reads, together: a net under the limits above. */
+    writesPerMinutePerIp: z.number().int().min(1).default(240),
   }),
 });
 export type Budgets = z.infer<typeof BudgetsSchema>;

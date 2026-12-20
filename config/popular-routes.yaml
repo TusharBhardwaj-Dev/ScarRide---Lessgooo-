@@ -1,0 +1,12 @@
+# Metro trips that get a page of their own, so that people who search for them find real times and
+# fares (brief §9, SEO). Only cities whose licensed timetable allows showing them, and only station
+# names exactly as in the operator's file. The server refuses to start on a name it can't find.
+routes:
+  - { region: in-tg-hyderabad, from: Miyapur, to: Ameerpet }
+  - { region: in-tg-hyderabad, from: Raidurg, to: Ameerpet }
+  - { region: in-tg-hyderabad, from: HITEC City, to: Secunderabad East }
+  - { region: in-tg-hyderabad, from: L. B. Nagar, to: Miyapur }
+  - { region: in-tg-hyderabad, from: Nagole, to: HITEC City }
+  - { region: in-tg-hyderabad, from: Dilsukh Nagar, to: Ameerpet }
+  - { region: in-tg-hyderabad, from: JBS Parade Ground, to: Mahatma Gandhi Bus Station }
+  - { region: in-tg-hyderabad, from: Uppal, to: Raidurg }

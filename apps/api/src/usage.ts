@@ -11,6 +11,25 @@ const SMALL = 10;
 /** Upper edges of the answer-time groups, milliseconds. */
 export const TIME_STEPS = [100, 300, 1000, 3000, 10_000] as const;
 
+/** What a browser may tell us about a fault: one word from each list. */
+export const ERROR_KINDS = ['page', 'script'] as const;
+export const ERROR_PAGES = [
+  'home',
+  'trips',
+  'tickets',
+  'trains',
+  'metro',
+  'alerts',
+  'meet',
+  'kits',
+  'commute',
+  'safety',
+  'shared',
+  'partners',
+  'cities',
+  'other',
+] as const;
+
 export interface Count {
   ok: number;
   /** Answers like "unknown code" or "outside the city". */
@@ -24,6 +43,8 @@ interface Day {
   requests: Record<string, Count>;
   cities: Record<string, number>;
   partners: Record<string, Count>;
+  /** Faults in visitors' browsers, by page. */
+  errors?: Record<string, number>;
 }
 
 const empty = (): Count => ({
@@ -73,6 +94,12 @@ export class UsageMeter {
   }
   partner(id: string, ok: boolean, ms: number) {
     add(this.today().partners, id, ok ? 200 : 500, ms);
+    this.dirty = true;
+  }
+
+  clientError(what: string) {
+    const errors = (this.today().errors ??= {});
+    errors[what] = (errors[what] ?? 0) + 1;
     this.dirty = true;
   }
 

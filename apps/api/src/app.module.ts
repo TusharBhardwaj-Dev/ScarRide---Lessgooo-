@@ -11,9 +11,10 @@ import { ADMIN, AdminController } from './admin/admin.controller.js';
 import type { AdminService } from './admin/admin.service.js';
 import { ORGS, OrgController } from './orgs/org.controller.js';
 import type { OrgService } from './orgs/org.service.js';
-import { ACCURACY, PartnersController, USAGE } from './partners/partners.controller.js';
+import { ACCURACY, HEALTH, PartnersController, USAGE } from './partners/partners.controller.js';
 import { SandboxController } from './partners/sandbox.js';
 import { FLAGS, RUNTIME } from './runtime.js';
+import type { EngineHealth } from './health.js';
 import type { UsageMeter } from './usage.js';
 import { API_ENV, MAP_PLATFORM, MapsController } from './maps/maps.controller.js';
 import type { MapPlatformService } from './maps/map-platform.service.js';
@@ -28,7 +29,8 @@ import { RAIL, RailController } from './rail/rail.controller.js';
 import type { RailService } from './rail/rail.service.js';
 import { ROUTING, RoutingController } from './routing/routing.controller.js';
 import type { RoutingService } from './routing/routing.service.js';
-import { REGIONS, TRANSIT, TransitController } from './transit/transit.controller.js';
+import type { PopularRoutes } from './transit/popular.js';
+import { POPULAR, REGIONS, TRANSIT, TransitController } from './transit/transit.controller.js';
 import type { TransitService } from './transit/transit.service.js';
 
 @Controller()
@@ -72,6 +74,8 @@ export interface Services {
   admin: AdminService;
   orgs: OrgService;
   usage: UsageMeter;
+  health: EngineHealth;
+  popular: PopularRoutes;
   accuracy: AccuracyCheck[];
 }
 
@@ -114,6 +118,8 @@ export class AppModule {
         { provide: ADMIN, useValue: services.admin },
         { provide: ORGS, useValue: services.orgs },
         { provide: USAGE, useValue: services.usage },
+        { provide: POPULAR, useValue: services.popular },
+        { provide: HEALTH, useValue: services.health },
         { provide: ACCURACY, useValue: services.accuracy },
         { provide: REGIONS, useValue: regions },
         { provide: API_ENV, useValue: env },

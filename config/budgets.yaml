@@ -15,3 +15,4 @@ rateLimits:
   mapHealthReportsPerMinutePerIp: 20
   placeSearchesPerMinutePerIp: 120
   routesPerMinutePerIp: 30
+  writesPerMinutePerIp: 240
