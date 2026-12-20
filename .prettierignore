@@ -9,3 +9,5 @@ docs/**/*.md
 apps/web/next-env.d.ts
 packs/**/timetable.json
 config/areas/*.limits.json
+packs/**/osm-places.json
+bench/guidance/result.json

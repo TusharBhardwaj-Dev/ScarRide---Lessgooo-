@@ -1,0 +1,16 @@
+.git
+.claude
+.tools
+.turbo
+**/.turbo
+**/node_modules
+**/.next
+**/dist
+**/test-results
+**/playwright-report
+data
+packs
+bench
+docs/evidence
+.env
+.env.*
