@@ -1,0 +1,5089 @@
+{
+ "source": "© OpenStreetMap contributors, ODbL",
+ "extractedOn": "2026-12-19",
+ "railStations": [
+  {
+   "id": "n920882336",
+   "name": {
+    "en": "Adarsh Nagar"
+   },
+   "code": "ANDI",
+   "at": [
+    77.16729,
+    28.7144
+   ]
+  },
+  {
+   "id": "n3018912133",
+   "name": {
+    "en": "Ahera Halt"
+   },
+   "code": "AHQ",
+   "at": [
+    77.27764,
+    28.93107
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5046094719",
+   "name": {
+    "en": "Ajaibpur",
+    "hi": "अजायबपुर"
+   },
+   "code": "AJR",
+   "at": [
+    77.59413,
+    28.47231
+   ]
+  },
+  {
+   "id": "n3018912134",
+   "name": {
+    "en": "Alawalpur Idrispur"
+   },
+   "code": "AIH",
+   "at": [
+    77.27119,
+    29.04778
+   ],
+   "halt": true
+  },
+  {
+   "id": "n252584508",
+   "name": {
+    "en": "Anand Vihar"
+   },
+   "code": "ANVR",
+   "at": [
+    77.3145,
+    28.64981
+   ]
+  },
+  {
+   "id": "n944845341",
+   "name": {
+    "en": "Anand Vihar Terminal"
+   },
+   "code": "ANVT",
+   "at": [
+    77.3155,
+    28.64885
+   ]
+  },
+  {
+   "id": "n1760974301",
+   "name": {
+    "en": "Asaoti"
+   },
+   "code": "AST",
+   "at": [
+    77.32362,
+    28.25318
+   ]
+  },
+  {
+   "id": "n6290617350",
+   "name": {
+    "en": "Asaudah",
+    "hi": "आसौदा"
+   },
+   "code": "ASE",
+   "at": [
+    76.85971,
+    28.73676
+   ]
+  },
+  {
+   "id": "n5745455101",
+   "name": {
+    "en": "Babugarh"
+   },
+   "code": "BBO",
+   "at": [
+    77.85703,
+    28.74753
+   ]
+  },
+  {
+   "id": "n345195839",
+   "name": {
+    "en": "Badli",
+    "hi": "बादली"
+   },
+   "code": "BHD",
+   "at": [
+    77.13746,
+    28.74654
+   ],
+   "halt": true
+  },
+  {
+   "id": "n928023324",
+   "name": {
+    "en": "Baghpat Road"
+   },
+   "code": "BPM",
+   "at": [
+    77.27205,
+    28.95737
+   ]
+  },
+  {
+   "id": "n5737166743",
+   "name": {
+    "en": "Bahadurgarh",
+    "hi": "बहादुरगढ़"
+   },
+   "code": "BGZ",
+   "at": [
+    76.93036,
+    28.70122
+   ]
+  },
+  {
+   "id": "n1834247581",
+   "name": {
+    "en": "Ballabgarh",
+    "hi": "बल्लभगढ़"
+   },
+   "code": "BVH",
+   "at": [
+    77.3122,
+    28.34026
+   ]
+  },
+  {
+   "id": "n8999686411",
+   "name": {
+    "en": "Baral"
+   },
+   "code": "BARL",
+   "at": [
+    77.80987,
+    28.49604
+   ]
+  },
+  {
+   "id": "w1472750985",
+   "name": {
+    "en": "Baral"
+   },
+   "at": [
+    77.80975,
+    28.49618
+   ]
+  },
+  {
+   "id": "n1218978767",
+   "name": {
+    "en": "Baraut"
+   },
+   "code": "BTU",
+   "at": [
+    77.27292,
+    29.09692
+   ]
+  },
+  {
+   "id": "n3018912135",
+   "name": {
+    "en": "Barka"
+   },
+   "code": "BADK",
+   "at": [
+    77.27386,
+    29.07286
+   ],
+   "halt": true
+  },
+  {
+   "id": "n345195701",
+   "name": {
+    "en": "Barota"
+   },
+   "code": "RDDE",
+   "at": [
+    77.05904,
+    28.90409
+   ]
+  },
+  {
+   "id": "n6296131197",
+   "name": {
+    "en": "Barwasni"
+   },
+   "code": "BRNI",
+   "at": [
+    76.94235,
+    29.02348
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5698863055",
+   "name": {
+    "en": "Basai Dhankot"
+   },
+   "code": "BDXT",
+   "at": [
+    76.98282,
+    28.46458
+   ]
+  },
+  {
+   "id": "n3018912136",
+   "name": {
+    "en": "Behta Hazipur"
+   },
+   "code": "BHHZ",
+   "at": [
+    77.30365,
+    28.72021
+   ],
+   "halt": true
+  },
+  {
+   "id": "n941132747",
+   "name": {
+    "en": "Bijwasan"
+   },
+   "code": "BWSN",
+   "at": [
+    77.05129,
+    28.53696
+   ]
+  },
+  {
+   "id": "n7808500442",
+   "name": {
+    "en": "Boraki"
+   },
+   "code": "BRKY",
+   "at": [
+    77.56374,
+    28.50761
+   ]
+  },
+  {
+   "id": "n1988513576",
+   "name": {
+    "en": "Brar Square",
+    "hi": "बरार स्क्वायर"
+   },
+   "code": "BRSQ",
+   "at": [
+    77.14051,
+    28.61371
+   ]
+  },
+  {
+   "id": "n9828930246",
+   "name": {
+    "en": "Bulandshahr",
+    "hi": "बुलन्दशहर"
+   },
+   "code": "BSC",
+   "at": [
+    77.84795,
+    28.39311
+   ]
+  },
+  {
+   "id": "n910450587",
+   "name": {
+    "en": "Chanakyapuri",
+    "hi": "चाणक्यपुरी"
+   },
+   "code": "CNKP",
+   "at": [
+    77.17152,
+    28.59177
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1988693379",
+   "name": {
+    "en": "Chandra Nagar Halt",
+    "hi": "चंद्र नगर हॉल्ट"
+   },
+   "code": "CNJ",
+   "at": [
+    77.33121,
+    28.66311
+   ],
+   "halt": true
+  },
+  {
+   "id": "n6202830457",
+   "name": {
+    "en": "Chandsara Halt"
+   },
+   "code": "CXR",
+   "at": [
+    77.71968,
+    28.8935
+   ],
+   "halt": true
+  },
+  {
+   "id": "n13512412253",
+   "name": {
+    "en": "Chhaprawat Halt"
+   },
+   "at": [
+    77.79954,
+    28.54139
+   ]
+  },
+  {
+   "id": "n2130805144",
+   "name": {
+    "en": "Chola"
+   },
+   "code": "CHL",
+   "at": [
+    77.731,
+    28.31066
+   ]
+  },
+  {
+   "id": "w1473023954",
+   "name": {
+    "en": "Chola"
+   },
+   "at": [
+    77.73091,
+    28.31103
+   ]
+  },
+  {
+   "id": "n7572622446",
+   "name": {
+    "en": "Dadri",
+    "hi": "दादरी"
+   },
+   "code": "DER",
+   "at": [
+    77.53722,
+    28.53873
+   ]
+  },
+  {
+   "id": "n5046122466",
+   "name": {
+    "en": "Dankaur",
+    "hi": "दनकौर"
+   },
+   "code": "DKDE",
+   "at": [
+    77.64505,
+    28.41211
+   ]
+  },
+  {
+   "id": "w1450651961",
+   "name": {
+    "en": "Dankaur"
+   },
+   "at": [
+    77.64532,
+    28.412
+   ]
+  },
+  {
+   "id": "n5046527155",
+   "name": {
+    "en": "Danwar"
+   },
+   "code": "DAR",
+   "at": [
+    77.88576,
+    28.12788
+   ]
+  },
+  {
+   "id": "n7477176629",
+   "name": {
+    "en": "Dasna"
+   },
+   "code": "DS",
+   "at": [
+    77.54462,
+    28.69368
+   ]
+  },
+  {
+   "id": "n914644353",
+   "name": {
+    "en": "Dayabasti",
+    "hi": "दयाबस्ती"
+   },
+   "code": "DBSI",
+   "at": [
+    77.17119,
+    28.66712
+   ]
+  },
+  {
+   "id": "n913486329",
+   "name": {
+    "en": "Delhi Azadpur"
+   },
+   "code": "DAZ",
+   "at": [
+    77.17706,
+    28.7035
+   ]
+  },
+  {
+   "id": "n632050796",
+   "name": {
+    "en": "Delhi Cantonment",
+    "hi": "दिल्ली छावनी"
+   },
+   "code": "DEC",
+   "at": [
+    77.11566,
+    28.61171
+   ]
+  },
+  {
+   "id": "n1988513578",
+   "name": {
+    "en": "Delhi Inderpuri",
+    "hi": "दिल्ली इंद्रपुरी"
+   },
+   "code": "DLPI",
+   "at": [
+    77.14367,
+    28.62709
+   ],
+   "halt": true
+  },
+  {
+   "id": "n913095905",
+   "name": {
+    "en": "Delhi Junction",
+    "hi": "दिल्ली जंक्शन"
+   },
+   "code": "DLI",
+   "at": [
+    77.22765,
+    28.66093
+   ]
+  },
+  {
+   "id": "n1988513580",
+   "name": {
+    "en": "Delhi Kishanganj",
+    "hi": "दिल्ली किशनगंज"
+   },
+   "code": "DKZ",
+   "at": [
+    77.19791,
+    28.66274
+   ]
+  },
+  {
+   "id": "n910356438",
+   "name": {
+    "en": "Delhi Safdarjang",
+    "hi": "दिल्ली सफ़दरजंग"
+   },
+   "code": "DSJ",
+   "at": [
+    77.18621,
+    28.5822
+   ]
+  },
+  {
+   "id": "n915407469",
+   "name": {
+    "en": "Delhi Sarai Rohilla",
+    "hi": "दिल्ली सराय रोहिल्ला"
+   },
+   "code": "DEE",
+   "at": [
+    77.18526,
+    28.66275
+   ]
+  },
+  {
+   "id": "n663759047",
+   "name": {
+    "en": "Delhi Shahdara Junction"
+   },
+   "code": "DSA",
+   "at": [
+    77.29221,
+    28.67346
+   ]
+  },
+  {
+   "id": "n6202830654",
+   "name": {
+    "en": "Duhai",
+    "hi": "दुहाई"
+   },
+   "code": "DXH",
+   "at": [
+    77.47973,
+    28.72983
+   ],
+   "halt": true
+  },
+  {
+   "id": "n3018912137",
+   "name": {
+    "en": "Fakharpur"
+   },
+   "code": "FAP",
+   "at": [
+    77.29447,
+    28.84206
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1572649890",
+   "name": {
+    "en": "Faridabad",
+    "hi": "फ़रीदाबाद"
+   },
+   "code": "FDB",
+   "at": [
+    77.30708,
+    28.41076
+   ]
+  },
+  {
+   "id": "n1834384707",
+   "name": {
+    "en": "Faridabad New Town"
+   },
+   "code": "FDN",
+   "at": [
+    77.30947,
+    28.37737
+   ]
+  },
+  {
+   "id": "n3735985541",
+   "name": {
+    "en": "Farrukhnagar"
+   },
+   "code": "FN",
+   "at": [
+    76.82537,
+    28.46722
+   ]
+  },
+  {
+   "id": "n13516335354",
+   "name": {
+    "en": "Fatehpur Makrandpur"
+   },
+   "at": [
+    77.67505,
+    28.37676
+   ]
+  },
+  {
+   "id": "n2130805059",
+   "name": {
+    "en": "Gangraul"
+   },
+   "code": "GNRL",
+   "at": [
+    77.75469,
+    28.28271
+   ]
+  },
+  {
+   "id": "n2410174120",
+   "name": {
+    "en": "Garhi Harsaru Junction"
+   },
+   "code": "GHH",
+   "at": [
+    76.93072,
+    28.4383
+   ]
+  },
+  {
+   "id": "n6354716753",
+   "name": {
+    "en": "Ghaziabad Junction",
+    "hi": "ग़ाज़ियाबाद जंक्शन"
+   },
+   "code": "GZB",
+   "at": [
+    77.42824,
+    28.65286
+   ]
+  },
+  {
+   "id": "n5737166729",
+   "name": {
+    "en": "Ghevra"
+   },
+   "code": "GHE",
+   "at": [
+    76.99777,
+    28.69134
+   ]
+  },
+  {
+   "id": "n6358659745",
+   "name": {
+    "en": "Gokulpur Saboli"
+   },
+   "code": "GPSL",
+   "at": [
+    77.30181,
+    28.70362
+   ],
+   "halt": true
+  },
+  {
+   "id": "n3018912138",
+   "name": {
+    "en": "Gotra"
+   },
+   "code": "GTRA",
+   "at": [
+    77.30039,
+    28.81273
+   ],
+   "halt": true
+  },
+  {
+   "id": "n9828930405",
+   "name": {
+    "en": "Gulaothi"
+   },
+   "code": "GLH",
+   "at": [
+    77.80135,
+    28.58157
+   ]
+  },
+  {
+   "id": "n5049369446",
+   "name": {
+    "en": "Guldhar",
+    "hi": "गुलधर"
+   },
+   "code": "GUH",
+   "at": [
+    77.45552,
+    28.70379
+   ]
+  },
+  {
+   "id": "n1774430929",
+   "name": {
+    "en": "Gurgaon",
+    "hi": "गुड़गाँव"
+   },
+   "code": "GGN",
+   "at": [
+    77.01116,
+    28.48909
+   ]
+  },
+  {
+   "id": "n8999686369",
+   "name": {
+    "en": "Hafizpur"
+   },
+   "code": "HZR",
+   "at": [
+    77.78645,
+    28.67253
+   ]
+  },
+  {
+   "id": "n746435456",
+   "name": {
+    "en": "Hapur Junction"
+   },
+   "code": "HPU",
+   "at": [
+    77.77897,
+    28.73954
+   ]
+  },
+  {
+   "id": "n345195835",
+   "name": {
+    "en": "Harana Kalan"
+   },
+   "code": "HNN",
+   "at": [
+    77.03894,
+    28.94503
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1988585233",
+   "name": {
+    "en": "Hazrat Nizamuddin Junction",
+    "hi": "हज़रत निज़ामुद्दीन जंक्शन"
+   },
+   "code": "NZM",
+   "at": [
+    77.25352,
+    28.58896
+   ]
+  },
+  {
+   "id": "n345195841",
+   "name": {
+    "en": "Holambi Kalan"
+   },
+   "code": "HUK",
+   "at": [
+    77.10248,
+    28.80158
+   ]
+  },
+  {
+   "id": "n6388606320",
+   "name": {
+    "en": "Jataula Jauri Sampka"
+   },
+   "code": "JSKA",
+   "at": [
+    76.79942,
+    28.37281
+   ]
+  },
+  {
+   "id": "n6202830442",
+   "name": {
+    "en": "Kaili"
+   },
+   "code": "KALI",
+   "at": [
+    77.7514,
+    28.79021
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2274918535",
+   "name": {
+    "en": "Kamalpur"
+   },
+   "code": "KAMP",
+   "at": [
+    77.85542,
+    28.16347
+   ]
+  },
+  {
+   "id": "w1474106815",
+   "name": {
+    "en": "Kamalpur"
+   },
+   "at": [
+    77.85566,
+    28.16337
+   ]
+  },
+  {
+   "id": "n6202830456",
+   "name": {
+    "en": "Kharkhauda",
+    "hi": "खरखौदा"
+   },
+   "code": "KXK",
+   "at": [
+    77.73611,
+    28.84167
+   ]
+  },
+  {
+   "id": "n928023337",
+   "name": {
+    "en": "Khekra"
+   },
+   "code": "KEX",
+   "at": [
+    77.28896,
+    28.8714
+   ]
+  },
+  {
+   "id": "n345199448",
+   "name": {
+    "en": "Khera Kalan"
+   },
+   "code": "KHKN",
+   "at": [
+    77.11586,
+    28.76969
+   ]
+  },
+  {
+   "id": "n1760984141",
+   "name": {
+    "en": "Khurja City"
+   },
+   "code": "KJY",
+   "at": [
+    77.84227,
+    28.25346
+   ]
+  },
+  {
+   "id": "w1472917895",
+   "name": {
+    "en": "Khurja City"
+   },
+   "at": [
+    77.84217,
+    28.25317
+   ]
+  },
+  {
+   "id": "n8428564183",
+   "name": {
+    "en": "Khurja Juction"
+   },
+   "code": "KRJ",
+   "at": [
+    77.81851,
+    28.20737
+   ]
+  },
+  {
+   "id": "w1473940647",
+   "name": {
+    "en": "Khurja Junction"
+   },
+   "at": [
+    77.81978,
+    28.20658
+   ]
+  },
+  {
+   "id": "n1988513579",
+   "name": {
+    "en": "Kirti Nagar",
+    "hi": "कीर्ति नगर"
+   },
+   "code": "KRTN",
+   "at": [
+    77.14564,
+    28.64758
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5745455066",
+   "name": {
+    "en": "Kuchesar Road"
+   },
+   "code": "QXR",
+   "at": [
+    77.91563,
+    28.74748
+   ]
+  },
+  {
+   "id": "n1988513581",
+   "name": {
+    "en": "Lajpat Nagar",
+    "hi": "लाजपत नगर"
+   },
+   "code": "LPNR",
+   "at": [
+    77.24404,
+    28.57928
+   ]
+  },
+  {
+   "id": "n6296131194",
+   "name": {
+    "en": "Lath"
+   },
+   "code": "LATH",
+   "at": [
+    76.78901,
+    29.06331
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1988513582",
+   "name": {
+    "en": "Lodhi Colony",
+    "hi": "लोधी कॉलोनी"
+   },
+   "code": "LDCY",
+   "at": [
+    77.21687,
+    28.57975
+   ]
+  },
+  {
+   "id": "w1472829861",
+   "name": {
+    "en": "Maman"
+   },
+   "at": [
+    77.86134,
+    28.33283
+   ]
+  },
+  {
+   "id": "n6200524173",
+   "name": {
+    "en": "Mandawli Chandra Vihar",
+    "hi": "मण्डावली चन्द्र विहार"
+   },
+   "code": "MWC",
+   "at": [
+    77.28849,
+    28.62943
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1825425289",
+   "name": {
+    "en": "Mangolpuri",
+    "hi": "मंगोलपुरी"
+   },
+   "code": "MGLP",
+   "at": [
+    77.09148,
+    28.6837
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5045260875",
+   "name": {
+    "en": "Maripat"
+   },
+   "code": "MIU",
+   "at": [
+    77.49599,
+    28.58757
+   ]
+  },
+  {
+   "id": "n565494323",
+   "name": {
+    "en": "Meerut Cantonment"
+   },
+   "code": "MUT",
+   "at": [
+    77.6871,
+    29.01632
+   ]
+  },
+  {
+   "id": "n1286130406",
+   "name": {
+    "en": "Meerut City Junction",
+    "hi": "मेरठ नगर जंक्शन"
+   },
+   "code": "MTC",
+   "at": [
+    77.6757,
+    28.97897
+   ]
+  },
+  {
+   "id": "n5737210341",
+   "name": {
+    "en": "Modi Nagar"
+   },
+   "code": "MDNR",
+   "at": [
+    77.57235,
+    28.8287
+   ]
+  },
+  {
+   "id": "n6296131195",
+   "name": {
+    "en": "Mohana"
+   },
+   "code": "MOHR",
+   "at": [
+    76.85527,
+    29.04304
+   ]
+  },
+  {
+   "id": "n565493579",
+   "name": {
+    "en": "Mohiuddinpur"
+   },
+   "code": "MUZ",
+   "at": [
+    77.62201,
+    28.88576
+   ]
+  },
+  {
+   "id": "n5737166721",
+   "name": {
+    "en": "Mundka",
+    "hi": "मुण्डका"
+   },
+   "code": "MQC",
+   "at": [
+    77.02912,
+    28.68908
+   ],
+   "halt": true
+  },
+  {
+   "id": "n3405440318",
+   "name": {
+    "en": "Murad Nagar",
+    "hi": "मुरादनगर"
+   },
+   "code": "MUD",
+   "at": [
+    77.50738,
+    28.75971
+   ]
+  },
+  {
+   "id": "w1465631082",
+   "name": {
+    "en": "Murad Nagar"
+   },
+   "at": [
+    77.5107,
+    28.77036
+   ]
+  },
+  {
+   "id": "n5737166756",
+   "name": {
+    "en": "Nangloi",
+    "hi": "नाँगलोई"
+   },
+   "code": "NNO",
+   "at": [
+    77.05736,
+    28.68628
+   ]
+  },
+  {
+   "id": "n915246034",
+   "name": {
+    "en": "Naraina Vihar",
+    "hi": "नारायणा विहार"
+   },
+   "code": "NRVR",
+   "at": [
+    77.14124,
+    28.63783
+   ],
+   "halt": true
+  },
+  {
+   "id": "n345195834",
+   "name": {
+    "en": "Narela",
+    "hi": "नरेला"
+   },
+   "code": "NUR",
+   "at": [
+    77.08566,
+    28.84648
+   ]
+  },
+  {
+   "id": "n6388555278",
+   "name": {
+    "en": "Nasirpur"
+   },
+   "code": "NSN",
+   "at": [
+    77.10763,
+    28.60287
+   ]
+  },
+  {
+   "id": "n571763990",
+   "name": {
+    "en": "Naya Ghaziabad",
+    "hi": "नया गाज़ियाबाद"
+   },
+   "code": "GZN",
+   "at": [
+    77.43779,
+    28.67438
+   ]
+  },
+  {
+   "id": "w1052818904",
+   "name": {
+    "en": "New Boraki"
+   },
+   "at": [
+    77.57839,
+    28.48932
+   ]
+  },
+  {
+   "id": "w1071090159",
+   "name": {
+    "en": "New Bulandshahr"
+   },
+   "at": [
+    77.83526,
+    28.42618
+   ]
+  },
+  {
+   "id": "w1071090167",
+   "name": {
+    "en": "New Chaprawat"
+   },
+   "at": [
+    77.80272,
+    28.52512
+   ]
+  },
+  {
+   "id": "w1470020347",
+   "name": {
+    "en": "New Daurala"
+   },
+   "at": [
+    77.66905,
+    29.10456
+   ]
+  },
+  {
+   "id": "n6131069513",
+   "name": {
+    "en": "New Delhi",
+    "hi": "नई दिल्ली"
+   },
+   "code": "NDLS",
+   "at": [
+    77.22175,
+    28.64193
+   ]
+  },
+  {
+   "id": "w1467770041",
+   "name": {
+    "en": "New Faridabad"
+   },
+   "at": [
+    77.39811,
+    28.44011
+   ]
+  },
+  {
+   "id": "w1472649144",
+   "name": {
+    "en": "New Gualothi"
+   },
+   "at": [
+    77.797,
+    28.6153
+   ]
+  },
+  {
+   "id": "w1472493651",
+   "name": {
+    "en": "New Hapur"
+   },
+   "at": [
+    77.72995,
+    28.69812
+   ]
+  },
+  {
+   "id": "w1071090121",
+   "name": {
+    "en": "New Khurja Junction"
+   },
+   "at": [
+    77.84342,
+    28.17657
+   ]
+  },
+  {
+   "id": "w1071090153",
+   "name": {
+    "en": "New Manam"
+   },
+   "at": [
+    77.86238,
+    28.34067
+   ]
+  },
+  {
+   "id": "w1470397947",
+   "name": {
+    "en": "New Meerut"
+   },
+   "at": [
+    77.61927,
+    29.03137
+   ]
+  },
+  {
+   "id": "w1472006159",
+   "name": {
+    "en": "New Mohiuddinpur"
+   },
+   "at": [
+    77.63861,
+    28.85784
+   ]
+  },
+  {
+   "id": "w1471619221",
+   "name": {
+    "en": "New Partapur"
+   },
+   "at": [
+    77.61078,
+    28.92888
+   ]
+  },
+  {
+   "id": "w1472106519",
+   "name": {
+    "en": "New Pilkhuwa"
+   },
+   "at": [
+    77.67757,
+    28.7646
+   ]
+  },
+  {
+   "id": "n1665773472",
+   "name": {
+    "en": "Noli"
+   },
+   "code": "NOLI",
+   "at": [
+    77.30963,
+    28.74433
+   ]
+  },
+  {
+   "id": "n6202830458",
+   "name": {
+    "en": "Nurnagar"
+   },
+   "code": "NRNR",
+   "at": [
+    77.71485,
+    28.90813
+   ],
+   "halt": true
+  },
+  {
+   "id": "n3018912139",
+   "name": {
+    "en": "Nusratabad Kharkhari"
+   },
+   "code": "NTG",
+   "at": [
+    77.30748,
+    28.77528
+   ],
+   "halt": true
+  },
+  {
+   "id": "n910356583",
+   "name": {
+    "en": "Okhla",
+    "hi": "ओखला"
+   },
+   "code": "OKA",
+   "at": [
+    77.26562,
+    28.55948
+   ]
+  },
+  {
+   "id": "n3411734608",
+   "name": {
+    "en": "Pabli Khas"
+   },
+   "code": "PQY",
+   "at": [
+    77.69772,
+    29.05602
+   ]
+  },
+  {
+   "id": "n940975619",
+   "name": {
+    "en": "Palam"
+   },
+   "code": "PM",
+   "at": [
+    77.09247,
+    28.58535
+   ]
+  },
+  {
+   "id": "n3736001854",
+   "name": {
+    "en": "Palam Vihar"
+   },
+   "code": "PLVR",
+   "at": [
+    77.03397,
+    28.51647
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1078916610",
+   "name": {
+    "en": "Palwal"
+   },
+   "code": "PWL",
+   "at": [
+    77.3418,
+    28.15158
+   ]
+  },
+  {
+   "id": "n6202831107",
+   "name": {
+    "en": "Partapur"
+   },
+   "code": "PRTP",
+   "at": [
+    77.64705,
+    28.92134
+   ]
+  },
+  {
+   "id": "n914644362",
+   "name": {
+    "en": "Patel Nagar",
+    "hi": "पटेल नगर"
+   },
+   "code": "PTNR",
+   "at": [
+    77.15696,
+    28.65981
+   ]
+  },
+  {
+   "id": "n6388592702",
+   "name": {
+    "en": "Patli"
+   },
+   "code": "PT",
+   "at": [
+    76.85708,
+    28.40108
+   ]
+  },
+  {
+   "id": "n7477176279",
+   "name": {
+    "en": "Pilkhua"
+   },
+   "code": "PKW",
+   "at": [
+    77.66844,
+    28.71252
+   ]
+  },
+  {
+   "id": "n1988513583",
+   "name": {
+    "en": "Pragati Maidan",
+    "hi": "प्रगति मैदान"
+   },
+   "code": "PGMD",
+   "at": [
+    77.24721,
+    28.61604
+   ]
+  },
+  {
+   "id": "n3305898632",
+   "name": {
+    "en": "Rajlu Garhi"
+   },
+   "code": "RUG",
+   "at": [
+    77.01215,
+    29.09079
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2743083394",
+   "name": {
+    "en": "Rohad Nagar",
+    "hi": "रोहद नगर"
+   },
+   "code": "ROHN",
+   "at": [
+    76.81301,
+    28.7615
+   ],
+   "halt": true
+  },
+  {
+   "id": "n6188291207",
+   "name": {
+    "en": "Rundhi",
+    "hi": "रूंधी"
+   },
+   "code": "RDE",
+   "at": [
+    77.3512,
+    28.06771
+   ]
+  },
+  {
+   "id": "n5854161857",
+   "name": {
+    "en": "Sadar Bazar",
+    "hi": "सदर बाज़ार"
+   },
+   "code": "DSB",
+   "at": [
+    77.21701,
+    28.65809
+   ]
+  },
+  {
+   "id": "n902351341",
+   "name": {
+    "en": "Sahibabad Junction",
+    "hi": "साहिबाबाद जंक्शन"
+   },
+   "code": "SBB",
+   "at": [
+    77.36443,
+    28.67428
+   ]
+  },
+  {
+   "id": "n345195836",
+   "name": {
+    "en": "Sandal Kalan"
+   },
+   "code": "SLKN",
+   "at": [
+    77.0128,
+    29.06341
+   ]
+  },
+  {
+   "id": "n3018914193",
+   "name": {
+    "en": "Sanehra Halt"
+   },
+   "code": "SFA",
+   "at": [
+    77.2826,
+    28.90465
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1988585239",
+   "name": {
+    "en": "Sardar Patel Marg",
+    "hi": "सरदार पटेल मार्ग"
+   },
+   "code": "SDPR",
+   "at": [
+    77.16785,
+    28.59583
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1988513597",
+   "name": {
+    "en": "Sarojini Nagar",
+    "hi": "सरोजिनी नगर"
+   },
+   "code": "SOJ",
+   "at": [
+    77.19631,
+    28.58121
+   ]
+  },
+  {
+   "id": "n910356522",
+   "name": {
+    "en": "Sewa Nagar",
+    "hi": "सेवा नगर"
+   },
+   "code": "SWNR",
+   "at": [
+    77.22769,
+    28.57895
+   ]
+  },
+  {
+   "id": "n3736001861",
+   "name": {
+    "en": "Shahbad Muhammadpur",
+    "hi": "शाहबाद मोहम्मदपुर"
+   },
+   "code": "SMDP",
+   "at": [
+    77.07155,
+    28.56033
+   ]
+  },
+  {
+   "id": "n1825425942",
+   "name": {
+    "en": "Shakurbasti"
+   },
+   "code": "SSB",
+   "at": [
+    77.12757,
+    28.68141
+   ]
+  },
+  {
+   "id": "n1988513598",
+   "name": {
+    "en": "Shivaji Bridge",
+    "hi": "शिवाजी पुल"
+   },
+   "code": "CSB",
+   "at": [
+    77.22667,
+    28.63345
+   ]
+  },
+  {
+   "id": "n2073342135",
+   "name": {
+    "en": "Sikandarpur"
+   },
+   "code": "SKQ",
+   "at": [
+    77.78464,
+    28.24722
+   ]
+  },
+  {
+   "id": "w1472999201",
+   "name": {
+    "en": "Sikandarpur"
+   },
+   "at": [
+    77.78456,
+    28.24767
+   ]
+  },
+  {
+   "id": "n2727721421",
+   "name": {
+    "en": "Sonipat Junction"
+   },
+   "code": "SNP",
+   "at": [
+    77.01712,
+    28.98984
+   ]
+  },
+  {
+   "id": "n913081055",
+   "name": {
+    "en": "Subzimandi",
+    "hi": "सब्जी मंडी"
+   },
+   "code": "SZM",
+   "at": [
+    77.20049,
+    28.66851
+   ]
+  },
+  {
+   "id": "n3018914192",
+   "name": {
+    "en": "Sujra"
+   },
+   "code": "SUJR",
+   "at": [
+    77.26139,
+    29.01267
+   ],
+   "halt": true
+  },
+  {
+   "id": "n3735982884",
+   "name": {
+    "en": "Sultanpur Kaliawas"
+   },
+   "code": "STKW",
+   "at": [
+    76.86968,
+    28.46046
+   ],
+   "halt": true
+  },
+  {
+   "id": "n6388609523",
+   "name": {
+    "en": "Tajnagar"
+   },
+   "code": "TNJR",
+   "at": [
+    76.82592,
+    28.38556
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1988513599",
+   "name": {
+    "en": "Tilak Bridge",
+    "hi": "तिलक ब्रिज"
+   },
+   "code": "TKJ",
+   "at": [
+    77.2374,
+    28.62812
+   ]
+  },
+  {
+   "id": "n1835677720",
+   "name": {
+    "en": "Tughlakabad"
+   },
+   "code": "TKD",
+   "at": [
+    77.29705,
+    28.50344
+   ]
+  },
+  {
+   "id": "n663760328",
+   "name": {
+    "en": "Vivek Vihar",
+    "hi": "विवेक विहार"
+   },
+   "code": "VVB",
+   "at": [
+    77.31829,
+    28.67319
+   ]
+  },
+  {
+   "id": "n1988513600",
+   "name": {
+    "en": "Vivekanand Puri",
+    "hi": "विवेकानंद पुरी"
+   },
+   "code": "VVKP",
+   "at": [
+    77.18381,
+    28.66447
+   ]
+  },
+  {
+   "id": "n2274918631",
+   "name": {
+    "en": "Wair"
+   },
+   "code": "WAIR",
+   "at": [
+    77.69837,
+    28.34926
+   ]
+  },
+  {
+   "id": "w1473294381",
+   "name": {
+    "en": "Wair"
+   },
+   "at": [
+    77.69851,
+    28.34937
+   ]
+  }
+ ],
+ "parking": [
+  {
+   "id": "w696175347",
+   "at": [
+    77.27881,
+    28.61769
+   ],
+   "station": "Akshardham",
+   "stationM": 68,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w81061282",
+   "at": [
+    77.27998,
+    28.61554
+   ],
+   "station": "Akshardham",
+   "stationM": 274,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196482803",
+   "at": [
+    77.31998,
+    28.6465
+   ],
+   "station": "Anand Vihar",
+   "stationM": 329,
+   "name": "Pacific Mall Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196482629",
+   "at": [
+    77.31992,
+    28.64581
+   ],
+   "station": "Anand Vihar",
+   "stationM": 356,
+   "name": "Pacific Mall Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w662315637",
+   "at": [
+    77.31582,
+    28.64811
+   ],
+   "station": "Anand Vihar Terminal",
+   "stationM": 88,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1364420483",
+   "at": [
+    77.18181,
+    28.70645
+   ],
+   "station": "Azadpur (Pink Line)",
+   "stationM": 75,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w702118118",
+   "at": [
+    77.30272,
+    28.49319
+   ],
+   "station": "Badarpur",
+   "stationM": 32,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1278487989",
+   "at": [
+    77.22591,
+    28.62902
+   ],
+   "station": "Barakhambha Road",
+   "stationM": 121,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1278478601",
+   "at": [
+    77.22279,
+    28.63081
+   ],
+   "station": "Barakhambha Road",
+   "stationM": 246,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w153527321",
+   "at": [
+    77.31678,
+    28.38485
+   ],
+   "station": "Bata Chowk",
+   "stationM": 353,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w153527302",
+   "at": [
+    77.31731,
+    28.38634
+   ],
+   "station": "Bata Chowk",
+   "stationM": 385,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1093273475",
+   "at": [
+    77.08834,
+    28.49222
+   ],
+   "station": "Belvedere Towers",
+   "stationM": 60,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1093273474",
+   "at": [
+    77.08901,
+    28.49163
+   ],
+   "station": "Belvedere Towers",
+   "stationM": 86,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1093273473",
+   "at": [
+    77.08878,
+    28.49094
+   ],
+   "station": "Belvedere Towers",
+   "stationM": 105,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1093273472",
+   "at": [
+    77.08956,
+    28.49209
+   ],
+   "station": "Belvedere Towers",
+   "stationM": 146,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w226082173",
+   "at": [
+    77.08503,
+    28.49263
+   ],
+   "station": "Belvedere Towers",
+   "stationM": 321,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w226082166",
+   "at": [
+    77.08437,
+    28.49208
+   ],
+   "station": "Belvedere Towers",
+   "stationM": 370,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1190155552",
+   "at": [
+    77.16658,
+    28.7345
+   ],
+   "station": "Bhalaswa",
+   "stationM": 309,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1116438504",
+   "at": [
+    77.18455,
+    28.57109
+   ],
+   "station": "Bhikaji Cama Place",
+   "stationM": 338,
+   "name": "Palika Bhawan",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1193997714",
+   "at": [
+    77.33231,
+    28.56434
+   ],
+   "station": "Botanical Garden (Magenta Line)",
+   "stationM": 157,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w741158514",
+   "at": [
+    77.20137,
+    28.73069
+   ],
+   "station": "Burari",
+   "stationM": 200,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w717907812",
+   "at": [
+    77.21263,
+    28.61569
+   ],
+   "station": "Central Secretariat",
+   "stationM": 40,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w717907811",
+   "at": [
+    77.21274,
+    28.61608
+   ],
+   "station": "Central Secretariat",
+   "stationM": 50,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w717907810",
+   "at": [
+    77.21273,
+    28.61656
+   ],
+   "station": "Central Secretariat",
+   "stationM": 87,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w359757121",
+   "at": [
+    77.21138,
+    28.61507
+   ],
+   "station": "Central Secretariat",
+   "stationM": 125,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w359757116",
+   "at": [
+    77.21035,
+    28.61493
+   ],
+   "station": "Central Secretariat",
+   "stationM": 216,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n943245928",
+   "at": [
+    77.21002,
+    28.6162
+   ],
+   "station": "Central Secretariat",
+   "stationM": 224,
+   "name": "Parliament Visitor Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1431954033",
+   "at": [
+    77.21324,
+    28.61772
+   ],
+   "station": "Central Secretariat",
+   "stationM": 224,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w24618015",
+   "at": [
+    77.21416,
+    28.61728
+   ],
+   "station": "Central Secretariat",
+   "stationM": 241,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w359757119",
+   "at": [
+    77.21036,
+    28.61443
+   ],
+   "station": "Central Secretariat",
+   "stationM": 247,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w359757118",
+   "at": [
+    77.21028,
+    28.61327
+   ],
+   "station": "Central Secretariat",
+   "stationM": 348,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w717907809",
+   "at": [
+    77.212,
+    28.61912
+   ],
+   "station": "Central Secretariat",
+   "stationM": 359,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1431946576",
+   "at": [
+    77.17513,
+    28.59035
+   ],
+   "station": "Chanakyapuri",
+   "stationM": 386,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w142215129",
+   "at": [
+    77.18055,
+    28.50215
+   ],
+   "station": "Chhattarpur Mandir",
+   "stationM": 193,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w819421703",
+   "at": [
+    77.23159,
+    28.53946
+   ],
+   "station": "Chirag Delhi",
+   "stationM": 221,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692610360",
+   "at": [
+    77.08909,
+    28.49693
+   ],
+   "station": "Cyber City",
+   "stationM": 127,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692610359",
+   "at": [
+    77.08956,
+    28.49694
+   ],
+   "station": "Cyber City",
+   "stationM": 128,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692610358",
+   "at": [
+    77.08949,
+    28.49682
+   ],
+   "station": "Cyber City",
+   "stationM": 141,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692610357",
+   "at": [
+    77.08939,
+    28.49668
+   ],
+   "station": "Cyber City",
+   "stationM": 154,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w151988184",
+   "at": [
+    77.09027,
+    28.49684
+   ],
+   "station": "Cyber City",
+   "stationM": 168,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w151988187",
+   "at": [
+    77.08932,
+    28.49655
+   ],
+   "station": "Cyber City",
+   "stationM": 168,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1106809494",
+   "at": [
+    77.09175,
+    28.49855
+   ],
+   "station": "Cyber City",
+   "stationM": 250,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w251320382",
+   "at": [
+    77.09251,
+    28.49796
+   ],
+   "station": "Cyber City",
+   "stationM": 318,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692610368",
+   "at": [
+    77.0877,
+    28.49554
+   ],
+   "station": "Cyber City",
+   "stationM": 319,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692610367",
+   "at": [
+    77.08784,
+    28.49546
+   ],
+   "station": "Cyber City",
+   "stationM": 320,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692610366",
+   "at": [
+    77.08792,
+    28.49532
+   ],
+   "station": "Cyber City",
+   "stationM": 331,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n8017663833",
+   "at": [
+    77.1183,
+    28.69547
+   ],
+   "station": "Deepali Chowk",
+   "stationM": 290,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w860250930",
+   "at": [
+    77.11828,
+    28.69547
+   ],
+   "station": "Deepali Chowk",
+   "stationM": 291,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n8017663832",
+   "at": [
+    77.11813,
+    28.69536
+   ],
+   "station": "Deepali Chowk",
+   "stationM": 303,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w860250850",
+   "at": [
+    77.1149,
+    28.69907
+   ],
+   "station": "Deepali Chowk",
+   "stationM": 348,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n8017643973",
+   "at": [
+    77.11486,
+    28.69914
+   ],
+   "station": "Deepali Chowk",
+   "stationM": 353,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n8017643971",
+   "at": [
+    77.11448,
+    28.69916
+   ],
+   "station": "Deepali Chowk",
+   "stationM": 389,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n8017643972",
+   "at": [
+    77.11438,
+    28.69899
+   ],
+   "station": "Deepali Chowk",
+   "stationM": 394,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1273171330",
+   "at": [
+    77.12252,
+    28.5484
+   ],
+   "station": "Delhi Aerocity",
+   "stationM": 174,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1305711570",
+   "at": [
+    77.12336,
+    28.54833
+   ],
+   "station": "Delhi Aerocity",
+   "stationM": 256,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1296268639",
+   "at": [
+    77.13648,
+    28.60813
+   ],
+   "station": "Delhi Cantt",
+   "stationM": 389,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n13588067001",
+   "at": [
+    77.23994,
+    28.63743
+   ],
+   "station": "Delhi Gate",
+   "stationM": 214,
+   "name": "Lnjp staff parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1287281763",
+   "at": [
+    77.2277,
+    28.66055
+   ],
+   "station": "Delhi Junction",
+   "stationM": 43,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w320348671",
+   "at": [
+    77.22654,
+    28.6595
+   ],
+   "station": "Delhi Junction",
+   "stationM": 192,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1376095197",
+   "at": [
+    77.22453,
+    28.65904
+   ],
+   "station": "Delhi Junction",
+   "stationM": 370,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w320348675",
+   "at": [
+    77.22365,
+    28.66104
+   ],
+   "station": "Delhi Junction",
+   "stationM": 391,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w320348673",
+   "at": [
+    77.22432,
+    28.65893
+   ],
+   "station": "Delhi Junction",
+   "stationM": 394,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1376095185",
+   "at": [
+    77.2243,
+    28.65894
+   ],
+   "station": "Delhi Junction",
+   "stationM": 395,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w361721725",
+   "at": [
+    77.18624,
+    28.66224
+   ],
+   "station": "Delhi Sarai Rohilla",
+   "stationM": 112,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w692390337",
+   "at": [
+    77.29387,
+    28.67414
+   ],
+   "station": "Delhi Shahdara Junction",
+   "stationM": 179,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1275484011",
+   "at": [
+    77.16425,
+    28.59127
+   ],
+   "station": "Dhaula Kuan",
+   "stationM": 257,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1549833076",
+   "at": [
+    77.16211,
+    28.59477
+   ],
+   "station": "Dhaula Kuan",
+   "stationM": 323,
+   "name": "DSUI Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1287274468",
+   "at": [
+    77.32047,
+    28.67602
+   ],
+   "station": "Dilshad Garden",
+   "stationM": 84,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11279794827",
+   "at": [
+    77.4717,
+    28.7284
+   ],
+   "station": "Duhai",
+   "stationM": 156,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11279794828",
+   "at": [
+    77.47302,
+    28.7275
+   ],
+   "station": "Duhai",
+   "stationM": 166,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11279794818",
+   "at": [
+    77.47146,
+    28.72536
+   ],
+   "station": "Duhai",
+   "stationM": 183,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w209297517",
+   "at": [
+    77.04233,
+    28.59166
+   ],
+   "station": "Dwarka Sector 12",
+   "stationM": 169,
+   "name": "Municipal Corporation Department Parking",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1548273830",
+   "at": [
+    77.03797,
+    28.58965
+   ],
+   "station": "Dwarka Sector 12",
+   "stationM": 393,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w451101061",
+   "at": [
+    77.0324,
+    28.59977
+   ],
+   "station": "Dwarka Sector 13",
+   "stationM": 325,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w203574937",
+   "at": [
+    77.02686,
+    28.60209
+   ],
+   "station": "Dwarka Sector 14",
+   "stationM": 88,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1305711567",
+   "at": [
+    77.05722,
+    28.5518
+   ],
+   "station": "Dwarka Sector 21",
+   "stationM": 131,
+   "name": "Pacific Mall Sector 21 parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n850627124",
+   "at": [
+    77.06479,
+    28.57335
+   ],
+   "station": "Dwarka Sector 9",
+   "stationM": 115,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1423332992",
+   "at": [
+    77.30516,
+    28.61989
+   ],
+   "station": "East Vinod Nagar - Mayur Vihar - II",
+   "stationM": 29,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1422245860",
+   "at": [
+    77.30477,
+    28.6193
+   ],
+   "station": "East Vinod Nagar - Mayur Vihar - II",
+   "stationM": 103,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "n13974063373",
+   "at": [
+    77.30574,
+    28.62174
+   ],
+   "station": "East Vinod Nagar - Mayur Vihar - II",
+   "stationM": 191,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1423334583",
+   "at": [
+    77.3026,
+    28.61943
+   ],
+   "station": "East Vinod Nagar - Mayur Vihar - II",
+   "stationM": 282,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1423334582",
+   "at": [
+    77.3024,
+    28.61937
+   ],
+   "station": "East Vinod Nagar - Mayur Vihar - II",
+   "stationM": 303,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1574275625",
+   "at": [
+    77.31541,
+    28.36706
+   ],
+   "station": "Escorts Mujesar",
+   "stationM": 342,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1272464500",
+   "at": [
+    77.12711,
+    28.65768
+   ],
+   "station": "ESI - Basaidarapur",
+   "stationM": 46,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 30
+  },
+  {
+   "id": "n11297557378",
+   "at": [
+    77.42815,
+    28.65154
+   ],
+   "station": "Ghaziabad Junction",
+   "stationM": 146,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11279794816",
+   "at": [
+    77.41399,
+    28.67203
+   ],
+   "station": "Ghaziabad RRTS",
+   "stationM": 53,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w138630166",
+   "at": [
+    77.20691,
+    28.55725
+   ],
+   "station": "Green Park",
+   "stationM": 85,
+   "name": "Metro Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w998322394",
+   "at": [
+    77.20753,
+    28.55887
+   ],
+   "station": "Green Park",
+   "stationM": 120,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w998322395",
+   "at": [
+    77.20809,
+    28.55927
+   ],
+   "station": "Green Park",
+   "stationM": 189,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1344686507",
+   "at": [
+    77.2041,
+    28.69954
+   ],
+   "station": "GTB Nagar",
+   "stationM": 273,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11279874652",
+   "at": [
+    77.44595,
+    28.69884
+   ],
+   "station": "Guldhar",
+   "stationM": 80,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11279874657",
+   "at": [
+    77.44587,
+    28.70047
+   ],
+   "station": "Guldhar",
+   "stationM": 103,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w144272815",
+   "at": [
+    77.10202,
+    28.47954
+   ],
+   "station": "Guru Dronacharya",
+   "stationM": 276,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w643411395",
+   "at": [
+    77.14179,
+    28.72158
+   ],
+   "station": "Haiderpur Village",
+   "stationM": 373,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1200970626",
+   "at": [
+    77.25535,
+    28.5913
+   ],
+   "station": "Hazrat Nizamuddin Junction",
+   "stationM": 314,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w989312477",
+   "at": [
+    77.40676,
+    28.6741
+   ],
+   "station": "Hindon River",
+   "stationM": 77,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1451095896",
+   "at": [
+    77.07191,
+    28.47155
+   ],
+   "station": "IFFCO Chowk",
+   "stationM": 100,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1217765675",
+   "at": [
+    77.07064,
+    28.46932
+   ],
+   "station": "IFFCO Chowk",
+   "stationM": 375,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w168861278",
+   "at": [
+    77.08815,
+    28.55468
+   ],
+   "station": "IGI Airport",
+   "stationM": 243,
+   "name": "Long and Short Term Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1182663144",
+   "at": [
+    77.08396,
+    28.55646
+   ],
+   "station": "IGI Airport",
+   "stationM": 267,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1182663143",
+   "at": [
+    77.08391,
+    28.55658
+   ],
+   "station": "IGI Airport",
+   "stationM": 273,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1182663142",
+   "at": [
+    77.08379,
+    28.55664
+   ],
+   "station": "IGI Airport",
+   "stationM": 285,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1182663141",
+   "at": [
+    77.08367,
+    28.55678
+   ],
+   "station": "IGI Airport",
+   "stationM": 298,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w168861267",
+   "at": [
+    77.08703,
+    28.5535
+   ],
+   "station": "IGI Airport",
+   "stationM": 329,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w226565148",
+   "at": [
+    77.0845,
+    28.55897
+   ],
+   "station": "IGI Airport",
+   "stationM": 351,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1095293725",
+   "at": [
+    77.19262,
+    28.5456
+   ],
+   "station": "IIT Delhi",
+   "stationM": 246,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n301037303",
+   "at": [
+    77.19298,
+    28.54427
+   ],
+   "station": "IIT Delhi",
+   "stationM": 340,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w707859995",
+   "at": [
+    77.17053,
+    28.67293
+   ],
+   "station": "Inderlok (Red Line)",
+   "stationM": 75,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1422451261",
+   "at": [
+    77.30818,
+    28.63308
+   ],
+   "station": "IP Extension",
+   "stationM": 280,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n13072243193",
+   "at": [
+    77.30759,
+    28.6329
+   ],
+   "station": "IP Extension",
+   "stationM": 325,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1150644252",
+   "at": [
+    77.16323,
+    28.72578
+   ],
+   "station": "Jahangirpuri",
+   "stationM": 60,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w221423293",
+   "at": [
+    77.08777,
+    28.63298
+   ],
+   "station": "Janakpuri East",
+   "stationM": 100,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1289814788",
+   "at": [
+    77.20176,
+    28.64597
+   ],
+   "station": "Jhandewalan",
+   "stationM": 256,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1239837984",
+   "at": [
+    77.31412,
+    28.67583
+   ],
+   "station": "Jhilmil",
+   "stationM": 169,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1382535518",
+   "at": [
+    77.24237,
+    28.55351
+   ],
+   "station": "Kailash Colony",
+   "stationM": 205,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1426212235",
+   "at": [
+    77.25807,
+    28.54934
+   ],
+   "station": "Kalkaji Mandir",
+   "stationM": 101,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w454514534",
+   "at": [
+    77.25615,
+    28.55154
+   ],
+   "station": "Kalkaji Mandir",
+   "stationM": 153,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w330783890",
+   "at": [
+    77.26087,
+    28.5521
+   ],
+   "station": "Kalkaji Mandir",
+   "stationM": 338,
+   "name": "Lotus Temple Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w707631337",
+   "at": [
+    77.16515,
+    28.6822
+   ],
+   "station": "Kanhaiya Nagar",
+   "stationM": 43,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w707631339",
+   "at": [
+    77.16425,
+    28.68195
+   ],
+   "station": "Kanhaiya Nagar",
+   "stationM": 72,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w707631338",
+   "at": [
+    77.16469,
+    28.68312
+   ],
+   "station": "Kanhaiya Nagar",
+   "stationM": 79,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w706122280",
+   "at": [
+    77.29786,
+    28.65624
+   ],
+   "station": "Karkarduma Court",
+   "stationM": 355,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1301371024",
+   "at": [
+    77.18839,
+    28.64245
+   ],
+   "station": "Karol Bagh",
+   "stationM": 173,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1418574191",
+   "at": [
+    77.19178,
+    28.64249
+   ],
+   "station": "Karol Bagh",
+   "stationM": 360,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1358534120",
+   "at": [
+    77.22802,
+    28.66856
+   ],
+   "station": "Kashmere Gate",
+   "stationM": 13,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w360264486",
+   "at": [
+    77.22953,
+    28.66848
+   ],
+   "station": "Kashmere Gate",
+   "stationM": 146,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n616563762",
+   "at": [
+    77.22671,
+    28.66697
+   ],
+   "station": "Kashmere Gate",
+   "stationM": 159,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196054183",
+   "at": [
+    77.32523,
+    28.64543
+   ],
+   "station": "Kaushambi",
+   "stationM": 88,
+   "name": "Kaushambi Metro Station Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w196054201",
+   "at": [
+    77.32271,
+    28.64533
+   ],
+   "station": "Kaushambi",
+   "stationM": 160,
+   "name": "Kaushambi Metro Station Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w196481822",
+   "at": [
+    77.32621,
+    28.64522
+   ],
+   "station": "Kaushambi",
+   "stationM": 183,
+   "name": "EEM Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196481754",
+   "at": [
+    77.32612,
+    28.64391
+   ],
+   "station": "Kaushambi",
+   "stationM": 230,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196481846",
+   "at": [
+    77.32673,
+    28.645
+   ],
+   "station": "Kaushambi",
+   "stationM": 235,
+   "name": "EEM Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196482159",
+   "at": [
+    77.32788,
+    28.64529
+   ],
+   "station": "Kaushambi",
+   "stationM": 345,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196482334",
+   "at": [
+    77.32817,
+    28.64464
+   ],
+   "station": "Kaushambi",
+   "stationM": 381,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1469037197",
+   "at": [
+    77.16176,
+    28.68927
+   ],
+   "station": "Keshav Puram",
+   "stationM": 39,
+   "name": "Metro Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w139069654",
+   "at": [
+    77.22645,
+    28.60049
+   ],
+   "station": "Khan Market",
+   "stationM": 326,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w171551669",
+   "at": [
+    77.14217,
+    28.69644
+   ],
+   "station": "Kohat Enclave",
+   "stationM": 238,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w822454280",
+   "at": [
+    77.28721,
+    28.65958
+   ],
+   "station": "Krishna Nagar",
+   "stationM": 345,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1270655678",
+   "at": [
+    77.23992,
+    28.56706
+   ],
+   "station": "Lajpat Nagar (Pink Line)",
+   "stationM": 311,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1187842279",
+   "at": [
+    77.23693,
+    28.57138
+   ],
+   "station": "Lajpat Nagar (Violet Line)",
+   "stationM": 100,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1284468519",
+   "at": [
+    77.27686,
+    28.63051
+   ],
+   "station": "Laxmi Nagar",
+   "stationM": 66,
+   "name": "MCD Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11236610073",
+   "at": [
+    77.27899,
+    28.63161
+   ],
+   "station": "Laxmi Nagar",
+   "stationM": 182,
+   "name": "Parallel parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1235472448",
+   "at": [
+    77.2749,
+    28.6284
+   ],
+   "station": "Laxmi Nagar",
+   "stationM": 353,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w633000310",
+   "at": [
+    77.20481,
+    28.52842
+   ],
+   "station": "Malviya Nagar",
+   "stationM": 71,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1194020327",
+   "at": [
+    77.30533,
+    28.62472
+   ],
+   "station": "Mandawali - West Vinod Nagar",
+   "stationM": 91,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1194020328",
+   "at": [
+    77.30189,
+    28.62332
+   ],
+   "station": "Mandawali - West Vinod Nagar",
+   "stationM": 311,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1228708582",
+   "at": [
+    77.23292,
+    28.62532
+   ],
+   "station": "Mandi House",
+   "stationM": 126,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1138292919",
+   "at": [
+    77.23605,
+    28.62626
+   ],
+   "station": "Mandi House",
+   "stationM": 195,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1043426509",
+   "at": [
+    77.23155,
+    28.62419
+   ],
+   "station": "Mandi House",
+   "stationM": 296,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1425950212",
+   "at": [
+    77.28867,
+    28.60586
+   ],
+   "station": "Mayur Vihar - I (Blue Line)",
+   "stationM": 216,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1254316675",
+   "at": [
+    77.29505,
+    28.59282
+   ],
+   "station": "Mayur Vihar Extension",
+   "stationM": 157,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w960937110",
+   "at": [
+    77.2959,
+    28.59267
+   ],
+   "station": "Mayur Vihar Extension",
+   "stationM": 209,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w688671967",
+   "at": [
+    77.07341,
+    28.45984
+   ],
+   "station": "Millennium City Centre Gurugram",
+   "stationM": 92,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w688671966",
+   "at": [
+    77.0735,
+    28.46022
+   ],
+   "station": "Millennium City Centre Gurugram",
+   "stationM": 127,
+   "name": "Metro Car Parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "n297255245",
+   "at": [
+    77.07643,
+    28.45916
+   ],
+   "station": "Millennium City Centre Gurugram",
+   "stationM": 370,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w235626542",
+   "at": [
+    77.29413,
+    28.51929
+   ],
+   "station": "Mohan Estate",
+   "stationM": 56,
+   "name": "Mohan Estate Metro Parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w206845899",
+   "at": [
+    77.38174,
+    28.67735
+   ],
+   "station": "Mohan Nagar",
+   "stationM": 257,
+   "name": "Mohan Nagar Auto-Rickshaw Stand",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1418601779",
+   "at": [
+    77.09238,
+    28.50083
+   ],
+   "station": "Moulsari Avenue Station",
+   "stationM": 221,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1265773840",
+   "at": [
+    77.25036,
+    28.54757
+   ],
+   "station": "Nehru Enclave",
+   "stationM": 202,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1265773839",
+   "at": [
+    77.25122,
+    28.54794
+   ],
+   "station": "Nehru Enclave",
+   "stationM": 210,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1298783157",
+   "at": [
+    77.25279,
+    28.54771
+   ],
+   "station": "Nehru Enclave",
+   "stationM": 222,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w454517227",
+   "at": [
+    77.25327,
+    28.54792
+   ],
+   "station": "Nehru Enclave",
+   "stationM": 269,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1258245106",
+   "at": [
+    77.25081,
+    28.55074
+   ],
+   "station": "Nehru Place",
+   "stationM": 118,
+   "name": "Metro Station Parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w40791008",
+   "at": [
+    77.25192,
+    28.54955
+   ],
+   "station": "Nehru Place",
+   "stationM": 208,
+   "name": "Eros",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1265773838",
+   "at": [
+    77.25023,
+    28.54925
+   ],
+   "station": "Nehru Place",
+   "stationM": 281,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n786590777",
+   "at": [
+    77.25004,
+    28.54924
+   ],
+   "station": "Nehru Place",
+   "stationM": 293,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1246891429",
+   "at": [
+    77.15392,
+    28.69367
+   ],
+   "station": "Netaji Subhash Place (Pink Line)",
+   "stationM": 120,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1584894733",
+   "at": [
+    77.15199,
+    28.69269
+   ],
+   "station": "Netaji Subhash Place (Pink Line)",
+   "stationM": 315,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1584894728",
+   "at": [
+    77.15182,
+    28.69224
+   ],
+   "station": "Netaji Subhash Place (Pink Line)",
+   "stationM": 362,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1584894737",
+   "at": [
+    77.15062,
+    28.69313
+   ],
+   "station": "Netaji Subhash Place (Red Line)",
+   "stationM": 371,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1450941338",
+   "at": [
+    77.30048,
+    28.59028
+   ],
+   "station": "New Ashok Nagar",
+   "stationM": 166,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w463710736",
+   "at": [
+    77.22227,
+    28.64355
+   ],
+   "station": "New Delhi",
+   "stationM": 47,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w463710715",
+   "at": [
+    77.22278,
+    28.64102
+   ],
+   "station": "New Delhi",
+   "stationM": 142,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w80414548",
+   "at": [
+    77.2187,
+    28.64267
+   ],
+   "station": "New Delhi",
+   "stationM": 309,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w80414532",
+   "at": [
+    77.21859,
+    28.64364
+   ],
+   "station": "New Delhi",
+   "stationM": 362,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w80418116",
+   "at": [
+    77.22266,
+    28.64241
+   ],
+   "station": "New Delhi Airport Express Terminal",
+   "stationM": 45,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w463710714",
+   "at": [
+    77.22321,
+    28.64195
+   ],
+   "station": "New Delhi Airport Express Terminal",
+   "stationM": 59,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1474095678",
+   "at": [
+    77.84335,
+    28.17645
+   ],
+   "station": "New Khurja Junction",
+   "stationM": 15,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n9155988028",
+   "at": [
+    77.28731,
+    28.63749
+   ],
+   "station": "Nirman Vihar",
+   "stationM": 123,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1149355245",
+   "at": [
+    77.28626,
+    28.63992
+   ],
+   "station": "Nirman Vihar",
+   "stationM": 386,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 200
+  },
+  {
+   "id": "w198265513",
+   "at": [
+    77.35645,
+    28.57547
+   ],
+   "station": "Noida City Centre",
+   "stationM": 86,
+   "name": "Noida City Centre Metro Station Car Park",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1528697590",
+   "at": [
+    77.35444,
+    28.57486
+   ],
+   "station": "Noida City Centre",
+   "stationM": 169,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n7151184473",
+   "at": [
+    77.3748,
+    28.62733
+   ],
+   "station": "Noida Electronic City",
+   "stationM": 105,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w402582932",
+   "at": [
+    77.34487,
+    28.56886
+   ],
+   "station": "Noida Golf Course",
+   "stationM": 217,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w402582854",
+   "at": [
+    77.34391,
+    28.5668
+   ],
+   "station": "Noida Golf Course",
+   "stationM": 245,
+   "name": "car parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w402594929",
+   "at": [
+    77.343,
+    28.56655
+   ],
+   "station": "Noida Golf Course",
+   "stationM": 338,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w402582891",
+   "at": [
+    77.34278,
+    28.56679
+   ],
+   "station": "Noida Golf Course",
+   "stationM": 352,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w402582890",
+   "at": [
+    77.34256,
+    28.56701
+   ],
+   "station": "Noida Golf Course",
+   "stationM": 370,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1490938912",
+   "at": [
+    77.40433,
+    28.51104
+   ],
+   "station": "Noida Sector 137",
+   "stationM": 77,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1351303717",
+   "at": [
+    77.31076,
+    28.58531
+   ],
+   "station": "Noida Sector 15",
+   "stationM": 96,
+   "name": "Sector 15 Metro parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w71596234",
+   "at": [
+    77.31017,
+    28.58381
+   ],
+   "station": "Noida Sector 15",
+   "stationM": 184,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w71656927",
+   "at": [
+    77.37323,
+    28.61823
+   ],
+   "station": "Noida Sector 62",
+   "stationM": 142,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w71656926",
+   "at": [
+    77.37208,
+    28.61854
+   ],
+   "station": "Noida Sector 62",
+   "stationM": 226,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1426752147",
+   "at": [
+    77.26493,
+    28.55536
+   ],
+   "station": "Okhla NSIC",
+   "stationM": 101,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1297362378",
+   "at": [
+    77.21464,
+    28.62294
+   ],
+   "station": "Patel Chowk",
+   "stationM": 50,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n10232127629",
+   "at": [
+    77.21515,
+    28.62431
+   ],
+   "station": "Patel Chowk",
+   "stationM": 122,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w707860001",
+   "at": [
+    77.19818,
+    28.66664
+   ],
+   "station": "Pratap Nagar",
+   "stationM": 71,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w819779903",
+   "at": [
+    77.29412,
+    28.64015
+   ],
+   "station": "Preet Vihar",
+   "stationM": 180,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w819779902",
+   "at": [
+    77.29461,
+    28.63989
+   ],
+   "station": "Preet Vihar",
+   "stationM": 181,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w819779883",
+   "at": [
+    77.29481,
+    28.63877
+   ],
+   "station": "Preet Vihar",
+   "stationM": 296,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w707631332",
+   "at": [
+    77.20754,
+    28.6663
+   ],
+   "station": "Pul Bangash",
+   "stationM": 17,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n301037300",
+   "at": [
+    77.18499,
+    28.5499
+   ],
+   "station": "R. K. Puram",
+   "stationM": 74,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1582229919",
+   "at": [
+    77.17849,
+    28.64339
+   ],
+   "station": "Rajendra Place",
+   "stationM": 101,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1582229915",
+   "at": [
+    77.17809,
+    28.64377
+   ],
+   "station": "Rajendra Place",
+   "stationM": 142,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1582229917",
+   "at": [
+    77.17799,
+    28.64395
+   ],
+   "station": "Rajendra Place",
+   "stationM": 163,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w348165466",
+   "at": [
+    77.1777,
+    28.64456
+   ],
+   "station": "Rajendra Place",
+   "stationM": 235,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1594907793",
+   "at": [
+    77.17864,
+    28.64467
+   ],
+   "station": "Rajendra Place",
+   "stationM": 243,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1580268889",
+   "at": [
+    77.17861,
+    28.64515
+   ],
+   "station": "Rajendra Place",
+   "stationM": 295,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1580268886",
+   "at": [
+    77.17763,
+    28.64538
+   ],
+   "station": "Rajendra Place",
+   "stationM": 325,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1580268890",
+   "at": [
+    77.17737,
+    28.64539
+   ],
+   "station": "Rajendra Place",
+   "stationM": 332,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1580268887",
+   "at": [
+    77.17822,
+    28.64565
+   ],
+   "station": "Rajendra Place",
+   "stationM": 349,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1580268888",
+   "at": [
+    77.17763,
+    28.64563
+   ],
+   "station": "Rajendra Place",
+   "stationM": 353,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1580268891",
+   "at": [
+    77.17739,
+    28.64566
+   ],
+   "station": "Rajendra Place",
+   "stationM": 360,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1237304338",
+   "at": [
+    77.22113,
+    28.63266
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 140,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1533055892",
+   "at": [
+    77.21917,
+    28.63399
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 142,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n928559154",
+   "at": [
+    77.22042,
+    28.6316
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 148,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n928559077",
+   "at": [
+    77.2208,
+    28.63182
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 151,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n928558934",
+   "at": [
+    77.22121,
+    28.63244
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 153,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1306327527",
+   "at": [
+    77.22128,
+    28.63198
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 178,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1393736859",
+   "at": [
+    77.21807,
+    28.63151
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 179,
+   "name": "Palika Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1236278171",
+   "at": [
+    77.22076,
+    28.63413
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 181,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1306321428",
+   "at": [
+    77.2214,
+    28.63347
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 183,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1306327526",
+   "at": [
+    77.2213,
+    28.63176
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 193,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "n5634145022",
+   "at": [
+    77.22145,
+    28.63129
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 238,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1306326610",
+   "at": [
+    77.22206,
+    28.63156
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 267,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1234918799",
+   "at": [
+    77.21636,
+    28.63236
+   ],
+   "station": "Rajiv Chowk",
+   "stationM": 291,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n1374470937",
+   "at": [
+    77.1225,
+    28.64983
+   ],
+   "station": "Rajouri Garden (Blue Line)",
+   "stationM": 88,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1436470011",
+   "at": [
+    77.12195,
+    28.65052
+   ],
+   "station": "Rajouri Garden (Blue Line)",
+   "stationM": 179,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1386106209",
+   "at": [
+    77.20801,
+    28.63884
+   ],
+   "station": "Ramakrishna Ashram Marg",
+   "stationM": 71,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1512938656",
+   "at": [
+    77.1109,
+    28.72005
+   ],
+   "station": "Rithala",
+   "stationM": 373,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w78595594",
+   "at": [
+    77.12613,
+    28.7079
+   ],
+   "station": "Rohini East",
+   "stationM": 38,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w615449686",
+   "at": [
+    77.12285,
+    28.70895
+   ],
+   "station": "Rohini East",
+   "stationM": 342,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n5819803574",
+   "at": [
+    77.12267,
+    28.70921
+   ],
+   "station": "Rohini East",
+   "stationM": 371,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1388849653",
+   "at": [
+    77.13925,
+    28.73916
+   ],
+   "station": "Rohini Sector 18, 19",
+   "stationM": 104,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1512938660",
+   "at": [
+    77.11447,
+    28.718
+   ],
+   "station": "Rohini West",
+   "stationM": 348,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1503346831",
+   "at": [
+    77.11346,
+    28.71805
+   ],
+   "station": "Rohini West",
+   "stationM": 390,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w387905289",
+   "at": [
+    77.21635,
+    28.65516
+   ],
+   "station": "Sadar Bazar",
+   "stationM": 330,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1384492851",
+   "at": [
+    77.11116,
+    28.57713
+   ],
+   "station": "Sadar Bazar Cantonment",
+   "stationM": 4,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1339173402",
+   "at": [
+    77.36688,
+    28.66757
+   ],
+   "station": "Sahibabad",
+   "stationM": 113,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11279794812",
+   "at": [
+    77.36678,
+    28.66624
+   ],
+   "station": "Sahibabad",
+   "stationM": 194,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w633000303",
+   "at": [
+    77.20097,
+    28.52053
+   ],
+   "station": "Saket",
+   "stationM": 142,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1297324904",
+   "at": [
+    77.26032,
+    28.59069
+   ],
+   "station": "Sarai Kale Khan",
+   "stationM": 276,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w202800243",
+   "at": [
+    77.25619,
+    28.58855
+   ],
+   "station": "Sarai Kale Khan - Nizamuddin",
+   "stationM": 106,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w702118117",
+   "at": [
+    77.30465,
+    28.47701
+   ],
+   "station": "Sarai Metro Station",
+   "stationM": 112,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1501493090",
+   "at": [
+    77.1982,
+    28.57539
+   ],
+   "station": "Sarojini Nagar",
+   "stationM": 49,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1298731384",
+   "at": [
+    77.19703,
+    28.57683
+   ],
+   "station": "Sarojini Nagar",
+   "stationM": 152,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1298513462",
+   "at": [
+    77.19632,
+    28.57563
+   ],
+   "station": "Sarojini Nagar",
+   "stationM": 173,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w402859106",
+   "at": [
+    77.19457,
+    28.58199
+   ],
+   "station": "Sarojini Nagar",
+   "stationM": 191,
+   "name": "School Parking Lot",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1298729766",
+   "at": [
+    77.1956,
+    28.57689
+   ],
+   "station": "Sarojini Nagar",
+   "stationM": 270,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1300186886",
+   "at": [
+    77.19488,
+    28.57562
+   ],
+   "station": "Sarojini Nagar",
+   "stationM": 314,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1456429906",
+   "at": [
+    77.15619,
+    28.66457
+   ],
+   "station": "Satguru Ramsingh Marg",
+   "stationM": 315,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w702114795",
+   "at": [
+    77.26466,
+    28.66982
+   ],
+   "station": "Seelampur",
+   "stationM": 211,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1395895186",
+   "at": [
+    77.21279,
+    28.61102
+   ],
+   "station": "Seva Teerth",
+   "stationM": 193,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1395895175",
+   "at": [
+    77.21243,
+    28.61128
+   ],
+   "station": "Seva Teerth",
+   "stationM": 205,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1395895187",
+   "at": [
+    77.21345,
+    28.611
+   ],
+   "station": "Seva Teerth",
+   "stationM": 230,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1395895185",
+   "at": [
+    77.21281,
+    28.61142
+   ],
+   "station": "Seva Teerth",
+   "stationM": 233,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w711421323",
+   "at": [
+    77.21249,
+    28.61179
+   ],
+   "station": "Seva Teerth",
+   "stationM": 260,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1395895184",
+   "at": [
+    77.21349,
+    28.61139
+   ],
+   "station": "Seva Teerth",
+   "stationM": 265,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1395895182",
+   "at": [
+    77.21284,
+    28.61176
+   ],
+   "station": "Seva Teerth",
+   "stationM": 268,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1395895183",
+   "at": [
+    77.21352,
+    28.61173
+   ],
+   "station": "Seva Teerth",
+   "stationM": 297,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1282019807",
+   "at": [
+    77.21288,
+    28.61253
+   ],
+   "station": "Seva Teerth",
+   "stationM": 350,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w359757117",
+   "at": [
+    77.21025,
+    28.61277
+   ],
+   "station": "Seva Teerth",
+   "stationM": 391,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w720908259",
+   "at": [
+    77.15813,
+    28.65113
+   ],
+   "station": "Shadipur",
+   "stationM": 51,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w693757766",
+   "at": [
+    77.28917,
+    28.674
+   ],
+   "station": "Shahdara",
+   "stationM": 94,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w693757767",
+   "at": [
+    77.28875,
+    28.67389
+   ],
+   "station": "Shahdara",
+   "stationM": 122,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w689460973",
+   "at": [
+    77.28909,
+    28.67431
+   ],
+   "station": "Shahdara",
+   "stationM": 125,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w689460972",
+   "at": [
+    77.28868,
+    28.6742
+   ],
+   "station": "Shahdara",
+   "stationM": 145,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w171613305",
+   "at": [
+    77.1285,
+    28.68128
+   ],
+   "station": "Shakurbasti",
+   "stationM": 92,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1574997546",
+   "at": [
+    77.18216,
+    28.67046
+   ],
+   "station": "Shastri Nagar",
+   "stationM": 50,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1233223061",
+   "at": [
+    77.25114,
+    28.66787
+   ],
+   "station": "Shastri Park",
+   "stationM": 86,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w80429851",
+   "at": [
+    77.24899,
+    28.66839
+   ],
+   "station": "Shastri Park",
+   "stationM": 150,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1234221905",
+   "at": [
+    77.25308,
+    28.66737
+   ],
+   "station": "Shastri Park",
+   "stationM": 275,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1466165076",
+   "at": [
+    77.22409,
+    28.63358
+   ],
+   "station": "Shivaji Bridge",
+   "stationM": 252,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1466163952",
+   "at": [
+    77.22347,
+    28.63361
+   ],
+   "station": "Shivaji Bridge",
+   "stationM": 313,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w290150878",
+   "at": [
+    77.22858,
+    28.71095
+   ],
+   "station": "Soorghat",
+   "stationM": 137,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1550340783",
+   "at": [
+    77.22014,
+    28.56819
+   ],
+   "station": "South Extension",
+   "stationM": 59,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w26662844",
+   "at": [
+    77.2203,
+    28.56921
+   ],
+   "station": "South Extension",
+   "stationM": 76,
+   "name": "South Extension 1",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1529659119",
+   "at": [
+    77.21819,
+    28.57032
+   ],
+   "station": "South Extension",
+   "stationM": 302,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w252334731",
+   "at": [
+    77.27842,
+    28.56024
+   ],
+   "station": "Sukhdev Vihar",
+   "stationM": 349,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w700807611",
+   "at": [
+    77.24153,
+    28.62379
+   ],
+   "station": "Supreme Court",
+   "stationM": 104,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w80499766",
+   "at": [
+    77.23992,
+    28.62154
+   ],
+   "station": "Supreme Court",
+   "stationM": 332,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w243170321",
+   "at": [
+    77.12112,
+    28.56216
+   ],
+   "station": "Terminal 1 IGI Airport",
+   "stationM": 332,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1138292918",
+   "at": [
+    77.23684,
+    28.62622
+   ],
+   "station": "Tilak Bridge",
+   "stationM": 216,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1138292914",
+   "at": [
+    77.23752,
+    28.62614
+   ],
+   "station": "Tilak Bridge",
+   "stationM": 219,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1138292917",
+   "at": [
+    77.23788,
+    28.62617
+   ],
+   "station": "Tilak Bridge",
+   "stationM": 220,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1138292924",
+   "at": [
+    77.23526,
+    28.62742
+   ],
+   "station": "Tilak Bridge",
+   "stationM": 223,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1138292915",
+   "at": [
+    77.23747,
+    28.62608
+   ],
+   "station": "Tilak Bridge",
+   "stationM": 225,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1138292916",
+   "at": [
+    77.23801,
+    28.62612
+   ],
+   "station": "Tilak Bridge",
+   "stationM": 228,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w658209303",
+   "at": [
+    77.2151,
+    28.66604
+   ],
+   "station": "Tis Hazari",
+   "stationM": 194,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w707860000",
+   "at": [
+    77.21657,
+    28.66512
+   ],
+   "station": "Tis Hazari",
+   "stationM": 225,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w658209313",
+   "at": [
+    77.21312,
+    28.66713
+   ],
+   "station": "Tis Hazari",
+   "stationM": 343,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w662332954",
+   "at": [
+    77.29903,
+    28.50327
+   ],
+   "station": "Tughlakabad",
+   "stationM": 88,
+   "name": "Tughlakabad Metro Parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w291621841",
+   "at": [
+    77.06596,
+    28.62592
+   ],
+   "station": "Uttam Nagar East",
+   "stationM": 135,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w196481312",
+   "at": [
+    77.3395,
+    28.64978
+   ],
+   "station": "Vaishali",
+   "stationM": 11,
+   "name": "Vaishali Metro Station Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w1382262117",
+   "at": [
+    77.34097,
+    28.65057
+   ],
+   "station": "Vaishali",
+   "stationM": 157,
+   "name": "Vaishali Metro Station Multi Level Car Parkin",
+   "forStation": true,
+   "fee": "charged",
+   "capacity": 500
+  },
+  {
+   "id": "w1163944178",
+   "at": [
+    77.16199,
+    28.55772
+   ],
+   "station": "Vasant Vihar",
+   "stationM": 87,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1384231629",
+   "at": [
+    77.2513,
+    28.56615
+   ],
+   "station": "Vinobapuri",
+   "stationM": 198,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1645520704",
+   "at": [
+    77.2157,
+    28.69545
+   ],
+   "station": "Vishwa Vidyalaya",
+   "stationM": 102,
+   "name": "car parking metro",
+   "forStation": false,
+   "fee": "charged",
+   "capacity": 100
+  },
+  {
+   "id": "w402853145",
+   "at": [
+    77.21297,
+    28.69505
+   ],
+   "station": "Vishwa Vidyalaya",
+   "stationM": 174,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w699660183",
+   "at": [
+    77.27846,
+    28.67233
+   ],
+   "station": "Welcome (Red Line)",
+   "stationM": 84,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w464265929",
+   "at": [
+    77.26875,
+    28.6231
+   ],
+   "station": "Yamuna Bank",
+   "stationM": 75,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w464265927",
+   "at": [
+    77.26944,
+    28.62343
+   ],
+   "station": "Yamuna Bank",
+   "stationM": 141,
+   "forStation": false,
+   "fee": "unknown"
+  }
+ ]
+}

@@ -1,0 +1,1913 @@
+{
+ "source": "© OpenStreetMap contributors, ODbL",
+ "extractedOn": "2026-12-18",
+ "railStations": [
+  {
+   "id": "n5311755244",
+   "name": {
+    "en": "Adambakkam"
+   },
+   "at": [
+    80.19689,
+    12.98238
+   ]
+  },
+  {
+   "id": "n5310778033",
+   "name": {
+    "en": "Ambattur"
+   },
+   "code": "ABU",
+   "at": [
+    80.15286,
+    13.11409
+   ]
+  },
+  {
+   "id": "n5310778035",
+   "name": {
+    "en": "Annanur"
+   },
+   "code": "ANNR",
+   "at": [
+    80.12691,
+    13.11636
+   ]
+  },
+  {
+   "id": "n5311732620",
+   "name": {
+    "en": "Attippattu"
+   },
+   "code": "AIP",
+   "at": [
+    80.28965,
+    13.26084
+   ]
+  },
+  {
+   "id": "n3678939665",
+   "name": {
+    "en": "Avadi",
+    "hi": "आवडि"
+   },
+   "code": "AVD",
+   "at": [
+    80.10154,
+    13.11827
+   ]
+  },
+  {
+   "id": "w217954831",
+   "name": {
+    "en": "Basin Bridge Junction"
+   },
+   "code": "BBQ",
+   "at": [
+    80.2713,
+    13.10225
+   ]
+  },
+  {
+   "id": "w217653510",
+   "name": {
+    "en": "Chennai Beach"
+   },
+   "code": "MSB",
+   "at": [
+    80.29194,
+    13.09142
+   ]
+  },
+  {
+   "id": "w1574427076",
+   "name": {
+    "en": "Chennai Central High Speed Railway station"
+   },
+   "at": [
+    80.27311,
+    13.08554
+   ]
+  },
+  {
+   "id": "n5275790188",
+   "name": {
+    "en": "Chennai Egmore"
+   },
+   "code": "MS",
+   "at": [
+    80.26126,
+    13.07775
+   ]
+  },
+  {
+   "id": "w217653511",
+   "name": {
+    "en": "Chennai Fort"
+   },
+   "code": "MSF",
+   "at": [
+    80.28321,
+    13.08373
+   ]
+  },
+  {
+   "id": "n2481258999",
+   "name": {
+    "en": "Chennai Park"
+   },
+   "code": "MPK",
+   "at": [
+    80.27309,
+    13.08075
+   ]
+  },
+  {
+   "id": "n2481258995",
+   "name": {
+    "en": "Chennai Park Town"
+   },
+   "code": "MPKT",
+   "at": [
+    80.27629,
+    13.07959
+   ]
+  },
+  {
+   "id": "n2486239287",
+   "name": {
+    "en": "Chepauk"
+   },
+   "code": "MCPK",
+   "at": [
+    80.2806,
+    13.06193
+   ]
+  },
+  {
+   "id": "n248467412",
+   "name": {
+    "en": "Chetpet"
+   },
+   "code": "MSC",
+   "at": [
+    80.24242,
+    13.07434
+   ]
+  },
+  {
+   "id": "n5311755231",
+   "name": {
+    "en": "Chintadaripet",
+    "hi": "चिंतादरीपेट"
+   },
+   "code": "MCPT",
+   "at": [
+    80.27386,
+    13.0738
+   ]
+  },
+  {
+   "id": "n5273733276",
+   "name": {
+    "en": "Chromepet"
+   },
+   "code": "CMP",
+   "at": [
+    80.14117,
+    12.95219
+   ]
+  },
+  {
+   "id": "n5274094702",
+   "name": {
+    "en": "Ennore"
+   },
+   "code": "ENR",
+   "at": [
+    80.3216,
+    13.21747
+   ]
+  },
+  {
+   "id": "n5311755236",
+   "name": {
+    "en": "Greenways Road"
+   },
+   "code": "GWYR",
+   "at": [
+    80.25273,
+    13.02158
+   ]
+  },
+  {
+   "id": "n5274260962",
+   "name": {
+    "en": "Guduvancheri"
+   },
+   "code": "GI",
+   "at": [
+    80.05765,
+    12.84523
+   ]
+  },
+  {
+   "id": "n3264712327",
+   "name": {
+    "en": "Guindy",
+    "hi": "गिंडी"
+   },
+   "code": "GDY",
+   "at": [
+    80.21261,
+    13.00867
+   ]
+  },
+  {
+   "id": "n5274201067",
+   "name": {
+    "en": "Hindu College"
+   },
+   "code": "HC",
+   "at": [
+    80.07443,
+    13.11848
+   ]
+  },
+  {
+   "id": "n5311755238",
+   "name": {
+    "en": "Indira Nagar"
+   },
+   "code": "INDR",
+   "at": [
+    80.24972,
+    12.99606
+   ]
+  },
+  {
+   "id": "n5311755237",
+   "name": {
+    "en": "Kasturiba Nagar"
+   },
+   "code": "KTBR",
+   "at": [
+    80.24786,
+    13.00538
+   ]
+  },
+  {
+   "id": "n5311732516",
+   "name": {
+    "en": "Kathivakkam"
+   },
+   "code": "KAVM",
+   "at": [
+    80.31693,
+    13.20428
+   ]
+  },
+  {
+   "id": "n5273746526",
+   "name": {
+    "en": "Kattangulathur"
+   },
+   "code": "CTM",
+   "at": [
+    80.02663,
+    12.80556
+   ]
+  },
+  {
+   "id": "n11822901092",
+   "name": {
+    "en": "Kilambakkam",
+    "hi": "किलांबाक्कम"
+   },
+   "code": "KKBT",
+   "at": [
+    80.07652,
+    12.87436
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2481259002",
+   "name": {
+    "en": "Kodambakkam"
+   },
+   "code": "MKK",
+   "at": [
+    80.23069,
+    13.05166
+   ]
+  },
+  {
+   "id": "n5274761659",
+   "name": {
+    "en": "Korattur"
+   },
+   "code": "KOTR",
+   "at": [
+    80.18415,
+    13.11314
+   ]
+  },
+  {
+   "id": "n5274761658",
+   "name": {
+    "en": "Korukkupet"
+   },
+   "code": "KOK",
+   "at": [
+    80.27846,
+    13.11942
+   ]
+  },
+  {
+   "id": "n5274913769",
+   "name": {
+    "en": "Kotturpuram"
+   },
+   "code": "KTPM",
+   "at": [
+    80.24845,
+    13.01372
+   ]
+  },
+  {
+   "id": "n5311755232",
+   "name": {
+    "en": "Light House",
+    "hi": "लाइट हाउज़"
+   },
+   "code": "MLHS",
+   "at": [
+    80.27699,
+    13.04554
+   ]
+  },
+  {
+   "id": "n2481259006",
+   "name": {
+    "en": "Mambalam",
+    "hi": "मांबलम"
+   },
+   "code": "MBM",
+   "at": [
+    80.22778,
+    13.03807
+   ]
+  },
+  {
+   "id": "n5311755235",
+   "name": {
+    "en": "Mandaveli"
+   },
+   "code": "MNDY",
+   "at": [
+    80.26062,
+    13.02809
+   ]
+  },
+  {
+   "id": "n5311775877",
+   "name": {
+    "en": "Maraimalai Nagar Kamarajar"
+   },
+   "code": "MMNK",
+   "at": [
+    80.02019,
+    12.79648
+   ],
+   "halt": true
+  },
+  {
+   "id": "n4885094689",
+   "name": {
+    "en": "Meenambakkam"
+   },
+   "code": "MN",
+   "at": [
+    80.17509,
+    12.9847
+   ]
+  },
+  {
+   "id": "n5311755233",
+   "name": {
+    "en": "Mundakakanni Amman Koil"
+   },
+   "code": "MKAK",
+   "at": [
+    80.26988,
+    13.04065
+   ]
+  },
+  {
+   "id": "n5311732622",
+   "name": {
+    "en": "Nandiambakkam"
+   },
+   "code": "NPKM",
+   "at": [
+    80.27586,
+    13.26868
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5227805678",
+   "name": {
+    "en": "Nemilicherry"
+   },
+   "code": "NEC",
+   "at": [
+    80.04376,
+    13.1217
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5311775881",
+   "name": {
+    "en": "Nungambakkam"
+   },
+   "code": "NBK",
+   "at": [
+    80.23284,
+    13.06584
+   ]
+  },
+  {
+   "id": "n304278630",
+   "name": {
+    "en": "Padi"
+   },
+   "code": "PADI",
+   "at": [
+    80.19481,
+    13.10366
+   ],
+   "halt": true
+  },
+  {
+   "id": "n3187977875",
+   "name": {
+    "en": "Palavanthangal"
+   },
+   "code": "PZA",
+   "at": [
+    80.18794,
+    12.99064
+   ]
+  },
+  {
+   "id": "n4435694788",
+   "name": {
+    "en": "Pallavaram",
+    "hi": "पल्लावरम"
+   },
+   "code": "PV",
+   "at": [
+    80.15205,
+    12.96757
+   ]
+  },
+  {
+   "id": "n5311775875",
+   "name": {
+    "en": "Paranur"
+   },
+   "code": "PWU",
+   "at": [
+    79.98396,
+    12.73012
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5274201086",
+   "name": {
+    "en": "Pattabiram"
+   },
+   "code": "PAB",
+   "at": [
+    80.06496,
+    13.11885
+   ]
+  },
+  {
+   "id": "n262308384",
+   "name": {
+    "en": "Pattabiram Military Siding"
+   },
+   "code": "PTMS",
+   "at": [
+    80.06012,
+    13.13738
+   ]
+  },
+  {
+   "id": "n248545108",
+   "name": {
+    "en": "Pattaravakkam"
+   },
+   "code": "PVM",
+   "at": [
+    80.1664,
+    13.11439
+   ]
+  },
+  {
+   "id": "n5276205560",
+   "name": {
+    "en": "Perambur",
+    "hi": "पेरंबूर"
+   },
+   "code": "PER",
+   "at": [
+    80.24441,
+    13.10772
+   ]
+  },
+  {
+   "id": "n5276187591",
+   "name": {
+    "en": "Perambur Carriage Works"
+   },
+   "code": "PCW",
+   "at": [
+    80.23889,
+    13.10728
+   ]
+  },
+  {
+   "id": "n5276214842",
+   "name": {
+    "en": "Perambur Loco Works"
+   },
+   "code": "PEW",
+   "at": [
+    80.22584,
+    13.10838
+   ]
+  },
+  {
+   "id": "n4767159308",
+   "name": {
+    "en": "Perungalattur"
+   },
+   "code": "PRGL",
+   "at": [
+    80.09505,
+    12.90524
+   ]
+  },
+  {
+   "id": "n5311755241",
+   "name": {
+    "en": "Perungudi"
+   },
+   "code": "PRGD",
+   "at": [
+    80.23219,
+    12.97606
+   ]
+  },
+  {
+   "id": "n5311775878",
+   "name": {
+    "en": "Potheri"
+   },
+   "code": "POTI",
+   "at": [
+    80.03687,
+    12.82076
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2481969291",
+   "name": {
+    "en": "Puratchi Thalaivar Dr. M. G. Ramachandran Central"
+   },
+   "code": "MAS",
+   "at": [
+    80.27596,
+    13.08242
+   ]
+  },
+  {
+   "id": "n5310778040",
+   "name": {
+    "en": "Putlur"
+   },
+   "code": "PTLR",
+   "at": [
+    79.93736,
+    13.12303
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5311755243",
+   "name": {
+    "en": "Puzhudivakkam"
+   },
+   "at": [
+    80.20542,
+    12.97716
+   ]
+  },
+  {
+   "id": "w26399018",
+   "name": {
+    "en": "Royapuram"
+   },
+   "code": "RPM",
+   "at": [
+    80.29354,
+    13.10428
+   ]
+  },
+  {
+   "id": "n2481259029",
+   "name": {
+    "en": "Saidapet"
+   },
+   "code": "SP",
+   "at": [
+    80.22372,
+    13.02331
+   ]
+  },
+  {
+   "id": "n4221752111",
+   "name": {
+    "en": "Saint Thomas Mount"
+   },
+   "code": "STM",
+   "at": [
+    80.19937,
+    12.99477
+   ]
+  },
+  {
+   "id": "n5310778038",
+   "name": {
+    "en": "Sevvapet Road"
+   },
+   "code": "SVR",
+   "at": [
+    79.96606,
+    13.12527
+   ]
+  },
+  {
+   "id": "n5311775876",
+   "name": {
+    "en": "Singaperumal Koil"
+   },
+   "code": "SKL",
+   "at": [
+    80.00078,
+    12.76192
+   ]
+  },
+  {
+   "id": "n5286945822",
+   "name": {
+    "en": "Tambaram"
+   },
+   "code": "TBM",
+   "at": [
+    80.11792,
+    12.92579
+   ]
+  },
+  {
+   "id": "n5311775880",
+   "name": {
+    "en": "Tambaram Sanatorium"
+   },
+   "code": "TBMS",
+   "at": [
+    80.1307,
+    12.93696
+   ]
+  },
+  {
+   "id": "n5311755240",
+   "name": {
+    "en": "Taramani"
+   },
+   "code": "TRMN",
+   "at": [
+    80.24164,
+    12.97866
+   ]
+  },
+  {
+   "id": "n5311755234",
+   "name": {
+    "en": "Thirumayilai"
+   },
+   "code": "MTMY",
+   "at": [
+    80.26751,
+    13.0354
+   ]
+  },
+  {
+   "id": "n5310778034",
+   "name": {
+    "en": "Thirumullaivoyal"
+   },
+   "code": "TMVL",
+   "at": [
+    80.13714,
+    13.11532
+   ]
+  },
+  {
+   "id": "n2486239288",
+   "name": {
+    "en": "Thiruvallikeni",
+    "hi": "तिरुवल्लिक्केणि"
+   },
+   "code": "MTCN",
+   "at": [
+    80.2806,
+    13.05594
+   ]
+  },
+  {
+   "id": "n5286998286",
+   "name": {
+    "en": "Tiruninravur"
+   },
+   "code": "TI",
+   "at": [
+    80.02974,
+    13.12399
+   ]
+  },
+  {
+   "id": "n4885083053",
+   "name": {
+    "en": "Tirusulam"
+   },
+   "code": "TLM",
+   "at": [
+    80.16579,
+    12.98046
+   ]
+  },
+  {
+   "id": "n5311755239",
+   "name": {
+    "en": "Tiruvanmiyur"
+   },
+   "code": "TYMR",
+   "at": [
+    80.25159,
+    12.98898
+   ]
+  },
+  {
+   "id": "n5311732459",
+   "name": {
+    "en": "Tiruvottiyur"
+   },
+   "code": "TVT",
+   "at": [
+    80.29662,
+    13.15961
+   ]
+  },
+  {
+   "id": "n5311732458",
+   "name": {
+    "en": "Tondiarpet",
+    "hi": "तोंदिअर्पेट"
+   },
+   "code": "TNP",
+   "at": [
+    80.28192,
+    13.12752
+   ]
+  },
+  {
+   "id": "n5287023930",
+   "name": {
+    "en": "Urappakkam"
+   },
+   "code": "UPM",
+   "at": [
+    80.07202,
+    12.86737
+   ]
+  },
+  {
+   "id": "n5287054301",
+   "name": {
+    "en": "V.O.C. Nagar"
+   },
+   "code": "VOC",
+   "at": [
+    80.28761,
+    13.14081
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5311775879",
+   "name": {
+    "en": "Vandalur"
+   },
+   "code": "VDR",
+   "at": [
+    80.08497,
+    12.89161
+   ]
+  },
+  {
+   "id": "n5311755242",
+   "name": {
+    "en": "Velachery",
+    "hi": "वेलाचेरी"
+   },
+   "code": "VLCY",
+   "at": [
+    80.21951,
+    12.96762
+   ]
+  },
+  {
+   "id": "n5310778036",
+   "name": {
+    "en": "Veppampattu"
+   },
+   "code": "VEU",
+   "at": [
+    79.99842,
+    13.1236
+   ]
+  },
+  {
+   "id": "w235931387",
+   "name": {
+    "en": "Villivakkam"
+   },
+   "code": "VLK",
+   "at": [
+    80.20899,
+    13.11024
+   ]
+  },
+  {
+   "id": "n261713045",
+   "name": {
+    "en": "Villiyambakkam"
+   },
+   "code": "VB",
+   "at": [
+    79.93415,
+    12.75187
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5287023932",
+   "name": {
+    "en": "Vyasarpadi Jeeva"
+   },
+   "code": "VJM",
+   "at": [
+    80.25722,
+    13.1092
+   ]
+  },
+  {
+   "id": "n6460934200",
+   "name": {
+    "en": "Washermanpet"
+   },
+   "code": "WST",
+   "at": [
+    80.282,
+    13.10887
+   ]
+  },
+  {
+   "id": "n5311732501",
+   "name": {
+    "en": "Wimco Nagar"
+   },
+   "code": "WCN",
+   "at": [
+    80.30546,
+    13.17968
+   ]
+  }
+ ],
+ "parking": [
+  {
+   "id": "w1307643235",
+   "at": [
+    80.20209,
+    13.00381
+   ],
+   "station": "Alandur",
+   "stationM": 84,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n8869350460",
+   "at": [
+    80.16172,
+    13.03789
+   ],
+   "station": "Alapakkam",
+   "stationM": 205,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w156240660",
+   "at": [
+    80.25697,
+    13.03925
+   ],
+   "station": "Alwarpet Metro",
+   "stationM": 309,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1314829466",
+   "at": [
+    80.21872,
+    13.08441
+   ],
+   "station": "Anna Nagar East",
+   "stationM": 26,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1314829468",
+   "at": [
+    80.2195,
+    13.08475
+   ],
+   "station": "Anna Nagar East",
+   "stationM": 102,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1314817071",
+   "at": [
+    80.2199,
+    13.08474
+   ],
+   "station": "Anna Nagar East",
+   "stationM": 145,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1434390376",
+   "at": [
+    80.19841,
+    13.08007
+   ],
+   "station": "Anna Nagar KV",
+   "stationM": 26,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1557270670",
+   "at": [
+    80.2121,
+    13.06171
+   ],
+   "station": "Arumbakkam",
+   "stationM": 48,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1557270669",
+   "at": [
+    80.21248,
+    13.06197
+   ],
+   "station": "Arumbakkam",
+   "stationM": 95,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n13728743484",
+   "at": [
+    80.27374,
+    13.08244
+   ],
+   "station": "Central Metro",
+   "stationM": 82,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1089789131",
+   "at": [
+    80.28982,
+    13.09205
+   ],
+   "station": "Chennai Beach",
+   "stationM": 240,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1155176847",
+   "at": [
+    80.27619,
+    13.08493
+   ],
+   "station": "Chennai Central",
+   "stationM": 227,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w217609834",
+   "at": [
+    80.27656,
+    13.08833
+   ],
+   "station": "Chennai Central",
+   "stationM": 318,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w209613889",
+   "at": [
+    80.26101,
+    13.07751
+   ],
+   "station": "Chennai Egmore",
+   "stationM": 38,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w27768983",
+   "at": [
+    80.2606,
+    13.07737
+   ],
+   "station": "Chennai Egmore",
+   "stationM": 83,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w28224247",
+   "at": [
+    80.26154,
+    13.07897
+   ],
+   "station": "Chennai Egmore",
+   "stationM": 138,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1061239865",
+   "at": [
+    80.16291,
+    12.98064
+   ],
+   "station": "Chennai International Airport",
+   "stationM": 141,
+   "name": "Aerohub West",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w496845675",
+   "at": [
+    80.16058,
+    12.9803
+   ],
+   "station": "Chennai International Airport",
+   "stationM": 397,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w892121019",
+   "at": [
+    80.27153,
+    13.0823
+   ],
+   "station": "Chennai Park",
+   "stationM": 241,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w369641081",
+   "at": [
+    80.19125,
+    13.01528
+   ],
+   "station": "Chennai Trade Centre",
+   "stationM": 41,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n357259218",
+   "at": [
+    80.28323,
+    13.06089
+   ],
+   "station": "Chepauk",
+   "stationM": 307,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n357259235",
+   "at": [
+    80.28355,
+    13.06226
+   ],
+   "station": "Chepauk",
+   "stationM": 322,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n357259253",
+   "at": [
+    80.28383,
+    13.06345
+   ],
+   "station": "Chepauk",
+   "stationM": 389,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w83075405",
+   "at": [
+    80.27422,
+    13.07351
+   ],
+   "station": "Chintadaripet",
+   "stationM": 50,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1188946018",
+   "at": [
+    80.27436,
+    13.07226
+   ],
+   "station": "Chintadaripet",
+   "stationM": 178,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w24240272",
+   "at": [
+    80.20611,
+    13.06829
+   ],
+   "station": "CMBT",
+   "stationM": 231,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n355550124",
+   "at": [
+    80.26368,
+    13.07943
+   ],
+   "station": "Egmore",
+   "stationM": 117,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1232054081",
+   "at": [
+    80.20268,
+    13.01559
+   ],
+   "station": "Ekkattuthangal",
+   "stationM": 332,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1232054080",
+   "at": [
+    80.20213,
+    13.01588
+   ],
+   "station": "Ekkattuthangal",
+   "stationM": 375,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1280657303",
+   "at": [
+    80.27245,
+    13.06906
+   ],
+   "station": "Government Estate",
+   "stationM": 90,
+   "name": "Government Estate Metro Parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1130586989",
+   "at": [
+    80.27248,
+    13.0703
+   ],
+   "station": "Government Estate",
+   "stationM": 96,
+   "name": "Government Estate Park and Ride",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n366487513",
+   "at": [
+    80.27206,
+    13.06929
+   ],
+   "station": "Government Estate",
+   "stationM": 112,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w581312158",
+   "at": [
+    80.27139,
+    13.06736
+   ],
+   "station": "Government Estate",
+   "stationM": 308,
+   "name": "Car Parking",
+   "forStation": false,
+   "fee": "charged",
+   "capacity": 10
+  },
+  {
+   "id": "n366487506",
+   "at": [
+    80.26977,
+    13.06816
+   ],
+   "station": "Government Estate",
+   "stationM": 390,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w27618347",
+   "at": [
+    80.28528,
+    13.08593
+   ],
+   "station": "High Court",
+   "stationM": 152,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n9980951882",
+   "at": [
+    80.28612,
+    13.08859
+   ],
+   "station": "High Court",
+   "stationM": 191,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1155131694",
+   "at": [
+    80.28414,
+    13.0888
+   ],
+   "station": "High Court",
+   "stationM": 193,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1188619713",
+   "at": [
+    80.28687,
+    13.08731
+   ],
+   "station": "High Court",
+   "stationM": 205,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n9872527232",
+   "at": [
+    80.2867,
+    13.08862
+   ],
+   "station": "High Court",
+   "stationM": 238,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1188619712",
+   "at": [
+    80.28743,
+    13.08745
+   ],
+   "station": "High Court",
+   "stationM": 266,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1188619715",
+   "at": [
+    80.28713,
+    13.08568
+   ],
+   "station": "High Court",
+   "stationM": 291,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n9872527230",
+   "at": [
+    80.28739,
+    13.08866
+   ],
+   "station": "High Court",
+   "stationM": 302,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1090653957",
+   "at": [
+    80.28211,
+    13.08834
+   ],
+   "station": "High Court",
+   "stationM": 334,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1289698308",
+   "at": [
+    80.28767,
+    13.08547
+   ],
+   "station": "High Court",
+   "stationM": 352,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1188619705",
+   "at": [
+    80.28807,
+    13.08831
+   ],
+   "station": "High Court",
+   "stationM": 354,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n9872513787",
+   "at": [
+    80.28804,
+    13.08872
+   ],
+   "station": "High Court",
+   "stationM": 368,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w580533281",
+   "at": [
+    80.28137,
+    13.08711
+   ],
+   "station": "High Court",
+   "stationM": 392,
+   "name": "Parking (Two Wheeler only)",
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 50
+  },
+  {
+   "id": "w1574798405",
+   "at": [
+    80.07771,
+    12.87158
+   ],
+   "station": "Kilambakkam",
+   "stationM": 333,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n6161186642",
+   "at": [
+    80.24117,
+    13.07688
+   ],
+   "station": "Kilpauk",
+   "stationM": 178,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w657856731",
+   "at": [
+    80.24113,
+    13.07665
+   ],
+   "station": "Kilpauk",
+   "stationM": 195,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1510447367",
+   "at": [
+    80.19578,
+    13.07281
+   ],
+   "station": "Koyambedu",
+   "stationM": 124,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w208572090",
+   "at": [
+    80.27093,
+    13.03392
+   ],
+   "station": "Kutchery Road Metro",
+   "stationM": 255,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w28275631",
+   "at": [
+    80.27087,
+    13.03337
+   ],
+   "station": "Kutchery Road Metro",
+   "stationM": 279,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1080671753",
+   "at": [
+    80.27104,
+    13.03289
+   ],
+   "station": "Kutchery Road Metro",
+   "stationM": 288,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n357285436",
+   "at": [
+    80.2808,
+    13.04719
+   ],
+   "station": "Lighthouse Metro",
+   "stationM": 380,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w840873438",
+   "at": [
+    80.21919,
+    13.14474
+   ],
+   "station": "Madhavaram Bus Terminal Metro",
+   "stationM": 196,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1116180339",
+   "at": [
+    80.28758,
+    13.0971
+   ],
+   "station": "Mannadi",
+   "stationM": 242,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1104398333",
+   "at": [
+    80.28714,
+    13.09301
+   ],
+   "station": "Mannadi",
+   "stationM": 291,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1178254065",
+   "at": [
+    80.28336,
+    13.0961
+   ],
+   "station": "Mannadi",
+   "stationM": 309,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1104530807",
+   "at": [
+    80.28882,
+    13.0933
+   ],
+   "station": "Mannadi",
+   "stationM": 376,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1307644199",
+   "at": [
+    80.17619,
+    12.98604
+   ],
+   "station": "Meenambakkam",
+   "stationM": 184,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1095915233",
+   "at": [
+    80.2422,
+    13.03182
+   ],
+   "station": "Nandanam",
+   "stationM": 110,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1127413862",
+   "at": [
+    80.23162,
+    13.04108
+   ],
+   "station": "Panagal Park Metro",
+   "stationM": 198,
+   "name": "Lalithaa Jewellery Car Park",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1126048193",
+   "at": [
+    80.23145,
+    13.03994
+   ],
+   "station": "Panagal Park Metro",
+   "stationM": 248,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1127413856",
+   "at": [
+    80.23081,
+    13.04151
+   ],
+   "station": "Panagal Park Metro",
+   "stationM": 292,
+   "name": "Saravana Stores Car Park",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1378580495",
+   "at": [
+    80.22734,
+    13.1084
+   ],
+   "station": "Perambur Loco Works",
+   "stationM": 163,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1554431387",
+   "at": [
+    80.23273,
+    12.9761
+   ],
+   "station": "Perungudi",
+   "stationM": 59,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1554431377",
+   "at": [
+    80.23269,
+    12.97691
+   ],
+   "station": "Perungudi",
+   "stationM": 109,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1553805163",
+   "at": [
+    80.20494,
+    12.97828
+   ],
+   "station": "Puzhudivakkam",
+   "stationM": 135,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1314568040",
+   "at": [
+    80.22505,
+    13.07784
+   ],
+   "station": "Shenoy Nagar",
+   "stationM": 90,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1356673370",
+   "at": [
+    80.11725,
+    12.92542
+   ],
+   "station": "Tambaram",
+   "stationM": 84,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1553868061",
+   "at": [
+    80.24282,
+    12.97824
+   ],
+   "station": "Taramani",
+   "stationM": 136,
+   "name": "Bus Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1554475892",
+   "at": [
+    80.24336,
+    12.97946
+   ],
+   "station": "Taramani",
+   "stationM": 206,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1554475891",
+   "at": [
+    80.24334,
+    12.9805
+   ],
+   "station": "Taramani",
+   "stationM": 274,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w315500311",
+   "at": [
+    80.24533,
+    13.03401
+   ],
+   "station": "Teynampet",
+   "stationM": 330,
+   "name": "Apollo Speciality Hospital Parking Lot",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w315500358",
+   "at": [
+    80.24489,
+    13.03369
+   ],
+   "station": "Teynampet",
+   "stationM": 381,
+   "name": "Padma Complex Parking Lot",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w208593388",
+   "at": [
+    80.26699,
+    13.03452
+   ],
+   "station": "Thirumayilai",
+   "stationM": 112,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w209412403",
+   "at": [
+    80.26849,
+    13.03256
+   ],
+   "station": "Thirumayilai",
+   "stationM": 331,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1170869322",
+   "at": [
+    80.28196,
+    13.05499
+   ],
+   "station": "Thiruvallikeni",
+   "stationM": 180,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w28732181",
+   "at": [
+    80.25859,
+    13.05612
+   ],
+   "station": "Thousand Lights",
+   "stationM": 266,
+   "name": "Sathyam Cinema",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1061239868",
+   "at": [
+    80.16567,
+    12.98184
+   ],
+   "station": "Tirusulam",
+   "stationM": 153,
+   "name": "Aerohub East",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w217753847",
+   "at": [
+    80.2138,
+    13.05125
+   ],
+   "station": "Vadapalani (Green Line)",
+   "stationM": 192,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1259144619",
+   "at": [
+    80.21323,
+    13.05408
+   ],
+   "station": "Vadapalani (Green Line)",
+   "stationM": 370,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n577376036",
+   "at": [
+    80.21022,
+    13.04929
+   ],
+   "station": "Vadapalani (Yellow Line)",
+   "stationM": 120,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w30604283",
+   "at": [
+    80.21979,
+    12.96833
+   ],
+   "station": "Velachery",
+   "stationM": 84,
+   "name": "Two & Four Wheeler Parking Stand, Velachery",
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1553805176",
+   "at": [
+    80.21892,
+    12.96942
+   ],
+   "station": "Velachery",
+   "stationM": 209,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1374336219",
+   "at": [
+    80.2084,
+    13.11
+   ],
+   "station": "Villivakkam",
+   "stationM": 69,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1090950068",
+   "at": [
+    80.28084,
+    13.10759
+   ],
+   "station": "Washermanpet",
+   "stationM": 31,
+   "name": "Washermanpet Park and Ride",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1090950081",
+   "at": [
+    80.28039,
+    13.10648
+   ],
+   "station": "Washermanpet",
+   "stationM": 163,
+   "name": "Washermanpet Park and Ride",
+   "forStation": false,
+   "fee": "unknown"
+  }
+ ]
+}

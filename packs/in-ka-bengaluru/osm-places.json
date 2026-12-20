@@ -1,0 +1,1988 @@
+{
+ "source": "© OpenStreetMap contributors, ODbL",
+ "extractedOn": "2026-12-18",
+ "railStations": [
+  {
+   "id": "n1177155562",
+   "name": {
+    "en": "Baiyyappanahalli Junction"
+   },
+   "code": "BYPL",
+   "at": [
+    77.65171,
+    12.99121
+   ]
+  },
+  {
+   "id": "n443807288",
+   "name": {
+    "en": "Banaswadi",
+    "hi": "बानसवाड़ी"
+   },
+   "code": "BAND",
+   "at": [
+    77.62813,
+    13.00584
+   ]
+  },
+  {
+   "id": "n246397026",
+   "name": {
+    "en": "Bangalore Cantonment"
+   },
+   "code": "BNC",
+   "at": [
+    77.598,
+    12.99369
+   ]
+  },
+  {
+   "id": "n253514986",
+   "name": {
+    "en": "Belandur Road"
+   },
+   "code": "BLRR",
+   "at": [
+    77.70714,
+    12.93856
+   ],
+   "halt": true
+  },
+  {
+   "id": "n253454039",
+   "name": {
+    "en": "Bengaluru East"
+   },
+   "code": "BNCE",
+   "at": [
+    77.61822,
+    13.00125
+   ]
+  },
+  {
+   "id": "n6071096284",
+   "name": {
+    "en": "Betta Halasuru"
+   },
+   "code": "TLS",
+   "at": [
+    77.60432,
+    13.16612
+   ],
+   "halt": true
+  },
+  {
+   "id": "n6087642674",
+   "name": {
+    "en": "Bhairanayakanahalli"
+   },
+   "code": "BNKH",
+   "at": [
+    77.38279,
+    13.19398
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2140205532",
+   "name": {
+    "en": "Bidadi"
+   },
+   "code": "BID",
+   "at": [
+    77.39017,
+    12.80062
+   ]
+  },
+  {
+   "id": "n6154791613",
+   "name": {
+    "en": "Carmelaram"
+   },
+   "code": "CRLM",
+   "at": [
+    77.70583,
+    12.90738
+   ]
+  },
+  {
+   "id": "n443811552",
+   "name": {
+    "en": "Channasandra"
+   },
+   "code": "CSDR",
+   "at": [
+    77.66281,
+    13.01186
+   ]
+  },
+  {
+   "id": "n308073351",
+   "name": {
+    "en": "Chikkabanavara",
+    "hi": "चिक्कबाणवार"
+   },
+   "code": "BAW",
+   "at": [
+    77.50564,
+    13.07468
+   ]
+  },
+  {
+   "id": "n1282829831",
+   "name": {
+    "en": "Devanahalli"
+   },
+   "code": "DHL",
+   "at": [
+    77.70541,
+    13.24754
+   ]
+  },
+  {
+   "id": "n1110586299",
+   "name": {
+    "en": "Devangonthi"
+   },
+   "code": "DKN",
+   "at": [
+    77.83129,
+    12.98515
+   ]
+  },
+  {
+   "id": "n6087895168",
+   "name": {
+    "en": "Dobaspet"
+   },
+   "code": "DBS",
+   "at": [
+    77.24892,
+    13.23284
+   ],
+   "halt": true
+  },
+  {
+   "id": "n6087642801",
+   "name": {
+    "en": "Doddabele"
+   },
+   "code": "DBL",
+   "at": [
+    77.35187,
+    13.2167
+   ]
+  },
+  {
+   "id": "n10124208050",
+   "name": {
+    "en": "Doddajala"
+   },
+   "code": "DJL",
+   "at": [
+    77.64092,
+    13.18067
+   ],
+   "halt": true
+  },
+  {
+   "id": "n6087642665",
+   "name": {
+    "en": "Gollahalli"
+   },
+   "code": "GHL",
+   "at": [
+    77.41734,
+    13.14586
+   ]
+  },
+  {
+   "id": "n2967312447",
+   "name": {
+    "en": "Hebbal",
+    "hi": "हेब्बाल"
+   },
+   "code": "HEB",
+   "at": [
+    77.58625,
+    13.04255
+   ]
+  },
+  {
+   "id": "n695074547",
+   "name": {
+    "en": "Heelalige"
+   },
+   "code": "HLE",
+   "at": [
+    77.71107,
+    12.81329
+   ]
+  },
+  {
+   "id": "n308061696",
+   "name": {
+    "en": "Hejjala"
+   },
+   "code": "HJL",
+   "at": [
+    77.41833,
+    12.84841
+   ]
+  },
+  {
+   "id": "n4639561294",
+   "name": {
+    "en": "Hoodi"
+   },
+   "code": "HDIH",
+   "at": [
+    77.71928,
+    12.99592
+   ],
+   "halt": true
+  },
+  {
+   "id": "n10124208025",
+   "name": {
+    "en": "Huskuru"
+   },
+   "code": "HSKUR",
+   "at": [
+    77.71046,
+    12.85988
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5109209996",
+   "name": {
+    "en": "Jnanabharati"
+   },
+   "code": "GNB",
+   "at": [
+    77.51097,
+    12.93507
+   ],
+   "halt": true
+  },
+  {
+   "id": "n13350989735",
+   "name": {
+    "en": "Kempegowda International Airport Halt"
+   },
+   "code": "KIAD",
+   "at": [
+    77.67616,
+    13.21066
+   ]
+  },
+  {
+   "id": "n308062102",
+   "name": {
+    "en": "Kengeri"
+   },
+   "code": "KGI",
+   "at": [
+    77.48376,
+    12.91766
+   ]
+  },
+  {
+   "id": "n6076976933",
+   "name": {
+    "en": "Ketohalli"
+   },
+   "code": "KHLL",
+   "at": [
+    77.33555,
+    12.75867
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2340693280",
+   "name": {
+    "en": "Kodigehalli"
+   },
+   "code": "KDGH",
+   "at": [
+    77.57584,
+    13.06306
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2669084978",
+   "name": {
+    "en": "Krantivira Sangolli Rayanna (Bengaluru)"
+   },
+   "code": "SBC",
+   "at": [
+    77.56956,
+    12.97817
+   ]
+  },
+  {
+   "id": "w408518065",
+   "name": {
+    "en": "Krishnadevaraya Halt"
+   },
+   "at": [
+    77.53874,
+    12.95761
+   ]
+  },
+  {
+   "id": "n13326713957",
+   "name": {
+    "en": "Krishnarajapuram"
+   },
+   "code": "KJM",
+   "at": [
+    77.67546,
+    13.00055
+   ]
+  },
+  {
+   "id": "n1463736886",
+   "name": {
+    "en": "Lottegollahalli",
+    "hi": "लोट्टेगोल्लहल्ली"
+   },
+   "code": "LOGH",
+   "at": [
+    77.56308,
+    13.04347
+   ]
+  },
+  {
+   "id": "n4108417932",
+   "name": {
+    "en": "Malleswaram"
+   },
+   "code": "MWM",
+   "at": [
+    77.56348,
+    13.00063
+   ]
+  },
+  {
+   "id": "n308062851",
+   "name": {
+    "en": "Nayandahalli"
+   },
+   "code": "NYH",
+   "at": [
+    77.52121,
+    12.94133
+   ]
+  },
+  {
+   "id": "n2034603706",
+   "name": {
+    "en": "Nelamangala"
+   },
+   "code": "NMGA",
+   "at": [
+    77.3925,
+    13.11219
+   ]
+  },
+  {
+   "id": "n5303386567",
+   "name": {
+    "en": "Rajanukunte"
+   },
+   "code": "RNN",
+   "at": [
+    77.56559,
+    13.17463
+   ]
+  },
+  {
+   "id": "n12514337068",
+   "name": {
+    "en": "Sir M Visvesvaraya Terminal"
+   },
+   "code": "SMVB",
+   "at": [
+    77.64115,
+    12.99966
+   ]
+  },
+  {
+   "id": "n2289153675",
+   "name": {
+    "en": "Soladevanahalli"
+   },
+   "code": "SDVL",
+   "at": [
+    77.48983,
+    13.09135
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1177705836",
+   "name": {
+    "en": "Whitefield"
+   },
+   "code": "WFD",
+   "at": [
+    77.76142,
+    12.9964
+   ]
+  },
+  {
+   "id": "n338274462",
+   "name": {
+    "en": "Yelahanka Junction",
+    "hi": "यलहंका जंक्शन"
+   },
+   "code": "YNK",
+   "at": [
+    77.59189,
+    13.10501
+   ]
+  },
+  {
+   "id": "n2967308931",
+   "name": {
+    "en": "Yesvantpur Junction"
+   },
+   "code": "YPR",
+   "at": [
+    77.55077,
+    13.02377
+   ]
+  }
+ ],
+ "parking": [
+  {
+   "id": "n1930110069",
+   "at": [
+    77.53296,
+    12.96132
+   ],
+   "station": "Attiguppe",
+   "stationM": 92,
+   "name": "Bunt's Sangha Car Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w148042611",
+   "at": [
+    77.6532,
+    12.99
+   ],
+   "station": "Baiyappanahalli",
+   "stationM": 124,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1167161249",
+   "at": [
+    77.5741,
+    12.91656
+   ],
+   "station": "Banashankari",
+   "stationM": 157,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1432471479",
+   "at": [
+    77.62807,
+    13.00557
+   ],
+   "station": "Banaswadi",
+   "stationM": 30,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1039668746",
+   "at": [
+    77.59708,
+    12.99161
+   ],
+   "station": "Bangalore Cantonment",
+   "stationM": 250,
+   "name": "Alliance Francaise Parking",
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 25
+  },
+  {
+   "id": "w1253579859",
+   "at": [
+    77.5958,
+    12.99119
+   ],
+   "station": "Bangalore Cantonment",
+   "stationM": 365,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w158623469",
+   "at": [
+    77.59556,
+    12.99109
+   ],
+   "station": "Bangalore Cantonment",
+   "stationM": 390,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1253579860",
+   "at": [
+    77.59487,
+    12.99186
+   ],
+   "station": "Bangalore Cantonment",
+   "stationM": 395,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w346011125",
+   "at": [
+    77.61827,
+    13.00106
+   ],
+   "station": "Bengaluru East",
+   "stationM": 22,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w705761887",
+   "at": [
+    77.39227,
+    12.80024
+   ],
+   "station": "Bidadi",
+   "stationM": 232,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w175609255",
+   "at": [
+    77.59913,
+    12.89601
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 59,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 50
+  },
+  {
+   "id": "n560369938",
+   "at": [
+    77.59846,
+    12.89485
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 156,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w175609258",
+   "at": [
+    77.59825,
+    12.89499
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 167,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n10607497469",
+   "at": [
+    77.60122,
+    12.89542
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 179,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n10992667479",
+   "at": [
+    77.60138,
+    12.89662
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 217,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n2385063246",
+   "at": [
+    77.59756,
+    12.89652
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 238,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 30
+  },
+  {
+   "id": "w23001006",
+   "at": [
+    77.60102,
+    12.89366
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 276,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1561501462",
+   "at": [
+    77.59745,
+    12.89717
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 282,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n10607497471",
+   "at": [
+    77.60038,
+    12.89287
+   ],
+   "station": "Bilekahalli-I.I.M.B",
+   "stationM": 327,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1301680348",
+   "at": [
+    77.70569,
+    12.90709
+   ],
+   "station": "Carmelaram",
+   "stationM": 36,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1270893909",
+   "at": [
+    77.70639,
+    12.90496
+   ],
+   "station": "Carmelaram",
+   "stationM": 275,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1246801078",
+   "at": [
+    77.46271,
+    12.8954
+   ],
+   "station": "Challaghatta",
+   "stationM": 266,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1246801077",
+   "at": [
+    77.46192,
+    12.89413
+   ],
+   "station": "Challaghatta",
+   "stationM": 363,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11521293785",
+   "at": [
+    77.48806,
+    13.05467
+   ],
+   "station": "Chikkabidarakallu",
+   "stationM": 256,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11521293786",
+   "at": [
+    77.48951,
+    13.05454
+   ],
+   "station": "Chikkabidarakallu",
+   "stationM": 297,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11521293784",
+   "at": [
+    77.48673,
+    13.0557
+   ],
+   "station": "Chikkabidarakallu",
+   "stationM": 391,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n10761493359",
+   "at": [
+    77.59861,
+    12.983
+   ],
+   "station": "Cubbon Park",
+   "stationM": 252,
+   "forStation": false,
+   "fee": "charged",
+   "capacity": 30
+  },
+  {
+   "id": "w52245043",
+   "at": [
+    77.59767,
+    12.97856
+   ],
+   "station": "Cubbon Park",
+   "stationM": 265,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w327539801",
+   "at": [
+    77.59928,
+    12.97783
+   ],
+   "station": "Cubbon Park",
+   "stationM": 391,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1089432257",
+   "at": [
+    77.69063,
+    12.81793
+   ],
+   "station": "Delta Electronics Bommasandra",
+   "stationM": 297,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1089432259",
+   "at": [
+    77.69076,
+    12.81777
+   ],
+   "station": "Delta Electronics Bommasandra",
+   "stationM": 318,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1089432256",
+   "at": [
+    77.69074,
+    12.81754
+   ],
+   "station": "Delta Electronics Bommasandra",
+   "stationM": 331,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1089432258",
+   "at": [
+    77.69089,
+    12.81767
+   ],
+   "station": "Delta Electronics Bommasandra",
+   "stationM": 336,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1213306738",
+   "at": [
+    77.55286,
+    12.88501
+   ],
+   "station": "Doddakallasandra",
+   "stationM": 42,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1297667822",
+   "at": [
+    77.55109,
+    12.88762
+   ],
+   "station": "Doddakallasandra",
+   "stationM": 375,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w251490227",
+   "at": [
+    77.59382,
+    12.97977
+   ],
+   "station": "Dr. B. R. Ambedkar Station, Vidhana Soudha",
+   "stationM": 262,
+   "name": "High Court Public Parking",
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "w1257700354",
+   "at": [
+    77.58834,
+    12.97915
+   ],
+   "station": "Dr. B. R. Ambedkar Station, Vidhana Soudha",
+   "stationM": 360,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w52245028",
+   "at": [
+    77.59146,
+    12.97526
+   ],
+   "station": "Dr. B. R. Ambedkar Station, Vidhana Soudha",
+   "stationM": 385,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w520321693",
+   "at": [
+    77.6638,
+    12.85933
+   ],
+   "station": "Electronic City",
+   "stationM": 313,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1419422744",
+   "at": [
+    77.70253,
+    12.99252
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 161,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1419422745",
+   "at": [
+    77.70339,
+    12.99154
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 213,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1084458379",
+   "at": [
+    77.70566,
+    12.99415
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 228,
+   "name": "Visitor Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1210554192",
+   "at": [
+    77.7064,
+    12.99319
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 297,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1210554191",
+   "at": [
+    77.70643,
+    12.99387
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 302,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1223113900",
+   "at": [
+    77.70081,
+    12.99397
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 316,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1084458386",
+   "at": [
+    77.7006,
+    12.99348
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 333,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1267728592",
+   "at": [
+    77.70294,
+    12.99694
+   ],
+   "station": "Garudacharpalya",
+   "stationM": 394,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1290947697",
+   "at": [
+    77.53898,
+    13.02798
+   ],
+   "station": "Goraguntepalya",
+   "stationM": 209,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1354829391",
+   "at": [
+    77.62759,
+    12.97739
+   ],
+   "station": "Halasuru",
+   "stationM": 139,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1261916603",
+   "at": [
+    77.65002,
+    12.87254
+   ],
+   "station": "Hosa Road",
+   "stationM": 330,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n3874194881",
+   "at": [
+    77.65084,
+    12.87399
+   ],
+   "station": "Hosa Road",
+   "stationM": 399,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1213789189",
+   "at": [
+    77.64009,
+    12.97848
+   ],
+   "station": "Indiranagar",
+   "stationM": 155,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w690850177",
+   "at": [
+    77.63614,
+    12.97624
+   ],
+   "station": "Indiranagar",
+   "stationM": 358,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1282005301",
+   "at": [
+    77.64046,
+    12.98139
+   ],
+   "station": "Indiranagar",
+   "stationM": 390,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n10125377313",
+   "at": [
+    77.51886,
+    13.04019
+   ],
+   "station": "Jalahalli",
+   "stationM": 129,
+   "name": "Jalahalli Private Parking",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1456667472",
+   "at": [
+    77.59993,
+    12.91641
+   ],
+   "station": "Jayadeva Hospital",
+   "stationM": 36,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1242203373",
+   "at": [
+    77.59931,
+    12.91966
+   ],
+   "station": "Jayadeva Hospital",
+   "stationM": 331,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1215829543",
+   "at": [
+    77.58045,
+    12.9289
+   ],
+   "station": "Jayanagar",
+   "stationM": 75,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1272039733",
+   "at": [
+    77.74945,
+    12.98496
+   ],
+   "station": "Kadugodi Tree Park",
+   "stationM": 275,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1157456787",
+   "at": [
+    77.74398,
+    12.98682
+   ],
+   "station": "Kadugodi Tree Park",
+   "stationM": 353,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n12762416666",
+   "at": [
+    77.48543,
+    12.91749
+   ],
+   "station": "Kengeri",
+   "stationM": 182,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1558783168",
+   "at": [
+    77.56254,
+    12.88925
+   ],
+   "station": "Konanakunte Cross",
+   "stationM": 34,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w31235687",
+   "at": [
+    77.57022,
+    12.97769
+   ],
+   "station": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "stationM": 89,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w372019899",
+   "at": [
+    77.57032,
+    12.9788
+   ],
+   "station": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "stationM": 108,
+   "name": "Bike Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1353405520",
+   "at": [
+    77.57058,
+    12.979
+   ],
+   "station": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "stationM": 144,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1353405519",
+   "at": [
+    77.56983,
+    12.97569
+   ],
+   "station": "Krantivira Sangolli Rayanna (Bengaluru)",
+   "stationM": 276,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1589813580",
+   "at": [
+    77.565,
+    12.97593
+   ],
+   "station": "Krantivira Sangolli Rayanna Railway Station",
+   "stationM": 42,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w766601985",
+   "at": [
+    77.56622,
+    12.97299
+   ],
+   "station": "Krantivira Sangolli Rayanna Railway Station",
+   "stationM": 332,
+   "name": "Visitor's Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n11341163859",
+   "at": [
+    77.56356,
+    12.97892
+   ],
+   "station": "Krantivira Sangolli Rayanna Railway Station",
+   "stationM": 390,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1216159267",
+   "at": [
+    77.57503,
+    12.96199
+   ],
+   "station": "Krishna Rajendra Market",
+   "stationM": 129,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1205832122",
+   "at": [
+    77.57724,
+    12.95988
+   ],
+   "station": "Krishna Rajendra Market",
+   "stationM": 301,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1301985514",
+   "at": [
+    77.57753,
+    12.96231
+   ],
+   "station": "Krishna Rajendra Market",
+   "stationM": 350,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1310874425",
+   "at": [
+    77.67753,
+    13.00055
+   ],
+   "station": "Krishnarajapura",
+   "stationM": 73,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1104358046",
+   "at": [
+    77.6756,
+    13.00032
+   ],
+   "station": "Krishnarajapuram",
+   "stationM": 29,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n11799207964",
+   "at": [
+    77.71196,
+    12.97793
+   ],
+   "station": "Kundalahalli",
+   "stationM": 392,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1379629474",
+   "at": [
+    77.56081,
+    13.0449
+   ],
+   "station": "Lottegollahalli",
+   "stationM": 293,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w166612472",
+   "at": [
+    77.5551,
+    12.97601
+   ],
+   "station": "Magadi Road",
+   "stationM": 50,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1352475182",
+   "at": [
+    77.55667,
+    12.97615
+   ],
+   "station": "Magadi Road",
+   "stationM": 154,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1307431272",
+   "at": [
+    77.55164,
+    13.00926
+   ],
+   "station": "Mahalakshmi",
+   "stationM": 336,
+   "name": "ISKCON Temple Parking",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n863827219",
+   "at": [
+    77.55157,
+    13.00973
+   ],
+   "station": "Mahalakshmi",
+   "stationM": 353,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1307470631",
+   "at": [
+    77.55198,
+    13.0089
+   ],
+   "station": "Mahalakshmi",
+   "stationM": 357,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1307470630",
+   "at": [
+    77.55203,
+    13.00937
+   ],
+   "station": "Mahalakshmi",
+   "stationM": 378,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1307470629",
+   "at": [
+    77.55196,
+    13.00978
+   ],
+   "station": "Mahalakshmi",
+   "stationM": 392,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1466372660",
+   "at": [
+    77.60553,
+    12.97488
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 155,
+   "forStation": false,
+   "fee": "charged",
+   "capacity": 6
+  },
+  {
+   "id": "w1035562479",
+   "at": [
+    77.60578,
+    12.97443
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 164,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1349935085",
+   "at": [
+    77.60818,
+    12.97389
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 236,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n12270307290",
+   "at": [
+    77.6095,
+    12.97459
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 312,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1304264423",
+   "at": [
+    77.60972,
+    12.97483
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 327,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1301326647",
+   "at": [
+    77.60836,
+    12.97297
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 330,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1301326646",
+   "at": [
+    77.60847,
+    12.97299
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 334,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1335379583",
+   "at": [
+    77.60907,
+    12.97344
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 338,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n3808180480",
+   "at": [
+    77.60972,
+    12.97357
+   ],
+   "station": "Mahatma Gandhi Road",
+   "stationM": 385,
+   "name": "Pay and Park",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n2319451104",
+   "at": [
+    77.57138,
+    12.99097
+   ],
+   "station": "Mantri Square Sampige Road",
+   "stationM": 91,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w690847999",
+   "at": [
+    77.53043,
+    12.94584
+   ],
+   "station": "Mysore Road",
+   "stationM": 102,
+   "name": "Mysore Road Metro Parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w545052921",
+   "at": [
+    77.52903,
+    12.9466
+   ],
+   "station": "Mysore Road",
+   "stationM": 124,
+   "name": "Mysore Road Metro Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "n7156536858",
+   "at": [
+    77.53136,
+    12.94708
+   ],
+   "station": "Mysore Road",
+   "stationM": 136,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1228266388",
+   "at": [
+    77.57298,
+    12.97719
+   ],
+   "station": "Nadaprabhu Kempegowda Station, Majestic",
+   "stationM": 164,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1030050640",
+   "at": [
+    77.57263,
+    12.97345
+   ],
+   "station": "Nadaprabhu Kempegowda Station, Majestic",
+   "stationM": 252,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w781538791",
+   "at": [
+    77.50005,
+    13.04837
+   ],
+   "station": "Nagasandra",
+   "stationM": 48,
+   "name": "Nagasandra Metro Station Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w1157146292",
+   "at": [
+    77.72581,
+    12.97689
+   ],
+   "station": "Nallurahalli",
+   "stationM": 105,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1144296226",
+   "at": [
+    77.72678,
+    12.97625
+   ],
+   "station": "Nallurahalli",
+   "stationM": 210,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1265721096",
+   "at": [
+    77.52541,
+    12.94148
+   ],
+   "station": "Pantharapalya - Nayandahalli",
+   "stationM": 38,
+   "name": "Nayandahalli Metro Station Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w133117349",
+   "at": [
+    77.49843,
+    12.924
+   ],
+   "station": "Pattanagere",
+   "stationM": 38,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1319007943",
+   "at": [
+    77.49942,
+    12.9239
+   ],
+   "station": "Pattanagere",
+   "stationM": 131,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w532669943",
+   "at": [
+    77.49975,
+    12.92391
+   ],
+   "station": "Pattanagere",
+   "stationM": 165,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 12
+  },
+  {
+   "id": "n12206992033",
+   "at": [
+    77.50006,
+    12.9245
+   ],
+   "station": "Pattanagere",
+   "stationM": 194,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1319007276",
+   "at": [
+    77.50025,
+    12.92489
+   ],
+   "station": "Pattanagere",
+   "stationM": 223,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w464921494",
+   "at": [
+    77.53486,
+    13.03438
+   ],
+   "station": "Peenya",
+   "stationM": 235,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1353056860",
+   "at": [
+    77.53463,
+    13.03483
+   ],
+   "station": "Peenya",
+   "stationM": 253,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n3462850453",
+   "at": [
+    77.52733,
+    13.03886
+   ],
+   "station": "Peenya Industry",
+   "stationM": 344,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w545806415",
+   "at": [
+    77.55065,
+    12.99795
+   ],
+   "station": "Rajajinagar",
+   "stationM": 304,
+   "name": "Rajajinagar Metro Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "n7195132656",
+   "at": [
+    77.51902,
+    12.93902
+   ],
+   "station": "Rajarajeshwari Nagar",
+   "stationM": 276,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1070254109",
+   "at": [
+    77.5999,
+    12.92767
+   ],
+   "station": "S.G. Palya (Suddagunte Palya)",
+   "stationM": 214,
+   "name": "Sagar Hospital Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w149418905",
+   "at": [
+    77.55604,
+    13.01419
+   ],
+   "station": "Sandal Soap Factory",
+   "stationM": 229,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1237972009",
+   "at": [
+    77.53037,
+    12.86171
+   ],
+   "station": "Silk Institute",
+   "stationM": 46,
+   "forStation": false,
+   "fee": "charged",
+   "capacity": 23
+  },
+  {
+   "id": "w1237972011",
+   "at": [
+    77.52896,
+    12.86149
+   ],
+   "station": "Silk Institute",
+   "stationM": 111,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w236976152",
+   "at": [
+    77.64562,
+    12.87886
+   ],
+   "station": "Singasandra",
+   "stationM": 232,
+   "name": "Live100 Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1285829300",
+   "at": [
+    77.64672,
+    12.87896
+   ],
+   "station": "Singasandra",
+   "stationM": 289,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1285829291",
+   "at": [
+    77.64475,
+    12.88353
+   ],
+   "station": "Singasandra",
+   "stationM": 300,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1007646159",
+   "at": [
+    77.58419,
+    12.97437
+   ],
+   "station": "Sir M. Visvesvaraya Stn., Central College",
+   "stationM": 17,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 10
+  },
+  {
+   "id": "n9777549183",
+   "at": [
+    77.5863,
+    12.97266
+   ],
+   "station": "Sir M. Visvesvaraya Stn., Central College",
+   "stationM": 305,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 20
+  },
+  {
+   "id": "n3832798964",
+   "at": [
+    77.58102,
+    12.9369
+   ],
+   "station": "South End Circle",
+   "stationM": 183,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 3
+  },
+  {
+   "id": "w269121851",
+   "at": [
+    77.72877,
+    12.98296
+   ],
+   "station": "Sri Sathya Sai Hospital",
+   "stationM": 236,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w469398746",
+   "at": [
+    77.64458,
+    12.98492
+   ],
+   "station": "Swami Vivekananda Road",
+   "stationM": 117,
+   "name": "S V Road Metro Station Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w1305202470",
+   "at": [
+    77.61553,
+    12.97263
+   ],
+   "station": "Trinity",
+   "stationM": 167,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1507765452",
+   "at": [
+    77.61456,
+    12.97246
+   ],
+   "station": "Trinity",
+   "stationM": 274,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1068844239",
+   "at": [
+    77.61918,
+    12.97482
+   ],
+   "station": "Trinity",
+   "stationM": 307,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1507765453",
+   "at": [
+    77.61424,
+    12.97229
+   ],
+   "station": "Trinity",
+   "stationM": 312,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1350409191",
+   "at": [
+    77.61483,
+    12.97539
+   ],
+   "station": "Trinity",
+   "stationM": 353,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1457183604",
+   "at": [
+    77.61848,
+    12.97605
+   ],
+   "station": "Trinity",
+   "stationM": 371,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1305202505",
+   "at": [
+    77.6139,
+    12.97136
+   ],
+   "station": "Trinity",
+   "stationM": 385,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1351984431",
+   "at": [
+    77.54517,
+    12.87746
+   ],
+   "station": "Vajarahalli",
+   "stationM": 47,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n14128855495",
+   "at": [
+    77.54476,
+    12.87687
+   ],
+   "station": "Vajarahalli",
+   "stationM": 63,
+   "name": "Pankaj Private Parking",
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "w1259592547",
+   "at": [
+    77.54361,
+    12.87628
+   ],
+   "station": "Vajarahalli",
+   "stationM": 178,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1572644025",
+   "at": [
+    77.5507,
+    13.02356
+   ],
+   "station": "Yesvantpur Junction",
+   "stationM": 25,
+   "name": "Yeswantapur Station Parking",
+   "forStation": true,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1590201462",
+   "at": [
+    77.55015,
+    13.02396
+   ],
+   "station": "Yesvantpur Junction",
+   "stationM": 70,
+   "forStation": false,
+   "fee": "unknown"
+  }
+ ]
+}

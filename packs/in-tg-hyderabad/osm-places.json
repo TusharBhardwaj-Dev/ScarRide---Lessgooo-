@@ -1,0 +1,1227 @@
+{
+ "source": "© OpenStreetMap contributors, ODbL",
+ "extractedOn": "2026-12-18",
+ "railStations": [
+  {
+   "id": "n2923174835",
+   "name": {
+    "en": "Alwal"
+   },
+   "code": "ALW",
+   "at": [
+    78.51466,
+    17.50504
+   ]
+  },
+  {
+   "id": "n351715591",
+   "name": {
+    "en": "Ammuguda"
+   },
+   "code": "AMQ",
+   "at": [
+    78.52715,
+    17.48639
+   ],
+   "halt": true
+  },
+  {
+   "id": "n12115419835",
+   "name": {
+    "en": "Ammuguda"
+   },
+   "at": [
+    78.52369,
+    17.48884
+   ]
+  },
+  {
+   "id": "n308586614",
+   "name": {
+    "en": "Arts College"
+   },
+   "code": "ATC",
+   "at": [
+    78.52004,
+    17.41798
+   ],
+   "halt": true
+  },
+  {
+   "id": "n343641073",
+   "name": {
+    "en": "Begumpet"
+   },
+   "code": "BMT",
+   "at": [
+    78.4581,
+    17.4387
+   ]
+  },
+  {
+   "id": "n2461447890",
+   "name": {
+    "en": "Begumpet"
+   },
+   "at": [
+    78.45806,
+    17.43859
+   ]
+  },
+  {
+   "id": "n1437209842",
+   "name": {
+    "en": "Bharath Nagar"
+   },
+   "code": "BTNR",
+   "at": [
+    78.43016,
+    17.4626
+   ]
+  },
+  {
+   "id": "n6598045511",
+   "name": {
+    "en": "BHEL"
+   },
+   "code": "BHEL",
+   "at": [
+    78.28231,
+    17.50222
+   ],
+   "halt": true
+  },
+  {
+   "id": "n12115364967",
+   "name": {
+    "en": "Bhudevi Nagar"
+   },
+   "at": [
+    78.50217,
+    17.49297
+   ]
+  },
+  {
+   "id": "n2921494804",
+   "name": {
+    "en": "Bolarum"
+   },
+   "code": "BMO",
+   "at": [
+    78.51546,
+    17.53307
+   ]
+  },
+  {
+   "id": "n2923174838",
+   "name": {
+    "en": "Bolarum Bazaar"
+   },
+   "code": "BOZ",
+   "at": [
+    78.51568,
+    17.51763
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1437208985",
+   "name": {
+    "en": "Borabanda"
+   },
+   "code": "BRBD",
+   "at": [
+    78.40787,
+    17.45907
+   ]
+  },
+  {
+   "id": "n2531993221",
+   "name": {
+    "en": "Budvel"
+   },
+   "code": "BDVL",
+   "at": [
+    78.42498,
+    17.30986
+   ]
+  },
+  {
+   "id": "n1435162002",
+   "name": {
+    "en": "Cavalry Barracks"
+   },
+   "code": "CVB",
+   "at": [
+    78.51907,
+    17.49535
+   ]
+  },
+  {
+   "id": "n1215788873",
+   "name": {
+    "en": "Chandanagar"
+   },
+   "code": "CDNR",
+   "at": [
+    78.33221,
+    17.4873
+   ]
+  },
+  {
+   "id": "n1974699686",
+   "name": {
+    "en": "Charlapalli"
+   },
+   "code": "CHZ",
+   "at": [
+    78.60661,
+    17.4586
+   ]
+  },
+  {
+   "id": "n626897247",
+   "name": {
+    "en": "Dabirpura"
+   },
+   "code": "DQR",
+   "at": [
+    78.49012,
+    17.36653
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1435327660",
+   "name": {
+    "en": "Dayanand Nagar"
+   },
+   "code": "DYE",
+   "at": [
+    78.53143,
+    17.45594
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1118754390",
+   "name": {
+    "en": "Falaknuma"
+   },
+   "code": "FM",
+   "at": [
+    78.4752,
+    17.33266
+   ]
+  },
+  {
+   "id": "n2528193014",
+   "name": {
+    "en": "Fateh Nagar"
+   },
+   "code": "FNB",
+   "at": [
+    78.44992,
+    17.4562
+   ]
+  },
+  {
+   "id": "n12115521168",
+   "name": {
+    "en": "Ferozguda"
+   },
+   "at": [
+    78.46031,
+    17.46489
+   ]
+  },
+  {
+   "id": "n1974699692",
+   "name": {
+    "en": "Ghatkesar"
+   },
+   "code": "GT",
+   "at": [
+    78.6783,
+    17.45286
+   ]
+  },
+  {
+   "id": "n2962282517",
+   "name": {
+    "en": "Gowdavalli"
+   },
+   "code": "GWV",
+   "at": [
+    78.46837,
+    17.61076
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2962282518",
+   "name": {
+    "en": "Gundla Pochampally"
+   },
+   "code": "GDPL",
+   "at": [
+    78.48824,
+    17.56871
+   ]
+  },
+  {
+   "id": "n886161862",
+   "name": {
+    "en": "Hafeezpet"
+   },
+   "code": "HFZ",
+   "at": [
+    78.36301,
+    17.4824
+   ]
+  },
+  {
+   "id": "n1425916857",
+   "name": {
+    "en": "HITEC City"
+   },
+   "code": "HTCY",
+   "at": [
+    78.38538,
+    17.46981
+   ]
+  },
+  {
+   "id": "n2766428029",
+   "name": {
+    "en": "Huppuguda"
+   },
+   "code": "HPG",
+   "at": [
+    78.4825,
+    17.34152
+   ],
+   "halt": true
+  },
+  {
+   "id": "n289656763",
+   "name": {
+    "en": "Hyderabad Deccan Nampally"
+   },
+   "code": "HYB",
+   "at": [
+    78.4676,
+    17.39242
+   ]
+  },
+  {
+   "id": "n308586608",
+   "name": {
+    "en": "Jamai Osmania"
+   },
+   "code": "JOO",
+   "at": [
+    78.51816,
+    17.41162
+   ],
+   "halt": true
+  },
+  {
+   "id": "n893170355",
+   "name": {
+    "en": "James Street"
+   },
+   "code": "JET",
+   "at": [
+    78.48732,
+    17.43295
+   ]
+  },
+  {
+   "id": "n307023348",
+   "name": {
+    "en": "Kacheguda"
+   },
+   "code": "KCG",
+   "at": [
+    78.49924,
+    17.38931
+   ]
+  },
+  {
+   "id": "n289582025",
+   "name": {
+    "en": "Khairatabad"
+   },
+   "code": "KQD",
+   "at": [
+    78.46106,
+    17.41297
+   ]
+  },
+  {
+   "id": "n2712437769",
+   "name": {
+    "en": "Lakdi-ka-pul"
+   },
+   "code": "LKPL",
+   "at": [
+    78.4635,
+    17.40383
+   ]
+  },
+  {
+   "id": "n308586674",
+   "name": {
+    "en": "Lalaguda Gate"
+   },
+   "code": "LGDH",
+   "at": [
+    78.52478,
+    17.44081
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1936294138",
+   "name": {
+    "en": "Lingampalli"
+   },
+   "code": "LPI",
+   "at": [
+    78.31777,
+    17.48312
+   ]
+  },
+  {
+   "id": "n307015337",
+   "name": {
+    "en": "Malakpet"
+   },
+   "code": "MXT",
+   "at": [
+    78.49483,
+    17.3765
+   ]
+  },
+  {
+   "id": "n1435327658",
+   "name": {
+    "en": "Malkajgiri"
+   },
+   "code": "MJF",
+   "at": [
+    78.52897,
+    17.44834
+   ]
+  },
+  {
+   "id": "n2962282515",
+   "name": {
+    "en": "Medchal"
+   },
+   "code": "MED",
+   "at": [
+    78.47534,
+    17.63993
+   ]
+  },
+  {
+   "id": "n308937020",
+   "name": {
+    "en": "Moula Ali"
+   },
+   "code": "MLY",
+   "at": [
+    78.55067,
+    17.44074
+   ]
+  },
+  {
+   "id": "n2528166287",
+   "name": {
+    "en": "Nagalapalli"
+   },
+   "code": "NPL",
+   "at": [
+    78.23008,
+    17.46024
+   ]
+  },
+  {
+   "id": "n343319245",
+   "name": {
+    "en": "Nature Cure Hospital"
+   },
+   "code": "NCHS",
+   "at": [
+    78.45215,
+    17.44566
+   ]
+  },
+  {
+   "id": "n289582401",
+   "name": {
+    "en": "Necklace Road"
+   },
+   "code": "NLRD",
+   "at": [
+    78.46319,
+    17.42334
+   ]
+  },
+  {
+   "id": "n12115419916",
+   "name": {
+    "en": "Neredmet"
+   },
+   "at": [
+    78.53667,
+    17.47811
+   ]
+  },
+  {
+   "id": "n307018576",
+   "name": {
+    "en": "NPA Shivaram Pally"
+   },
+   "code": "NSVP",
+   "at": [
+    78.43657,
+    17.32305
+   ],
+   "halt": true
+  },
+  {
+   "id": "n6598047610",
+   "name": {
+    "en": "Ramachandrapuram TS"
+   },
+   "code": "RCPT",
+   "at": [
+    78.28245,
+    17.51022
+   ]
+  },
+  {
+   "id": "n1435161994",
+   "name": {
+    "en": "Ramakistapuram Gate"
+   },
+   "code": "RKO",
+   "at": [
+    78.52909,
+    17.47637
+   ],
+   "halt": true
+  },
+  {
+   "id": "n1435328906",
+   "name": {
+    "en": "Safilguda"
+   },
+   "code": "SFX",
+   "at": [
+    78.53312,
+    17.46162
+   ],
+   "halt": true
+  },
+  {
+   "id": "n5186129525",
+   "name": {
+    "en": "Sanat Nagar"
+   },
+   "code": "SNF",
+   "at": [
+    78.4367,
+    17.46224
+   ]
+  },
+  {
+   "id": "n12231561141",
+   "name": {
+    "en": "Sanjeevaiah Park"
+   },
+   "code": "SJVP",
+   "at": [
+    78.4764,
+    17.4357
+   ]
+  },
+  {
+   "id": "n10252989488",
+   "name": {
+    "en": "Secunderabad Junction",
+    "hi": "सिकंदराबाद जंक्शन"
+   },
+   "code": "SC",
+   "at": [
+    78.50205,
+    17.43386
+   ]
+  },
+  {
+   "id": "n2084119304",
+   "name": {
+    "en": "Sitaphalmandi"
+   },
+   "code": "STPD",
+   "at": [
+    78.52072,
+    17.42729
+   ]
+  },
+  {
+   "id": "n12115521192",
+   "name": {
+    "en": "Suchitra Centre"
+   },
+   "code": "SACH",
+   "at": [
+    78.47291,
+    17.48923
+   ]
+  },
+  {
+   "id": "n6594596014",
+   "name": {
+    "en": "Telapur"
+   },
+   "code": "TLPR",
+   "at": [
+    78.28498,
+    17.47496
+   ]
+  },
+  {
+   "id": "n2531994405",
+   "name": {
+    "en": "Umdanagar"
+   },
+   "code": "UR",
+   "at": [
+    78.39317,
+    17.26341
+   ]
+  },
+  {
+   "id": "n634132021",
+   "name": {
+    "en": "Vidyanagar"
+   },
+   "code": "VAR",
+   "at": [
+    78.51081,
+    17.40184
+   ],
+   "halt": true
+  },
+  {
+   "id": "n2766428030",
+   "name": {
+    "en": "Yakutpura"
+   },
+   "code": "YKA",
+   "at": [
+    78.49219,
+    17.36008
+   ],
+   "halt": true
+  }
+ ],
+ "parking": [
+  {
+   "id": "w634153114",
+   "at": [
+    78.46997,
+    17.39993
+   ],
+   "station": "Assembly",
+   "stationM": 221,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w129532500",
+   "at": [
+    78.42038,
+    17.47977
+   ],
+   "station": "Balanagar Metro",
+   "stationM": 360,
+   "name": "Truck Parking overnight",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w238299278",
+   "at": [
+    78.45899,
+    17.43823
+   ],
+   "station": "Begumpet",
+   "stationM": 107,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w474554134",
+   "at": [
+    78.33202,
+    17.4875
+   ],
+   "station": "Chandanagar",
+   "stationM": 31,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w474554136",
+   "at": [
+    78.33169,
+    17.48713
+   ],
+   "station": "Chandanagar",
+   "stationM": 59,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w474554135",
+   "at": [
+    78.33157,
+    17.48736
+   ],
+   "station": "Chandanagar",
+   "stationM": 68,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n13437156192",
+   "at": [
+    78.5033,
+    17.42381
+   ],
+   "station": "Gandhi Hospital",
+   "stationM": 237,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w129208709",
+   "at": [
+    78.38547,
+    17.4699
+   ],
+   "station": "HITEC City",
+   "stationM": 13,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w129208946",
+   "at": [
+    78.38563,
+    17.46949
+   ],
+   "station": "HITEC City",
+   "stationM": 45,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w116066238",
+   "at": [
+    78.38423,
+    17.47082
+   ],
+   "station": "HITEC City",
+   "stationM": 165,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w854212042",
+   "at": [
+    78.39055,
+    17.49875
+   ],
+   "station": "JNTU College",
+   "stationM": 179,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n8987904938",
+   "at": [
+    78.4999,
+    17.39001
+   ],
+   "station": "Kacheguda",
+   "stationM": 104,
+   "forStation": false,
+   "fee": "charged"
+  },
+  {
+   "id": "n9903904323",
+   "at": [
+    78.39934,
+    17.49465
+   ],
+   "station": "KPHB Colony",
+   "stationM": 274,
+   "forStation": false,
+   "fee": "unknown",
+   "capacity": 10
+  },
+  {
+   "id": "w129524246",
+   "at": [
+    78.40023,
+    17.49695
+   ],
+   "station": "KPHB Colony",
+   "stationM": 385,
+   "forStation": false,
+   "fee": "free"
+  },
+  {
+   "id": "n7246440941",
+   "at": [
+    78.54593,
+    17.35149
+   ],
+   "station": "L. B. Nagar Metro Station",
+   "stationM": 280,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w635428035",
+   "at": [
+    78.46436,
+    17.40375
+   ],
+   "station": "Lakdi-ka-pul",
+   "stationM": 73,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n5994099270",
+   "at": [
+    78.46457,
+    17.40294
+   ],
+   "station": "Lakdi-ka-pul",
+   "stationM": 117,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n1309321332",
+   "at": [
+    78.46675,
+    17.4031
+   ],
+   "station": "Lakdi-ka-pul",
+   "stationM": 204,
+   "name": "Ravindra Bharathi Car Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w318599533",
+   "at": [
+    78.46269,
+    17.40556
+   ],
+   "station": "Lakdi-ka-pul",
+   "stationM": 209,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w183252650",
+   "at": [
+    78.31697,
+    17.48355
+   ],
+   "station": "Lingampalli",
+   "stationM": 98,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w183252649",
+   "at": [
+    78.31631,
+    17.48331
+   ],
+   "station": "Lingampalli",
+   "stationM": 157,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w752902829",
+   "at": [
+    78.39932,
+    17.43436
+   ],
+   "station": "Madhapur",
+   "stationM": 342,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w310477383",
+   "at": [
+    78.44073,
+    17.43796
+   ],
+   "station": "Madhura Nagar",
+   "stationM": 205,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w208176943",
+   "at": [
+    78.48361,
+    17.37847
+   ],
+   "station": "Mahatma Gandhi Bus Station (Green Line)",
+   "stationM": 275,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w208176948",
+   "at": [
+    78.48333,
+    17.37812
+   ],
+   "station": "Mahatma Gandhi Bus Station (Green Line)",
+   "stationM": 320,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1446745422",
+   "at": [
+    78.37261,
+    17.49748
+   ],
+   "station": "Miyapur",
+   "stationM": 113,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n2428132962",
+   "at": [
+    78.37417,
+    17.49639
+   ],
+   "station": "Miyapur",
+   "stationM": 123,
+   "name": "VRL parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n13593623434",
+   "at": [
+    78.55809,
+    17.39036
+   ],
+   "station": "Nagole",
+   "stationM": 90,
+   "name": "Nagole Metro Parking",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w207568791",
+   "at": [
+    78.46965,
+    17.39221
+   ],
+   "station": "Nampally",
+   "stationM": 56,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w79584065",
+   "at": [
+    78.4646,
+    17.42261
+   ],
+   "station": "Necklace Road",
+   "stationM": 170,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w79584066",
+   "at": [
+    78.46515,
+    17.42055
+   ],
+   "station": "Necklace Road",
+   "stationM": 373,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n10087141623",
+   "at": [
+    78.50066,
+    17.37077
+   ],
+   "station": "New Market",
+   "stationM": 398,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n7314598344",
+   "at": [
+    78.54865,
+    17.41483
+   ],
+   "station": "NGRI",
+   "stationM": 246,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n9035013417",
+   "at": [
+    78.54912,
+    17.41438
+   ],
+   "station": "NGRI",
+   "stationM": 300,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w874593182",
+   "at": [
+    78.54862,
+    17.41218
+   ],
+   "station": "NGRI",
+   "stationM": 380,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w660640102",
+   "at": [
+    78.49706,
+    17.44261
+   ],
+   "station": "Parade Grounds (Blue Line)",
+   "stationM": 78,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w889996803",
+   "at": [
+    78.49849,
+    17.44016
+   ],
+   "station": "Parade Grounds (Blue Line)",
+   "stationM": 352,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w413246523",
+   "at": [
+    78.49811,
+    17.43966
+   ],
+   "station": "Parade Grounds (Blue Line)",
+   "stationM": 397,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n321709784",
+   "at": [
+    78.48709,
+    17.44083
+   ],
+   "station": "Paradise",
+   "stationM": 305,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n893955535",
+   "at": [
+    78.37813,
+    17.44268
+   ],
+   "station": "Raidurg",
+   "stationM": 115,
+   "name": "TCS parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1518357248",
+   "at": [
+    78.37556,
+    17.44423
+   ],
+   "station": "Raidurg",
+   "stationM": 284,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w309855359",
+   "at": [
+    78.37606,
+    17.44474
+   ],
+   "station": "Raidurg",
+   "stationM": 307,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w122807484",
+   "at": [
+    78.37985,
+    17.44404
+   ],
+   "station": "Raidurg",
+   "stationM": 350,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n353593339",
+   "at": [
+    78.44222,
+    17.4402
+   ],
+   "station": "S. R. Nagar",
+   "stationM": 179,
+   "name": "GHMC Parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n14202531409",
+   "at": [
+    78.50487,
+    17.43303
+   ],
+   "station": "Secunderabad East",
+   "stationM": 304,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w500394341",
+   "at": [
+    78.50194,
+    17.43422
+   ],
+   "station": "Secunderabad Junction",
+   "stationM": 42,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w500394340",
+   "at": [
+    78.50169,
+    17.43431
+   ],
+   "station": "Secunderabad Junction",
+   "stationM": 63,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n14202531416",
+   "at": [
+    78.50325,
+    17.43417
+   ],
+   "station": "Secunderabad Junction",
+   "stationM": 132,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n9034771276",
+   "at": [
+    78.55302,
+    17.40824
+   ],
+   "station": "Stadium",
+   "stationM": 161,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n3502039684",
+   "at": [
+    78.55172,
+    17.40875
+   ],
+   "station": "Stadium",
+   "stationM": 307,
+   "name": "Rajiv Gandhi Interantional Cricket Stadium parking",
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "w1158586281",
+   "at": [
+    78.55119,
+    17.40793
+   ],
+   "station": "Stadium",
+   "stationM": 330,
+   "forStation": false,
+   "fee": "unknown"
+  },
+  {
+   "id": "n13593623435",
+   "at": [
+    78.56046,
+    17.3999
+   ],
+   "station": "Uppal",
+   "stationM": 41,
+   "name": "Uppal Metro Station Parking (towards LB Nagar)",
+   "forStation": true,
+   "fee": "charged"
+  },
+  {
+   "id": "w881241114",
+   "at": [
+    78.56041,
+    17.39702
+   ],
+   "station": "Uppal",
+   "stationM": 348,
+   "forStation": false,
+   "fee": "unknown"
+  }
+ ]
+}
