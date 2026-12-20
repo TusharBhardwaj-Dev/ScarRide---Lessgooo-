@@ -2,7 +2,10 @@
 
 Date: 2026-12-20. Brief: "Local and long-distance trains, buses, 'where to buy' flows, leave-by assistant (R4), park-and-ride (R12), pass advice (R11). *Accept:* verified against official timetables."
 
-**Short version:** everything except real train times is built. **The acceptance is met only for metro and bus** (Hyderabad and Delhi, checked against the operators' files in Phase 4). It is **not met for trains**, because no Indian Railways timetable may be used yet. Live says so and links to the railways' enquiry site.
+**Short version:** everything except real train times is built. **The acceptance is not met.**
+
+- **Trains:** nothing to verify. No Indian Railways timetable may be used yet, so Live says so and links to the railways' enquiry site.
+- **Metro and bus:** Phase 7 added no new timetables, so the Phase 4 results still stand ([phase4-report.md](phase4-report.md)). Hyderabad's first and last trains matched in 22 of 24 cases (mark: 95 %), and Namo Bharat's ride times in 9 of 21. Delhi buses had no published figures to compare with.
 
 | Feature | Live | Demo |
 |---|---|---|

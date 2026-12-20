@@ -20,6 +20,6 @@ Phase 7 asks for local and long-distance trains, ticket guidance, reminders to l
 
 ## Consequences
 
-- The acceptance "verified against official timetables" can be met for metro and bus where a licensed feed exists, and **not for trains**.
+- The acceptance "verified against official timetables" is **not met**: trains have no timetable to check, and metro and bus keep their Phase 4 results, which fell short.
 - Pass prices need checking again about every three months.
 - Linking to railway sites may need written consent under their terms. This is for the legal review.
