@@ -144,6 +144,8 @@ Fallback: Google's toll price is labelled Estimated; otherwise "Toll road: fee n
 
 ---
 
+**Phase 8 status (2026-12-20):** official notices are entered by hand with their source. The CAP 1.2 reader is built but off: no reuse terms found for the IMD or NDMA feeds (ADR-012). Rider reports appear after moderation. Helplines: National Commission for Women page, checked 2026-12-20.
+
 ## 7. Language, speech, identity
 
 | Capability | Candidate | Status |
