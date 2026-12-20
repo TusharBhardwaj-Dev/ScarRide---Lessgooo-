@@ -238,16 +238,21 @@ export class DemoTransitProvider implements TransitProvider {
             ),
           );
 
-    const start =
-      req.time.type === 'depart' ? Date.parse(req.time.at) : Date.parse(req.time.at) - 2 * 3600_000;
+    const at = Date.parse(req.time.at);
+    const arriving = req.time.type !== 'depart';
     const itineraries = candidates
-      .map((lines, k) => this.itinerary(`demo-${k}`, lines, req, start, asOf))
+      .map((lines, k) =>
+        arriving
+          ? this.latest(`demo-${k}`, lines, req, at, asOf)
+          : this.itinerary(`demo-${k}`, lines, req, at, asOf),
+      )
       .filter((x): x is TransitItinerary => x !== null)
       .filter((x) => x.legs.every((l) => l.kind !== 'walk' || l.distanceM <= MAX_WALK_M))
-      .filter(
-        (x) => req.time.type === 'depart' || Date.parse(x.arriveAt) <= Date.parse(req.time.at),
+      .sort((a, b) =>
+        arriving
+          ? Date.parse(b.departAt) - Date.parse(a.departAt)
+          : Date.parse(a.arriveAt) - Date.parse(b.arriveAt),
       )
-      .sort((a, b) => Date.parse(a.arriveAt) - Date.parse(b.arriveAt))
       .slice(0, req.limit);
 
     return {
@@ -263,6 +268,25 @@ export class DemoTransitProvider implements TransitProvider {
         },
       ],
     };
+  }
+
+  /** The last departure that is still there in time. */
+  private latest(
+    id: string,
+    lines: DemoLine[],
+    req: TransitPlanRequest,
+    by: number,
+    asOf: string,
+  ): TransitItinerary | null {
+    const STEP = 3 * 60_000;
+    const first = this.itinerary(id, lines, req, by - 2 * 3600_000, asOf);
+    const spare = first ? by - Date.parse(first.arriveAt) : -1;
+    if (!first || spare < 0) return null;
+    for (let wait = spare; wait > 0; wait -= STEP) {
+      const it = this.itinerary(id, lines, req, by - 2 * 3600_000 + wait, asOf);
+      if (it && Date.parse(it.arriveAt) <= by) return it;
+    }
+    return first;
   }
 
   private itinerary(

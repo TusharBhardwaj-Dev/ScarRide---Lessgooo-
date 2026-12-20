@@ -24,6 +24,8 @@ const env = {
         MOTIS_URLS: process.env.MOTIS_URLS ?? 'in-dl-ncr=http://localhost:8083',
       }
     : {}),
+  // Admins' changes, the audit log and organizations; a folder of its own per mode.
+  SCARRIDE_STATE_DIR: process.env.SCARRIDE_STATE_DIR ?? `data/state/${mode}-${port}`,
   // Local/test budget: high rate limit so parallel browser tests are not throttled.
   SCARRIDE_BUDGETS_FILE:
     process.env.SCARRIDE_BUDGETS_FILE ??

@@ -1,18 +1,21 @@
 import 'reflect-metadata';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fastifyStatic from '@fastify/static';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import {
   findRepoRoot,
+  loadAccuracy,
+  loadAgreements,
   loadBudgets,
   loadCityLimits,
   loadFareCards,
   loadFlags,
   loadNotices,
   loadOsmPlaces,
+  loadPartners,
   loadRegions,
   loadScenarios,
   loadTolls,
@@ -24,7 +27,9 @@ import {
   resolveCapability,
   resolveRuntime,
 } from '@scarride/config';
-import type { OfflineTimetable, TransitProvider } from '@scarride/geo-core';
+import type { CabProvider, OfflineTimetable, TransitProvider } from '@scarride/geo-core';
+import { AdminService } from './admin/admin.service.js';
+import { StateStore } from './admin/state.js';
 import { AppModule } from './app.module.js';
 import { CabService } from './cabs/cab.service.js';
 import { MapPlatformService } from './maps/map-platform.service.js';
@@ -38,6 +43,9 @@ import { ValhallaWalker } from './routing/walker.js';
 import { AlertService } from './alerts/alerts.service.js';
 import { CapFeed } from './alerts/cap.js';
 import { MeetService } from './alerts/meet.service.js';
+import { OrgService } from './orgs/org.service.js';
+import { HttpCabPartner } from './partners/http-cab.js';
+import { UsageMeter } from './usage.js';
 import { RailService } from './rail/rail.service.js';
 import { TicketService } from './tickets/ticket.service.js';
 import { DemoTransitProvider } from './transit/demo-transit.js';
@@ -72,6 +80,15 @@ export async function createApp(
   const root = findRepoRoot();
   const flags = loadFlags(root);
   const { regions, defaultId } = loadRegions(root);
+  // What admins and organizations change. Only in memory unless a folder is given.
+  const stateDir = env.SCARRIDE_STATE_DIR;
+  const state = new StateStore(
+    stateDir && (isAbsolute(stateDir) ? stateDir : join(root, stateDir)),
+  );
+  const agreements = loadAgreements(regions, root);
+  // Before every other service: it writes the admins' changes into the flags they all read.
+  const admin = new AdminService({ flags, appMode: runtime.appMode, regions, agreements, state });
+  const usage = new UsageMeter(state);
   const packsDir = env.SCARRIDE_PACKS_DIR ?? join(root, 'packs');
   const budgets = loadBudgets(root, env.SCARRIDE_BUDGETS_FILE);
   const maps = new MapPlatformService({
@@ -176,7 +193,20 @@ export async function createApp(
     service: (p) => alerts.service(p),
   });
 
+  // Companies with a signed agreement that speak our Partner API (config/partners.yaml).
+  const partners = new Map<string, CabProvider[]>();
+  for (const p of loadPartners(regions, agreements, root)) {
+    const [url, key] = [env[p.urlEnv], env[p.keyEnv]];
+    if (!url || !key) continue;
+    const adapter = new HttpCabPartner(p.id, { baseUrl: url, key }, runtime.appMode, {
+      onCall: (ok, ms) => {
+        usage.partner(p.id, ok, ms);
+      },
+    });
+    for (const id of p.regions) partners.set(id, [...(partners.get(id) ?? []), adapter]);
+  }
   const cabs = new CabService({
+    partners,
     maps,
     flags,
     appMode: runtime.appMode,
@@ -202,6 +232,7 @@ export async function createApp(
     places,
   });
   const meet = new MeetService({ maps, transit, stations, places });
+  const orgs = new OrgService({ demo: runtime.appMode === 'demo', regions, state, maps, transit });
 
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule.register(runtime, flags, regions, env, {
@@ -213,6 +244,10 @@ export async function createApp(
       rail,
       alerts,
       meet,
+      admin,
+      orgs,
+      usage,
+      accuracy: loadAccuracy(root),
     }),
     new FastifyAdapter({ trustProxy: env.TRUST_PROXY === '1' }),
     { logger: env.NODE_ENV === 'test' ? false : ['log', 'warn', 'error'] },
@@ -222,9 +257,40 @@ export async function createApp(
   app.enableCors({
     origin: origins,
     methods: ['GET', 'HEAD', 'POST'],
-    allowedHeaders: ['Content-Type', 'Range', 'If-Match'],
+    allowedHeaders: ['Content-Type', 'Range', 'If-Match', 'X-Org-Key'],
     exposedHeaders: ['Content-Range', 'Content-Length', 'Accept-Ranges', 'ETag'],
     maxAge: 600,
+  });
+
+  const http = app.getHttpAdapter().getInstance();
+  // A closed demonstration answers nothing but its state and its admins.
+  http.addHook('onRequest', (req, reply, next) => {
+    const path = req.url.split('?')[0] ?? '';
+    if (admin.open || !path.startsWith('/v1/')) next();
+    else if (path === '/v1/meta' || path.startsWith('/v1/admin/')) next();
+    else
+      void reply
+        .status(503)
+        .send({ code: 'demo-off', message: 'The demonstration is switched off' });
+  });
+  http.addHook('onResponse', (req, reply, next) => {
+    const route = req.routeOptions.url ?? '';
+    if (route.startsWith('/v1/') && !route.startsWith('/v1/admin/') && req.method !== 'OPTIONS') {
+      usage.request(`${req.method} ${route}`, reply.statusCode, reply.elapsedTime);
+      const region = (req.body as { region?: unknown } | null | undefined)?.region;
+      const known = regions.find((r) => r.id === region);
+      if (route === '/v1/map/session' && known && reply.statusCode === 200) usage.city(known.id);
+    }
+    next();
+  });
+  const saving = setInterval(() => {
+    usage.save();
+  }, 60_000);
+  saving.unref();
+  http.addHook('onClose', (_app, done) => {
+    clearInterval(saving);
+    usage.save();
+    done();
   });
 
   // Region packs (PMTiles base maps, fonts, sprites). Range requests are supported.

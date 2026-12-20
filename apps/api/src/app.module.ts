@@ -2,10 +2,19 @@ import { Controller, Get, Inject, Module, type DynamicModule } from '@nestjs/com
 import {
   CAPABILITIES,
   resolveCapability,
+  type AccuracyCheck,
   type Flags,
   type Region,
   type Runtime,
 } from '@scarride/config';
+import { ADMIN, AdminController } from './admin/admin.controller.js';
+import type { AdminService } from './admin/admin.service.js';
+import { ORGS, OrgController } from './orgs/org.controller.js';
+import type { OrgService } from './orgs/org.service.js';
+import { ACCURACY, PartnersController, USAGE } from './partners/partners.controller.js';
+import { SandboxController } from './partners/sandbox.js';
+import { FLAGS, RUNTIME } from './runtime.js';
+import type { UsageMeter } from './usage.js';
 import { API_ENV, MAP_PLATFORM, MapsController } from './maps/maps.controller.js';
 import type { MapPlatformService } from './maps/map-platform.service.js';
 import { CABS, CabsController, TICKETS } from './cabs/cabs.controller.js';
@@ -22,14 +31,12 @@ import type { RoutingService } from './routing/routing.service.js';
 import { REGIONS, TRANSIT, TransitController } from './transit/transit.controller.js';
 import type { TransitService } from './transit/transit.service.js';
 
-export const RUNTIME = Symbol('RUNTIME');
-export const FLAGS = Symbol('FLAGS');
-
 @Controller()
 export class MetaController {
   constructor(
     @Inject(RUNTIME) private readonly runtime: Runtime,
     @Inject(FLAGS) private readonly flags: Flags,
+    @Inject(ADMIN) private readonly admin: AdminService,
   ) {}
 
   @Get('health')
@@ -43,7 +50,13 @@ export class MetaController {
     const capabilities = Object.fromEntries(
       CAPABILITIES.map((c) => [c, resolveCapability(this.flags, c, this.runtime.appMode)]),
     );
-    return { appMode: this.runtime.appMode, deployEnv: this.runtime.deployEnv, capabilities };
+    return {
+      appMode: this.runtime.appMode,
+      deployEnv: this.runtime.deployEnv,
+      /** False while an admin has closed the demonstration. */
+      open: this.admin.open,
+      capabilities,
+    };
   }
 }
 
@@ -56,6 +69,10 @@ export interface Services {
   rail: RailService;
   alerts: AlertService;
   meet: MeetService;
+  admin: AdminService;
+  orgs: OrgService;
+  usage: UsageMeter;
+  accuracy: AccuracyCheck[];
 }
 
 @Module({})
@@ -77,6 +94,10 @@ export class AppModule {
         CabsController,
         RailController,
         AlertsController,
+        AdminController,
+        OrgController,
+        PartnersController,
+        ...(runtime.deployEnv === 'production' ? [] : [SandboxController]),
         ...(runtime.deployEnv === 'test' ? [GoogleStandInController] : []),
       ],
       providers: [
@@ -90,6 +111,10 @@ export class AppModule {
         { provide: RAIL, useValue: services.rail },
         { provide: ALERTS, useValue: services.alerts },
         { provide: MEET, useValue: services.meet },
+        { provide: ADMIN, useValue: services.admin },
+        { provide: ORGS, useValue: services.orgs },
+        { provide: USAGE, useValue: services.usage },
+        { provide: ACCURACY, useValue: services.accuracy },
         { provide: REGIONS, useValue: regions },
         { provide: API_ENV, useValue: env },
       ],

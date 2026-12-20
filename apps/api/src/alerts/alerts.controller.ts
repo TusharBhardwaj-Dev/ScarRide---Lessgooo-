@@ -16,6 +16,8 @@ import type { FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { RoutingError, TRANSIT_MODES, type LngLat } from '@scarride/geo-core';
 import { requireAdmin } from '../admin.js';
+import { ADMIN } from '../admin/admin.controller.js';
+import type { AdminService } from '../admin/admin.service.js';
 import { API_ENV } from '../maps/maps.controller.js';
 import { Replay } from '../replay.js';
 import { HAZARDS, type AlertService } from './alerts.service.js';
@@ -65,6 +67,7 @@ export class AlertsController {
     @Inject(ALERTS) private readonly alerts: AlertService,
     @Inject(MEET) private readonly meet: MeetService,
     @Inject(API_ENV) private readonly env: Record<string, string | undefined>,
+    @Inject(ADMIN) private readonly admin: AdminService,
   ) {}
 
   @Post('v1/alerts')
@@ -115,6 +118,7 @@ export class AlertsController {
     requireAdmin(this.env, token);
     const { show } = parse(z.strictObject({ show: z.boolean() }), raw);
     if (!this.alerts.decide(id, show)) throw new NotFoundException();
+    this.admin.record('hazard', `report ${id} ${show ? 'shown' : 'not shown'}`, '');
     return this.alerts.queue();
   }
 
