@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
+import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import { dark, light } from '@scarride/design-tokens';
 import { DemoBanner } from '@/components/DemoBanner';
 import { DemoGate } from '@/components/demo/DemoGate';
+import { ErrorWatch } from '@/components/ErrorWatch';
 import { Header } from '@/components/Header';
 import { MobileDock } from '@/components/MobileDock';
 import { NavMenu } from '@/components/NavMenu';
@@ -19,6 +21,7 @@ import {
   getSession,
   isAdmin,
   isDemoOpen,
+  isIndexed,
   publicApiUrl,
 } from '@/lib/server';
 import './globals.css';
@@ -30,6 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t('title'), template: `%s · ScarRide` },
     description: t('description'),
     applicationName: 'ScarRide',
+    ...(isIndexed() ? {} : { robots: { index: false, follow: false } }),
     icons: {
       icon: [
         { url: '/brand/logo.svg', type: 'image/svg+xml' },
@@ -62,6 +66,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const runtime = getRuntime();
+  const nonce = (await headers()).get('x-nonce');
   const contact = getContact();
   const session = await getSession();
   const admin = await isAdmin();
@@ -79,7 +84,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang={locale} suppressHydrationWarning data-app-mode={runtime.appMode}>
       <body className="bg-bg text-ink antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Providers>
+          <Providers {...(nonce ? { nonce } : {})}>
             <a
               href="#main"
               className="sr-only z-50 rounded-md bg-primary px-4 py-2 text-on-primary focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -126,6 +131,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               demo={runtime.appMode === 'demo'}
             />
             <RegisterServiceWorker />
+            <ErrorWatch apiUrl={publicApiUrl()} />
           </Providers>
         </NextIntlClientProvider>
       </body>

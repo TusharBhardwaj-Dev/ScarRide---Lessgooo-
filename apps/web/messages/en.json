@@ -108,7 +108,10 @@
     "modeLive": "Live. Only real information from operators and providers, or clearly labelled estimates.",
     "modeDemo": "Demo. Prices, availability, tickets and delays are simulated for demonstration.",
     "yourData": "Your data",
-    "yourDataBody": "ScarRide stores your theme, language, last city and saved trips in this browser only. Remove saved trips on the Saved trips page."
+    "yourDataBody": "Your trips, tickets, contacts, reminders, codes and choices are kept in this browser only.",
+    "delete": "Delete everything on this phone",
+    "deleteConfirm": "Delete all trips, tickets, contacts, reminders, saved maps and choices from this browser? This can’t be undone.",
+    "deleteProblem": "Something is still open in another tab. Close the other ScarRide tabs and try again."
   },
   "help": {
     "title": "Help",
@@ -119,7 +122,19 @@
     "q2": "Why do some prices say Estimated?",
     "a2": "Many operators and ride apps do not share live prices. When we work a price out from published rates, we say so and explain how.",
     "q3": "How do I add ScarRide to my home screen?",
-    "a3": "On Android, open the browser menu and choose Install app or Add to Home screen. On iPhone, tap Share, then Add to Home Screen."
+    "a3": "On Android, open the browser menu and choose Install app or Add to Home screen. On iPhone, tap Share, then Add to Home Screen.",
+    "q4": "What does Demo mean?",
+    "a4": "The site can run as a demonstration. Then a banner is at the top of every page, and made-up values carry a Demo label. Demo tickets aren’t valid for travel.",
+    "q5": "A price or time was wrong. What now?",
+    "a5": "Check the label next to it: Live comes from the operator, Estimated is worked out by us. Then write to us with the trip, the time and what you saw on the spot.",
+    "q6": "Does it work without a connection?",
+    "a6": "Saved trips, station guides and maps you saved do. New trips need a connection, except on the Hyderabad metro if you saved its timetable.",
+    "q7": "What do you know about me?",
+    "a7": "Very little. Saved trips, contacts and choices stay on your phone. The Privacy page says what is sent and when.",
+    "supportTitle": "Report a fault",
+    "supportAbout": "These details help us find it. Nothing is sent: copy them into your message if you like. They don’t include your places or trips.",
+    "supportCopy": "Copy details",
+    "supportCopied": "Copied."
   },
   "partners": {
     "title": "For Partners",
@@ -226,7 +241,7 @@
   "privacy": {
     "title": "Privacy",
     "nowTitle": "What we collect today",
-    "now": "We keep no account or location data about you. Your theme and language choice, your last city, your travel choices (such as needing a lift) and any trips, reminders and demo tickets you save stay in your browser, and you can remove them at any time. To plan a trip, the places you choose are sent to our server to work out routes. A leave-by reminder sends them again to check the time. Finding the nearest railway station happens on your phone. If you use test sign-in, a session cookie is set and removed when you log out. We count how often each feature is used per day and city, without addresses, names or identifiers. There is no location tracking. If you use a work or campus code, the code, your hours and your home stay on your phone. Your home is sent only to plan the trip and isn’t stored, and your organization never sees it. If you use voice search, your browser turns your speech into text and may send the recording to its maker. We get only the text. Trusted contacts, demo data and the trip in a shared link also stay out of our servers. A problem you report is kept for 6 hours with its kind, time and place rounded to about 100 m, and without anything about you.",
+    "now": "We keep no account or location data about you. Your theme and language choice, your last city, your travel choices (such as needing a lift) and any trips, reminders and demo tickets you save stay in your browser, and you can remove them at any time. To plan a trip, the places you choose are sent to our server to work out routes. A leave-by reminder sends them again to check the time. Finding the nearest railway station happens on your phone. If you use test sign-in, a session cookie is set and removed when you log out. We count how often each feature is used per day and city, without addresses, names or identifiers. There is no location tracking. If you use a work or campus code, the code, your hours and your home stay on your phone. Your home is sent only to plan the trip and isn’t stored, and your organization never sees it. If you use voice search, your browser turns your speech into text and may send the recording to its maker. We get only the text. Trusted contacts, demo data and the trip in a shared link also stay out of our servers. A problem you report is kept for 6 hours with its kind, time and place rounded to about 100 m, and without anything about you. If a page breaks, your browser tells us only which page it was.",
     "laterTitle": "Your location",
     "later": "Your location is used only after you allow it, to fill in where you start. It is sent to our server once to find the name of the place, and isn't stored. You can see and delete what is saved on your phone at any time, as the Digital Personal Data Protection Act, 2023 requires. SOS looks up your position to put it in your message. It goes only to the people you send it to.",
     "grievanceTitle": "Questions and grievances",
@@ -234,9 +249,42 @@
   },
   "terms": {
     "title": "Terms of use",
-    "p1": "ScarRide gives travel information for planning. It does not sell tickets or rides unless a page clearly says a booking is made through an official partner.",
-    "p2": "Times, prices, crowd levels and tolls can change. Check with the operator before you travel, and follow signs and local rules.",
-    "p3": "Use of ScarRide is free. These terms will be completed after legal review and before trip planning opens."
+    "service": {
+      "title": "What ScarRide does",
+      "text": "ScarRide helps you plan trips by road and public transport in India. It is free. It is not a transport operator and sells no tickets or rides, unless a page clearly says that an official partner makes the booking."
+    },
+    "accuracy": {
+      "title": "Times and prices",
+      "text": "Each value is labelled Live, Estimated or Demo, and says where it comes from. Timetables, fares, tolls and traffic change. Check with the operator before you travel, and follow signs and staff on the spot."
+    },
+    "safety": {
+      "title": "Safety",
+      "text": "ScarRide is not an emergency service. In an emergency call 112. Alerts and reports may be late, incomplete or missing, so no alert does not mean that a way is safe. Don’t use the site while driving."
+    },
+    "price": {
+      "title": "Money",
+      "text": "ScarRide earns nothing from the options it shows. If a partner ever pays for a place, it will be marked Sponsored and stay out of the ranking."
+    },
+    "partners": {
+      "title": "Bookings with partners",
+      "text": "When you open an operator’s site or app, or book through a partner, their terms apply to the ticket or ride, including refunds."
+    },
+    "use": {
+      "title": "Fair use",
+      "text": "Don’t overload the service, collect its data in bulk, or send false reports. Reports about problems on the way are checked before others see them."
+    },
+    "data": {
+      "title": "Data and maps",
+      "text": "Maps and timetables belong to their owners and are used under their licences. They are named on the Attributions page."
+    },
+    "liability": {
+      "title": "What we answer for",
+      "text": "We take care, but we can’t promise that the service always works or is free of mistakes. Nothing here takes away rights that the law gives you as a consumer."
+    },
+    "law": {
+      "title": "Law and complaints",
+      "text": "Indian law applies. Please write to us first, using the contact details at the bottom of every page."
+    }
   },
   "attributions": {
     "title": "Attributions",
@@ -1658,6 +1706,42 @@
       "api-down": "The API can’t be reached.",
       "error": "That did not work."
     },
-    "insights": "Download the report for partners (groups under 10 left out)"
+    "insights": "Download the report for partners (groups under 10 left out)",
+    "health": {
+      "title": "Servers",
+      "about": "Whether the engines we plan with answer right now.",
+      "up": "answers in {ms} ms",
+      "down": "does not answer",
+      "errors": "Faults in visitors’ browsers, last 7 days"
+    }
+  },
+  "city": {
+    "title": "Getting around {city}",
+    "description": "Metro, bus, auto and taxi in {city}: official timetables and fares where we have them, and what is still missing.",
+    "plan": "Plan a trip",
+    "transit": "Public transport",
+    "demo": "This demonstration shows a simulated network.",
+    "unknown": "We can’t load this right now. Please try again later.",
+    "operator": "{operator}, timetable valid until {until}",
+    "noTimetable": "We have no official timetable for {city} that we may use yet. Road routes work.",
+    "coverage": "All cities and sources",
+    "popular": "Well-known metro trips",
+    "route": "{from} to {to} by metro",
+    "fares": "Autos and taxis",
+    "vehicle": {
+      "auto": "Auto",
+      "taxi": "Taxi"
+    },
+    "fare": "{min} for the first {km} km, then {perKm} per km.",
+    "since": "In force since {date}.",
+    "source": "Where this comes from",
+    "noFares": "We found no government fare for this city.",
+    "kits": "Trip kits",
+    "routeDescription": "Travel time, fare and changes for {from} to {to} on the {city} metro, from the operator’s timetable.",
+    "about": "Leaving at about 10:00 AM on {day}, by the timetable. Walking into and out of the stations is included.",
+    "option": "{minutes} min, {leave} to {arrive}",
+    "ride": "{line}: {from} to {to}",
+    "nothing": "We found no metro trip for this time.",
+    "unavailable": "Times can’t be loaded right now. Please try again later."
   }
 }

@@ -15,6 +15,7 @@ import {
   resolveRuntime,
   type ContentLang,
 } from '@scarride/config';
+import type { TransitItinerary, TransitSource } from '@scarride/geo-core';
 import type { GuideRegion } from './metro';
 import type { AccuracyCheck } from './partners';
 
@@ -145,6 +146,36 @@ export async function getStationGuides(): Promise<GuideRegion[] | null> {
 export async function getAccuracy(): Promise<AccuracyCheck[] | null> {
   return (await apiGet<{ checks: AccuracyCheck[] }>('/v1/partners/accuracy'))?.checks ?? null;
 }
+
+export interface PopularRoute {
+  id: string;
+  region: string;
+  from: string;
+  to: string;
+}
+export interface PopularPlan {
+  at: string;
+  mode: 'live' | 'demo' | 'off';
+  trip: PopularRoute & Record<'start' | 'end', { name: string; at: [number, number] }>;
+  itineraries: TransitItinerary[];
+  sources: TransitSource[];
+  timetableDate?: string;
+}
+
+/** Trips with a page of their own. Empty when the API can't be reached. */
+export async function getPopularRoutes(): Promise<PopularRoute[]> {
+  return (await apiGet<{ routes: PopularRoute[] }>('/v1/popular-routes'))?.routes ?? [];
+}
+export const getPopularPlan = cache((region: string, id: string) =>
+  apiGet<PopularPlan>(`/v1/popular-routes/${region}/${encodeURIComponent(id)}`),
+);
+
+/** Only the public Live site may be found by search engines: never Demo or a test server. */
+export function isIndexed(): boolean {
+  const { appMode, deployEnv } = getRuntime();
+  return appMode === 'live' && deployEnv === 'production';
+}
+export const siteUrl = () => (process.env.SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
 /** False while an admin has closed the demonstration. */
 export const isDemoOpen = cache(

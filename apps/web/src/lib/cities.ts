@@ -1,3 +1,6 @@
+/** The city's name in an address: "in-up-greater-noida" is /cities/greater-noida. */
+export const citySlug = (regionId: string) => regionId.replace(/^in-[a-z]{2}-/, '');
+
 interface City {
   name: { en: string };
   state: { en: string };

@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 
 export const THEME_STORAGE_KEY = 'sr-theme';
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ children, nonce }: { children: ReactNode; nonce?: string }) {
   return (
     <ThemeProvider
       attribute="data-theme"
@@ -14,6 +14,7 @@ export function Providers({ children }: { children: ReactNode }) {
       enableSystem
       storageKey={THEME_STORAGE_KEY}
       disableTransitionOnChange
+      {...(nonce ? { nonce } : {})}
     >
       {children}
     </ThemeProvider>

@@ -24,6 +24,8 @@ export const PAGES = [
   '/commute/manage',
   '/partners/cab-networks',
   '/partners/api-reference',
+  '/cities/delhi',
+  '/cities/hyderabad/miyapur-to-ameerpet',
   '/shared',
   '/no-such-page',
 ] as const;

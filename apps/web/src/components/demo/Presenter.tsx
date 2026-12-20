@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { replayNow, setReplay, useReplay } from '@/lib/demo/replay';
+import { DATABASES } from '@/lib/forget';
 import { MAP_CHOICES, readMapChoice, saveMapChoice } from '@/lib/demo/map-choice';
 import { demoScenarios, resetDemoServer, type DemoScenario } from '@/lib/trip/api';
 import { LanguageToggle } from '../LanguageToggle';
@@ -18,8 +19,7 @@ const button =
 /** The page loads again after every choice, so there is nothing to listen to. */
 const noChange = () => () => undefined;
 
-/** Everything the demo may have kept in this browser. */
-const DATABASES = ['sr-tickets', 'sr-reminders', 'sr-trips', 'sr-rides', 'sr-contacts'];
+/** What the demo may have kept beside its databases. */
 const SETTINGS = ['sr-org', 'sr-kits', 'sr-trip-prefs'];
 
 /** Demo mode only: runs the scripted scenarios and resets the demo (brief §9.1). */

@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useEffect } from 'react';
 import { Logo } from '@/components/Logo';
 
 export default function ErrorPage({
@@ -11,6 +12,9 @@ export default function ErrorPage({
 }) {
   const t = useTranslations('error');
   const tc = useTranslations('common');
+  useEffect(() => {
+    window.dispatchEvent(new Event('sr-page-error'));
+  }, []);
   return (
     <div className="mx-auto flex w-full max-w-md flex-col items-center px-4 py-16 text-center">
       <Logo size={72} alt={tc('brandAlt')} />

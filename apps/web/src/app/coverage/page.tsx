@@ -1,7 +1,7 @@
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Page } from '@/components/Page';
-import { byState } from '@/lib/cities';
+import { byState, citySlug } from '@/lib/cities';
 import { getRuntime, getTransitCoverage } from '@/lib/server';
 
 export const dynamic = 'force-dynamic';
@@ -45,7 +45,9 @@ export default async function CoveragePage() {
                       data-region={r.id}
                       data-coverage={live ? 'timetables' : r.mode === 'demo' ? 'demo' : 'none'}
                     >
-                      <h3 className="mt-0 mb-0 text-lg font-semibold">{r.name[lang]}</h3>
+                      <h3 className="mt-0 mb-0 text-lg font-semibold">
+                        <Link href={`/cities/${citySlug(r.id)}`}>{r.name[lang]}</Link>
+                      </h3>
                       <p className="mt-1 max-w-none text-sm">
                         {live
                           ? t('hasTimetables')

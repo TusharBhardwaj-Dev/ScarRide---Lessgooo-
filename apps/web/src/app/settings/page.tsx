@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { DeleteMyData } from '@/components/DeleteMyData';
 import { LanguageSettings } from '@/components/LanguageToggle';
 import { Page } from '@/components/Page';
 import { SourceChip } from '@/components/SourceChip';
@@ -26,6 +27,7 @@ export default async function SettingsPage() {
       </p>
       <h2>{t('yourData')}</h2>
       <p>{t('yourDataBody')}</p>
+      <DeleteMyData />
     </Page>
   );
 }

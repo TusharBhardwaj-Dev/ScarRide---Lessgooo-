@@ -69,6 +69,9 @@ interface Count {
   failed: number;
   times: number[];
 }
+interface Health {
+  engines: { name: string; ok: boolean; ms: number }[];
+}
 interface Usage {
   insights: object;
   timeSteps: number[];
@@ -77,6 +80,7 @@ interface Usage {
     requests: Record<string, Count>;
     cities: Record<string, number>;
     partners: Record<string, Count>;
+    errors?: Record<string, number>;
   }[];
 }
 
@@ -122,11 +126,12 @@ export default async function AdminPage() {
   const t = await getTranslations('console');
   const f = await getFormatter();
   const lang = (await getLocale()) === 'hi' ? 'hi' : 'en';
-  const [c, hazards, orgs, usage] = await Promise.all([
+  const [c, hazards, orgs, usage, health] = await Promise.all([
     load<Console>('/v1/admin/console'),
     load<Hazard[]>('/v1/admin/hazards'),
     load<Org[]>('/v1/admin/orgs'),
     load<Usage>('/v1/admin/usage'),
+    load<Health>('/v1/admin/health'),
   ]);
   if (!c)
     return (
@@ -145,12 +150,16 @@ export default async function AdminPage() {
   const opened = new Map<string, number>();
   for (const d of week)
     for (const [id, n] of Object.entries(d.cities)) opened.set(id, (opened.get(id) ?? 0) + n);
+  const errors = new Map<string, number>();
+  for (const d of week)
+    for (const [k, n] of Object.entries(d.errors ?? {})) errors.set(k, (errors.get(k) ?? 0) + n);
   const open = (hazards ?? []).filter((h) => h.state !== 'refused');
   const sections = [
     'flags',
     'agreements',
     'hazards',
     'orgs',
+    'health',
     'usage',
     ...(c.appMode === 'demo' ? (['demo'] as const) : []),
     'audit',
@@ -296,6 +305,23 @@ export default async function AdminPage() {
         </ul>
         <h3 className="mt-5 mb-2 font-semibold">{t('newOrg')}</h3>
         <OrgForm cities={cities} />
+      </section>
+
+      <section id="health">
+        <h2>{t('health.title')}</h2>
+        <p>{t('health.about')}</p>
+        <ul data-testid="engines">
+          {(health?.engines ?? []).map((e) => (
+            <li key={e.name} data-ok={e.ok}>
+              {e.name}: {e.ok ? t('health.up', { ms: e.ms }) : t('health.down')}
+            </li>
+          ))}
+        </ul>
+        {errors.size > 0 && (
+          <p data-testid="browser-errors">
+            {t('health.errors')}: {[...errors].map(([k, n]) => `${k} ${n}`).join(', ')}
+          </p>
+        )}
       </section>
 
       <section id="usage">
