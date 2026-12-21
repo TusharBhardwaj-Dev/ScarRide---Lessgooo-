@@ -6,6 +6,7 @@ Date: 2026-12-20. Target: WCAG 2.2 AA (brief §4). **Done with tools and by keyb
 |---|---|---|
 | Automatic rules (axe, WCAG 2.2 A and AA) | Every page, phone and desktop, light and dark, Live and Demo | No violations |
 | 400 % zoom (320 px wide) | Every page | No page scrolls sideways |
+| Text at twice the size | Every page, English and Hindi, on a phone | Nothing scrolls sideways. Found and fixed: the trip kits and the partner API page
 | Text spacing (1.4.12) | Planner | Nothing cut off |
 | Titles and headings | Every page | One title of its own, one main heading, no level skipped. Found and fixed: the offline page had no title |
 | Keyboard | Plan a road trip without a mouse, from the skip link to the result | Works; the focus is visible at each step |
