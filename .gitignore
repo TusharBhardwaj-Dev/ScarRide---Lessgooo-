@@ -28,3 +28,6 @@ bench/last-run.txt
 
 # Phase 4: operator GTFS zips (licences vary; rebuilt from the owner's downloads)
 packs/**/gtfs/
+
+# Local tool settings, never published
+.claude/
