@@ -89,6 +89,7 @@ test.describe('large text', () => {
   const DOUBLE = 'html { font-size: 200% !important; }';
 
   test('no page needs sideways scrolling', async ({ page }) => {
+    test.slow(); // every page, about 30 of them
     for (const path of [...PAGES, '/metro', '/coverage', '/trust']) {
       await page.goto(path);
       if (path === '/') await page.getByTestId('mode-transit').click();
