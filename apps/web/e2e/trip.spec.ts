@@ -97,11 +97,31 @@ test('correcting a chosen place keeps the rest of its name', async ({ page }) =>
   await page.goto('/');
   const from = page.getByTestId('from-input');
   await from.fill('Karol Bagh');
+  const details = page.waitForResponse(/places\/details/, { timeout: 5000 }).catch(() => null);
   await page.getByTestId('place-option').first().click({ timeout: 15_000 });
+  await details;
+  await expect(page.getByTestId('place-option')).toHaveCount(0);
   const name = await from.inputValue();
   await from.press('End');
   await from.press('Backspace');
   await expect(from).toHaveValue(name.slice(0, -1));
+});
+
+test('a place that arrives after the rider typed on does not undo the typing', async ({ page }) => {
+  await page.route(/places\/details/, async (route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue();
+  });
+  await page.goto('/');
+  const from = page.getByTestId('from-input');
+  await from.fill('Karol Bagh');
+  const details = page.waitForResponse(/places\/details/, { timeout: 8000 }).catch(() => null);
+  await page.getByTestId('place-option').first().click({ timeout: 15_000 });
+  await from.press('End');
+  await from.press('Backspace');
+  await details;
+  await page.waitForTimeout(300);
+  await expect(from).toHaveValue('Karol Bag');
 });
 
 test('search works with the map far below the screen', async ({ page, appMode }) => {

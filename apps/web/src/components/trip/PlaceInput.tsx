@@ -53,7 +53,15 @@ export function PlaceInput({
   const t = useTranslations('trip');
   const id = useId();
   const listId = `${id}-list`;
-  const [text, setText] = useState(value?.name ?? '');
+  const [text, setTextState] = useState(value?.name ?? '');
+  /**
+   * The browser owns the box's text and we follow it. A controlled box would put back its own
+   * value when typing lands while the page is still starting up, and the typing would be lost.
+   */
+  function setText(next: string) {
+    setTextState(next);
+    if (input.current && input.current.value !== next) input.current.value = next;
+  }
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<Place[]>([]);
   const [active, setActive] = useState(-1);
@@ -66,7 +74,11 @@ export function PlaceInput({
   const input = useRef<HTMLInputElement>(null);
   /** The text was typed here, so the place that goes with it must not overwrite it. */
   const typed = useRef(false);
+  /** The place whose name the box shows. At the start that is already in the box. */
+  const shown = useRef(value);
   useEffect(() => {
+    if (value === shown.current) return;
+    shown.current = value;
     if (typed.current) typed.current = false;
     else setText(value?.name ?? '');
   }, [value]);
@@ -74,17 +86,19 @@ export function PlaceInput({
   useLayoutEffect(() => {
     const early = input.current?.value;
     if (!early || early === text) return;
-    typed.current = true;
-    setText(early);
+    setTextState(early);
     if (document.activeElement === input.current) setOpen(true);
   }, []);
 
+  /** Counts edits, so that a place that arrives after the rider typed on does not undo it. */
+  const edits = useRef(0);
   function forget() {
     if (!value) return;
     typed.current = true;
     onChange(null);
   }
   const voice = useVoiceSearch((heard, done) => {
+    edits.current++;
     setText(heard);
     forget();
     if (!done) return;
@@ -130,6 +144,7 @@ export function PlaceInput({
   }, [text, open, apiUrl, getSession, near, lang, value?.name, onSessionError]);
 
   async function choose(p: Place) {
+    const before = edits.current;
     setOpen(false);
     setItems([]);
     let location = p.location;
@@ -145,7 +160,7 @@ export function PlaceInput({
       location = res?.place?.location;
     }
     token.current = ''; // a session ends when a place is picked
-    if (location)
+    if (location && edits.current === before)
       onChange({
         id: p.id,
         name: p.name,
@@ -188,10 +203,11 @@ export function PlaceInput({
             aria-autocomplete="list"
             aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
             autoComplete="off"
-            value={text}
+            defaultValue={text}
             placeholder={placeholder}
             onChange={(e) => {
-              setText(e.target.value);
+              edits.current++;
+              setTextState(e.target.value);
               setOpen(true);
               forget();
             }}
@@ -208,6 +224,7 @@ export function PlaceInput({
             <button
               type="button"
               onClick={() => {
+                edits.current++;
                 setText('');
                 onChange(null);
               }}

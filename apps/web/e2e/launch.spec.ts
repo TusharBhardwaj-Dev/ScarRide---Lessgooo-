@@ -149,6 +149,8 @@ test.describe('accessibility beyond the scanner', () => {
     const titles = new Set<string>();
     for (const path of REAL_PAGES) {
       await page.goto(path);
+      // Under load the title may come a moment after the page.
+      if (path !== '/') await expect(page).not.toHaveTitle('ScarRide - Lessgooo!');
       titles.add(await page.title());
       const levels = await page
         .locator('main :is(h1,h2,h3,h4):visible')
